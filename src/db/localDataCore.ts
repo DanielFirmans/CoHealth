@@ -46,7 +46,7 @@ export const USER_DATA_TABLES = [
   'strava_upload',
   'strava_manual_upload',
   'coros_upload',
-  'huawei_health_upload',
+  'workout_meta',
   'strength_record',
   'strength_exercise_use',
   'strength_meta',

@@ -118,9 +118,22 @@ describe('themes', () => {
   test('dark themes pin dark, the pastel and cream ones pin light, the rest follow the phone', () => {
     for (const id of ['sport', 'amoled', 'neon', 'sunset', 'rosegold'] as const) expect(getTheme(id).appearance).toBe('dark');
     for (const id of ['retro', 'peach', 'strawberry', 'matcha'] as const) expect(getTheme(id).appearance).toBe('light');
-    for (const id of ['classic', 'ocean', 'sogan', 'forest', 'soft', 'mono', 'sakura', 'lavender', 'titik'] as const) {
+    for (const id of ['classic', 'ocean', 'sogan', 'forest', 'soft', 'mono', 'sakura', 'lavender', 'titik', 'liquidglass', 'crystalglass'] as const) {
       expect(getTheme(id).appearance).toBe('system');
     }
+  });
+
+  test('liquidglass and crystalglass: glass surfaces, specular outlines and scheme override support', () => {
+    for (const id of ['liquidglass', 'crystalglass'] as const) {
+      const theme = getTheme(id);
+      expect(theme.glass).toBe(true);
+      expect(theme.outlined).toBe(true);
+      expect(theme.decoration).toBe('glass');
+      expect(resolveScheme(theme, 'light', 'dark')).toBe('dark');
+      expect(resolveScheme(theme, 'dark', 'light')).toBe('light');
+      expect(resolveScheme(theme, 'dark', 'system')).toBe('dark');
+    }
+    expect(resolveScheme(getTheme('sport'), 'light', 'light')).toBe('dark');
   });
 
   test('titik: dot-matrix figures, dots decoration, outlined cards, red only as primary and live states', () => {

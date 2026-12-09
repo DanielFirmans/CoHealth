@@ -185,13 +185,17 @@ export type ThemeId =
   | 'rosegold'
   | 'strawberry'
   | 'matcha'
-  | 'titik';
+  | 'titik'
+  | 'liquidglass'
+  | 'crystalglass';
+
+export type SchemePreference = 'system' | 'light' | 'dark';
 
 /**
  * A motif drawn behind the top-right of the Today header (`decorations.ts` draws it, `ThemeDecoration` renders it). It is faint,
  * scrolls with the header, fades out toward the content and never sits under the watch hero panel.
  */
-export type DecorationId = 'kawung' | 'petals' | 'leaves' | 'lanes' | 'dots';
+export type DecorationId = 'kawung' | 'petals' | 'leaves' | 'lanes' | 'dots' | 'glass';
 
 export interface Theme {
   id: ThemeId;
@@ -207,6 +211,8 @@ export interface Theme {
   outlined?: true;
   /** Progress rings are drawn as a ring of dots instead of a continuous stroke. */
   dottedRings?: true;
+  /** Frosted Liquid/Crystal Glass surfaces: translucent sheen, specular highlight rim, and floating pill chrome. */
+  glass?: true;
 }
 
 const JAKARTA = {
@@ -1476,6 +1482,188 @@ const matchaLight: Colors = {
   heroAccent: '#E3EB9A',
 };
 
+/** Liquid Glass: frosted glacial sky & midnight ocean surfaces with specular glass rims. */
+const liquidGlassLight: Colors = {
+  background: '#E8F2FC',
+  card: '#F7FBFF',
+  foreground: '#091422',
+  muted: '#DCE9F8',
+  mutedForeground: '#3B526E',
+  hairline: '#AFCBE8',
+  primary: '#0062CC',
+  primaryForeground: '#FFFFFF',
+  destructive: '#B42318',
+  destructiveSoft: '#FDE7E4',
+  warning: '#B45309',
+  switchOff: '#B8CDE3',
+  steps: '#0062CC',
+  stepsSoft: '#D7EBFF',
+  stepsText: '#004A99',
+  heart: '#C8224A',
+  heartSoft: '#FFE0E8',
+  heartText: '#9B1436',
+  sleep: '#4F5BD5',
+  sleepSoft: '#E3E7FF',
+  sleepText: '#3942AA',
+  workouts: '#B95E04',
+  workoutsSoft: '#FFEAD2',
+  workoutsText: '#844000',
+  link: '#0C7D56',
+  linkSoft: '#D4F5E8',
+  linkText: '#076142',
+  stageDeep: '#3E48B3',
+  stageRem: '#7D65D8',
+  stageLight: '#9FA9EA',
+  stageAwake: '#D9942A',
+  hero: '#081B33',
+  heroEnd: '#10345C',
+  heroForeground: '#F4F9FF',
+  heroMuted: '#ABC4E0',
+  heroTrack: '#1F4975',
+  heroDivider: 'rgba(244,249,255,0.16)',
+  heroSteps: '#6CC6FF',
+  heroHeart: '#FF94AC',
+  heroLink: '#6EE7B7',
+  heroWarn: '#FFC062',
+  heroAccent: '#70D1FF',
+};
+
+const liquidGlassDark: Colors = {
+  background: '#07111E',
+  card: '#112033',
+  foreground: '#F0F7FF',
+  muted: '#1A2D46',
+  mutedForeground: '#99B5D6',
+  hairline: '#3A577D',
+  primary: '#5EC8FF',
+  primaryForeground: '#051322',
+  destructive: '#FF8A80',
+  destructiveSoft: '#41201E',
+  warning: '#F5A63C',
+  switchOff: '#364F6E',
+  steps: '#5EC8FF',
+  stepsSoft: '#12314F',
+  stepsText: '#87D7FF',
+  heart: '#FF7D97',
+  heartSoft: '#43202D',
+  heartText: '#FF96AB',
+  sleep: '#9C90FF',
+  sleepSoft: '#252452',
+  sleepText: '#B5ACFF',
+  workouts: '#F5A63C',
+  workoutsSoft: '#423010',
+  workoutsText: '#F8B95B',
+  link: '#4EE0AC',
+  linkSoft: '#0F362B',
+  linkText: '#6CE9BD',
+  stageDeep: '#5C52D6',
+  stageRem: '#BBA3FA',
+  stageLight: '#9C90FF',
+  stageAwake: '#F5A63C',
+  hero: '#071426',
+  heroEnd: '#143257',
+  heroForeground: '#F4F9FF',
+  heroMuted: '#ABC4E0',
+  heroTrack: '#204973',
+  heroDivider: 'rgba(244,249,255,0.16)',
+  heroSteps: '#70D1FF',
+  heroHeart: '#FF98B0',
+  heroLink: '#6EE7B7',
+  heroWarn: '#FFC46B',
+  heroAccent: '#70D1FF',
+};
+
+/** Crystal Glass: clear quartz & smoked obsidian neutral glass cards with crisp crystal accents. */
+const crystalGlassLight: Colors = {
+  background: '#ECEFF4',
+  card: '#FAFBFC',
+  foreground: '#0F131A',
+  muted: '#E0E5EC',
+  mutedForeground: '#475262',
+  hairline: '#BFC9D6',
+  primary: '#175CD3',
+  primaryForeground: '#FFFFFF',
+  destructive: '#B42318',
+  destructiveSoft: '#FEE4E2',
+  warning: '#B54708',
+  switchOff: '#C2CAD6',
+  steps: '#175CD3',
+  stepsSoft: '#DDE9FC',
+  stepsText: '#1246A3',
+  heart: '#C62849',
+  heartSoft: '#FFE1E7',
+  heartText: '#991834',
+  sleep: '#535DC9',
+  sleepSoft: '#E5E8FA',
+  sleepText: '#3E469E',
+  workouts: '#B85A06',
+  workoutsSoft: '#FEEAD4',
+  workoutsText: '#853D00',
+  link: '#0E7B55',
+  linkSoft: '#D7F3E7',
+  linkText: '#085E40',
+  stageDeep: '#434CAE',
+  stageRem: '#826AD4',
+  stageLight: '#A5AFE6',
+  stageAwake: '#D8932B',
+  hero: '#10151E',
+  heroEnd: '#1E293B',
+  heroForeground: '#F7F9FC',
+  heroMuted: '#AEB9C9',
+  heroTrack: '#3A4B66',
+  heroDivider: 'rgba(247,249,252,0.16)',
+  heroSteps: '#74BCFF',
+  heroHeart: '#FF94AC',
+  heroLink: '#6CE5B6',
+  heroWarn: '#FFC266',
+  heroAccent: '#74BCFF',
+};
+
+const crystalGlassDark: Colors = {
+  background: '#090C11',
+  card: '#141923',
+  foreground: '#F5F7FA',
+  muted: '#1E2634',
+  mutedForeground: '#A0ACB9',
+  hairline: '#3B465A',
+  primary: '#73BDFF',
+  primaryForeground: '#09111C',
+  destructive: '#FF8A80',
+  destructiveSoft: '#41201E',
+  warning: '#F5A63C',
+  switchOff: '#3A4454',
+  steps: '#73BDFF',
+  stepsSoft: '#152C44',
+  stepsText: '#95CEFF',
+  heart: '#FF7C96',
+  heartSoft: '#42202B',
+  heartText: '#FF96AB',
+  sleep: '#9E93FF',
+  sleepSoft: '#25244E',
+  sleepText: '#B7AEFF',
+  workouts: '#F5A63C',
+  workoutsSoft: '#402E11',
+  workoutsText: '#F8BA5C',
+  link: '#4EE0AC',
+  linkSoft: '#113429',
+  linkText: '#6CE9BD',
+  stageDeep: '#5D54CF',
+  stageRem: '#BCA5F8',
+  stageLight: '#9E93FF',
+  stageAwake: '#F5A63C',
+  hero: '#0C1018',
+  heroEnd: '#1B2433',
+  heroForeground: '#F7F9FC',
+  heroMuted: '#AEB9C9',
+  heroTrack: '#384760',
+  heroDivider: 'rgba(247,249,252,0.16)',
+  heroSteps: '#73BDFF',
+  heroHeart: '#FF96AB',
+  heroLink: '#6CE9BD',
+  heroWarn: '#FFC46B',
+  heroAccent: '#73BDFF',
+};
+
 const JAKARTA_FONTS: FontFamilies = {
   regular: JAKARTA.w500,
   medium: JAKARTA.w600,
@@ -1939,6 +2127,26 @@ export const THEMES: readonly Theme[] = [
     outlined: true,
     dottedRings: true,
   },
+  {
+    id: 'liquidglass',
+    appearance: 'system',
+    palettes: { light: liquidGlassLight, dark: liquidGlassDark },
+    radius: { card: 26, tile: 18, input: 14, control: 999, bar: 32 },
+    type: oceanType,
+    decoration: 'glass',
+    outlined: true,
+    glass: true,
+  },
+  {
+    id: 'crystalglass',
+    appearance: 'system',
+    palettes: { light: crystalGlassLight, dark: crystalGlassDark },
+    radius: { card: 24, tile: 16, input: 12, control: 999, bar: 30 },
+    type: amoledType,
+    decoration: 'glass',
+    outlined: true,
+    glass: true,
+  },
 ];
 
 export const DEFAULT_THEME_ID: ThemeId = 'classic';
@@ -1952,9 +2160,10 @@ export function parseThemeId(value: string | null | undefined): ThemeId {
   return THEMES.find((theme) => theme.id === value)?.id ?? DEFAULT_THEME_ID;
 }
 
-/** The light/dark the theme is drawn in, given what the phone reports. */
-export function resolveScheme(theme: Theme, system: Scheme): Scheme {
-  return theme.appearance === 'system' ? system : theme.appearance;
+/** The light/dark the theme is drawn in, given what the phone reports and any manual mode override. */
+export function resolveScheme(theme: Theme, system: Scheme, preference: SchemePreference = 'system'): Scheme {
+  if (theme.appearance !== 'system') return theme.appearance;
+  return preference === 'system' ? system : preference;
 }
 
 /** Every font family a theme draws with, once each: what has to be registered before its first frame. */

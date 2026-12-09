@@ -4,7 +4,7 @@ import type { Colors, Tint } from './themes';
 
 export { ThemeProvider, useTheme, useColors } from './ThemeProvider';
 export { DEFAULT_THEME_ID, resolveScheme, THEMES } from './themes';
-export type { Colors, Scheme, Theme, ThemeId, Tint } from './themes';
+export type { Colors, Scheme, SchemePreference, Theme, ThemeId, Tint } from './themes';
 
 /** Base (icons, chart fills), soft (chip and tile background) and text (AA on soft) of one data color. */
 export function tintColors(colors: Colors, tint: Tint): { base: string; soft: string; text: string } {

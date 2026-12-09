@@ -23,6 +23,8 @@ interface Props {
   analysis: WorkoutAnalysis | null;
   /** The cycling metrics when the workout is a ride (`useRideData`); they feed the power, climbs and splits slides of Threads. */
   ride?: RideAnalysis | null;
+  /** Custom workout name from local metadata; falls back to sport name when omitted. */
+  customTitle?: string | null;
   /** The strength log merged with this watch workout: its sets, reps and volume go on the gym cards. */
   strength?: StrengthWorkout | null;
   /** The look of the button; the host lays it out (a primary button that fills an action row, say). */
@@ -31,7 +33,7 @@ interface Props {
 }
 
 /** The "Share" button of a workout, the sticker sheet it opens and, from there, the Threads carousel sheet. */
-export function ShareRunButton({ workout, summary, route, analysis, ride = null, strength = null, variant, style }: Props) {
+export function ShareRunButton({ workout, summary, route, analysis, ride = null, customTitle = null, strength = null, variant, style }: Props) {
   const { t } = useTranslation('common');
   const locale = useLocale();
   const db = useSQLiteContext();
@@ -54,8 +56,8 @@ export function ShareRunButton({ workout, summary, route, analysis, ride = null,
   }, [db, open, threadsOpen, workout.start, locale]);
 
   const subject = useMemo(
-    () => buildRunSubject({ workout, summary, analysis, route, gearLine, strength }, locale),
-    [workout, summary, analysis, route, gearLine, strength, locale],
+    () => buildRunSubject({ workout, summary, analysis, route, gearLine, customTitle, strength }, locale),
+    [workout, summary, analysis, route, gearLine, customTitle, strength, locale],
   );
   const threadsSubject = useThreadsRunSubject({ workout, summary, route, analysis, ride, gearLine }, threadsOpen);
 

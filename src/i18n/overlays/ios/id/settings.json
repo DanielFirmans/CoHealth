@@ -1,7 +1,6 @@
 {
   "screens": {
-    "importHuawei": "Impor dari aplikasi jam",
-    "huaweiHealth": "Sinkron akun jam (lab)"
+    "importHuawei": "Impor dari aplikasi jam"
   },
   "index": {
     "rows": {
@@ -19,10 +18,7 @@
     "pgnssLabRisk": "Nyala secara bawaan, terpisah dari saklar di atas. Selama nyala, kalau jam meminta jenis HW_PGNSS_PRED, JoyoFit mengirim enam berkas prediksi orbit satelit untuk 3 hari ke depan yang dihitung server JoyoFit dari data publik, disusun seperti berkas milik pembuat jam tetapi bukan dari pembuat jam. HP mengambilnya (sekitar 800 KB) dari server JoyoFit tanpa data pribadi apa pun; server melihat alamat IP. Lebih berisiko daripada HW_AGNSS: prediksinya belum terverifikasi, jam menyimpannya berhari-hari tanpa memeriksanya, dan data yang salah pernah membuat GPS jam lain macet. Reset pabrik memulihkan jam. Kalau GPS jam bermasalah, matikan saklar ini.",
     "details": "Rute lari: belum terverifikasi, format rute berasal dari analisis statis aplikasi resmi jam. Jam bisa saja menolaknya.",
     "detailsDev": "Rute lari: belum terverifikasi, format rute berasal dari analisis statis aplikasi resmi jam. Jam bisa saja menolaknya. Tautan Bluetooth LE: terhubung lewat Bluetooth LE GATT (layanan FE86), bukan tautan bawaan jam. Putuskan lalu hubungkan lagi agar berlaku. Langkahnya masuk ke logcat dengan tag JoyoFitBle.",
-    "watchNavLabRisk": "Nyala secara bawaan. Saat menyala, halaman rute punya tombol \"Mulai navigasi di jam\": HP mengikuti GPS-mu di sepanjang rute dan mengirim petunjuk belok ke aplikasi JoyoNavi di jam. Untuk nama jalan dan rute baru saat keluar jalur, titik-titik rute dan posisimu dikirim ke layanan OSRM publik (routing.openstreetmap.de, FOSSGIS), seperti saat menggambar rute. Aplikasi jamnya belum bisa dipasang (akun developer pembuat jam belum siap), jadi ini baru untuk uji coba.",
-    "huaweiHealthLab": "Sinkron dari akun jam",
-    "huaweiHealthLabSubtitle": "Latihan dan langkah dari akun aplikasi resmi jammu, tanpa berkas ZIP",
-    "huaweiHealthLabRisk": "Nyala secara bawaan. Saat menyala, kamu bisa masuk dengan akun aplikasi resmi jammu, lalu JoyoFit membaca latihan (ringkasan, rute GPS, detak jantung saat latihan) dan langkah dari akun itu. Belum bisa dipakai: pembuat jam belum menyetujui akses JoyoFit, jadi tombol masuk akan bilang belum siap."
+    "watchNavLabRisk": "Nyala secara bawaan. Saat menyala, halaman rute punya tombol \"Mulai navigasi di jam\": HP mengikuti GPS-mu di sepanjang rute dan mengirim petunjuk belok ke aplikasi JoyoNavi di jam. Untuk nama jalan dan rute baru saat keluar jalur, titik-titik rute dan posisimu dikirim ke layanan OSRM publik (routing.openstreetmap.de, FOSSGIS), seperti saat menggambar rute. Aplikasi jamnya belum bisa dipasang (akun developer pembuat jam belum siap), jadi ini baru untuk uji coba."
   },
   "goals": {
     "defaults": "Bawaan jam"
@@ -81,60 +77,16 @@
     }
   },
   "about": {
-    "privacy": "Semua data jam, latihan, tidur, dan pengaturan tersimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan akun jam, Strava, atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini dan aplikasi mengirim data langsung ke layanan tersebut sesuai pilihanmu. Cuaca, kalau dinyalakan, mengirim koordinat yang dibulatkan ke Open-Meteo."
+    "privacy": "Semua data jam, latihan, tidur, dan pengaturan tersimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan Strava atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini dan aplikasi mengirim data langsung ke layanan tersebut sesuai pilihanmu. Cuaca, kalau dinyalakan, mengirim koordinat yang dibulatkan ke Open-Meteo."
   },
   "cloud": {
-    "details": "Latihan, langkah, detak jantung, tidur, dan pengaturan jam disimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan akun jam, Strava, atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini. Menghapus data atau memutus akun tidak menghapus data latihan lokal tanpa pilihanmu."
+    "details": "Latihan, langkah, detak jantung, tidur, dan pengaturan jam disimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan Strava atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini. Menghapus data atau memutus akun tidak menghapus data latihan lokal tanpa pilihanmu."
   },
   "hub": {
     "account": {
-      "signedOut": "Akun jam belum terhubung",
-      "signedOutHint": "Opsional: sambungkan akun jam untuk sinkron cloud.",
-      "signedIn": "Akun jam",
-      "huaweiConnected": "Akun jam terhubung",
-      "huaweiModeOauth": "OAuth akun jam"
-    }
-  },
-  "sources": {
-    "huawei": {
-      "title": "Akun jam",
-      "via": "Sinkron dua arah langsung dengan cloud akun jam",
-      "viaAccount": "Akun jam · {{account}}",
-      "off": "Opsional. Sambungkan untuk menarik riwayat akun jam atau mengirim latihan baru.",
-      "counts": "{{pulled}} ditarik, {{pushed}} dikirim ke akun jam",
-      "retry": "Buka Akun jam untuk mencoba lagi unggahan yang gagal."
-    }
-  },
-  "huaweiHealth": {
-    "intro": "CoHealth menyinkronkan latihan dan langkah langsung dari ponsel ini dengan akun aplikasi resmi jammu (tarik riwayat & kirim latihan baru dari jam).",
-    "what": "Tarik: latihan, detak jantung, GPS rute, kecepatan, kadens, ketinggian, serta langkah per menit dan per hari dari akun aplikasi jam ke ponsel ini. Kirim: latihan lokal baru (yang bukan berasal dari akun jam) dan langkah jam ikut dikirim ke cloud akun jam. Kredensial OAuth maupun Access Token disimpan terenkripsi lokal di HP ini.",
-    "modes": {
-      "oauth": "OAuth akun jam"
-    },
-    "clientIdLabel": "Client ID akun jam",
-    "clientIdPlaceholder": "App ID / Client ID dari portal developer pembuat jam",
-    "clientSecretLabel": "Client Secret akun jam",
-    "accessTokenPlaceholder": "Tempel Bearer Access Token OAuth akun jam",
-    "accessTokenHint": "Mode cepat jika kamu sudah punya Access Token tanpa alur browser OAuth.",
-    "accountNamePlaceholder": "Mis. akun utama jam",
-    "saveToken": "Simpan token akun jam",
-    "resultTwoWay": "Tarik: +{{workouts}} latihan baru, {{updated}} diperbarui, {{minutes}} mnt langkah, {{days}} total hari · Kirim: +{{pushed}} latihan, +{{pushedSteps}} mnt langkah ke akun jam.",
-    "autoSync": "Auto-sync ke akun jam",
-    "autoSyncHint": "Otomatis mengirim latihan baru dari jam ke akun resmimu setelah sinkron selesai.",
-    "pushSteps": "Kirim langkah jam ke akun",
-    "pushStepsHint": "Ikut mengunggah sampel langkah dari jam yang terhubung selama sinkron berlangsung.",
-    "noCloud": "Tidak diperlukan server pihak ketiga untuk sinkron akun jam.",
-    "serverNotReady": "Masukkan kredensial OAuth atau Access Token akun jam lebih dulu.",
-    "signInFirst": "Sambungkan akun jam di atas untuk mulai sinkron.",
-    "connect": "Masuk ke akun jam",
-    "expired": "Izin akun jam sudah tidak berlaku (kata sandi diganti, keluar dari akun, atau izin dicabut). Sambungkan lagi.",
-    "disconnect": "Putuskan akun jam",
-    "disconnectHint": "Menghapus token akun jam dari perangkat ini dan mencoba mencabut izin. Data latihan yang sudah tersimpan tetap aman di HP ini.",
-    "failed": {
-      "access_denied": "Kamu membatalkan izin di halaman masuk akun jam.",
-      "exchange_failed": "Pembuat jam menolak permintaan masuk. Coba lagi.",
-      "not_configured": "Kredensial OAuth akun jam belum diisi.",
-      "other": "Gagal tersambung ke akun jam. Coba lagi."
+      "signedOut": "Akun",
+      "signedOutHint": "Data tersimpan lokal di HP ini.",
+      "signedIn": "Akun"
     }
   }
 }

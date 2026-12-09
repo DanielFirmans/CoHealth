@@ -9,10 +9,11 @@ import { defaultPalette } from './ui';
  * link green for speed, steps blue for cadence, warning amber for power. Zones keep the analysis defaults (a fixed
  * easy-to-hard ramp that reads in both schemes).
  */
-export function analysisPalette(colors: Colors, isDark: boolean, fonts: { regular: string; bold: string }): AnalysisPalette {
+export function analysisPalette(colors: Colors, isDark: boolean, fonts: { regular: string; bold: string }, glass = false): AnalysisPalette {
   const base = defaultPalette(isDark);
   return {
     ...base,
+    ...(glass ? { glass: true } : {}),
     background: colors.background,
     surface: colors.card,
     surfaceAlt: colors.muted,
@@ -22,7 +23,9 @@ export function analysisPalette(colors: Colors, isDark: boolean, fonts: { regula
     accent: colors.workouts,
     hr: colors.heart,
     pace: colors.link,
+    gap: base.gap,
     elevation: colors.sleep,
+    elevationFill: base.elevationFill,
     cadence: colors.steps,
     power: colors.warning,
     hrv: colors.heart,
@@ -36,10 +39,10 @@ export function analysisPalette(colors: Colors, isDark: boolean, fonts: { regula
 
 /** The palette for the current JoyoFit theme and colour scheme; stable until either changes. */
 export function useAnalysisPalette(): AnalysisPalette {
-  const { colors, scheme, fonts } = useTheme();
+  const { theme, colors, scheme, fonts } = useTheme();
   return useMemo(
-    () => analysisPalette(colors, scheme === 'dark', { regular: fonts.regular, bold: fonts.bold }),
-    [colors, scheme, fonts.regular, fonts.bold],
+    () => analysisPalette(colors, scheme === 'dark', { regular: fonts.regular, bold: fonts.bold }, !!theme.glass),
+    [colors, scheme, fonts.regular, fonts.bold, theme.glass],
   );
 }
 

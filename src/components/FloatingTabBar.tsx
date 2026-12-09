@@ -114,7 +114,7 @@ export interface CenterAction {
  * (`tabBarStyle.display === 'none'`) and, on Android, while the keyboard is open.
  */
 export function FloatingTabBar({ state, descriptors, navigation, insets, center }: BottomTabBarProps & { center: CenterAction }) {
-  const { colors, radius } = useTheme();
+  const { theme, scheme, colors, radius } = useTheme();
   const { fontScale } = useWindowDimensions();
   const keyboardOpen = useAndroidKeyboardOpen();
 
@@ -171,8 +171,12 @@ export function FloatingTabBar({ state, descriptors, navigation, insets, center 
             height: pillHeight,
             borderRadius: barRadius,
             backgroundColor: colors.card,
-            borderColor: colors.hairline,
+            borderColor: theme.glass
+              ? (scheme === 'dark' ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.85)')
+              : colors.hairline,
+            borderWidth: theme.glass ? 1 : TAB_BAR_BORDER,
             shadowColor: '#000',
+            shadowOpacity: theme.glass ? (scheme === 'dark' ? 0.35 : 0.14) : 0.12,
           },
         ]}>
         {items.slice(0, half)}

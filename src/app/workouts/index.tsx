@@ -43,6 +43,7 @@ import {
 import { PROGRESS_KINDS, progressSinceSec, type ProgressRow } from '@/features/workouts/progress';
 import { listProgressRows } from '@/features/workouts/progressQuery';
 import { sportIcon } from '@/features/workouts/sportIcon';
+import { isPresetTag, listWorkoutMeta, type WorkoutMeta } from '@/features/workouts/metaStore';
 import { sportLabel } from '@/features/workouts/sportLabel';
 import { formatElapsed, workoutDistanceParts } from '@/features/workouts/summary';
 import { workoutTimes } from '@/features/workouts/times';
@@ -74,14 +75,15 @@ function groupByMonth(workouts: readonly WorkoutRow[]): MonthGroup[] {
   return groups;
 }
 
-function WorkoutCard({ workout, strength, onDelete }: { workout: WorkoutRow; strength?: StrengthWorkout; onDelete: (target: DeleteTarget) => void }) {
+function WorkoutCard({ workout, strength, meta, onDelete }: { workout: WorkoutRow; strength?: StrengthWorkout; meta?: WorkoutMeta; onDelete: (target: DeleteTarget) => void }) {
   const router = useRouter();
   const { colors, radius } = useTheme();
   const heart = tintColors(colors, 'heart');
   const { t } = useTranslation('workouts');
   const { t: lifts } = useTranslation('lifts');
   useWeightUnit();
-  const sport = strength?.name.trim() || sportLabel(workout.sportName);
+  const sport = meta?.title?.trim() || strength?.name.trim() || sportLabel(workout.sportName);
+  const tagText = meta?.tag ? (isPresetTag(meta.tag) ? t(`meta.tags.${meta.tag}`) : meta.tag) : null;
   const { value: distance, unit: distanceUnit } = workoutDistanceParts(workout.distance);
   const strain = useWorkoutStrain(workout);
   const totals = useMemo(() => (strength ? workoutTotals(strength) : null), [strength]);
@@ -90,8 +92,8 @@ function WorkoutCard({ workout, strength, onDelete }: { workout: WorkoutRow; str
       accessibilityRole="button"
       accessibilityLabel={t('list.cardA11y', { sport, date: formatDateTime(workout.start) })}
       accessibilityActions={[{ name: 'delete', label: t('delete.action') }]}
-      onAccessibilityAction={() => onDelete({ start: workout.start, sportName: workout.sportName, name: strength?.name })}
-      onLongPress={() => onDelete({ start: workout.start, sportName: workout.sportName, name: strength?.name })}
+      onAccessibilityAction={() => onDelete({ start: workout.start, sportName: workout.sportName, name: meta?.title?.trim() || strength?.name })}
+      onLongPress={() => onDelete({ start: workout.start, sportName: workout.sportName, name: meta?.title?.trim() || strength?.name })}
       onPress={() =>
         strength
           ? router.push({ pathname: '/strength/summary/[id]', params: { id: strength.id } }, OPEN_IN_STACK)
@@ -104,9 +106,18 @@ function WorkoutCard({ workout, strength, onDelete }: { workout: WorkoutRow; str
           <AppText variant="bodyStrong" numberOfLines={1}>
             {sport}
           </AppText>
-          <AppText variant="caption" muted numberOfLines={1}>
-            {formatDateTime(workout.start)}
-          </AppText>
+          <View style={styles.cardSubRow}>
+            <AppText variant="caption" muted numberOfLines={1}>
+              {formatDateTime(workout.start)}
+            </AppText>
+            {tagText ? (
+              <View style={[styles.tagPill, { backgroundColor: colors.workoutsSoft }]}>
+                <AppText variant="caption" color={colors.workoutsText} numberOfLines={1} style={styles.tagPillText}>
+                  {tagText}
+                </AppText>
+              </View>
+            ) : null}
+          </View>
         </View>
         <Ionicons name="chevron-forward" size={18} color={colors.mutedForeground} />
       </View>
@@ -171,6 +182,7 @@ export default function WorkoutsScreen() {
   // A phone that never had a watch gets no Sync button and no "connect your watch" nagging; the strength logger is the point of this tab.
   const watchUi = presence !== null && showsWatchUi(presence);
   const [workouts, setWorkouts] = useState<WorkoutRow[] | null>(null);
+  const [metaByStart, setMetaByStart] = useState<Map<number, WorkoutMeta>>(() => new Map());
   // `at` is when the rows were read: the week and month the card sums are the ones that were running then.
   const [progressData, setProgressData] = useState<{ rows: ProgressRow[]; at: number }>({ rows: [], at: 0 });
   const [view, setView] = useState<WorkoutView>(DEFAULT_VIEW);
@@ -209,10 +221,11 @@ export default function WorkoutsScreen() {
   useFocusEffect(
     useCallback(() => {
       let cancelled = false;
-      listWorkouts(db).then(
-        (rows) => {
+      Promise.all([listWorkouts(db), listWorkoutMeta(db)]).then(
+        ([rows, metas]) => {
           if (!cancelled) {
             setWorkouts(rows);
+            setMetaByStart(metas);
             setError(null);
           }
         },
@@ -346,7 +359,14 @@ export default function WorkoutsScreen() {
             </AppText>
           </View>
         )}
-        renderItem={({ item }) => <WorkoutCard workout={item} strength={strengthByStart.get(item.start)} onDelete={setDeleting} />}
+        renderItem={({ item }) => (
+          <WorkoutCard
+            workout={item}
+            strength={strengthByStart.get(item.start)}
+            meta={metaByStart.get(item.start)}
+            onDelete={setDeleting}
+          />
+        )}
       />
       <DeleteWorkoutDialog target={deleting} onClose={() => setDeleting(null)} />
     </View>
@@ -367,6 +387,9 @@ const styles = StyleSheet.create({
   card: { padding: spacing.md + 4, gap: spacing.sm },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   cardTitle: { flex: 1, gap: 2 },
+  cardSubRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, flexWrap: 'wrap' },
+  tagPill: { borderRadius: 999, paddingHorizontal: 8, paddingVertical: 1 },
+  tagPillText: { fontSize: 11, fontWeight: '600' },
   metrics: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, rowGap: 0 },
   partial: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   strengthLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },

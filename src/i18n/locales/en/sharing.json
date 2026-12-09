@@ -112,18 +112,6 @@
       "unmark": "Not uploaded after all"
     }
   },
-  "huaweiHealth": {
-    "title": "Huawei Health Kit",
-    "status": "Status",
-    "fromHuawei": "Already sourced from Huawei Health",
-    "connectHint": "Connect HUAWEI ID to upload watch workouts to Huawei Health Kit cloud.",
-    "setUp": "Set up HUAWEI ID",
-    "syncedOn": "Synced {{date}}",
-    "failed": "Could not send to Huawei Health Kit",
-    "downloading": "Still downloading from the watch. Send after the next sync.",
-    "sendNow": "Send to Huawei Health Kit",
-    "resend": "Resend to Huawei"
-  },
   "fitImport": {
     "sports": {
       "RUNNING": "Run",

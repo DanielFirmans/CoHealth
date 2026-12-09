@@ -49,7 +49,6 @@ import { ScaleProvider } from '@/state/ScaleProvider';
 import { SensorsProvider } from '@/state/SensorsProvider';
 import { StravaProvider } from '@/state/StravaProvider';
 import { CorosProvider } from '@/state/CorosProvider';
-import { HuaweiHealthProvider } from '@/state/HuaweiHealthProvider';
 import { WatchProvider } from '@/state/WatchProvider';
 import { themeFontMap } from '@/theme/fonts';
 import { NavigationTheme } from '@/theme/NavigationTheme';
@@ -199,7 +198,6 @@ function RootNavigator() {
           <CloudProvider>
             <StravaProvider>
               <CorosProvider>
-              <HuaweiHealthProvider>
               <SensorsProvider>
               <ScaleProvider>
               <RecorderProvider>
@@ -330,7 +328,6 @@ function RootNavigator() {
               </RecorderProvider>
               </ScaleProvider>
               </SensorsProvider>
-              </HuaweiHealthProvider>
               </CorosProvider>
             </StravaProvider>
           </CloudProvider>

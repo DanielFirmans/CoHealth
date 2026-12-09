@@ -133,16 +133,14 @@
     "openSettings": "Buka pengaturan aplikasi"
   },
   "account": {
-    "title": "HUAWEI ID & Huawei Health Kit",
-    "intro": "Opsional. Sambungkan akun HUAWEI ID untuk sinkron dua arah langsung antara aplikasi ini dan cloud Huawei Health Kit. CoHealth tetap berfungsi penuh secara lokal tanpa masuk.",
+    "title": "Sumber & koneksi",
+    "intro": "Opsional. Sambungkan Strava atau COROS Training Hub langsung dari ponsel ini. CoHealth tetap berfungsi penuh secara lokal tanpa akun cloud.",
     "givesTitle": "Yang kamu dapat",
-    "gives1": "Tarik riwayat latihan, detak jantung, rute GPS, dan langkah dari Huawei Health Kit ke CoHealth.",
-    "gives2": "Kirim latihan baru dari jam yang terhubung ke CoHealth ke cloud Huawei Health Kit secara otomatis.",
-    "gives3": "Kredensial OAuth maupun Access Token tersimpan aman hanya di HP ini.",
-    "note": "Tidak ada server pihak ketiga atau akun lain yang dibutuhkan. Kamu bisa menghubungkan atau memutusnya kapan saja lewat Lainnya, Akun.",
-    "signedIn": "HUAWEI ID terhubung.",
-    "signedInAs": "HUAWEI ID terhubung ({{email}}).",
-    "openHuawei": "Hubungkan HUAWEI ID"
+    "gives1": "Semua latihan, detak jantung, rute GPS, dan tidur tersimpan lokal di HP ini.",
+    "gives2": "Otomatis mengunggah latihan selesai ke Strava atau COROS Training Hub.",
+    "gives3": "Ekspor file .fit atau sinkron langsung ke Health Connect kapan saja.",
+    "note": "Tidak ada akun tambahan yang dibutuhkan. Kamu bisa mengaturnya kapan saja lewat Lainnya, Sumber & koneksi.",
+    "openHuawei": "Buka koneksi"
   },
   "pro": {
     "title": "Joyo Pro",
@@ -170,11 +168,11 @@
   "cloud": {
     "title": "Cadangan cloud",
     "badge": "Opsional",
-    "intro": "Semua latihan dari jam disimpan aman secara lokal di HP ini dan bisa disinkronkan langsung ke HUAWEI ID, Strava, atau COROS sesuai pilihanmu.",
+    "intro": "Semua latihan dari jam disimpan aman secara lokal di HP ini dan bisa disinkronkan langsung ke akun Strava atau COROS sesuai pilihanmu.",
     "whyTitle": "Kenapa simpan analisis lokal?",
     "whyIntro": "Health Connect menyimpan ringkasan dasar di ponsel. CoHealth juga menyimpan detail lengkapnya secara lokal:",
     "why1": "Analisisnya ikut tersimpan: split per kilometer, zona detak jantung, best effort, training effect, VO2max, dan waktu pemulihan.",
-    "why2": "Langsung bisa diekspor sebagai file .fit atau diunggah ke Strava, COROS, dan HUAWEI Health Kit.",
+    "why2": "Langsung bisa diekspor sebagai file .fit atau diunggah ke Strava dan COROS.",
     "why3": "Tetap berjalan penuh tanpa server pihak ketiga.",
     "backup": "Cadangkan latihan ke cloud",
     "backupHint": "Latihan lama dan baru diunggah otomatis setelah sinkron jam.",

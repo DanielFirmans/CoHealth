@@ -20,7 +20,7 @@ import { ensureCoachSchema } from '@/features/coach/store';
 import { ensureGearSchema, saveGear } from '@/features/gear/store';
 import { ensureStravaManualSchema } from '@/features/strava/manualStore';
 import { ensureCorosSchema } from '@/features/coros/store';
-import { ensureHuaweiHealthSchema } from '@/features/huaweihealth/store';
+import { ensureWorkoutMetaSchema } from '@/features/workouts/metaStore';
 import { ensureRogoImportQueueSchema } from '@/features/huaweiimport/rogoQueue';
 import { ensureDeletedSchema } from '@/features/workouts/deleteCore';
 import { ensureStrengthSchema, putRecord, setStrengthMeta, listDirty } from '@/features/strength/store';
@@ -38,7 +38,7 @@ async function phone(): Promise<Phone> {
   await ensureGearSchema(db);
   await ensureStravaManualSchema(db);
   await ensureCorosSchema(db);
-  await ensureHuaweiHealthSchema(db);
+  await ensureWorkoutMetaSchema(db);
   await ensureStrengthSchema(db);
   await ensureCoachSchema(db);
   await ensureSyncItemSchema(db);

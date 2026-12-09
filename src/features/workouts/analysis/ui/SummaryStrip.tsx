@@ -19,12 +19,16 @@ interface Cell {
 
 function StatCell({ cell, big }: { cell: Cell; big: boolean }) {
   return (
-    <View style={big ? styles.heroCell : styles.gridCell} accessible accessibilityLabel={`${cell.label} ${cell.value} ${cell.unit ?? ''} ${cell.sub ?? ''}`.trim()}>
+    <View
+      style={big ? styles.heroCell : styles.gridCell}
+      accessible
+      accessibilityLabel={`${cell.label} ${cell.value} ${cell.unit ?? ''} ${cell.sub ?? ''}`.trim()}
+    >
       <Txt size={11} muted numberOfLines={1}>
         {cell.label}
       </Txt>
       <View style={styles.valueRow}>
-        <Txt size={big ? 24 : 17} bold numberOfLines={1} fit>
+        <Txt size={big ? 21 : 17} bold numberOfLines={1} fit>
           {cell.value}
         </Txt>
         {cell.unit ? (
@@ -62,36 +66,37 @@ function SummaryStripImpl({ analysis, extra = [], showFuel = true }: SummaryStri
   const { t } = useAnalysisContext();
   const { stats, sport, distanceM, elapsedSec, movingSec, elevation, calories } = analysis;
 
-  const hero: Cell[] = [];
+  const primary: Cell[] = [];
   if (distanceM !== null && distanceM > 0) {
     const d = distanceParts(distanceM);
-    hero.push({ key: 'distance', label: t('summary.distance'), value: d.value, unit: t(d.unit === 'km' ? 'unit.km' : 'unit.m') });
+    primary.push({ key: 'distance', label: t('summary.distance'), value: d.value, unit: t(d.unit === 'km' ? 'unit.km' : 'unit.m') });
   }
-  const paused = elapsedSec > movingSec;
-  hero.push({
-    key: 'time',
-    label: paused ? t('summary.movingTime') : t('summary.time'),
-    value: formatDuration(movingSec),
-    sub: paused ? t('summary.elapsed', { time: formatDuration(elapsedSec) }) : undefined,
-  });
-  if ((sport.kind === 'run' || sport.kind === 'walk') && stats.avgPaceSecKm !== null) {
-    hero.push({ key: 'pace', label: t('summary.avgPace'), value: formatPace(stats.avgPaceSecKm), unit: t('unit.perKm') });
-  } else if (sport.kind === 'ride' && stats.avgSpeedMs !== null && stats.avgSpeedMs > 0) {
-    hero.push({ key: 'speed', label: t('summary.avgSpeed'), value: fmtDecimal(stats.avgSpeedMs * 3.6, 1), unit: t('unit.kmh') });
-  }
-
-  const grid: Cell[] = [];
   if (elevation) {
-    grid.push({
-      key: 'elevation',
-      label: t('summary.elevation'),
-      value: `+${fmtInt(elevation.gainM)} / -${fmtInt(elevation.lossM)}`,
+    primary.push({
+      key: 'elevGain',
+      label: t('summary.elevationGain'),
+      value: fmtInt(elevation.gainM),
       unit: t('unit.m'),
     });
   }
+  const paused = elapsedSec > movingSec;
+  primary.push({
+    key: 'time',
+    label: paused ? t('summary.elapsedTime') : t('summary.time'),
+    value: formatDuration(elapsedSec),
+    sub: paused ? `${t('summary.movingTime')} ${formatDuration(movingSec)}` : undefined,
+  });
+  if ((sport.kind === 'run' || sport.kind === 'walk') && stats.avgPaceSecKm !== null) {
+    primary.push({ key: 'pace', label: t('summary.avgPace'), value: formatPace(stats.avgPaceSecKm), unit: t('unit.perKm') });
+  } else if (sport.kind === 'ride' && stats.avgSpeedMs !== null && stats.avgSpeedMs > 0) {
+    primary.push({ key: 'speed', label: t('summary.avgSpeed'), value: fmtDecimal(stats.avgSpeedMs * 3.6, 1), unit: t('unit.kmh') });
+  }
+  if ((sport.kind === 'run' || sport.kind === 'walk') && stats.avgGapSecKm != null) {
+    primary.push({ key: 'gap', label: t('summary.avgGap'), value: formatPace(stats.avgGapSecKm), unit: t('unit.perKm') });
+  }
   if (calories) {
     const perHour = kcalPerHour(calories.kcal, elapsedSec);
-    grid.push({
+    primary.push({
       key: 'calories',
       label: t('summary.calories'),
       value: fmtInt(calories.kcal),
@@ -99,8 +104,10 @@ function SummaryStripImpl({ analysis, extra = [], showFuel = true }: SummaryStri
       sub: perHour !== null ? `${fmtInt(perHour)} ${t('unit.kcalPerHour')}` : undefined,
     });
   }
+
+  const secondary: Cell[] = [];
   if (stats.avgHr !== null) {
-    grid.push({
+    secondary.push({
       key: 'hr',
       label: t('summary.heartRate'),
       value: String(Math.round(stats.avgHr)),
@@ -108,9 +115,9 @@ function SummaryStripImpl({ analysis, extra = [], showFuel = true }: SummaryStri
       sub: stats.maxHr !== null ? t('summary.maxHr', { value: Math.round(stats.maxHr) }) : undefined,
     });
   }
-  for (const stat of extra) grid.push(stat);
+  for (const stat of extra) secondary.push(stat);
   if (stats.avgCad !== null) {
-    grid.push({
+    secondary.push({
       key: 'cad',
       label: t('summary.cadence'),
       value: String(Math.round(stats.avgCad)),
@@ -119,10 +126,10 @@ function SummaryStripImpl({ analysis, extra = [], showFuel = true }: SummaryStri
     });
   }
   if (stats.avgStrideM !== null && isFootKind(sport.kind)) {
-    grid.push({ key: 'stride', label: t('summary.stride'), value: fmtDecimal(stats.avgStrideM, 2), unit: t('unit.m') });
+    secondary.push({ key: 'stride', label: t('summary.stride'), value: fmtDecimal(stats.avgStrideM, 2), unit: t('unit.m') });
   }
   if (stats.avgPower !== null) {
-    grid.push({
+    secondary.push({
       key: 'power',
       label: t('summary.power'),
       value: fmtInt(stats.avgPower),
@@ -137,16 +144,16 @@ function SummaryStripImpl({ analysis, extra = [], showFuel = true }: SummaryStri
 
   return (
     <Card a11yLabel={t('summary.a11y')}>
-      <View style={styles.heroRow}>
-        {hero.map((cell) => (
+      <View style={styles.grid}>
+        {primary.map((cell) => (
           <StatCell key={cell.key} cell={cell} big />
         ))}
       </View>
-      {grid.length > 0 ? (
+      {secondary.length > 0 ? (
         <>
           <Divider />
           <View style={styles.grid}>
-            {grid.map((cell) => (
+            {secondary.map((cell) => (
               <StatCell key={cell.key} cell={cell} big={false} />
             ))}
           </View>
@@ -164,9 +171,8 @@ function SummaryStripImpl({ analysis, extra = [], showFuel = true }: SummaryStri
 export const SummaryStrip = memo(SummaryStripImpl);
 
 const styles = StyleSheet.create({
-  heroRow: { flexDirection: 'row', gap: 12 },
-  heroCell: { flex: 1, minWidth: 0 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 12, marginTop: 4 },
+  heroCell: { width: '50%', paddingRight: 8, minWidth: 0 },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 14 },
   gridCell: { width: '50%', paddingRight: 8, minWidth: 0 },
   valueRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
   unit: { flexShrink: 0 },

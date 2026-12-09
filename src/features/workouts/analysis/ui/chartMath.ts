@@ -19,7 +19,7 @@ import { isFootKind } from '../sport';
 import { stepLengthAt, stepLengthSeries } from '../stride';
 
 /** The metrics of a workout chart: the tabs of the workout analysis. */
-export type WorkoutMetric = 'pace' | 'speed' | 'hr' | 'alt' | 'cad' | 'stride' | 'power';
+export type WorkoutMetric = 'pace' | 'gap' | 'speed' | 'hr' | 'alt' | 'cad' | 'stride' | 'power';
 /** Sparse day metrics the whole-day screens chart: all-day HRV (ms) and stress level (1 to 100). */
 export type DayMetric = 'hrv' | 'stress';
 export type ChartMetric = WorkoutMetric | DayMetric;
@@ -50,6 +50,8 @@ export function metricValues(series: AnalysisSeries, metric: ChartMetric): (numb
   switch (metric) {
     case 'pace':
       return series.pace;
+    case 'gap':
+      return series.gap ?? null;
     case 'speed':
       return series.pace ? series.pace.map((p) => (p !== null && p > 0 ? 3600 / p : null)) : null;
     case 'hr':
@@ -83,8 +85,10 @@ export function availableMetrics(series: AnalysisSeries, kind: SportKind): Worko
   if (series.n < 2) return [];
   const out: WorkoutMetric[] = [];
   if (hasValues(series.pace)) {
-    if (kind === 'run' || kind === 'walk') out.push('pace');
-    else if (kind === 'ride') out.push('speed');
+    if (kind === 'run' || kind === 'walk') {
+      out.push('pace');
+      if (hasValues(series.gap ?? null)) out.push('gap');
+    } else if (kind === 'ride') out.push('speed');
   }
   if (hasValues(series.hr)) out.push('hr');
   if (hasValues(series.alt)) out.push('alt');
@@ -111,6 +115,7 @@ interface DomainRule {
 
 const DOMAIN_RULES: Record<ChartMetric, DomainRule> = {
   pace: { lo: 0.05, hi: 0.95, pad: 0.1, minSpan: 20, floorZero: true },
+  gap: { lo: 0.05, hi: 0.95, pad: 0.1, minSpan: 20, floorZero: true },
   speed: { lo: 0.02, hi: 0.98, pad: 0.1, minSpan: 4, floorZero: true },
   hr: { lo: 0.01, hi: 0.99, pad: 0.08, minSpan: 20, floorZero: true },
   alt: { lo: 0, hi: 1, pad: 0.12, minSpan: 10, floorZero: false },
@@ -141,7 +146,7 @@ export function metricDomain(metric: ChartMetric, values: readonly (number | nul
     hi -= lo;
     lo = 0;
   }
-  return { min: lo, max: hi, invert: metric === 'pace' };
+  return { min: lo, max: hi, invert: metric === 'pace' || metric === 'gap' };
 }
 
 /** Y pixel of a value; values outside the domain stick to its edge. */
@@ -173,7 +178,7 @@ export function niceTicks(min: number, max: number, target: number, steps?: read
 }
 
 export function yTicks(metric: ChartMetric, domain: Domain, target: number): number[] {
-  return niceTicks(domain.min, domain.max, target, metric === 'pace' ? PACE_STEPS : undefined);
+  return niceTicks(domain.min, domain.max, target, metric === 'pace' || metric === 'gap' ? PACE_STEPS : undefined);
 }
 
 const DISTANCE_STEPS_M = [100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000, 100000];
@@ -363,6 +368,7 @@ export interface Readout {
   distM: number | null;
   sec: number;
   pace: number | null;
+  gap?: number | null;
   speedKmh: number | null;
   hr: number | null;
   alt: number | null;
@@ -385,6 +391,7 @@ export function readoutAt(series: AnalysisSeries, index: number): Readout {
     distM: series.dist ? (series.dist[i] ?? null) : null,
     sec: i * series.stepSec,
     pace,
+    gap: at(series.gap ?? null, i),
     speedKmh: pace !== null && pace > 0 ? 3600 / pace : null,
     hr: at(series.hr, i),
     alt: at(series.alt, i),
@@ -555,5 +562,5 @@ export function difference(current: number | null | undefined, reference: number
 /** Axis label of a y tick: `5:30` for pace, whole numbers otherwise. */
 export function formatYTick(metric: ChartMetric, value: number): string {
   if (metric === 'stride') return fmtDecimal(value, 1);
-  return metric === 'pace' ? formatPace(value) : String(Math.round(value));
+  return metric === 'pace' || metric === 'gap' ? formatPace(value) : String(Math.round(value));
 }

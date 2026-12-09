@@ -196,11 +196,40 @@ export function Screen({ title, caption, right, refresh, scrollEnabled = true, s
   );
 }
 
-/** Borderless white card, themed radius, padding 16. Sits flat: no border, no shadow (an outlined theme draws a thin hairline border instead). */
+/** Borderless white card, themed radius, padding 16. Sits flat: no border, no shadow (an outlined theme draws a thin hairline border instead; a glass theme draws a specular border + sheen). */
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
-  const { theme, colors, radius } = useTheme();
-  const outline = theme.outlined ? { borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline } : null;
-  return <View style={[styles.card, { backgroundColor: colors.card, borderRadius: radius.card }, outline, style]}>{children}</View>;
+  const { theme, scheme, colors, radius } = useTheme();
+  const outline = theme.glass
+    ? {
+        borderWidth: 1,
+        borderColor: colors.hairline,
+        shadowColor: '#000',
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: scheme === 'dark' ? 0.28 : 0.07,
+        shadowRadius: 12,
+        elevation: 3,
+      }
+    : theme.outlined
+      ? { borderWidth: StyleSheet.hairlineWidth, borderColor: colors.hairline }
+      : null;
+  return (
+    <View style={[styles.card, { backgroundColor: colors.card, borderRadius: radius.card, overflow: theme.glass ? 'hidden' : undefined }, outline, style]}>
+      {theme.glass ? (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 1,
+            backgroundColor: scheme === 'dark' ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.9)',
+          }}
+        />
+      ) : null}
+      {children}
+    </View>
+  );
 }
 
 interface SectionProps {

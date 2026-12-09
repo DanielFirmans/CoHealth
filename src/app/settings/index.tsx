@@ -22,9 +22,7 @@ import { useFeatureToggles } from '@/features/settings/featureToggles';
 import { searchSettings } from '@/features/settings/search/searchSettings';
 import type { SettingsScreenEntry } from '@/features/settings/search/settingsIndex';
 import { HEALTH_STORE } from '@/features/sources/store';
-import { formatDateTime } from '@/format';
 import { t as tOther, useLocale } from '@/i18n';
-import { useHuaweiHealth } from '@/state/HuaweiHealthProvider';
 import { useOnboarding } from '@/state/OnboardingProvider';
 import { useWatch } from '@/state/WatchProvider';
 import { spacing, useTheme, type Tint } from '@/theme';
@@ -52,7 +50,6 @@ export default function SettingsScreen() {
   const router = useRouter();
   const padding = useContentPadding(true);
   const guide = useOnboarding();
-  const huawei = useHuaweiHealth();
   const { coachEnabled, aiEnabled } = useFeatureToggles();
   const { t: ta } = useTranslation('ai');
   const ai = useByokAccess();
@@ -161,24 +158,13 @@ export default function SettingsScreen() {
     ],
   };
 
-  const lastSyncMs = huawei.storedSync.lastSyncAt ?? (huawei.settings.lastSyncAt ? huawei.settings.lastSyncAt * 1000 : null);
-  const modeLabel = huawei.session?.mode === 'oauth' ? t('hub.account.huaweiModeOauth') : t('hub.account.huaweiModeToken');
-  const accountTitle = huawei.connected
-    ? (huawei.session?.displayName ?? t('hub.account.huaweiConnected'))
-    : t('hub.account.signedOut');
-  const accountSubtitle = huawei.connected
-    ? lastSyncMs
-      ? t('hub.account.lastSync', { mode: modeLabel, time: formatDateTime(Math.floor(lastSyncMs / 1000)) })
-      : modeLabel
-    : t('hub.account.signedOutHint');
-
   const accountSummaryGroup: HubGroup = {
     data: [
       {
         key: 'account',
-        title: accountTitle,
-        subtitle: accountSubtitle,
-        leading: <IconChip icon={huawei.connected ? 'person-circle' : 'person'} tint={huawei.connected ? 'workouts' : undefined} size="lg" />,
+        title: t('screens.akun'),
+        subtitle: tOther('watch:faces.account.title'),
+        leading: <IconChip icon="person-circle" size="lg" />,
         onPress: go('/settings/akun'),
       },
     ],
@@ -213,12 +199,12 @@ export default function SettingsScreen() {
             locale,
             os: Platform.OS === 'ios' ? 'ios' : 'android',
             withWatch,
-            signedIn: huawei.connected,
+            signedIn: false,
             coachEnabled,
             aiEnabled,
           })
         : [],
-    [searching, query, locale, withWatch, huawei.connected, coachEnabled, aiEnabled],
+    [searching, query, locale, withWatch, coachEnabled, aiEnabled],
   );
   const resultGroup: HubGroup = {
     data: results.map((result) => ({

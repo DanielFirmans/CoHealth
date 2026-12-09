@@ -5,7 +5,7 @@ import { fmtInt, fmtSyncTime, t } from '@/i18n';
  * (`via`), when it last moved and what it carried. The facts come in, ready-worded rows come out, so the wording rules (no zero
  * where nothing is known, a refused upload is "needs a look", a stale watch is "needs a look") are plain tests.
  */
-export type SourceId = 'watch' | 'health' | 'strava' | 'coros' | 'huawei' | 'scale';
+export type SourceId = 'watch' | 'health' | 'strava' | 'coros' | 'scale';
 
 /** `on` is working, `attention` is connected but something is off (stale, failing), `off` is not set up (or not available here). */
 export type SourceState = 'on' | 'attention' | 'off';
@@ -52,7 +52,6 @@ export interface SourceFacts {
   };
   strava: { connected: boolean; lastUploadSec: number | null; uploaded: number; failed: number };
   coros: { connected: boolean; lastUploadSec: number | null; uploaded: number; failed: number };
-  huawei: { connected: boolean; account: string | null; lastSyncSec: number | null; pulled: number; pushed: number; failed: number; lastError: string | null };
   scale: { name: string | null; lastWeighMs: number | null; weighIns: number; waiting: number };
 }
 
@@ -172,46 +171,6 @@ function corosRow(f: SourceFacts): SourceRow {
   };
 }
 
-function huaweiRow(f: SourceFacts): SourceRow {
-  const { huawei } = f;
-  const title = t('settings:sources.huawei.title');
-  if (!huawei.connected) {
-    return {
-      id: 'huawei',
-      title,
-      state: 'off',
-      via: t('settings:sources.huawei.via'),
-      last: null,
-      counts: null,
-      note: t('settings:sources.huawei.off'),
-    };
-  }
-  const via = huawei.account
-    ? t('settings:sources.huawei.viaAccount', { account: huawei.account })
-    : t('settings:sources.huawei.via');
-  const last =
-    huawei.lastSyncSec === null
-      ? t('settings:sources.huawei.never')
-      : t('settings:sources.huawei.lastSync', { time: fmtSyncTime(huawei.lastSyncSec) });
-  const counts = t('settings:sources.huawei.counts', {
-    pulled: fmtInt(huawei.pulled),
-    pushed: fmtInt(huawei.pushed),
-  });
-  return {
-    id: 'huawei',
-    title,
-    state: huawei.failed > 0 || huawei.lastError ? 'attention' : 'on',
-    via,
-    last,
-    counts,
-    note: huawei.lastError
-      ? t('settings:sources.huawei.failed', { error: huawei.lastError })
-      : huawei.failed > 0
-        ? t('settings:sources.huawei.retry')
-        : null,
-  };
-}
-
 function scaleRow(f: SourceFacts): SourceRow {
   const { scale } = f;
   const title = t('settings:screens.scale');
@@ -235,7 +194,7 @@ function scaleRow(f: SourceFacts): SourceRow {
 
 /** The rows in a fixed order. */
 export function sourceRows(facts: SourceFacts): SourceRow[] {
-  return [watchRow(facts), healthRow(facts), stravaRow(facts), corosRow(facts), huaweiRow(facts), scaleRow(facts)];
+  return [watchRow(facts), healthRow(facts), stravaRow(facts), corosRow(facts), scaleRow(facts)];
 }
 
 /** Connected sources (working or needing a look) first, those not set up after; order kept inside each group. */

@@ -13,6 +13,7 @@ export interface AnalysisFonts {
 
 export interface AnalysisPalette {
   isDark: boolean;
+  glass?: boolean;
   /** Screen background; the cards sit on it. */
   background: string;
   /** Card fill. */
@@ -27,7 +28,9 @@ export interface AnalysisPalette {
   accent: string;
   hr: string;
   pace: string;
+  gap?: string;
   elevation: string;
+  elevationFill?: string;
   cadence: string;
   power: string;
   /** Whole-day charts: all-day HRV and stress level. */
@@ -59,7 +62,9 @@ export function defaultPalette(isDark: boolean): AnalysisPalette {
       accent: '#3DD6C0',
       hr: '#FF6B6F',
       pace: '#5AA2FF',
-      elevation: '#B7A57F',
+      gap: '#A5CCF8',
+      elevation: '#8C969E',
+      elevationFill: 'rgba(160, 174, 192, 0.24)',
       cadence: '#B58CFF',
       power: '#FFB03B',
       hrv: '#FF6B6F',
@@ -84,7 +89,9 @@ export function defaultPalette(isDark: boolean): AnalysisPalette {
     accent: '#0B8F80',
     hr: '#E0363F',
     pace: '#2468D6',
-    elevation: '#7C6F57',
+    gap: '#4A89E8',
+    elevation: '#6B7280',
+    elevationFill: 'rgba(100, 116, 139, 0.16)',
     cadence: '#7A4DC9',
     power: '#D97706',
     hrv: '#E0363F',

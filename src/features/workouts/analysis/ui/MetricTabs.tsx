@@ -9,6 +9,7 @@ import type { AnalysisTextKey } from './text';
 
 export const METRIC_LABEL: Record<WorkoutMetric, AnalysisTextKey> = {
   pace: 'metric.pace',
+  gap: 'metric.gap',
   speed: 'metric.speed',
   hr: 'metric.hr',
   alt: 'metric.elevation',
@@ -19,6 +20,7 @@ export const METRIC_LABEL: Record<WorkoutMetric, AnalysisTextKey> = {
 
 const METRIC_ICON: Record<WorkoutMetric, keyof typeof Ionicons.glyphMap> = {
   pace: 'speedometer',
+  gap: 'trending-up',
   speed: 'speedometer',
   hr: 'heart',
   alt: 'trending-up',

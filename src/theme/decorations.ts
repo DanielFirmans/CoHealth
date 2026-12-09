@@ -27,6 +27,7 @@ export const DECORATION_COLORS: Record<DecorationId, { a: keyof Colors; b: keyof
   leaves: { a: 'primary', b: 'link' },
   lanes: { a: 'primary', b: 'steps' },
   dots: { a: 'mutedForeground', b: 'primary' },
+  glass: { a: 'primary', b: 'heroAccent' },
 };
 
 export type DecorationTone = 'a' | 'b';
@@ -277,12 +278,31 @@ function dots(box: Collector, width: number, height: number, s: number): void {
   }
 }
 
+function glass(box: Collector, width: number, height: number, s: number): void {
+  const rings = [38, 66, 98, 134, 174];
+  for (let i = 0; i < rings.length; i++) {
+    const r = rings[i]! * s;
+    const f = fade(width - r * 0.55, r * 0.55, width, height);
+    box.add(i % 2 === 0 ? 'a' : 'b', 'stroke', (1.8 - i * 0.2) * s, (0.34 - i * 0.04) * f, circle(width - 8 * s, 8 * s, r));
+  }
+  const orbs: [number, number, number, number][] = [
+    [width - 28 * s, 26 * s, 22 * s, 0.24],
+    [width - 78 * s, 44 * s, 14 * s, 0.18],
+    [width - 42 * s, 86 * s, 10 * s, 0.14],
+  ];
+  for (const [cx, cy, r, op] of orbs) {
+    const f = fade(cx, cy, width, height);
+    box.add('b', 'fill', 0, op * f, circle(cx, cy, r));
+  }
+}
+
 const DRAW: Record<DecorationId, (box: Collector, width: number, height: number, scale: number) => void> = {
   kawung,
   petals,
   leaves,
   lanes,
   dots,
+  glass,
 };
 
 /**

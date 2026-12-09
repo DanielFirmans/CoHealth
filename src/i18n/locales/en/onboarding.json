@@ -135,16 +135,14 @@
     "openSettings": "Open app settings"
   },
   "account": {
-    "title": "HUAWEI ID & Huawei Health Kit",
-    "intro": "Optional. Connect your HUAWEI ID for direct two-way sync between this app and Huawei Health Kit cloud. CoHealth works completely offline without signing in.",
+    "title": "Sources & connections",
+    "intro": "Optional. Connect Strava or COROS Training Hub directly from this phone. CoHealth works completely offline without any cloud account.",
     "givesTitle": "What it gives you",
-    "gives1": "Pull workouts, heart rate, GPS routes and steps from Huawei Health Kit into CoHealth.",
-    "gives2": "Automatically push newly synced watch workouts and steps from CoHealth to Huawei Health Kit cloud.",
-    "gives3": "OAuth credentials and tokens stay stored securely only on this phone.",
-    "note": "No third-party server or extra account is required. Connect or disconnect any time in More, Account.",
-    "signedIn": "HUAWEI ID connected.",
-    "signedInAs": "HUAWEI ID connected ({{email}}).",
-    "openHuawei": "Connect HUAWEI ID"
+    "gives1": "Keep all workouts, heart rate, GPS routes and sleep stored locally on this phone.",
+    "gives2": "Automatically upload finished workouts to Strava or COROS Training Hub.",
+    "gives3": "Export .fit files or sync directly with Health Connect anytime.",
+    "note": "No extra account is required. Connect or manage sources any time in More, Sources & connections.",
+    "openHuawei": "Open connections"
   },
   "pro": {
     "title": "Joyo Pro",
@@ -172,11 +170,11 @@
   "cloud": {
     "title": "Cloud sync",
     "badge": "Optional",
-    "intro": "Every workout from the watch stays safely stored on this phone and can sync directly to your HUAWEI ID, Strava or COROS account.",
+    "intro": "Every workout from the watch stays safely stored on this phone and can sync directly to your Strava or COROS account.",
     "whyTitle": "Why keep full local analysis?",
     "whyIntro": "Health Connect and Apple Health keep raw records on the device. CoHealth keeps the full analysis locally too:",
     "why1": "The analysis is saved too: splits per kilometre, heart-rate zones, best efforts, training effect, VO2max and recovery time.",
-    "why2": "Ready to export as .fit files or upload directly to Strava, COROS and Huawei Health Kit.",
+    "why2": "Ready to export as .fit files or upload directly to Strava and COROS.",
     "why3": "Works completely without third-party servers.",
     "backup": "Back up workouts to the cloud",
     "backupHint": "Old and new workouts upload automatically after a watch sync.",

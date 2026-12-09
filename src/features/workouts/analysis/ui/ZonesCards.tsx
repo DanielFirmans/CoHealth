@@ -8,9 +8,8 @@ import { fmtPercent } from '@/i18n';
 import { formatDuration, formatPace, type PaceZoneKey, type WorkoutAnalysis } from '../types';
 import { shares } from './chartMath';
 import { useAnalysisContext } from './context';
-import { Bar, Card, Note, Txt } from './primitives';
+import { Card, Note, Txt } from './primitives';
 import type { AnalysisTextKey } from './text';
-import { hrZoneColor } from './theme';
 
 const ZONE_NAME: Record<PaceZoneKey, AnalysisTextKey> = {
   recovery: 'zone.recovery',
@@ -27,37 +26,50 @@ interface ZoneRowProps {
   sec: number;
   share: number;
   color: string;
+  opacity: number;
 }
 
-function ZoneRow({ n, name, range, sec, share, color }: ZoneRowProps) {
+/** Descending Strava-style horizontal zone bar: `Z5 | [bar] XX% | range + duration`. */
+function ZoneRow({ n, name, range, sec, share, color, opacity }: ZoneRowProps) {
   const { t } = useAnalysisContext();
   const time = formatDuration(sec);
   const percent = Math.round(share * 100);
+  const pctWidth = Math.max(0, Math.min(100, share * 100));
   return (
     <View
       style={styles.row}
       accessible
       accessibilityLabel={t('zones.a11yRow', { n, name, range, time, percent })}
     >
-      <View style={styles.rowHead}>
-        <View style={styles.rowName}>
-          <Txt size={13} bold numberOfLines={1}>
-            {t('zones.zoneLabel', { n, name })}
-          </Txt>
-          <Txt size={11} muted numberOfLines={1}>
-            {range}
-          </Txt>
-        </View>
-        <View style={styles.rowValue}>
-          <Txt size={13} bold align="right">
-            {time}
-          </Txt>
-          <Txt size={11} muted align="right">
-            {fmtPercent(share * 100)}
+      <View style={styles.zoneCol}>
+        <Txt size={13} bold>
+          {`Z${n}`}
+        </Txt>
+      </View>
+      <View style={styles.barWrap}>
+        <View style={styles.barLine}>
+          <View
+            style={[
+              styles.barPill,
+              pctWidth > 0 ? { width: `${pctWidth * 0.78}%` } : { width: 8 },
+              { backgroundColor: color, opacity },
+            ]}
+          />
+          <Txt size={12} bold style={styles.pctText}>
+            {fmtPercent(percent)}
           </Txt>
         </View>
       </View>
-      <Bar fraction={share} color={color} />
+      <View style={styles.rightCol}>
+        <Txt size={12} muted align="right" numberOfLines={1}>
+          {range}
+        </Txt>
+        {sec > 0 ? (
+          <Txt size={10} muted align="right">
+            {time}
+          </Txt>
+        ) : null}
+      </View>
     </View>
   );
 }
@@ -67,12 +79,14 @@ function HrZonesCardImpl({ analysis }: { analysis: WorkoutAnalysis }) {
   const zones = analysis.hrZones;
   if (!zones) return null;
   const fractions = shares(zones.sec);
+  const total = zones.sec.length;
+  const indices = Array.from({ length: total }, (_, idx) => total - 1 - idx);
   return (
     <Card title={t('section.hrZones')}>
       <Txt size={12} muted style={styles.lead}>
         {t(zones.source === 'age' ? 'zones.maxHrAge' : 'zones.maxHrSetting', { value: zones.maxHr })}
       </Txt>
-      {zones.sec.map((_, i) => (
+      {indices.map((i) => (
         <ZoneRow
           key={i}
           n={i + 1}
@@ -80,7 +94,8 @@ function HrZonesCardImpl({ analysis }: { analysis: WorkoutAnalysis }) {
           range={t('zones.hrRange', { from: zones.bounds[i]!, to: zones.bounds[i + 1]! })}
           sec={zones.sec[i] ?? 0}
           share={fractions[i] ?? 0}
-          color={hrZoneColor(palette, i + 1)}
+          color={palette.hr}
+          opacity={0.42 + ((i + 1) / Math.max(1, total)) * 0.58}
         />
       ))}
       {zones.belowSec > 0 ? (
@@ -98,12 +113,15 @@ function PaceZonesCardImpl({ analysis }: { analysis: WorkoutAnalysis }) {
   const zones = analysis.paceZones;
   if (!zones) return null;
   const fractions = shares(zones.zones.map((z) => z.sec));
+  const total = zones.zones.length;
+  const indices = Array.from({ length: total }, (_, idx) => total - 1 - idx);
   return (
     <Card title={t('section.paceZones')}>
       <Txt size={12} muted style={styles.lead}>
         {t('zones.thresholdPace', { pace: formatPace(zones.thresholdSecKm) })}
       </Txt>
-      {zones.zones.map((z, i) => {
+      {indices.map((i) => {
+        const z = zones.zones[i]!;
         const range =
           z.fromSecKm === null
             ? t('zones.slowerThan', { pace: formatPace(z.toSecKm) })
@@ -118,7 +136,8 @@ function PaceZonesCardImpl({ analysis }: { analysis: WorkoutAnalysis }) {
             range={range}
             sec={z.sec}
             share={fractions[i] ?? 0}
-            color={palette.zones[i]!}
+            color={palette.pace}
+            opacity={0.42 + ((i + 1) / Math.max(1, total)) * 0.58}
           />
         );
       })}
@@ -131,10 +150,13 @@ export const HrZonesCard = memo(HrZonesCardImpl);
 export const PaceZonesCard = memo(PaceZonesCardImpl);
 
 const styles = StyleSheet.create({
-  lead: { marginBottom: 10 },
-  row: { marginBottom: 12, gap: 6 },
-  rowHead: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', gap: 8 },
-  rowName: { flex: 1, minWidth: 0 },
-  rowValue: { flexShrink: 0 },
-  below: { marginBottom: 2 },
+  lead: { marginBottom: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', marginBottom: 12, gap: 8 },
+  zoneCol: { width: 28 },
+  barWrap: { flex: 1, minWidth: 0 },
+  barLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  barPill: { height: 18, borderRadius: 5, minWidth: 8 },
+  pctText: { flexShrink: 0 },
+  rightCol: { minWidth: 84, alignItems: 'flex-end' },
+  below: { marginBottom: 4 },
 });

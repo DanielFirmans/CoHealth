@@ -32,6 +32,8 @@ export interface AnalysisSeries {
   hr: (number | null)[] | null;
   /** Smoothed seconds per km; null entries while stopped. */
   pace: (number | null)[] | null;
+  /** Grade Adjusted Pace in seconds per km (on-foot workouts with elevation); null or omitted when unavailable. */
+  gap?: (number | null)[] | null;
   /** Metres above sea level, smoothed. */
   alt: (number | null)[] | null;
   /** Steps (rpm when cycling) per minute. */
@@ -57,6 +59,7 @@ export interface AnalysisSplit {
   /** Elapsed seconds spent on the split. */
   sec: number;
   paceSecKm: number | null;
+  gapSecKm?: number | null;
   hr: number | null;
   gainM: number | null;
   lossM: number | null;
@@ -171,6 +174,7 @@ export interface AnalysisStats {
   maxHr: number | null;
   minHr: number | null;
   avgPaceSecKm: number | null;
+  avgGapSecKm?: number | null;
   bestPaceSecKm: number | null;
   avgSpeedMs: number | null;
   maxSpeedMs: number | null;

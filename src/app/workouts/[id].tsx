@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -13,6 +14,7 @@ import { KeyValue } from '@/components/KeyValue';
 import { Metric } from '@/components/Metric';
 import { HeaderIconButton } from '@/components/HeaderIconButton';
 import { AskJoyoAction } from '@/features/ai/ui/AskJoyoButton';
+import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen, Section } from '@/components/Screen';
 import { useToast } from '@/components/Toast';
 import { Notice, Skeleton } from '@/components/States';
@@ -27,13 +29,14 @@ import { BurnFigure, FuelBar } from '@/features/live/FuelBar';
 import { startOfLocalDay } from '@/features/today/stats';
 import { workoutStrain } from '@/features/today/strain';
 import { useWorkoutSource } from '@/features/device/useWorkoutSource';
+import type { Gear } from '@/features/gear/model';
+import { gearOfWorkout } from '@/features/gear/store';
 import { GearWorkoutSection } from '@/features/gear/ui/GearWorkoutSection';
 import { CoachFeedbackSection } from '@/features/coach/ui/CoachFeedbackSection';
 import { useWorkoutExport } from '@/features/export/useWorkoutExport';
 import { useExportItems, WorkoutExportRow } from '@/features/export/WorkoutExportSection';
 import { StravaWorkoutSection } from '@/features/strava/StravaWorkoutSection';
 import { CorosWorkoutSection } from '@/features/coros/CorosWorkoutSection';
-import { HuaweiWorkoutSection } from '@/features/huaweihealth/HuaweiWorkoutSection';
 import { useLocale } from '@/i18n';
 import { formatSwimStyle } from '@/features/stickers/data/swimStyle';
 import { ShareRunButton } from '@/features/stickers/ui/ShareRunButton';
@@ -47,9 +50,11 @@ import type { RouteDetail } from '@/features/workouts/analysis/route';
 import { loadAnalysisHistory } from '@/features/workouts/analysis/history';
 import { useAnalysisPalette, useMapTheme } from '@/features/workouts/analysis/palette';
 import { workoutElevation } from '@/features/workouts/analysis/elevation';
-import type { SportKind, WorkoutAnalysis } from '@/features/workouts/analysis/types';
+import { formatDuration, type SportKind, type WorkoutAnalysis } from '@/features/workouts/analysis/types';
 import { WorkoutAnalysisView, useAnalysisT, type ExtraStat } from '@/features/workouts/analysis/ui';
+import { getWorkoutMeta, isPresetTag, saveWorkoutMeta, type WorkoutMeta } from '@/features/workouts/metaStore';
 import { DeleteWorkoutDialog } from '@/features/workouts/ui/DeleteWorkoutDialog';
+import { EditWorkoutMetaSheet } from '@/features/workouts/ui/EditWorkoutMetaSheet';
 import { RefetchDynamicsAction } from '@/features/workouts/ui/RefetchDynamics';
 import { RunningDynamicsSection } from '@/features/workouts/ui/RunningDynamicsSection';
 import { MenuSheet, type MenuItem } from '@/features/strength/ui/Sheet';
@@ -82,7 +87,7 @@ import { withRideStats } from '@/features/cycling/ui/withRideStats';
 import { sportKind } from '@/features/workouts/analysis/sport';
 import { errorMessage, formatCount, formatDateTime } from '@/format';
 import { fmtDecimal, fmtInt, t as translate } from '@/i18n';
-import { spacing, useColors } from '@/theme';
+import { spacing, useTheme } from '@/theme';
 import { useStrava } from '@/state/StravaProvider';
 import type { StepSample } from '@/wear';
 
@@ -96,6 +101,10 @@ interface Loaded {
   strength: StrengthWorkout | null;
   /** The sensors a phone recording used; empty for every other workout. */
   sensors: WorkoutSensor[];
+  /** Local custom workout title & tag, when set. */
+  meta: WorkoutMeta | null;
+  /** Assigned shoes or bike gear, when set. */
+  gear: Gear | null;
 }
 
 /** `x,y m`, or null when the summary does not have the value. */
@@ -157,6 +166,7 @@ export default function WorkoutDetailScreen() {
   const { manualUpload } = useStrava().settings;
   const { id } = useLocalSearchParams<{ id: string }>();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [editMetaOpen, setEditMetaOpen] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const { toast, show } = useToast();
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -193,7 +203,9 @@ export default function WorkoutDetailScreen() {
         const daySamples = (await listStepSamplesSince(db, day)).filter((s) => s.timestamp < day + 86400);
         const summary = parseSummary(found.summaryJson);
         const sensors = summary.source === 'phone' ? await listWorkoutSensors(db, workoutId) : [];
-        return { workout: found.workout, summary, points, daySamples, strength, sensors };
+        const meta = await getWorkoutMeta(db, found.workout.start);
+        const gear = await gearOfWorkout(db, found.workout.start);
+        return { workout: found.workout, summary, points, daySamples, strength, sensors, meta, gear };
       })().then(
         async (value) => {
           if (cancelled) return;
@@ -269,7 +281,7 @@ export default function WorkoutDetailScreen() {
     return rideData.ride ? withRideStats(analysisState.analysis, rideData.ride) : analysisState.analysis;
   }, [analysisState, rideData.ride]);
   const avgRideSpeed = rideData.ride?.speed.avgMovingMs != null ? rideData.ride.speed.avgMovingMs * 3.6 : null;
-  const colors = useColors();
+  const { colors, radius } = useTheme();
   // The step count is the one total the analysis does not carry; it joins the summary card's grid.
   const stepStats = useMemo<ExtraStat[]>(
     () =>
@@ -293,6 +305,16 @@ export default function WorkoutDetailScreen() {
   // iOS cannot present a second modal while the menu is still leaving: open the export sheet once the menu is gone.
   const exportAfterMenu = useRef(false);
   const menuItems: MenuItem[] = [
+    ...(loaded
+      ? [
+          {
+            key: 'edit-meta',
+            label: t('meta.editAction'),
+            icon: 'create-outline',
+            onPress: () => setEditMetaOpen(true),
+          } satisfies MenuItem,
+        ]
+      : []),
     ...(exporter.entries.length > 0
       ? [
           {
@@ -352,6 +374,11 @@ export default function WorkoutDetailScreen() {
   const jumpRope = summary.kind === 'JUMP_ROPING';
   const swim = summary.swim;
   const sport = sportLabel(workout.sportName);
+  const customTitle = loaded.meta?.title?.trim() || null;
+  const displayTitle = customTitle || loaded.strength?.name.trim() || sport;
+  const tagText = loaded.meta?.tag ? (isPresetTag(loaded.meta.tag) ? t(`meta.tags.${loaded.meta.tag}`) : loaded.meta.tag) : null;
+  const prEffort =
+    analysisState.status === 'ready' ? analysisState.analysis.bestEfforts.find((e) => e.rank === 1) ?? null : null;
   const kind = sportKind(workout.sportName, summary.kind);
   const { value: distance, unit: distanceUnit } = workoutDistanceParts(workout.distance);
   const swimRows: { key: string; label: string; value: string | null }[] = swim
@@ -414,7 +441,7 @@ export default function WorkoutDetailScreen() {
     <Screen scrollEnabled={!scrubbing}>
       <Stack.Screen
         options={{
-          title: sport,
+          title: displayTitle,
           headerRight: () => <HeaderIconButton icon="ellipsis-vertical" label={t('delete.menu')} onPress={() => setMenuOpen(true)} />,
         }}
       />
@@ -431,23 +458,76 @@ export default function WorkoutDetailScreen() {
       />
       <MenuSheet visible={exportOpen} onClose={() => setExportOpen(false)} title={t('export.title')} items={exportItems} />
       <DeleteWorkoutDialog
-        target={deleteOpen ? { start: workout.start, sportName: workout.sportName, name: loaded.strength?.name } : null}
+        target={deleteOpen ? { start: workout.start, sportName: workout.sportName, name: customTitle ?? loaded.strength?.name } : null}
         onClose={() => setDeleteOpen(false)}
         onConfirmed={() => (router.canGoBack() ? router.back() : router.replace('/workouts'))}
+      />
+      <EditWorkoutMetaSheet
+        visible={editMetaOpen}
+        defaultTitle={sport}
+        initialTitle={loaded.meta?.title ?? null}
+        initialTag={loaded.meta?.tag ?? null}
+        onClose={() => setEditMetaOpen(false)}
+        onSave={async (next) => {
+          const saved = await saveWorkoutMeta(db, workout.start, next);
+          setLoaded((prev) => (prev ? { ...prev, meta: saved } : prev));
+          show(t('meta.saved'));
+        }}
       />
       <Card>
         <View style={styles.summaryHead}>
           <IconChip sport={sportIcon(workout.sportName)} tint="workouts" size="lg" />
           <View style={styles.summaryTitle}>
-            <AppText variant="heading" numberOfLines={2}>
-              {sport}
+            <AppText variant="caption" muted numberOfLines={1}>
+              {sport} · {formatDateTime(workout.start)}
             </AppText>
-            <AppText variant="caption" muted>
-              {formatDateTime(workout.start)}
+            <AppText variant="heading" numberOfLines={2}>
+              {displayTitle}
             </AppText>
           </View>
+          <HeaderIconButton icon="create-outline" label={t('meta.editAction')} onPress={() => setEditMetaOpen(true)} />
         </View>
-        <AskJoyoAction seed={{ seed: 'workout', ref: `w:${workout.start}`, label: `${sport}, ${formatDateTime(workout.start)}` }} />
+        {prEffort ? (
+          <View style={[styles.prBanner, { backgroundColor: colors.muted, borderRadius: radius.tile, borderColor: colors.hairline }]}>
+            <Ionicons name="trophy" size={18} color={colors.warning} />
+            <AppText variant="bodyStrong" style={styles.prBannerText}>
+              {t('meta.prBanner', { label: t(`analysis.best.${prEffort.key}`) })}
+            </AppText>
+            <AppText variant="label" color={colors.workoutsText}>
+              {formatDuration(prEffort.sec)}
+            </AppText>
+          </View>
+        ) : null}
+        <View style={styles.metaRows}>
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel={tagText ?? t('meta.addTag')}
+            onPress={() => setEditMetaOpen(true)}
+            style={styles.metaRow}
+          >
+            <Ionicons name="pricetag-outline" size={16} color={tagText ? colors.workoutsText : colors.mutedForeground} />
+            <AppText variant="caption" color={tagText ? colors.foreground : colors.mutedForeground} numberOfLines={1}>
+              {tagText ?? t('meta.addTag')}
+            </AppText>
+          </PressableScale>
+          {loaded.gear ? (
+            <View style={styles.metaRow}>
+              <Ionicons name="footsteps-outline" size={16} color={colors.mutedForeground} />
+              <AppText variant="caption" muted numberOfLines={1}>
+                {loaded.gear.name}
+              </AppText>
+            </View>
+          ) : null}
+          {recordedBy !== null || summary.source === 'phone' ? (
+            <View style={styles.metaRow}>
+              <Ionicons name={recordedBy !== null ? 'watch-outline' : 'phone-portrait-outline'} size={16} color={colors.mutedForeground} />
+              <AppText variant="caption" muted numberOfLines={1}>
+                {recordedBy ?? t('detail.more.phone')}
+              </AppText>
+            </View>
+          ) : null}
+        </View>
+        <AskJoyoAction seed={{ seed: 'workout', ref: `w:${workout.start}`, label: `${displayTitle}, ${formatDateTime(workout.start)}` }} />
         {fallbackFigures}
         {rideInput !== null ? <EbikeRow workoutStart={workout.start} /> : null}
         {bare ? null : (
@@ -458,6 +538,7 @@ export default function WorkoutDetailScreen() {
               route={route}
               analysis={analysisState.status === 'ready' ? analysisState.analysis : null}
               ride={rideData.ride}
+              customTitle={customTitle}
               strength={loaded.strength}
               variant="primary"
               style={styles.shareMain}
@@ -595,7 +676,6 @@ export default function WorkoutDetailScreen() {
       <WorkoutExportRow exporter={exporter} onOpen={() => setExportOpen(true)} />
       <StravaWorkoutSection workout={workout} />
       <CorosWorkoutSection workout={workout} />
-      <HuaweiWorkoutSection workout={workout} summarySource={loaded.summary.source} />
 
       <Section title={t('detail.more.title')} icon="list">
         {recordedBy !== null ? <KeyValue icon="watch-outline" label={t('detail.more.recordedBy')} value={recordedBy} /> : null}
@@ -684,6 +764,17 @@ function Figure({ label, children }: { label: string; children: ReactNode }) {
 const styles = StyleSheet.create({
   summaryHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },
   summaryTitle: { flex: 1, gap: 2 },
+  prBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderWidth: StyleSheet.hairlineWidth,
+  },
+  prBannerText: { flex: 1 },
+  metaRows: { gap: spacing.xs, paddingTop: 2 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 24 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
   shareMain: { flex: 1 },
   figures: { flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.md, rowGap: spacing.sm },

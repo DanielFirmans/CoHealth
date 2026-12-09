@@ -11,18 +11,19 @@ import { useAnalysisContext } from './context';
 import { Card, MIN_HIT, Txt } from './primitives';
 import { useScrubSelector } from './scrub';
 
-const W_KM = 56;
+const W_KM = 46;
 const W_PACE = 44;
-const W_ELEV = 56;
+const W_GAP = 42;
+const W_ELEV = 38;
 const W_HR = 34;
 const W_CAD = 36;
-const W_STRIDE = 44;
-/** The pace bar needs at least this much room (its minimum width plus padding) once every fixed column is placed. */
-const MIN_BAR_ROOM = 24 + 16;
-/** Horizontal padding of a row (6 on each side). */
+const W_STRIDE = 42;
+/** Minimum room kept for the horizontal pace bar once fixed columns are placed. */
+const MIN_BAR_ROOM = 36 + 16;
 const ROW_PAD = 12;
 
 interface Columns {
+  gap: boolean;
   elev: boolean;
   hr: boolean;
   cad: boolean;
@@ -45,10 +46,12 @@ const SplitRow = memo(function SplitRow({ split, index, fraction, fastest, activ
   const { palette, t } = useAnalysisContext();
   const kmh = speedKmhFromPace(split.paceSecKm);
   const valueText = speed ? (kmh !== null ? fmtDecimal(kmh, 1) : '--') : formatPace(split.paceSecKm);
+  const gapText = columns.gap ? formatPace(split.gapSecKm ?? null) : null;
   const label = splitLabel(split);
   const stride = columns.stride ? stepLengthFromSpeed(split.paceSecKm !== null && split.paceSecKm > 0 ? 1000 / split.paceSecKm : null, split.cad) : null;
   const elev =
-    split.gainM !== null || split.lossM !== null ? `+${Math.round(split.gainM ?? 0)}/-${Math.round(split.lossM ?? 0)}` : '--';
+    split.gainM !== null || split.lossM !== null ? String(Math.round((split.gainM ?? 0) - (split.lossM ?? 0))) : '--';
+
   const body = (
     <>
       <View style={{ width: W_KM }}>
@@ -61,13 +64,20 @@ const SplitRow = memo(function SplitRow({ split, index, fraction, fastest, activ
           {valueText}
         </Txt>
       </View>
+      {columns.gap ? (
+        <View style={{ width: W_GAP }}>
+          <Txt size={13} muted>
+            {gapText}
+          </Txt>
+        </View>
+      ) : null}
       <View style={styles.barCell}>
         <View style={[styles.barTrack, { backgroundColor: palette.surfaceAlt }]}>
           <View
             style={{
               width: `${Math.round(fraction * 100)}%`,
-              height: 10,
-              borderRadius: 5,
+              height: 12,
+              borderRadius: 6,
               backgroundColor: fastest ? palette.positive : palette.pace,
             }}
           />
@@ -75,7 +85,7 @@ const SplitRow = memo(function SplitRow({ split, index, fraction, fastest, activ
       </View>
       {columns.elev ? (
         <View style={{ width: W_ELEV }}>
-          <Txt size={11} muted align="right" numberOfLines={1}>
+          <Txt size={12} muted align="right" numberOfLines={1}>
             {elev}
           </Txt>
         </View>
@@ -103,6 +113,7 @@ const SplitRow = memo(function SplitRow({ split, index, fraction, fastest, activ
       ) : null}
     </>
   );
+
   const style = [styles.row, active ? { backgroundColor: palette.surfaceAlt } : null];
   const a11yLabel = t(speed ? 'splits.a11yRowSpeed' : 'splits.a11yRowPace', { label, value: valueText });
   if (!tappable) {
@@ -139,16 +150,17 @@ function SplitsCardImpl({ analysis }: { analysis: WorkoutAnalysis }) {
     const w = Math.round(e.nativeEvent.layout.width);
     setWidth((prev) => (prev === w ? prev : w));
   }, []);
+
   const columns = useMemo<Columns>(() => {
-    const base = {
-      elev: splits.some((s) => s.gainM !== null || s.lossM !== null),
-      hr: splits.some((s) => s.hr !== null),
-      cad: splits.some((s) => s.cad !== null),
-    };
-    // Step length (from each split's pace and cadence) is the last column and shows only while the bar keeps its room.
-    const wantsStride = isFootKind(sport.kind) && splits.some((s) => s.paceSecKm !== null && s.cad !== null);
-    const fixed = W_KM + W_PACE + (base.elev ? W_ELEV : 0) + (base.hr ? W_HR : 0) + (base.cad ? W_CAD : 0) + W_STRIDE + ROW_PAD;
-    return { ...base, stride: wantsStride && width > 0 && width - fixed >= MIN_BAR_ROOM };
+    const gap = isFootKind(sport.kind) && splits.some((s) => s.gapSecKm !== null && s.gapSecKm !== undefined);
+    const elev = splits.some((s) => s.gainM !== null || s.lossM !== null);
+    const hr = splits.some((s) => s.hr !== null);
+    const baseFixed = W_KM + W_PACE + (gap ? W_GAP : 0) + (elev ? W_ELEV : 0) + (hr ? W_HR : 0) + ROW_PAD;
+    const wantsCad = splits.some((s) => s.cad !== null) && !gap;
+    const cad = wantsCad && width > 0 && width - (baseFixed + W_CAD) >= MIN_BAR_ROOM;
+    const wantsStride = isFootKind(sport.kind) && !gap && splits.some((s) => s.paceSecKm !== null && s.cad !== null);
+    const stride = wantsStride && width > 0 && width - (baseFixed + (cad ? W_CAD : 0) + W_STRIDE) >= MIN_BAR_ROOM;
+    return { gap, elev, hr, cad, stride };
   }, [splits, sport.kind, width]);
 
   const select = useCallback((i: number) => ends[i] !== undefined && store.set(ends[i]!), [ends, store]);
@@ -172,6 +184,13 @@ function SplitsCardImpl({ analysis }: { analysis: WorkoutAnalysis }) {
             {t(speed ? 'splits.speed' : 'splits.pace')}
           </Txt>
         </View>
+        {columns.gap ? (
+          <View style={{ width: W_GAP }}>
+            <Txt size={11} muted>
+              {t('splits.gap')}
+            </Txt>
+          </View>
+        ) : null}
         <View style={styles.barCell} />
         {columns.elev ? (
           <View style={{ width: W_ELEV }}>
@@ -226,7 +245,7 @@ export const SplitsCard = memo(SplitsCardImpl);
 const styles = StyleSheet.create({
   headRow: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, paddingBottom: 6 },
   rule: { height: StyleSheet.hairlineWidth, marginBottom: 2 },
-  row: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_HIT, paddingHorizontal: 6, borderRadius: 8 },
-  barCell: { flex: 1, minWidth: 24, paddingHorizontal: 8 },
-  barTrack: { height: 10, borderRadius: 5, overflow: 'hidden' },
+  row: { flexDirection: 'row', alignItems: 'center', minHeight: MIN_HIT - 4, paddingHorizontal: 6, borderRadius: 8 },
+  barCell: { flex: 1, minWidth: 28, paddingHorizontal: 6 },
+  barTrack: { height: 12, borderRadius: 6, overflow: 'hidden' },
 });

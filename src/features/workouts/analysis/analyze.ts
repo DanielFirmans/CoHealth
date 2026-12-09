@@ -9,6 +9,7 @@ import type { StepSample } from '@/wear';
 import { buildEffort, buildLoad, type TrimpEntry } from './effort';
 import { bestEfforts, type EffortSeconds } from './efforts';
 import { elevationProfile, elevationSummary } from './elevation';
+import { averageGapSecKm, computeGapSeries, computeSplitGap } from './gap';
 import { buildLaps } from './laps';
 import { round, roundOrNull } from './round';
 import { routeDetail, type RouteDetail } from './route';
@@ -135,6 +136,7 @@ function buildStats(
   options: AnalyzeOptions,
   distanceM: number | null,
   hrValues: readonly number[],
+  avgGapSecKm: number | null,
 ): AnalysisStats {
   const { workout, summary, points } = input;
   const hrOk = options.includeHr;
@@ -156,6 +158,7 @@ function buildStats(
     maxHr: hrOk ? roundOrNull(validBpm(workout.maxHr) ?? maxOf(hrValues), 0) : null,
     minHr: hrOk ? roundOrNull(validBpm(summary.minHr ?? null) ?? (hrValues.length > 0 ? Math.min(...hrValues) : null), 0) : null,
     avgPaceSecKm: roundOrNull(avgPace, 0),
+    ...(avgGapSecKm !== null ? { avgGapSecKm: roundOrNull(avgGapSecKm, 0) } : {}),
     bestPaceSecKm: roundOrNull(bestPace, 0),
     avgSpeedMs: roundOrNull(avgSpeed, 2),
     maxSpeedMs: roundOrNull(maxSpeed, 2),
@@ -168,16 +171,21 @@ function buildStats(
   };
 }
 
-function buildSeries(grid: Grid, options: AnalyzeOptions): AnalysisSeries | null {
+function buildSeries(grid: Grid, options: AnalyzeOptions, foot: boolean): AnalysisSeries | null {
   if (grid.n < 2) return null;
   const rounded = (values: readonly (number | null)[] | null, decimals: number) => (values ? values.map((v) => roundOrNull(v, decimals)) : null);
+  const paceRounded = rounded(grid.pace, 0);
+  const altRounded = rounded(grid.alt, 1);
+  const distRounded = grid.dist ? grid.dist.map((d) => Math.round(d)) : null;
+  const gap = foot ? computeGapSeries({ n: grid.n, dist: distRounded, alt: altRounded, pace: paceRounded }) : null;
   const series: AnalysisSeries = {
     stepSec: grid.stepSec,
     n: grid.n,
-    dist: grid.dist ? grid.dist.map((d) => Math.round(d)) : null,
+    dist: distRounded,
     hr: options.includeHr ? rounded(grid.hr, 0) : null,
-    pace: rounded(grid.pace, 0),
-    alt: rounded(grid.alt, 1),
+    pace: paceRounded,
+    ...(gap ? { gap } : {}),
+    alt: altRounded,
     cad: rounded(grid.cad, 0),
     power: rounded(grid.power, 0),
     // Only a measured step length travels: the chart derives the rest from pace and cadence, so the payload stays as before.
@@ -220,7 +228,7 @@ export function analyzeWorkoutWithDetail(input: AnalyzeInput, options: AnalyzeOp
   const fine =
     step === null
       ? null
-      : buildSeries(buildGrid({ ...gridInputOf(input, kind), stepSec: step, fixes: grid.fixes }), options);
+      : buildSeries(buildGrid({ ...gridInputOf(input, kind), stepSec: step, fixes: grid.fixes }), options, isFootKind(kind));
   return { analysis, detail: { series: fine, route: options.includeRoute ? routeDetail(grid.fixes, grid.watch, input.workout.start) : null } };
 }
 
@@ -280,6 +288,27 @@ function run(input: AnalyzeInput, options: AnalyzeOptions): { analysis: WorkoutA
   const comparison =
     similar && !options.includeHr ? { ...similar, items: similar.items.map((item) => ({ ...item, avgHr: null })) } : similar;
 
+  const series = buildSeries(grid, options, foot);
+  if (foot && splits.length > 0 && series?.dist && series.gap) {
+    let cumM = 0;
+    let prevEnd = 0;
+    splits = splits.map((s, k) => {
+      cumM += s.distM;
+      const endIdx =
+        k === splits.length - 1
+          ? series.n - 1
+          : (() => {
+              let idx = prevEnd;
+              while (idx < series.n - 1 && (series.dist![idx] ?? 0) < cumM) idx += 1;
+              return idx;
+            })();
+      const gapSecKm = computeSplitGap(s, series.gap ?? null, prevEnd, endIdx);
+      prevEnd = endIdx;
+      return gapSecKm !== null ? { ...s, gapSecKm } : s;
+    });
+  }
+  const avgGap = foot ? averageGapSecKm(series?.gap) : null;
+
   const analysis: WorkoutAnalysis = {
     v: WORKOUT_ANALYSIS_VERSION,
     sport: { name: workout.sportName.slice(0, MAX_SPORT_NAME), kind },
@@ -288,7 +317,7 @@ function run(input: AnalyzeInput, options: AnalyzeOptions): { analysis: WorkoutA
     movingSec: Math.round(grid.movingSec),
     distanceM,
     elevation: e ? { gainM: round(e.gainM, 1), lossM: round(e.lossM, 1), minM: round(e.minM, 1), maxM: round(e.maxM, 1) } : null,
-    series: buildSeries(grid, options),
+    series,
     splits,
     laps: buildLaps(summary.laps, workout.start, splitGrid, hasPace(kind), options.includeHr),
     hrZones: options.includeHr && strain ? hrZones(hrPoints, input.zones) : null,
@@ -301,7 +330,7 @@ function run(input: AnalyzeInput, options: AnalyzeOptions): { analysis: WorkoutA
         ? { kcal: Math.round(workout.calories), fatG: split ? round(split.fatGrams, 1) : null, carbG: split ? round(split.carbGrams, 1) : null }
         : null,
     comparison,
-    stats: buildStats(input, grid, kind, options, distanceM, hrPoints.map((p) => p.hr as number)),
+    stats: buildStats(input, grid, kind, options, distanceM, hrPoints.map((p) => p.hr as number), avgGap),
   };
   return { analysis, grid, kind };
 }

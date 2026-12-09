@@ -31,17 +31,11 @@
     }
   },
   "account": {
-    "title": "Watch cloud account",
-    "intro": "Optional. Connect your watch's own app account for direct two-way sync between this app and the watch cloud. CoHealth works completely offline without signing in.",
-    "gives1": "Pull workouts, heart rate, GPS routes and steps from your watch's cloud account into CoHealth.",
-    "gives2": "Automatically push newly synced watch workouts and steps from CoHealth to your watch cloud.",
-    "signedIn": "Watch account connected.",
-    "signedInAs": "Watch account connected ({{email}}).",
-    "openHuawei": "Connect watch account"
+    "openHuawei": "Open connections"
   },
   "cloud": {
-    "intro": "Every workout from the watch stays safely stored on this phone and can sync directly to your watch account, Strava or COROS.",
-    "why2": "Ready to export as .fit files or upload directly to Strava, COROS and your watch cloud."
+    "intro": "Every workout from the watch stays safely stored on this phone and can sync directly to your Strava or COROS account.",
+    "why2": "Ready to export as .fit files or upload directly to Strava and COROS."
   },
   "done": {
     "tip": {

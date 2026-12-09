@@ -27,6 +27,7 @@ export interface RunSubjectInput {
   analysis: WorkoutAnalysis | null;
   route: readonly RoutePoint[];
   gearLine: string | null;
+  customTitle?: string | null;
   /** The strength log merged with this watch workout, when there is one: its sets, reps and volume go on the gym cards. */
   strength?: Pick<StrengthWorkout, 'exercises'> | null;
 }
@@ -170,13 +171,13 @@ function liftFields(strength: Pick<StrengthWorkout, 'exercises'>, out: JsonObjec
 }
 
 export function buildRunSubject(input: RunSubjectInput, locale: 'id' | 'en' | Locale): StickerSubject {
-  const { workout, summary, analysis, route, gearLine, strength } = input;
+  const { workout, summary, analysis, route, gearLine, customTitle, strength } = input;
   const t = getT(locale as Locale, 'stickerdata');
   const run: JsonObject = {};
 
   const kind: SportKind = analysis?.sport.kind ?? sportKind(workout.sportName, summary.kind);
   const category = sportCategory(workout.sportName, summary.kind, kind);
-  const sport = cleanText(sportLabel(workout.sportName));
+  const sport = cleanText(customTitle) ?? cleanText(sportLabel(workout.sportName));
   if (sport) run.sport = sport;
   run.kind = kind;
   run.category = category;

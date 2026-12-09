@@ -7,9 +7,10 @@ import { AppText } from '@/components/AppText';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Details } from '@/components/Details';
 import { PressableScale } from '@/components/PressableScale';
+import { Segmented } from '@/components/Segmented';
 import { DecorationArt } from '@/components/ThemeDecoration';
 import { Section } from '@/components/Screen';
-import { spacing, THEMES, useTheme, type Colors, type Scheme, type Theme } from '@/theme';
+import { spacing, THEMES, useTheme, type Colors, type Scheme, type SchemePreference, type Theme } from '@/theme';
 import { loadAllThemeFonts } from '@/theme/fonts';
 
 const DATA_TINTS = ['steps', 'heart', 'sleep', 'workouts', 'link'] as const;
@@ -53,7 +54,14 @@ function PreviewHalf({ theme, palette, scheme, fontsReady }: { theme: Theme; pal
         style={[
           styles.tile,
           { backgroundColor: palette.card, borderRadius: Math.min(theme.radius.tile, 14) },
-          theme.outlined ? { borderWidth: StyleSheet.hairlineWidth, borderColor: palette.hairline } : null,
+          theme.glass
+            ? {
+                borderWidth: 1,
+                borderColor: scheme === 'dark' ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.85)',
+              }
+            : theme.outlined
+              ? { borderWidth: StyleSheet.hairlineWidth, borderColor: palette.hairline }
+              : null,
         ]}>
         {/* Mounted only once the fonts are registered, and keyed on it: Android measures a Text with the face it has at first layout and
             does not re-measure when the face arrives later, which cut '6:42' to '6:4' and left a gap before the unit. Until then a box of the
@@ -116,7 +124,7 @@ function ThemePreview({ theme, fontsReady }: { theme: Theme; fontsReady: boolean
  */
 export function AppearanceSection() {
   const { t } = useTranslation(['settings', 'common']);
-  const { theme: active, colors, applyThemeAndRestart } = useTheme();
+  const { theme: active, colors, schemePreference, setSchemePreference, applyThemeAndRestart } = useTheme();
   const [fontsReady, setFontsReady] = useState(false);
   const [pending, setPending] = useState<Theme | null>(null);
   const [restarting, setRestarting] = useState(false);
@@ -146,8 +154,24 @@ export function AppearanceSection() {
   };
 
   const name = pending ? t(`common:theme.${pending.id}.name`) : '';
+  const modeOptions: readonly { value: SchemePreference; label: string }[] = [
+    { value: 'system', label: t('appearance.mode.system') },
+    { value: 'light', label: t('appearance.mode.light') },
+    { value: 'dark', label: t('appearance.mode.dark') },
+  ];
   return (
     <Section title={t('appearance.title')} icon="color-palette">
+      <View style={styles.modeBox}>
+        <AppText variant="label" muted>
+          {t('appearance.mode.title')}
+        </AppText>
+        <Segmented options={modeOptions} value={schemePreference} onChange={setSchemePreference} />
+        {active.appearance !== 'system' ? (
+          <AppText variant="caption" muted>
+            {t('appearance.mode.fixedHint', { name: t(`common:theme.${active.id}.name`) })}
+          </AppText>
+        ) : null}
+      </View>
       <View style={styles.list} accessibilityRole="radiogroup">
         {THEMES.map((theme) => {
           const selected = theme.id === active.id;
@@ -210,6 +234,7 @@ export function AppearanceSection() {
 
 const styles = StyleSheet.create({
   list: { gap: spacing.md },
+  modeBox: { gap: spacing.xs, marginBottom: spacing.sm },
   row: { padding: spacing.sm + 2, gap: spacing.sm + 2, borderWidth: 2 },
   preview: { flexDirection: 'row', overflow: 'hidden', borderWidth: StyleSheet.hairlineWidth, height: 132 },
   half: { flex: 1, padding: spacing.sm, gap: spacing.sm, justifyContent: 'space-between' },

@@ -212,6 +212,14 @@
     "titik": {
       "name": "Titik",
       "tagline": "Hitam dan putih tulang, garis tipis, angka dot-matrix dan satu warna merah untuk yang sedang aktif. Mengikuti HP."
+    },
+    "liquidglass": {
+      "name": "Liquid Glass",
+      "tagline": "Kartu kaca beku bernuansa biru es dengan tepi berkilau. Mendukung mode sistem, terang, atau gelap."
+    },
+    "crystalglass": {
+      "name": "Crystal Glass",
+      "tagline": "Kaca kristal netral & obsidian dengan sorotan tajam. Mendukung mode sistem, terang, atau gelap."
     }
   },
   "notFound": {

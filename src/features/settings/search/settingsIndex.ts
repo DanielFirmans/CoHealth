@@ -52,12 +52,7 @@ export const SETTINGS_INDEX: readonly SettingsScreenEntry[] = [
     titleKey: 'settings:screens.akun',
     path: [],
     icon: 'person-circle',
-    labels: [
-      'settings:huaweiHealth.autoSync',
-      'settings:huaweiHealth.pushSteps',
-      'settings:huaweiHealth.syncNow',
-    ],
-    terms: ['huawei', 'huawei id', 'login', 'masuk', 'sign in', 'sync', 'sinkron', 'cloud'],
+    terms: ['huawei', 'account', 'akun', 'watch'],
   },
   {
     id: 'coach',

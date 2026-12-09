@@ -102,7 +102,7 @@ export function routeColoring(series: AnalysisSeries, route: RouteDetail | null,
   if (onRoute.length < 2) return null;
   const lo = percentile(onRoute, LOW_P);
   const hi = percentile(onRoute, HIGH_P);
-  const invert = metric === 'pace';
+  const invert = metric === 'pace' || metric === 'gap';
   const binOf = (a: number | null, b: number | null): number => {
     const v = a !== null && b !== null ? (a + b) / 2 : (a ?? b);
     if (v === null) return -1;

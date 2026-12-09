@@ -11,7 +11,7 @@ import { ensureSensorSchema } from '@/features/sensors/store';
 import { ensureEnvSchema } from '@/features/thermometer/store';
 import { ensureStravaManualSchema } from '@/features/strava/manualStore';
 import { ensureCorosSchema } from '@/features/coros/store';
-import { ensureHuaweiHealthSchema } from '@/features/huaweihealth/store';
+import { ensureWorkoutMetaSchema } from '@/features/workouts/metaStore';
 import { ensureStrengthSchema } from '@/features/strength/store';
 
 /** The database file in expo-sqlite's folder. The native writer (`SyncStore.kt`, `SyncStore.swift`) opens the same name. */
@@ -34,5 +34,5 @@ export async function buildAppSchema(db: SQLiteDatabase): Promise<void> {
   await ensureRogoImportQueueSchema(db);
   await ensureStravaManualSchema(db);
   await ensureCorosSchema(db);
-  await ensureHuaweiHealthSchema(db);
+  await ensureWorkoutMetaSchema(db);
 }

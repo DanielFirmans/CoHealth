@@ -9,13 +9,11 @@ import { corosUploadSummary, type CorosUploadSummary } from '@/features/coros/st
 import { shownName } from '@/features/device/shownName';
 import { useWatchPresence } from '@/features/device/useWatchPresence';
 import { activeWatchName, watchDisplayName } from '@/features/device/watchName';
-import { huaweiUploadSummary, type HuaweiUploadSummary } from '@/features/huaweihealth/store';
 import { useNativeRefresh } from '@/features/settings/useNativeRefresh';
 import { countNightsSince } from '@/features/today/nightHrv';
 import { startOfLocalDay } from '@/features/today/stats';
 import { dayBounds, dayStarts } from '@/features/trends/series';
 import { useCoros } from '@/state/CorosProvider';
-import { useHuaweiHealth } from '@/state/HuaweiHealthProvider';
 import { useScale } from '@/state/ScaleProvider';
 import { useStrava } from '@/state/StravaProvider';
 import { useWatch } from '@/state/WatchProvider';
@@ -33,7 +31,6 @@ interface Week {
   workouts: number;
   strava: StravaUploadSummary;
   coros: CorosUploadSummary;
-  huawei: HuaweiUploadSummary;
 }
 
 export interface SourceFactsState {
@@ -48,7 +45,6 @@ export function useSourceFacts(): SourceFactsState {
   const presence = useWatchPresence();
   const strava = useStrava();
   const coros = useCoros();
-  const huawei = useHuaweiHealth();
   const scale = useScale();
   const [week, setWeek] = useState<Week | null>(null);
   const [health, setHealth] = useState<HealthConnectStatus | null>(null);
@@ -66,9 +62,8 @@ export function useSourceFacts(): SourceFactsState {
         countWatchWorkoutsSince(db, since),
         stravaUploadSummary(db, since),
         corosUploadSummary(db, since),
-        huaweiUploadSummary(db, since),
       ]).then(
-        ([steps, sleep, workouts, summary, corosSummary, huaweiSummary]) => {
+        ([steps, sleep, workouts, summary, corosSummary]) => {
           if (cancelled) return;
           setNowSec(now);
           setWeek({
@@ -77,7 +72,6 @@ export function useSourceFacts(): SourceFactsState {
             workouts,
             strava: summary,
             coros: corosSummary,
-            huawei: huaweiSummary,
           });
         },
         () => undefined,
@@ -98,10 +92,6 @@ export function useSourceFacts(): SourceFactsState {
     if (!week || presence === null) return null;
     const primary = watches.find((w) => w.isPrimary) ?? watches[0];
     const weekAgoMs = (nowSec - WEEK_DAYS * 86_400) * 1000;
-    const huaweiLastSyncSec =
-      huawei.storedSync.lastSyncAt !== undefined
-        ? Math.floor(huawei.storedSync.lastSyncAt / 1000)
-        : (huawei.settings.lastSyncAt ?? week.huawei.lastDoneAt);
     return {
       nowSec,
       watch: {
@@ -124,15 +114,6 @@ export function useSourceFacts(): SourceFactsState {
       },
       strava: { connected: strava.settings.connectedAt !== null || strava.webConnectedAt !== null, lastUploadSec: week.strava.lastDoneAt, uploaded: week.strava.done, failed: week.strava.failed },
       coros: { connected: coros.connected, lastUploadSec: week.coros.lastDoneAt, uploaded: week.coros.done, failed: week.coros.failed },
-      huawei: {
-        connected: huawei.connected,
-        account: huawei.session?.displayName ?? null,
-        lastSyncSec: huaweiLastSyncSec,
-        pulled: huawei.settings.lastPulledWorkouts,
-        pushed: Math.max(week.huawei.done, huawei.settings.lastPushedWorkouts),
-        failed: week.huawei.failed,
-        lastError: huawei.error,
-      },
       scale: {
         name: shownName(scale.scale ? (scale.scale.alias ?? scale.scale.name) : null),
         lastWeighMs: scale.weighIns[0]?.takenAt ?? null,
@@ -150,13 +131,6 @@ export function useSourceFacts(): SourceFactsState {
     strava.settings.connectedAt,
     strava.webConnectedAt,
     coros.connected,
-    huawei.connected,
-    huawei.session?.displayName,
-    huawei.storedSync.lastSyncAt,
-    huawei.settings.lastSyncAt,
-    huawei.settings.lastPulledWorkouts,
-    huawei.settings.lastPushedWorkouts,
-    huawei.error,
     scale.scale,
     scale.weighIns,
     scale.rogoWaiting,

@@ -59,6 +59,7 @@ export function RouteMap({ segments, routeRuns, markers, highlight, mapTheme, he
 
 const UNIT: Record<WorkoutMetric, AnalysisTextKey> = {
   pace: 'unit.perKm',
+  gap: 'unit.perKm',
   speed: 'unit.kmh',
   hr: 'unit.bpm',
   alt: 'unit.m',

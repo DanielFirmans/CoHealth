@@ -35,8 +35,7 @@
     "hrZones": "HR zones",
     "coach": "Coach",
     "offlineMapLab": "Offline maps (lab)",
-    "watchMusicLab": "Music on the watch (lab)",
-    "huaweiHealth": "HUAWEI ID sync (lab)"
+    "watchMusicLab": "Music on the watch (lab)"
   },
   "index": {
     "title": "More",
@@ -76,7 +75,7 @@
     "version": "Version",
     "license": "License",
     "privacyTitle": "Privacy",
-    "privacy": "All watch data, workouts, sleep and settings stay stored locally on this phone in joyofit.db. When you connect HUAWEI ID, Strava or COROS Training Hub, credentials stay securely on this phone only and the app sends or syncs directly with those services as you configure. Weather, if enabled, sends rounded coordinates to Open-Meteo."
+    "privacy": "All watch data, workouts, sleep and settings stay stored locally on this phone in joyofit.db. When you connect Strava or COROS Training Hub, credentials stay securely on this phone only and the app sends or syncs directly with those services as you configure. Weather, if enabled, sends rounded coordinates to Open-Meteo."
   },
   "advanced": {
     "repair": "Repair data now",
@@ -105,10 +104,7 @@
     "watchMusicLabSubtitle": "Copy your own MP3, M4A, AAC, FLAC, WAV or Opus files to the watch",
     "offlineMapLabRisk": "On by default. When on, CoHealth talks to the watch's offline-map app and sends OpenStreetMap map files to the watch when available. Delete the map from the lab screen to undo. If the watch's GPS misbehaves, turn this off.",
     "watchNavLab": "Watch navigation (lab)",
-    "watchNavLabRisk": "On by default. When on, a route's page has a \"Start watch navigation\" button: the phone follows your GPS along the route and sends turn instructions to the JoyoNavi app on the watch. For street names and a new route when you leave it, the route's points and your position go to the public OSRM service (routing.openstreetmap.de, FOSSGIS), as when drawing a route. The watch app cannot be installed yet (the Huawei developer account is not ready), so this is for testing only.",
-    "huaweiHealthLab": "Sync from your HUAWEI ID account (lab)",
-    "huaweiHealthLabSubtitle": "Workouts and steps from your HUAWEI ID account, no ZIP file",
-    "huaweiHealthLabRisk": "On by default. When on, you can sign in with HUAWEI ID and CoHealth reads workouts (summary, GPS route, workout heart rate) and steps from that account. Not usable yet: Huawei has not approved CoHealth's access, so signing in will say it is not ready."
+    "watchNavLabRisk": "On by default. When on, a route's page has a \"Start watch navigation\" button: the phone follows your GPS along the route and sends turn instructions to the JoyoNavi app on the watch. For street names and a new route when you leave it, the route's points and your position go to the public OSRM service (routing.openstreetmap.de, FOSSGIS), as when drawing a route. The watch app cannot be installed yet (the Huawei developer account is not ready), so this is for testing only."
   },
   "log": {
     "filters": {
@@ -668,6 +664,13 @@
   },
   "appearance": {
     "title": "Theme",
+    "mode": {
+      "title": "Color mode",
+      "system": "System",
+      "light": "Light",
+      "dark": "Dark",
+      "fixedHint": "{{name}} uses a fixed color mode."
+    },
     "aboutTitle": "About themes",
     "details": "A theme changes colors, corner shapes, fonts and the size of the big numbers. Themes marked as following the phone use its light or dark setting; the others are fixed. Applying a theme restarts the app so every screen and the bars start clean in it; if it does not restart by itself, close the app and open it again.",
     "confirm": {
@@ -956,12 +959,9 @@
       "coach": "Coach & AI"
     },
     "account": {
-      "signedOut": "HUAWEI ID not connected",
-      "signedOutHint": "Optional: connect HUAWEI ID for Huawei Health Kit sync.",
-      "signedIn": "HUAWEI ID",
-      "huaweiConnected": "HUAWEI ID connected",
-      "huaweiModeOauth": "HUAWEI ID OAuth",
-      "huaweiModeToken": "Access Token",
+      "signedOut": "Account",
+      "signedOutHint": "Local on-device data only.",
+      "signedIn": "Account",
       "lastSync": "{{mode}} · synced {{time}}",
       "pro": "Active",
       "free": "Local",
@@ -1235,17 +1235,6 @@
       "failed_other": "{{count}} failed",
       "retry": "Open COROS Training Hub settings to check failed uploads."
     },
-    "huawei": {
-      "title": "HUAWEI ID",
-      "via": "Direct two-way sync with Huawei Health Kit",
-      "viaAccount": "HUAWEI ID · {{account}}",
-      "off": "Optional. Connect to pull Huawei workout history or push new watch workouts.",
-      "never": "Never synced",
-      "lastSync": "Last sync {{time}}",
-      "counts": "{{pulled}} pulled, {{pushed}} pushed to Huawei",
-      "failed": "Last sync failed: {{error}}",
-      "retry": "Open Account & HUAWEI ID to retry failed uploads."
-    },
     "joyorogo": {
       "via": "Your CoHealth account",
       "viaAccount": "Account {{email}}",
@@ -1416,57 +1405,5 @@
       "unsupported": "The music lab is off, or this watch does not take songs."
     },
     "details": "Lab test: this way of sending songs is unproven on any watch, so the watch may refuse a file. Songs go only from the phone to the watch over Bluetooth; nothing is uploaded to any server. CoHealth does not convert songs: a file must already be MP3, M4A or AAC in a format the watch takes. Title and artist come from the file's tags. Every message with the watch is in the log."
-  },
-  "huaweiHealth": {
-    "intro": "Connect your HUAWEI ID directly from this phone for two-way sync with Huawei Health Kit (pull workout & step history, and push newly synced watch workouts to your Huawei account).",
-    "whatTitle": "How it works and what syncs",
-    "what": "Pull: workouts, heart rate, GPS routes, speed, cadence, altitude, and per-minute & daily steps from Huawei Health Kit onto this phone. Push: new local workouts (not originating from Huawei) and watch step minutes can be pushed to Huawei Health Kit. OAuth credentials and tokens are stored encrypted only on this phone.",
-    "modes": {
-      "oauth": "HUAWEI ID OAuth",
-      "token": "Access Token"
-    },
-    "clientIdLabel": "HUAWEI ID Client ID",
-    "clientIdPlaceholder": "App ID / Client ID from HUAWEI Developers",
-    "clientSecretLabel": "HUAWEI ID Client Secret",
-    "clientSecretPlaceholder": "Health Kit app Client Secret",
-    "redirectUriLabel": "Redirect URI",
-    "redirectUriPlaceholder": "joyofit://settings/huawei-health",
-    "credentialsHint": "Register a Health Kit app in developer.huawei.com with the Redirect URI above, then sign in directly from this phone.",
-    "accessTokenLabel": "Health Kit Access Token",
-    "accessTokenPlaceholder": "Paste a HUAWEI OAuth Bearer Access Token",
-    "accessTokenHint": "Quick mode when you already have a Huawei Health Kit v2 Access Token without using the browser OAuth flow.",
-    "manualClientIdLabel": "Client ID (optional)",
-    "accountNameLabel": "Account label / note (optional)",
-    "accountNamePlaceholder": "e.g. Main Huawei account",
-    "saveToken": "Save HUAWEI ID token",
-    "accountLabel": "Account",
-    "resultTwoWay": "Pull: +{{workouts}} new workouts, {{updated}} updated, {{minutes}} step mins, {{days}} day totals · Push: +{{pushed}} workouts, +{{pushedSteps}} step mins to Huawei.",
-    "autoSync": "Auto-sync to Huawei Health Kit",
-    "autoSyncHint": "Automatically push newly finished watch workouts to your Huawei account after syncing.",
-    "pushSteps": "Push watch steps to Huawei",
-    "pushStepsHint": "Include watch step minutes when pushing data to Huawei Health Kit.",
-    "noCloud": "No third-party server is required for HUAWEI ID.",
-    "serverNotReady": "Enter your HUAWEI ID OAuth credentials or Access Token first.",
-    "signInFirst": "Connect HUAWEI ID above to start syncing.",
-    "signIn": "Sign in",
-    "connect": "Sign in with HUAWEI ID",
-    "connectedSince": "Connected since",
-    "lastSync": "Last sync",
-    "never": "Never",
-    "syncNow": "Sync now",
-    "syncing": "Syncing… {{percent}}%",
-    "cancel": "Cancel",
-    "result": "{{workouts}} new workouts, {{filled}} filled in, {{minutes}} minutes of steps, {{days}} daily totals.",
-    "missingScopes": "Some permissions were left unticked, so some data was skipped. Disconnect, then connect again and tick every permission.",
-    "expired": "The HUAWEI ID permission expired or was revoked. Reconnect your HUAWEI ID.",
-    "disconnect": "Disconnect HUAWEI ID",
-    "disconnectHint": "Removes HUAWEI ID tokens from this phone and attempts consent revocation at Huawei. Synced workouts stay safely on this phone.",
-    "failed": {
-      "access_denied": "You cancelled on the HUAWEI ID page.",
-      "invalid_state": "The sign-in took too long. Try again.",
-      "exchange_failed": "Huawei refused the sign-in. Try again.",
-      "not_configured": "HUAWEI ID OAuth credentials have not been entered yet.",
-      "other": "Could not connect to HUAWEI ID. Try again."
-    }
   }
 }

@@ -31,17 +31,11 @@
     }
   },
   "account": {
-    "title": "Akun cloud jam",
-    "intro": "Opsional. Sambungkan akun resmi jammu untuk sinkron dua arah langsung antara aplikasi ini dan cloud aplikasi jam. CoHealth tetap berfungsi penuh secara lokal tanpa masuk.",
-    "gives1": "Tarik riwayat latihan, detak jantung, rute GPS, dan langkah dari akun aplikasi jam ke CoHealth.",
-    "gives2": "Kirim latihan baru dari jam yang terhubung ke CoHealth ke cloud akun jam secara otomatis.",
-    "signedIn": "Akun jam terhubung.",
-    "signedInAs": "Akun jam terhubung ({{email}}).",
-    "openHuawei": "Hubungkan akun jam"
+    "openHuawei": "Buka koneksi"
   },
   "cloud": {
-    "intro": "Semua latihan dari jam disimpan aman secara lokal di HP ini dan bisa disinkronkan langsung ke akun jam, Strava, atau COROS sesuai pilihanmu.",
-    "why2": "Langsung bisa diekspor sebagai file .fit atau diunggah ke Strava, COROS, dan cloud akun jam."
+    "intro": "Semua latihan dari jam disimpan aman secara lokal di HP ini dan bisa disinkronkan langsung ke akun Strava atau COROS sesuai pilihanmu.",
+    "why2": "Langsung bisa diekspor sebagai file .fit atau diunggah ke Strava dan COROS."
   },
   "done": {
     "tip": {

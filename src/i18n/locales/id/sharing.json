@@ -112,18 +112,6 @@
       "unmark": "Ternyata belum diunggah"
     }
   },
-  "huaweiHealth": {
-    "title": "Huawei Health Kit",
-    "status": "Status",
-    "fromHuawei": "Sudah berasal dari Huawei Health",
-    "connectHint": "Sambungkan HUAWEI ID agar latihan dari jam bisa terkirim ke cloud Huawei Health Kit.",
-    "setUp": "Atur HUAWEI ID",
-    "syncedOn": "Terkirim {{date}}",
-    "failed": "Gagal mengirim ke Huawei Health Kit",
-    "downloading": "Masih mengunduh dari jam. Kirim setelah sinkronisasi berikutnya.",
-    "sendNow": "Kirim ke Huawei Health Kit",
-    "resend": "Kirim ulang ke Huawei"
-  },
   "fitImport": {
     "sports": {
       "RUNNING": "lari",

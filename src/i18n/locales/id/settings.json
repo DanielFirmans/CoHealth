@@ -35,8 +35,7 @@
     "hrZones": "Zona HR",
     "coach": "Coach",
     "offlineMapLab": "Peta offline (lab)",
-    "watchMusicLab": "Musik di jam (lab)",
-    "huaweiHealth": "Sinkron HUAWEI ID (lab)"
+    "watchMusicLab": "Musik di jam (lab)"
   },
   "index": {
     "title": "Lainnya",
@@ -76,7 +75,7 @@
     "version": "Versi",
     "license": "Lisensi",
     "privacyTitle": "Privasi",
-    "privacy": "Semua data jam, latihan, tidur, dan pengaturan tersimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan HUAWEI ID, Strava, atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini dan aplikasi mengirim data langsung ke layanan tersebut sesuai pilihanmu. Cuaca, kalau dinyalakan, mengirim koordinat yang dibulatkan ke Open-Meteo."
+    "privacy": "Semua data jam, latihan, tidur, dan pengaturan tersimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan Strava atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini dan aplikasi mengirim data langsung ke layanan tersebut sesuai pilihanmu. Cuaca, kalau dinyalakan, mengirim koordinat yang dibulatkan ke Open-Meteo."
   },
   "advanced": {
     "repair": "Perbaiki data sekarang",
@@ -105,10 +104,7 @@
     "watchMusicLabSubtitle": "Salin MP3, M4A, AAC, FLAC, WAV, atau Opus milikmu ke jam",
     "offlineMapLabRisk": "Nyala secara bawaan. Saat menyala, CoHealth berbicara dengan aplikasi peta offline di jam. Layar lab mengirim file peta OpenStreetMap ke jam bila tersedia. Hapus peta dari layar lab untuk membatalkan. Belum terbukti di jam mana pun: nyalakan hanya untuk menguji.",
     "watchNavLab": "Navigasi di jam (lab)",
-    "watchNavLabRisk": "Nyala secara bawaan. Saat menyala, halaman rute punya tombol \"Mulai navigasi di jam\": HP mengikuti GPS-mu di sepanjang rute dan mengirim petunjuk belok ke aplikasi JoyoNavi di jam. Untuk nama jalan dan rute baru saat keluar jalur, titik-titik rute dan posisimu dikirim ke layanan OSRM publik (routing.openstreetmap.de, FOSSGIS), seperti saat menggambar rute. Aplikasi jamnya belum bisa dipasang (akun pengembang Huawei belum siap), jadi ini baru untuk uji coba.",
-    "huaweiHealthLab": "Sinkron dari akun HUAWEI ID",
-    "huaweiHealthLabSubtitle": "Latihan dan langkah dari akun HUAWEI ID-mu, tanpa berkas ZIP",
-    "huaweiHealthLabRisk": "Nyala secara bawaan. Saat menyala, kamu bisa masuk dengan HUAWEI ID, lalu CoHealth membaca latihan (ringkasan, rute GPS, detak jantung saat latihan) dan langkah dari akun itu. Belum bisa dipakai: Huawei belum menyetujui akses CoHealth, jadi tombol masuk akan bilang belum siap."
+    "watchNavLabRisk": "Nyala secara bawaan. Saat menyala, halaman rute punya tombol \"Mulai navigasi di jam\": HP mengikuti GPS-mu di sepanjang rute dan mengirim petunjuk belok ke aplikasi JoyoNavi di jam. Untuk nama jalan dan rute baru saat keluar jalur, titik-titik rute dan posisimu dikirim ke layanan OSRM publik (routing.openstreetmap.de, FOSSGIS), seperti saat menggambar rute. Aplikasi jamnya belum bisa dipasang (akun pengembang Huawei belum siap), jadi ini baru untuk uji coba."
   },
   "log": {
     "filters": {
@@ -662,6 +658,13 @@
   },
   "appearance": {
     "title": "Tema",
+    "mode": {
+      "title": "Mode warna",
+      "system": "Sistem",
+      "light": "Terang",
+      "dark": "Gelap",
+      "fixedHint": "Tema {{name}} menggunakan mode warna tetap."
+    },
     "aboutTitle": "Tentang tema",
     "details": "Tema mengubah warna, bentuk sudut, font, dan ukuran angka besar. Tema yang mengikuti HP memakai pengaturan terang atau gelap di ponselmu; yang lain tetap. Menerapkan tema memuat ulang aplikasi supaya semua layar dan bilah sistem mulai bersih di tema itu; kalau tidak dimuat ulang sendiri, tutup aplikasi lalu buka lagi.",
     "confirm": {
@@ -944,12 +947,9 @@
       "coach": "Coach & AI"
     },
     "account": {
-      "signedOut": "HUAWEI ID belum terhubung",
-      "signedOutHint": "Opsional: sambungkan HUAWEI ID untuk sinkron Huawei Health Kit.",
-      "signedIn": "HUAWEI ID",
-      "huaweiConnected": "HUAWEI ID terhubung",
-      "huaweiModeOauth": "OAuth HUAWEI ID",
-      "huaweiModeToken": "Access Token",
+      "signedOut": "Akun",
+      "signedOutHint": "Data tersimpan lokal di HP ini.",
+      "signedIn": "Akun",
       "lastSync": "{{mode}} · sinkron {{time}}",
       "pro": "Aktif",
       "free": "Lokal",
@@ -1211,17 +1211,6 @@
       "failed_other": "{{count}} gagal",
       "retry": "Buka COROS Training Hub untuk melihat unggahan yang gagal."
     },
-    "huawei": {
-      "title": "HUAWEI ID",
-      "via": "Sinkron dua arah langsung dengan Huawei Health Kit",
-      "viaAccount": "HUAWEI ID · {{account}}",
-      "off": "Opsional. Sambungkan untuk menarik riwayat Huawei atau mengirim latihan baru dari jam.",
-      "never": "Belum pernah sinkron",
-      "lastSync": "Sinkron terakhir {{time}}",
-      "counts": "{{pulled}} ditarik, {{pushed}} dikirim ke Huawei",
-      "failed": "Sinkron terakhir gagal: {{error}}",
-      "retry": "Buka Akun & HUAWEI ID untuk mencoba lagi unggahan yang gagal."
-    },
     "joyorogo": {
       "via": "Akun CoHealth-mu",
       "viaAccount": "Akun {{email}}",
@@ -1386,57 +1375,5 @@
       "unsupported": "Lab musik mati, atau jam ini tidak menerima lagu."
     },
     "details": "Uji lab: cara mengirim lagu ini belum terbukti di jam mana pun, jadi jam bisa menolak file. Lagu hanya berpindah dari HP ke jam lewat Bluetooth; tidak ada yang diunggah ke server mana pun. CoHealth tidak mengonversi lagu: file harus sudah MP3, M4A, atau AAC dan formatnya diterima jam. Judul dan artis diambil dari tag file. Setiap pesan dengan jam tercatat di log."
-  },
-  "huaweiHealth": {
-    "intro": "Sambungkan akun HUAWEI ID langsung dari ponsel ini untuk sinkron dua arah dengan Huawei Health Kit (tarik riwayat latihan & langkah, serta kirim latihan jam dari CoHealth ke akun Huawei).",
-    "whatTitle": "Cara kerja dan data yang disinkronkan",
-    "what": "Tarik: latihan, detak jantung, GPS rute, kecepatan, kadens, ketinggian, serta langkah per menit dan per hari dari Huawei Health Kit ke ponsel ini. Kirim: latihan lokal baru (yang bukan berasal dari Huawei) dan langkah jam ikut dikirim ke Huawei Health Kit. Kredensial OAuth maupun Access Token disimpan terenkripsi lokal di HP ini.",
-    "modes": {
-      "oauth": "OAuth HUAWEI ID",
-      "token": "Access Token"
-    },
-    "clientIdLabel": "Client ID HUAWEI ID",
-    "clientIdPlaceholder": "App ID / Client ID dari HUAWEI Developers",
-    "clientSecretLabel": "Client Secret HUAWEI ID",
-    "clientSecretPlaceholder": "Client Secret aplikasi Health Kit",
-    "redirectUriLabel": "Redirect URI",
-    "redirectUriPlaceholder": "joyofit://settings/huawei-health",
-    "credentialsHint": "Daftarkan aplikasi Health Kit di developer.huawei.com dengan Redirect URI di atas, lalu masuk langsung lewat HP ini.",
-    "accessTokenLabel": "Access Token Health Kit",
-    "accessTokenPlaceholder": "Tempel Bearer Access Token dari HUAWEI OAuth",
-    "accessTokenHint": "Mode cepat jika kamu sudah punya Access Token Huawei Health Kit v2 tanpa alur browser OAuth.",
-    "manualClientIdLabel": "Client ID (opsional)",
-    "accountNameLabel": "Nama akun / catatan (opsional)",
-    "accountNamePlaceholder": "Mis. akun utama Huawei",
-    "saveToken": "Simpan token HUAWEI ID",
-    "accountLabel": "Akun",
-    "resultTwoWay": "Tarik: +{{workouts}} latihan baru, {{updated}} diperbarui, {{minutes}} mnt langkah, {{days}} total hari · Kirim: +{{pushed}} latihan, +{{pushedSteps}} mnt langkah ke Huawei.",
-    "autoSync": "Auto-sync ke Huawei Health Kit",
-    "autoSyncHint": "Otomatis mengirim latihan baru dari jam ke akun Huawei setelah sinkron selesai.",
-    "pushSteps": "Kirim langkah jam ke Huawei",
-    "pushStepsHint": "Ikut mengunggah sampel langkah dari jam yang terhubung selama sinkron berlangsung.",
-    "noCloud": "Tidak diperlukan server pihak ketiga untuk HUAWEI ID.",
-    "serverNotReady": "Masukkan kredensial OAuth atau Access Token HUAWEI ID lebih dulu.",
-    "signInFirst": "Sambungkan HUAWEI ID di atas untuk mulai sinkron.",
-    "signIn": "Masuk",
-    "connect": "Masuk dengan HUAWEI ID",
-    "connectedSince": "Tersambung sejak",
-    "lastSync": "Sinkron terakhir",
-    "never": "Belum pernah",
-    "syncNow": "Sinkron sekarang",
-    "syncing": "Menyinkronkan… {{percent}}%",
-    "cancel": "Batalkan",
-    "result": "{{workouts}} latihan baru, {{filled}} dilengkapi, {{minutes}} menit langkah, {{days}} total harian.",
-    "missingScopes": "Sebagian izin tidak dicentang, jadi sebagian data dilewati. Putuskan lalu sambungkan lagi dengan semua izin.",
-    "expired": "Sesi HUAWEI ID berakhir atau dicabut. Sambungkan ulang HUAWEI ID kamu.",
-    "disconnect": "Putuskan HUAWEI ID",
-    "disconnectHint": "Menghapus token HUAWEI ID dari perangkat ini dan mencoba mencabut izin di Huawei. Data latihan yang sudah tersimpan tetap aman di HP ini.",
-    "failed": {
-      "access_denied": "Kamu membatalkan izin di halaman HUAWEI ID.",
-      "invalid_state": "Waktu masuk habis. Coba lagi.",
-      "exchange_failed": "Huawei menolak permintaan masuk. Coba lagi.",
-      "not_configured": "Kredensial OAuth HUAWEI ID belum diisi.",
-      "other": "Gagal tersambung ke HUAWEI ID. Coba lagi."
-    }
   }
 }

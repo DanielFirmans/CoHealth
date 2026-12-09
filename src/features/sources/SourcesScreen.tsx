@@ -22,7 +22,6 @@ const DESTINATION: Record<SourceId, Href> = {
   health: '/settings/health',
   strava: '/settings/strava',
   coros: '/settings/coros',
-  huawei: '/settings/akun',
   scale: '/settings/scale',
 };
 
@@ -36,8 +35,6 @@ function Mark({ id }: { id: SourceId }) {
       return <BrandMark brand="strava" />;
     case 'coros':
       return <IconChip icon="cloud-upload-outline" tint="workouts" size="md" />;
-    case 'huawei':
-      return <IconChip icon="cloud-outline" tint="workouts" size="md" />;
     case 'scale':
       return <IconChip icon="scale-outline" size="md" />;
   }

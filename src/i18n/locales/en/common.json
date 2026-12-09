@@ -218,6 +218,14 @@
     "titik": {
       "name": "Titik",
       "tagline": "Black and off-white, thin outlines, dot-matrix figures and one red for what is live. Follows the phone."
+    },
+    "liquidglass": {
+      "name": "Liquid Glass",
+      "tagline": "Frosted glacial glass cards, specular rims and clear legibility. Supports system, light or dark mode."
+    },
+    "crystalglass": {
+      "name": "Crystal Glass",
+      "tagline": "Neutral crystal & smoked obsidian glass with sharp highlights. Supports system, light or dark mode."
     }
   },
   "notFound": {

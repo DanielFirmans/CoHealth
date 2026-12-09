@@ -10,7 +10,6 @@ const base: SourceFacts = {
   health: { store: 'Health Connect', availability: 'available', enabled: true, granted: 9, total: 9, lastExportSec: NOW - 3600, lastError: null, counts: { steps: 120, hr: 340, workouts: 1 } },
   strava: { connected: true, lastUploadSec: NOW - 86400, uploaded: 3, failed: 0 },
   coros: { connected: true, lastUploadSec: NOW - 86400, uploaded: 2, failed: 0 },
-  huawei: { connected: true, account: 'budi@huawei.id', lastSyncSec: NOW - 7200, pulled: 4, pushed: 2, failed: 0, lastError: null },
   scale: { name: 'Scale X', lastWeighMs: (NOW - 86400) * 1000, weighIns: 4, waiting: 0 },
 };
 
@@ -76,16 +75,9 @@ describe('sourceRows', () => {
     expect(row({ ...base, coros: { ...base.coros, connected: false } }, 'coros').state).toBe('off');
   });
 
-  it('reports HUAWEI ID two-way sync counts and connection state', () => {
-    expect(row(base, 'huawei').counts).toBe('4 ditarik, 2 dikirim ke Huawei');
-    expect(row(base, 'huawei').via).toBe('HUAWEI ID · budi@huawei.id');
-    expect(row({ ...base, huawei: { ...base.huawei, connected: false } }, 'huawei').state).toBe('off');
-    expect(row({ ...base, huawei: { ...base.huawei, lastError: 'expired' } }, 'huawei').state).toBe('attention');
-  });
-
-  it('counts weigh-ins and the ones JoyoRogo has not got yet', () => {
+  it('counts weigh-ins and the ones CoHealth has not got yet', () => {
     expect(row(base, 'scale').counts).toBe('7 hari terakhir: 4 timbangan');
-    expect(row({ ...base, scale: { ...base.scale, waiting: 2 } }, 'scale').counts).toBe('7 hari terakhir: 4 timbangan · 2 menunggu JoyoRogo');
+    expect(row({ ...base, scale: { ...base.scale, waiting: 2 } }, 'scale').counts).toBe('7 hari terakhir: 4 timbangan · 2 menunggu CoHealth');
     expect(row({ ...base, scale: { ...base.scale, name: null } }, 'scale').state).toBe('off');
   });
 });
@@ -94,7 +86,7 @@ describe('splitSources', () => {
   it('puts what is set up first, needing-a-look included, and what is not after', () => {
     const rows = sourceRows({ ...base, strava: { ...base.strava, connected: false }, watch: { ...base.watch, lastSyncSec: null } });
     const { connected, available } = splitSources(rows);
-    expect(connected.map((r) => r.id)).toEqual(['watch', 'health', 'coros', 'huawei', 'scale']);
+    expect(connected.map((r) => r.id)).toEqual(['watch', 'health', 'coros', 'scale']);
     expect(available.map((r) => r.id)).toEqual(['strava']);
   });
 });

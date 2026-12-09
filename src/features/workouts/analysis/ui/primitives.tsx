@@ -66,10 +66,24 @@ export function Card({ title, aside, children, style, flush = false, a11yLabel }
       style={[
         styles.card,
         { backgroundColor: palette.surface, borderColor: palette.border },
+        palette.glass ? { borderWidth: 1 } : null,
         flush ? null : styles.cardPad,
         style,
       ]}
     >
+      {palette.glass ? (
+        <View
+          pointerEvents="none"
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 1,
+            backgroundColor: palette.isDark ? 'rgba(255,255,255,0.2)' : 'rgba(255,255,255,0.9)',
+          }}
+        />
+      ) : null}
       {title ? (
         <View style={styles.titleRow}>
           <Txt size={15} bold style={styles.titleText}>
