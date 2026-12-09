@@ -4,25 +4,23 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { StravaNotConnectedError, sendWorkoutToStrava } from '@/cloud/strava';
+import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { KeyValue } from '@/components/KeyValue';
+import { OPEN_IN_STACK } from '@/components/navigation';
 import { Section } from '@/components/Screen';
 import { Notice } from '@/components/States';
-import { AppText } from '@/components/AppText';
-import { getStravaUpload, type StravaUploadRow } from '@/db/strava';
 import type { WorkoutRow } from '@/db/queries';
+import { getStravaUpload, type StravaUploadRow } from '@/db/strava';
 import { clearManualUploadMark, getManualUploadMark } from '@/features/strava/manualStore';
 import { ViewOnStrava } from '@/features/strava/StravaLink';
-import { fmtDate } from '@/i18n/format';
 import { errorMessage } from '@/format';
+import { fmtDate } from '@/i18n/format';
 import { useStrava } from '@/state/StravaProvider';
-import { OPEN_IN_STACK } from '@/components/navigation';
 
 /**
- * "Send to Strava" for one workout, and where it ended up. Sending is also allowed for workouts that ended before
- * the account connected (and for imported ones): only the automatic upload is limited to new workouts. While the Worker's
- * manual upload switch is on, and the API upload cannot run (not connected, not signed in, or Strava turned the file away), the
- * manual upload on Strava's own page is offered (`app/workouts/strava-upload.tsx`); the workout menu offers it whenever the switch is on.
+ * Strava workout card: supports direct in-app browser login/upload (for all free Strava accounts) and also preserves
+ * status display for any legacy API-uploaded activities.
  */
 export function StravaWorkoutSection({ workout }: { workout: WorkoutRow }) {
   const { t } = useTranslation('sharing');
@@ -33,7 +31,8 @@ export function StravaWorkoutSection({ workout }: { workout: WorkoutRow }) {
   const [markedAt, setMarkedAt] = useState<number | null>(null);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const connected = strava.settings.connectedAt !== null;
+  const apiConnected = strava.settings.connectedAt !== null;
+  const webConnected = strava.webConnectedAt !== null;
 
   useFocusEffect(
     useCallback(() => {
@@ -56,7 +55,7 @@ export function StravaWorkoutSection({ workout }: { workout: WorkoutRow }) {
     }, [db, workout.start]),
   );
 
-  const send = useCallback(async () => {
+  const sendApi = useCallback(async () => {
     setError(null);
     setSending(true);
     try {
@@ -69,15 +68,9 @@ export function StravaWorkoutSection({ workout }: { workout: WorkoutRow }) {
     }
   }, [db, workout.id, strava]);
 
-  const done = row?.status === 'done' && row.activityId !== null;
-  // Without the API upload, or when Strava turns the upload away, the person can still upload the file on Strava's own page, while
-  // the Worker's switch says Strava capacity is short (`StravaSettings.manualUpload`).
-  const offerManual =
-    strava.settings.manualUpload &&
-    !done &&
-    markedAt === null &&
-    workout.complete &&
-    (!connected || !strava.signedIn || row?.status === 'rejected' || row?.status === 'failed');
+  const openInAppUpload = useCallback(() => {
+    router.push({ pathname: '/workouts/strava-upload', params: { id: String(workout.id), direct: '1' } }, OPEN_IN_STACK);
+  }, [router, workout.id]);
 
   const unmark = useCallback(() => {
     clearManualUploadMark(db, workout.start).then(
@@ -86,54 +79,70 @@ export function StravaWorkoutSection({ workout }: { workout: WorkoutRow }) {
     );
   }, [db, workout.start]);
 
+  const apiDone = row?.status === 'done' && row.activityId !== null;
+
   return (
     <Section title={t('strava.title')} icon="share-social" tint="workouts">
-      {!connected ? (
+      {apiDone ? (
         <>
-          <AppText variant="caption" muted>
-            {t('strava.connectHint')}
-          </AppText>
-          <Button label={t('strava.setUp')} variant="secondary" icon="link" onPress={() => router.push('/settings/strava', OPEN_IN_STACK)} />
-        </>
-      ) : (
-        <>
-          <KeyValue icon="cloud-upload-outline" label={t('strava.status')} value={row ? t(`strava.statuses.${row.status}`) : t('strava.notSent')} />
-          {done ? <ViewOnStrava activityId={row.activityId as number} /> : null}
-          {row && row.status !== 'done' && row.error ? <Notice tone="danger">{row.error}</Notice> : null}
-          {error ? <Notice tone="danger">{error}</Notice> : null}
-          {!workout.complete ? (
-            <Notice>{t('strava.downloading')}</Notice>
-          ) : null}
-          {!done ? (
-            <Button
-              label={row?.status === 'processing' ? t('strava.check') : t('strava.send')}
-              variant="primary"
-              icon="cloud-upload"
-              onPress={() => void send()}
-              disabled={!workout.complete}
-              loading={sending}
-            />
-          ) : null}
-        </>
-      )}
-      {markedAt !== null && !done ? (
-        <>
-          <KeyValue icon="checkmark-done-outline" label={t('strava.manual.status')} value={t('strava.manual.markedOn', { date: fmtDate(markedAt, 'medium') })} />
-          <Button label={t('strava.manual.unmark')} variant="ghost" icon="arrow-undo-outline" onPress={unmark} />
+          <KeyValue icon="cloud-upload-outline" label={t('strava.status')} value={t('strava.statuses.done')} />
+          <ViewOnStrava activityId={row.activityId as number} />
         </>
       ) : null}
-      {!connected && error ? <Notice tone="danger">{error}</Notice> : null}
-      {offerManual ? (
+
+      {!apiDone && apiConnected ? (
         <>
+          <KeyValue icon="cloud-upload-outline" label={t('strava.status')} value={row ? t(`strava.statuses.${row.status}`) : t('strava.notSent')} />
+          {row && row.status !== 'done' && row.error ? <Notice tone="danger">{row.error}</Notice> : null}
+          {error ? <Notice tone="danger">{error}</Notice> : null}
+          {!workout.complete ? <Notice>{t('strava.downloading')}</Notice> : null}
           <Button
-            label={t('strava.manual.action')}
-            variant="secondary"
-            icon="open-outline"
-            onPress={() => router.push({ pathname: '/workouts/strava-upload', params: { id: String(workout.id) } })}
+            label={row?.status === 'processing' ? t('strava.check') : t('strava.send')}
+            variant="primary"
+            icon="cloud-upload"
+            onPress={() => void sendApi()}
+            disabled={!workout.complete}
+            loading={sending}
           />
-          <AppText variant="caption" muted>
-            {t('strava.manual.actionHint')}
-          </AppText>
+          <Button label={t('strava.manual.action')} variant="secondary" icon="open-outline" onPress={openInAppUpload} disabled={!workout.complete} />
+        </>
+      ) : null}
+
+      {!apiDone && !apiConnected ? (
+        <>
+          <KeyValue
+            icon={markedAt !== null ? 'checkmark-done-outline' : 'cloud-upload-outline'}
+            label={markedAt !== null ? t('strava.manual.status') : t('strava.status')}
+            value={markedAt !== null ? t('strava.manual.markedOn', { date: fmtDate(markedAt, 'medium') }) : t('strava.notSent')}
+          />
+          {error ? <Notice tone="danger">{error}</Notice> : null}
+          {!workout.complete ? <Notice>{t('strava.downloading')}</Notice> : null}
+          {markedAt !== null ? (
+            <Button label={t('strava.manual.unmark')} variant="ghost" icon="arrow-undo-outline" onPress={unmark} />
+          ) : null}
+          {webConnected ? (
+            <Button
+              label={t('strava.send')}
+              variant="primary"
+              icon="cloud-upload"
+              onPress={openInAppUpload}
+              disabled={!workout.complete}
+            />
+          ) : (
+            <>
+              <AppText variant="caption" muted>
+                {t('strava.connectHint')}
+              </AppText>
+              <Button
+                label={t('strava.manual.action')}
+                variant="primary"
+                icon="open-outline"
+                onPress={openInAppUpload}
+                disabled={!workout.complete}
+              />
+              <Button label={t('strava.setUp')} variant="secondary" icon="link" onPress={() => router.push('/settings/strava', OPEN_IN_STACK)} />
+            </>
+          )}
         </>
       ) : null}
     </Section>

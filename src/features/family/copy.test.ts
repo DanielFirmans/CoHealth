@@ -82,7 +82,7 @@ describe('familyErrorText', () => {
 
   test('without a known code the status decides', () => {
     expect(familyErrorText(null, null)).toContain('Periksa internet');
-    expect(familyErrorText(401, null)).toContain('Sesi JoyoRogo');
+    expect(familyErrorText(401, null)).toContain('Sesi CoHealth');
     expect(familyErrorText(503, null)).toContain('Server');
     expect(familyErrorText(418, 'teapot')).toBe('Terjadi kesalahan. Coba lagi.');
   });

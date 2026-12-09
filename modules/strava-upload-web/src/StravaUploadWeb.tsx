@@ -52,3 +52,9 @@ export const StravaUploadWebView = requireNativeView<StravaUploadWebProps>('Stra
 
 /** Whether this phone hands file requests to the app: Android always, iOS from 18.4. */
 export const answersFileRequests: boolean = requireNativeModule<{ answersFileRequests: boolean }>('StravaUploadWeb').answersFileRequests;
+
+/** Clears Strava WebView cookies stored on this device. */
+export async function clearStravaWebSession(): Promise<void> {
+  const mod = requireNativeModule<{ clearSession?: () => Promise<void> }>('StravaUploadWeb');
+  await mod.clearSession?.();
+}

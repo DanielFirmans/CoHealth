@@ -30,7 +30,7 @@
     "covers2": "Memasangkan jam; sinkron pertama lalu berjalan sendiri di latar belakang.",
     "covers3Ios": "Izin: notifikasi, Apple Health, cuaca.",
     "covers3Android": "Izin: notifikasi, Health Connect, cuaca, tetap terhubung.",
-    "covers4": "Masuk dengan JoyoRogo, ini opsional.",
+    "covers4": "Masuk dengan CoHealth, ini opsional.",
     "reopen": "Kamu bisa membuka panduan ini lagi kapan saja dari Lainnya, Panduan penyiapan.",
     "noWatch": {
       "title": "Belum punya jam, atau jam-mu belum didukung?",
@@ -120,7 +120,7 @@
   },
   "health": {
     "title": "Bagikan ke {{store}}",
-    "intro": "CoHealth bisa menulis langkah, detak jantung, oksigen darah, tidur, dan latihan kamu ke {{store}} setiap selesai sinkron, supaya aplikasi lain seperti JoyoRogo bisa membacanya. Tidak ada yang dibagikan sampai kamu menyalakannya dan mengizinkannya."
+    "intro": "CoHealth bisa menulis langkah, detak jantung, oksigen darah, tidur, dan latihan kamu ke {{store}} setiap selesai sinkron, supaya aplikasi lain seperti CoHealth bisa membacanya. Tidak ada yang dibagikan sampai kamu menyalakannya dan mengizinkannya."
   },
   "weather": {
     "title": "Cuaca di jam",
@@ -146,13 +146,13 @@
   },
   "pro": {
     "title": "Joyo Pro",
-    "intro": "CoHealth tetap gratis dipakai penuh: memasangkan, sinkron, latihan, dan aplikasi kesehatan jalan di HP ini tanpa bayar. Joyo Pro opsional, untuk yang mau data jamnya tercadang di akun sendiri dan makannya di JoyoRogo disusun dari skor hari ini. Satu langganan berlaku untuk JoyoRogo, CoHealth, dan JoyoArto.",
+    "intro": "CoHealth tetap gratis dipakai penuh: memasangkan, sinkron, latihan, dan aplikasi kesehatan jalan di HP ini tanpa bayar. Joyo Pro opsional, untuk yang mau data jamnya tercadang di akun sendiri dan makannya di CoHealth disusun dari skor hari ini. Satu langganan berlaku untuk CoHealth, CoHealth, dan JoyoArto.",
     "addsTitle": "Yang kamu dapat dengan Pro",
-    "adds1": "Cadangan cloud data jam kamu (langkah, detak jantung, oksigen darah, tidur, dan latihan) ke akun JoyoRogo kamu sendiri. CoHealth mengunggahnya sekarang; memulihkannya ke aplikasi belum tersedia.",
-    "adds2": "Saran makan di JoyoRogo yang disusun dari skor CoHealth hari ini. Tanpa Pro, catatan makan menampilkan petunjuk singkat.",
+    "adds1": "Cadangan cloud data jam kamu (langkah, detak jantung, oksigen darah, tidur, dan latihan) ke akun CoHealth kamu sendiri. CoHealth mengunggahnya sekarang; memulihkannya ke aplikasi belum tersedia.",
+    "adds2": "Saran makan di CoHealth yang disusun dari skor CoHealth hari ini. Tanpa Pro, catatan makan menampilkan petunjuk singkat.",
     "active": "Cadangan cloud menyala untuk akun ini.",
     "locked": "Akun ini belum Pro, jadi tidak ada yang diunggah. Semua yang lain tetap jalan seperti biasa.",
-    "signInFirst": "Pro terikat ke akun JoyoRogo kamu. Masuk di langkah sebelumnya untuk memakainya.",
+    "signInFirst": "Pro terikat ke akun CoHealth kamu. Masuk di langkah sebelumnya untuk memakainya.",
     "see": "Lihat Joyo Pro",
     "price": {
       "monthly": "{{price}} per bulan",
@@ -162,9 +162,9 @@
       "lineWithRise": "{{prices}}. Harga bulanan itu harga perkenalan dan naik menjadi {{next}} setelah kuota perkenalan habis."
     },
     "scans": {
-      "both": "Sampai {{pro}} pindai makanan AI per hari di JoyoRogo, bukan {{free}}.",
-      "pro": "Sampai {{pro}} pindai makanan AI per hari di JoyoRogo.",
-      "generic": "Batas harian pindai makanan AI di JoyoRogo jauh lebih tinggi."
+      "both": "Sampai {{pro}} pindai makanan AI per hari di CoHealth, bukan {{free}}.",
+      "pro": "Sampai {{pro}} pindai makanan AI per hari di CoHealth.",
+      "generic": "Batas harian pindai makanan AI di CoHealth jauh lebih tinggi."
     }
   },
   "cloud": {
@@ -183,11 +183,11 @@
     "uploading": "Mengunggah {{done}} dari {{total}} latihan",
     "backupOn": "Cadangan menyala. Latihan yang sudah ada di HP ini ikut diunggah di latar belakang; kamu tidak perlu menunggu di sini.",
     "backupOff": "Cadangan mati. Latihan tetap di HP ini. Kamu bisa menyalakannya lagi di Lainnya, Sinkron cloud.",
-    "checking": "Memeriksa akun JoyoRogo kamu...",
+    "checking": "Memeriksa akun CoHealth kamu...",
     "free": "Cloud latihan adalah fitur Joyo Pro. Akunmu belum Pro, jadi latihan tetap hanya di HP ini dan semuanya tetap jalan seperti biasa. Kalau nanti Pro, latihan yang sudah ada ikut diunggah.",
     "see": "Lihat Joyo Pro",
-    "signIn": "Masuk dengan akun JoyoRogo untuk memakai cloud, atau lewati. CoHealth tetap jalan penuh tanpa akun.",
-    "signInButton": "Masuk dengan JoyoRogo",
+    "signIn": "Masuk dengan akun CoHealth untuk memakai cloud, atau lewati. CoHealth tetap jalan penuh tanpa akun.",
+    "signInButton": "Masuk dengan CoHealth",
     "signInPrompt": "Masuk dengan"
   },
   "done": {
@@ -247,8 +247,8 @@
       "notifications": "Notifikasi",
       "weather": "Cuaca",
       "background": "Koneksi latar belakang",
-      "account": "Masuk JoyoRogo",
-      "cloud": "JoyoRogo Cloud"
+      "account": "Masuk CoHealth",
+      "cloud": "CoHealth Cloud"
     },
     "introNoWatch": "Hari ini sudah siap dipakai, tanpa jam. Beberapa tempat yang perlu kamu tahu:"
   },
@@ -258,7 +258,7 @@
     "logger": "Catat latihan beban: set, repetisi, beban, timer istirahat, dan rekor pribadi. Kalori dihitung dari berat badanmu dan lama latihan.",
     "coach": "Coach (Pro) membuat rencana latihan dan saran harian. Tanpa data dari jam, saran memakai rencanamu dan jawabanmu soal badan hari ini.",
     "library": "Perpustakaan gerakan dengan gambar dan cara melakukannya.",
-    "rogo": "JoyoRogo: kalori latihan ikut masuk ke buku harian makan.",
+    "rogo": "CoHealth: kalori latihan ikut masuk ke buku harian makan.",
     "weightIntro": "Berat badanmu dipakai untuk memperkirakan kalori latihan. Boleh dilewati, perkiraan memakai 70 kg.",
     "weightLabel": "Berat badan (kg)",
     "weightSave": "Simpan berat",

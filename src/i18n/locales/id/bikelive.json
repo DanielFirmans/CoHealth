@@ -23,7 +23,7 @@
     "offline_other": "Tidak ada sinyal. {{count}} titik menunggu dan dikirim begitu tersambung.",
     "ended": "Perjalanan selesai. Tautan sudah tidak berlaku.",
     "error": {
-      "not-signed-in": "Masuk ke akun JoyoRogo dulu untuk membagikan lokasi.",
+      "not-signed-in": "Masuk ke akun CoHealth dulu untuk membagikan lokasi.",
       "not-configured": "Server CoHealth belum diatur, jadi lokasi belum bisa dibagikan.",
       "unauthorized": "Server menolak kunci tautan. Matikan lalu nyalakan lagi untuk membuat tautan baru.",
       "expired": "Tautan kedaluwarsa karena lama tidak ada kiriman. Matikan lalu nyalakan lagi untuk membuat tautan baru.",

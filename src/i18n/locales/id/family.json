@@ -11,8 +11,8 @@
   },
   "disclaimer": "Ini bukan pantauan langsung. Data baru masuk setelah jam tersinkron ke ponsel dan ponselnya terhubung internet, jadi bisa telat dari beberapa menit sampai berjam-jam. CoHealth bukan alat darurat dan tidak mendeteksi jatuh, serangan jantung, atau kondisi gawat. Kalau kamu khawatir, telepon langsung atau hubungi layanan darurat (112).",
   "gate": {
-    "signInTitle": "Masuk dengan JoyoRogo",
-    "signInDescription": "Kabar keluarga memakai akun JoyoRogo kamu, akun yang sama dengan buku makan dan tab Social."
+    "signInTitle": "Masuk dengan CoHealth",
+    "signInDescription": "Kabar keluarga memakai akun CoHealth kamu, akun yang sama dengan buku makan dan tab Social."
   },
   "chip": {
     "ok": "Baik",
@@ -20,11 +20,23 @@
     "nosync": "Belum sinkron"
   },
   "scope": {
-    "sync": { "label": "Terakhir jam tersambung dan baterai", "hint": "Wajib, supaya kelihatan kalau datanya berhenti masuk." },
-    "steps": { "label": "Langkah harian" },
-    "sleep": { "label": "Tidur semalam" },
-    "restingHr": { "label": "Detak jantung saat istirahat" },
-    "spo2": { "label": "Kadar oksigen (SpO2)", "hint": "Angka dari jam, bukan hasil ukur medis." }
+    "sync": {
+      "label": "Terakhir jam tersambung dan baterai",
+      "hint": "Wajib, supaya kelihatan kalau datanya berhenti masuk."
+    },
+    "steps": {
+      "label": "Langkah harian"
+    },
+    "sleep": {
+      "label": "Tidur semalam"
+    },
+    "restingHr": {
+      "label": "Detak jantung saat istirahat"
+    },
+    "spo2": {
+      "label": "Kadar oksigen (SpO2)",
+      "hint": "Angka dari jam, bukan hasil ukur medis."
+    }
   },
   "consent": {
     "title": "Izinkan {{name}} melihat kabarmu?",
@@ -210,7 +222,7 @@
     "channelsSection": "Cara dikabari",
     "push": "Notifikasi di ponsel",
     "email": "Email",
-    "emailHint": "Rangkuman harian dan pemberitahuan ke email akun JoyoRogo kamu.",
+    "emailHint": "Rangkuman harian dan pemberitahuan ke email akun CoHealth kamu.",
     "freeChannel": "Pemberitahuan \"Belum sinkron\" datang sebagai notifikasi di ponsel.",
     "emailLocked": "Email dan rangkuman harian",
     "quietSection": "Jam tenang",
@@ -266,7 +278,7 @@
     "notActive": "Belum bisa, orang ini belum mengizinkan atau sedang menjeda.",
     "notPending": "Permintaan ini sudah kamu jawab.",
     "offline": "Tidak bisa terhubung. Periksa internet kamu lalu coba lagi.",
-    "session": "Sesi JoyoRogo ditolak. Keluar lalu masuk lagi.",
+    "session": "Sesi CoHealth ditolak. Keluar lalu masuk lagi.",
     "forbidden": "Kamu tidak punya akses ke sini.",
     "notFound": "Tidak ditemukan. Mungkin sudah dihapus.",
     "server": "Server sedang bermasalah. Coba lagi sebentar.",

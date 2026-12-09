@@ -48,7 +48,7 @@
     "downloading": "Still downloading from the watch. Send after the next sync.",
     "check": "Check Strava",
     "send": "Send to Strava",
-    "signIn": "Sign in with JoyoRogo (More, Health and cloud) to send.",
+    "signIn": "Sign in with CoHealth (More, Health and cloud) to send.",
     "manual": {
       "action": "Upload to Strava (manual)",
       "actionHint": "On Strava's own upload page, no connection needed. You log in to Strava there yourself.",

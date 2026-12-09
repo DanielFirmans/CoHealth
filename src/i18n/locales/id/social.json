@@ -8,7 +8,7 @@
   },
   "feed": {
     "title": "Sosial",
-    "caption": "Latihan, makanan, dan grup dari JoyoRogo",
+    "caption": "Latihan, makanan, dan grup dari CoHealth",
     "groups": "Grup",
     "myProfile": "Profil saya",
     "tabFollowing": "Diikuti",
@@ -16,14 +16,14 @@
     "emptyFollowingTitle": "Belum ada apa-apa",
     "emptyFollowingDescription": "Postingan kamu, orang yang kamu ikuti, dan grupmu muncul di sini. Bagikan latihan dari layar latihannya untuk memulai.",
     "emptyExploreTitle": "Belum ada postingan publik",
-    "emptyExploreDescription": "Postingan publik dari JoyoRogo muncul di sini."
+    "emptyExploreDescription": "Postingan publik dari CoHealth muncul di sini."
   },
   "list": {
     "loadMore": "Muat lebih banyak"
   },
   "gate": {
-    "title": "Masuk dengan JoyoRogo",
-    "description": "Feed, grup, dan membagikan latihan memakai akun JoyoRogo kamu, akun yang sama dengan catatan makan."
+    "title": "Masuk dengan CoHealth",
+    "description": "Feed, grup, dan membagikan latihan memakai akun CoHealth kamu, akun yang sama dengan catatan makan."
   },
   "post": {
     "visibilityPublic": "Publik",
@@ -147,7 +147,7 @@
   "groups": {
     "memberCount_other": "{{count}} anggota",
     "emptyTitle": "Belum ada grup",
-    "emptyDescription": "Gabung dengan kode undangan dari temanmu, atau buat grup di JoyoRogo.",
+    "emptyDescription": "Gabung dengan kode undangan dari temanmu, atau buat grup di CoHealth.",
     "joinTitle": "Gabung ke grup",
     "inviteCode": "Kode undangan",
     "join": "Gabung"
@@ -178,13 +178,13 @@
     }
   },
   "share": {
-    "button": "Bagikan ke JoyoRogo",
-    "title": "Bagikan ke JoyoRogo",
-    "posted": "Terkirim ke JoyoRogo.",
+    "button": "Bagikan ke CoHealth",
+    "title": "Bagikan ke CoHealth",
+    "posted": "Terkirim ke CoHealth.",
     "needsProfile": {
-      "title": "Lengkapi profil JoyoRogo dulu",
-      "body": "Feed hanya untuk akun dengan profil, supaya isinya orang sungguhan dan bebas spam. Isi tinggi, berat, dan targetmu sekali saja di JoyoRogo.",
-      "open": "Buka JoyoRogo",
+      "title": "Lengkapi profil CoHealth dulu",
+      "body": "Feed hanya untuk akun dengan profil, supaya isinya orang sungguhan dan bebas spam. Isi tinggi, berat, dan targetmu sekali saja di CoHealth.",
+      "open": "Buka CoHealth",
       "later": "Nanti"
     },
     "viewPost": "Lihat postingan",
@@ -193,8 +193,8 @@
     "whoCanSee": "Siapa yang bisa melihat",
     "visibilityGroup": "Grup",
     "visibilityPublic": "Publik",
-    "hintGroup": "Hanya orang yang satu grup JoyoRogo denganmu.",
-    "hintPublic": "Siapa saja di JoyoRogo. Profil JoyoRogo kamu harus publik.",
+    "hintGroup": "Hanya orang yang satu grup CoHealth denganmu.",
+    "hintPublic": "Siapa saja di CoHealth. Profil CoHealth kamu harus publik.",
     "includeHr": "Data detak jantung",
     "includeRoute": "Tampilkan peta",
     "includeRouteHint": "Garis disederhanakan dan 200 m awal dan akhir dipotong, sama seperti stiker. Kalau dimatikan, rute tidak ikut terkirim.",
@@ -214,7 +214,7 @@
     "report": {
       "action": "Laporkan {{kind}}",
       "title": "Laporkan {{kind}}",
-      "ask": "Kenapa kamu melaporkan {{kind}} ini? Tim JoyoRogo akan meninjaunya.",
+      "ask": "Kenapa kamu melaporkan {{kind}} ini? Tim CoHealth akan meninjaunya.",
       "reason": {
         "spam": "Spam atau promosi",
         "kasar": "Konten kasar",
@@ -226,7 +226,7 @@
       "notePlaceholder": "Jelaskan singkat...",
       "send": "Kirim laporan",
       "thanksTitle": "Terima kasih, kami tinjau",
-      "thanks": "Laporanmu terkirim ke tim JoyoRogo. Konten ini kami sembunyikan dari kamu.",
+      "thanks": "Laporanmu terkirim ke tim CoHealth. Konten ini kami sembunyikan dari kamu.",
       "done": "Selesai"
     },
     "block": {

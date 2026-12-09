@@ -17,13 +17,16 @@ import { getManualRoute, getManualUploadMark, markManualUpload, setManualRoute }
 import {
   answerFileRequest,
   initialManualUpload,
+  isStravaLoggedInUrl,
   manualUploadReducer,
   STRAVA_UPLOAD_URL,
   type ManualFile,
   type ManualRoute,
+  type ManualUploadState,
 } from '@/features/strava/manualUpload';
 import { errorMessage } from '@/format';
 import { fmtDate } from '@/i18n/format';
+import { useStrava } from '@/state/StravaProvider';
 import { spacing, useTheme } from '@/theme';
 
 /**
@@ -38,14 +41,23 @@ export default function StravaUploadScreen() {
   const { colors } = useTheme();
   const db = useSQLiteContext();
   const router = useRouter();
+  const strava = useStrava();
   const bottom = useFloatingTabBarFootprint();
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, direct: directParam } = useLocalSearchParams<{ id: string; direct?: string }>();
   const workoutId = Number(id);
   // Android always, iOS from 18.4: the web view hands the page's file request to the app. Before, iOS shows its own picker and the
   // person saves the file to Files first.
   const direct = answersFileRequests;
 
-  const [state, dispatch] = useReducer(manualUploadReducer, initialManualUpload);
+  const [state, dispatch] = useReducer(
+    manualUploadReducer,
+    undefined,
+    (): ManualUploadState =>
+      directParam === '1' || strava.webConnectedAt !== null
+        ? { ...initialManualUpload, stage: 'inApp', preferred: 'inApp' }
+        : initialManualUpload,
+  );
+  const webSessionMarked = useRef(strava.webConnectedAt !== null);
   const [written, setWritten] = useState<WrittenManualFile | null>(null);
   const [canGoBack, setCanGoBack] = useState(false);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -279,6 +291,10 @@ export default function StravaUploadScreen() {
         onNavigation={(event) => {
           setCanGoBack(event.nativeEvent.canGoBack);
           if (event.nativeEvent.loading) setLoadError(null);
+          if (!webSessionMarked.current && strava.webConnectedAt === null && isStravaLoggedInUrl(event.nativeEvent.url)) {
+            webSessionMarked.current = true;
+            void strava.markWebConnected().catch(() => {});
+          }
         }}
         onLoadError={(event) => setLoadError(event.nativeEvent.description)}
       />

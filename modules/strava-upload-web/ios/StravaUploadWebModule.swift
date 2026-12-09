@@ -13,6 +13,26 @@ public final class StravaUploadWebModule: Module {
             return false
         }
 
+        AsyncFunction("clearSession") { () async in
+            await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+                DispatchQueue.main.async {
+                    let store = WKWebsiteDataStore.default().httpCookieStore
+                    store.getAllCookies { cookies in
+                        let group = DispatchGroup()
+                        for cookie in cookies where cookie.domain.lowercased().contains("strava.com") {
+                            group.enter()
+                            store.delete(cookie) {
+                                group.leave()
+                            }
+                        }
+                        group.notify(queue: .main) {
+                            continuation.resume()
+                        }
+                    }
+                }
+            }
+        }
+
         View(StravaUploadWebView.self) {
             Events("onFileRequest", "onNavigation", "onLoadError")
 

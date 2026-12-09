@@ -4,7 +4,7 @@
   "access": {
     "signIn": {
       "title": "Masuk dulu",
-      "body": "Coach menyimpan rencanamu di akun JoyoRogo, jadi kamu perlu masuk dulu.",
+      "body": "Coach menyimpan rencanamu di akun CoHealth, jadi kamu perlu masuk dulu.",
       "cta": "Masuk"
     },
     "checking": "Memeriksa akunmu..."
@@ -159,7 +159,7 @@
       "confirm": "Akhiri",
       "cancel": "Batal"
     },
-    "synced": "Rencanamu tersimpan di akun JoyoRogo-mu dan ikut ke ponsel lain."
+    "synced": "Rencanamu tersimpan di akun CoHealth-mu dan ikut ke ponsel lain."
   },
   "setup": {
     "title": "Rencana baru",
@@ -429,7 +429,7 @@
     "capReached": "Batas pesan hari ini sudah tercapai. Coba lagi besok.",
     "error": "Pesan belum terkirim: {{message}}",
     "flagged": "Kalau nyeri atau keluhanmu berlanjut, hentikan latihan dan periksakan ke dokter atau fisioterapis.",
-    "privacy": "Pesanmu dan ringkasan datamu dikirim ke AI JoyoRogo untuk dijawab, lalu tidak disimpan di server. Obrolan hanya tersimpan di ponselmu."
+    "privacy": "Pesanmu dan ringkasan datamu dikirim ke AI CoHealth untuk dijawab, lalu tidak disimpan di server. Obrolan hanya tersimpan di ponselmu."
   },
   "guide": {
     "title": "Pemandu sesi",
@@ -449,10 +449,22 @@
     "next": "Berikutnya: {{phase}} {{time}}",
     "elapsed": "{{elapsed}} dari {{total}}",
     "cue": {
-      "jog": { "title": "Jogging", "body": "Jogging {{time}}, pelan saja." },
-      "walk": { "title": "Jalan", "body": "Jalan {{time}}. Atur napas." },
-      "cooldown": { "title": "Pendinginan", "body": "Jalan {{time}} untuk mendinginkan badan." },
-      "done": { "title": "Sesi selesai", "body": "Mantap dan teratur. Tandai selesai, atau biarkan latihan di jam yang mencocokkannya." }
+      "jog": {
+        "title": "Jogging",
+        "body": "Jogging {{time}}, pelan saja."
+      },
+      "walk": {
+        "title": "Jalan",
+        "body": "Jalan {{time}}. Atur napas."
+      },
+      "cooldown": {
+        "title": "Pendinginan",
+        "body": "Jalan {{time}} untuk mendinginkan badan."
+      },
+      "done": {
+        "title": "Sesi selesai",
+        "body": "Mantap dan teratur. Tandai selesai, atau biarkan latihan di jam yang mencocokkannya."
+      }
     },
     "hr": {
       "value": "Detak jantung {{bpm}} bpm, zona {{zone}}",
@@ -469,7 +481,10 @@
       }
     },
     "retest": {
-      "ready": { "title": "Pemanasan selesai", "body": "Mulai 1 km-mu kalau sudah siap." }
+      "ready": {
+        "title": "Pemanasan selesai",
+        "body": "Mulai 1 km-mu kalau sudah siap."
+      }
     }
   },
   "retest": {

@@ -8,7 +8,7 @@
   },
   "feed": {
     "title": "Social",
-    "caption": "Workouts, meals and groups from JoyoRogo",
+    "caption": "Workouts, meals and groups from CoHealth",
     "groups": "Groups",
     "myProfile": "My profile",
     "tabFollowing": "Following",
@@ -16,14 +16,14 @@
     "emptyFollowingTitle": "Nothing here yet",
     "emptyFollowingDescription": "Posts from you, the people you follow and your groups show up here. Share a workout from its screen to start.",
     "emptyExploreTitle": "No public posts yet",
-    "emptyExploreDescription": "Public posts from JoyoRogo show up here."
+    "emptyExploreDescription": "Public posts from CoHealth show up here."
   },
   "list": {
     "loadMore": "Load more"
   },
   "gate": {
-    "title": "Sign in with JoyoRogo",
-    "description": "The feed, your groups and sharing a workout use your JoyoRogo account, the same one as the food diary."
+    "title": "Sign in with CoHealth",
+    "description": "The feed, your groups and sharing a workout use your CoHealth account, the same one as the food diary."
   },
   "post": {
     "visibilityPublic": "Public",
@@ -154,7 +154,7 @@
     "memberCount_one": "{{count}} member",
     "memberCount_other": "{{count}} members",
     "emptyTitle": "No groups yet",
-    "emptyDescription": "Join one with an invite code from a friend, or create one in JoyoRogo.",
+    "emptyDescription": "Join one with an invite code from a friend, or create one in CoHealth.",
     "joinTitle": "Join a group",
     "inviteCode": "Invite code",
     "join": "Join"
@@ -185,13 +185,13 @@
     }
   },
   "share": {
-    "button": "Share to JoyoRogo",
-    "title": "Share to JoyoRogo",
-    "posted": "Posted to JoyoRogo.",
+    "button": "Share to CoHealth",
+    "title": "Share to CoHealth",
+    "posted": "Posted to CoHealth.",
     "needsProfile": {
-      "title": "Complete your JoyoRogo profile first",
-      "body": "The feed is only for accounts with a profile, so it stays full of real people and free of spam. Enter your height, weight and goal once in JoyoRogo.",
-      "open": "Open JoyoRogo",
+      "title": "Complete your CoHealth profile first",
+      "body": "The feed is only for accounts with a profile, so it stays full of real people and free of spam. Enter your height, weight and goal once in CoHealth.",
+      "open": "Open CoHealth",
       "later": "Later"
     },
     "viewPost": "View post",
@@ -200,8 +200,8 @@
     "whoCanSee": "Who can see it",
     "visibilityGroup": "Group",
     "visibilityPublic": "Public",
-    "hintGroup": "Only people who share a JoyoRogo group with you.",
-    "hintPublic": "Anyone on JoyoRogo. Your JoyoRogo profile has to be public.",
+    "hintGroup": "Only people who share a CoHealth group with you.",
+    "hintPublic": "Anyone on CoHealth. Your CoHealth profile has to be public.",
     "includeHr": "Heart-rate data",
     "includeRoute": "Show map",
     "includeRouteHint": "The line is simplified and the first and last 200 m are cut, same as on stickers. Switched off, the route is not sent at all.",
@@ -221,7 +221,7 @@
     "report": {
       "action": "Report {{kind}}",
       "title": "Report {{kind}}",
-      "ask": "Why are you reporting this {{kind}}? The JoyoRogo team will review it.",
+      "ask": "Why are you reporting this {{kind}}? The CoHealth team will review it.",
       "reason": {
         "spam": "Spam or promotion",
         "kasar": "Abusive content",
@@ -233,7 +233,7 @@
       "notePlaceholder": "Briefly explain...",
       "send": "Send report",
       "thanksTitle": "Thanks, we will review it",
-      "thanks": "Your report went to the JoyoRogo team. We hide this content from you.",
+      "thanks": "Your report went to the CoHealth team. We hide this content from you.",
       "done": "Done"
     },
     "block": {

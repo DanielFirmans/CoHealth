@@ -43,7 +43,7 @@
     },
     "showName": {
       "label": "Show my name",
-      "hint": "The name of your JoyoRogo account appears on the summary card. No name by default."
+      "hint": "The name of your CoHealth account appears on the summary card. No name by default."
     },
     "loadingMap": "Preparing the map {{done}}/{{total}}",
     "offline": "The map could not be loaded, so your route is drawn on a plain background.",

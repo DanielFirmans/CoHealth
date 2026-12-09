@@ -34,7 +34,7 @@ export function MealsSection() {
   return (
     <Section title={t('meals.title')} icon="restaurant">
       <PairGrid>
-        <Pair label="JoyoRogo" value={meals.signedIn
+        <Pair label="CoHealth" value={meals.signedIn
               ? t('meals.signedIn')
               : CLOUD_CONFIGURED
                 ? t('meals.notSignedIn')

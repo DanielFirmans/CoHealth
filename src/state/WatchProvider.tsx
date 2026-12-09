@@ -133,8 +133,10 @@ export function WatchProvider({ children }: { children: ReactNode }) {
 
   /** [address]: the watch the link is up to, for a summary that does not name its watch (iOS, older binaries). */
   const applySummary = useCallback((summary: SyncSummary, address: string | null) => {
-    setLastSync(summary.to);
-    setTotals({ ...summary.totals, at: summary.to, address: summary.address ?? address });
+    if (summary.samples > 0) setLastSync(summary.to);
+    if (summary.samples > 0 || summary.totals.steps > 0 || summary.totals.calories > 0 || summary.totals.distance > 0) {
+      setTotals({ ...summary.totals, at: summary.to, address: summary.address ?? address });
+    }
     setDataVersion((v) => v + 1);
   }, []);
 

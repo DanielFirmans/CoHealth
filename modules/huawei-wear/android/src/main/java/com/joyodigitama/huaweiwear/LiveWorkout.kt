@@ -17,6 +17,25 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 
+/** Completed live workout snapshot handed off to [WorkoutStore] as a fallback when a band discards short (<60s) workouts. */
+internal data class LiveWorkoutSummary(
+  val id: Long,
+  val startSec: Long,
+  val endSec: Long,
+  val durationSec: Int,
+  val sportType: Int,
+  val sportName: String,
+  val distanceM: Int,
+  val calories: Int,
+  val steps: Int,
+  val avgHr: Int?,
+  val maxHr: Int?,
+  val riseM: Double,
+  val gpsPoints: List<TrackFix>,
+  val hrPoints: List<Pair<Long, Int>>,
+  val isOutdoor: Boolean,
+)
+
 /**
  * A workout on the watch, followed live on the phone. Two sources:
  *  - the watch's own numbers, when it sends them (Huawei Health's reverse linkage [LiveWorkoutWire], or the `17/11` report);
@@ -83,6 +102,20 @@ internal class LiveWorkout(
 
     /** The watch asked for the phone's GPS during this session: an outdoor sport, whatever sport tag it did or did not send. */
     var gpsRequested = false
+
+    /** Wall-clock millisecond timestamp when the workout first entered RUNNING. */
+    var startedRunningAtMs: Long? = null
+
+    /** Running-stretch heart rate samples paired with unix seconds (`sec to bpm`). */
+    val hrPoints: ArrayList<Pair<Long, Int>> = ArrayList()
+
+    fun recordHr(bpm: Int?, nowMs: Long) {
+      if (status != Status.RUNNING || bpm == null || bpm <= 0) return
+      val sec = nowMs / 1000L
+      if (hrPoints.size < 14_400 && hrPoints.lastOrNull()?.first != sec) {
+        hrPoints.add(sec to bpm)
+      }
+    }
   }
 
   private var watchdog: Job? = null
@@ -161,6 +194,10 @@ internal class LiveWorkout(
   /** Called when a session with a phone Connected GPS route ends so stored workouts can be backfilled or synced. */
   @Volatile
   var onTrackCompleted: (ConnectedGpsSession) -> Unit = {}
+
+  /** Called when a live session that actually ran ends so short (<60s) workouts the band drops can be saved if missing. */
+  @Volatile
+  var onSessionCompleted: (LiveWorkoutSummary) -> Unit = {}
 
   /** The ended session [onEnded] was already called for. */
   private var endReported: Session? = null
@@ -256,6 +293,7 @@ internal class LiveWorkout(
         s.metrics = s.metrics.copy(heartRate = bpm, calories = s.estimatedKcal, durationSec = s.clock.seconds(now) ?: s.metrics.durationSec)
         s.updatedAtMs = now
         s.estimator.update(s.estimatedKcal, bpm)
+        s.recordHr(bpm, now)
       }
     }
     publish(force = false)
@@ -351,6 +389,7 @@ internal class LiveWorkout(
         else -> if (current.status == Status.PREPARING && LiveWorkoutPolicy.isRunningFrame(running, metrics.durationSec)) Status.RUNNING else null
       }
       if (next != null) setStatus(current, next, now)
+      current.recordHr(metrics.heartRate, now)
     }
     publish(force = false)
   }
@@ -552,6 +591,7 @@ internal class LiveWorkout(
         else -> if (current.status == Status.PREPARING && LiveWorkoutPolicy.isRunningFrame(running, metrics.durationSec)) Status.RUNNING else null
       }
       if (next != null) setStatus(current, next, now)
+      current.recordHr(metrics.heartRate, now)
     }
     publish(force = false)
   }
@@ -599,6 +639,8 @@ internal class LiveWorkout(
       fresh.gpsRequested = current.gpsRequested
       fresh.everRan = fresh.everRan || current.everRan
       fresh.lastGpsAtMs = current.lastGpsAtMs
+      fresh.startedRunningAtMs = current.startedRunningAtMs
+      fresh.hrPoints.addAll(current.hrPoints)
       // Opened running from a session that only prepared: the running stretch begins now, as with [setStatus].
       if (current.status == Status.PREPARING && status == Status.RUNNING) fresh.phoneTrack.startStretch(fresh.updatedAtMs)
     }
@@ -644,6 +686,7 @@ internal class LiveWorkout(
       s.clock.seconds(now)?.let { s.metrics = s.metrics.copy(durationSec = it) }
     }
     s.status = status
+    if (status == Status.RUNNING && s.startedRunningAtMs == null) s.startedRunningAtMs = now
     if (status == Status.RUNNING || status == Status.PAUSED) s.everRan = true
     s.updatedAtMs = now
     s.endSuspected = false
@@ -657,6 +700,7 @@ internal class LiveWorkout(
     val now = System.currentTimeMillis()
     val s = Session(id ?: now, workoutType, status, LiveMetrics(), SubstrateEstimator(maxHr), maxHr, now, source)
     s.everRan = status == Status.RUNNING || status == Status.PAUSED
+    if (status == Status.RUNNING) s.startedRunningAtMs = now
     // A phone-side session counts its own time, from the moment the workout is really running (not while it only prepares).
     if (source != Source.WATCH && status != Status.PREPARING) {
       s.clock.start(now)
@@ -737,12 +781,54 @@ internal class LiveWorkout(
     )
   }
 
+  private fun toCompletedSummary(s: Session): LiveWorkoutSummary? {
+    if (!s.everRan) return null
+    val endMs = s.endedAtMs ?: s.updatedAtMs
+    val endSec = endMs / 1000L
+    val wallDurSec = s.startedRunningAtMs?.let { ((endMs - it) / 1000L).toInt() } ?: 0
+    val clockDurSec = s.clock.seconds(endMs) ?: 0
+    val durationSec = maxOf(s.metrics.durationSec ?: 0, clockDurSec, wallDurSec)
+    if (durationSec < 1) return null
+    val startSec = (s.startedRunningAtMs?.div(1000L) ?: (endSec - durationSec)).coerceAtLeast(1L)
+    val safeEndSec = maxOf(startSec + 1L, endSec)
+    val resolvedSportType = s.sportType ?: if (s.gpsRequested || s.source == Source.GPS) 1 else 255
+    val sportName = WorkoutSportTypes.name(resolvedSportType)
+    val distanceM = maxOf(s.metrics.distanceM?.roundToInt() ?: 0, s.phoneTrack.track.distanceM.roundToInt())
+    val calories = maxOf(s.metrics.calories?.roundToInt() ?: 0, s.metrics.activeCalories?.roundToInt() ?: 0, s.estimatedKcal.roundToInt())
+    val steps = s.metrics.steps ?: 0
+    val hrCopy = ArrayList(s.hrPoints)
+    val avgHr = if (hrCopy.isNotEmpty()) hrCopy.map { it.second }.average().roundToInt() else s.metrics.heartRate?.takeIf { it > 0 }
+    val maxHr = if (hrCopy.isNotEmpty()) hrCopy.maxOf { it.second } else s.metrics.heartRate?.takeIf { it > 0 }
+    val isOutdoor = !WorkoutSportTypes.isIndoor(resolvedSportType) && (s.gpsRequested || s.source == Source.GPS || WorkoutSportTypes.isOutdoor(resolvedSportType))
+    return LiveWorkoutSummary(
+      id = s.id,
+      startSec = startSec,
+      endSec = safeEndSec,
+      durationSec = durationSec,
+      sportType = resolvedSportType,
+      sportName = sportName,
+      distanceM = distanceM,
+      calories = calories,
+      steps = steps,
+      avgHr = avgHr,
+      maxHr = maxHr,
+      riseM = s.phoneTrack.track.riseM,
+      gpsPoints = ArrayList(s.phoneTrack.track.points),
+      hrPoints = hrCopy,
+      isOutdoor = isOutdoor,
+    )
+  }
+
   private fun publish(force: Boolean) {
     val nowWall = System.currentTimeMillis()
+    var completedSummary: LiveWorkoutSummary? = null
     val (payload, s, justEnded) = synchronized(lock) {
       val s = session ?: return
       val justEnded = s.status == Status.ENDED && endReported !== s
-      if (justEnded) endReported = s
+      if (justEnded) {
+        endReported = s
+        completedSummary = toCompletedSummary(s)
+      }
       val includeTrail = force || s.status == Status.ENDED || nowWall - lastTrailSentMs >= TRAIL_EVERY_MS
       if (includeTrail) lastTrailSentMs = nowWall
       Triple(toJs(s, includeTrail), s, justEnded)
@@ -760,6 +846,7 @@ internal class LiveWorkout(
     if (justEnded) {
       onEnded()
       if (connectedTrack != null) onTrackCompleted(connectedTrack)
+      completedSummary?.let { onSessionCompleted(it) }
     }
     val now = SystemClock.elapsedRealtime()
     if (!force && s.status == notifiedStatus && now - notifiedAtMs < NOTIFY_EVERY_MS) return

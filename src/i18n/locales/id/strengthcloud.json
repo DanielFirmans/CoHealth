@@ -5,10 +5,10 @@
     "nameEmpty": "Latihan beban"
   },
   "status": {
-    "synced": "Riwayat latihan beban tersimpan di cloud JoyoRogo.",
+    "synced": "Riwayat latihan beban tersimpan di cloud CoHealth.",
     "localOnly": "Riwayat latihan beban tetap di ponsel ini. Pro menyimpannya di cloud.",
     "offline": "Offline. Perubahan menunggu koneksi untuk diunggah.",
-    "notSignedIn": "Masuk ke JoyoRogo untuk menyimpan riwayat latihan beban di cloud.",
+    "notSignedIn": "Masuk ke CoHealth untuk menyimpan riwayat latihan beban di cloud.",
     "pending_other": "{{count}} perubahan menunggu diunggah."
   }
 }

@@ -34,7 +34,7 @@
     "ownBody": "Gratis dari CoHealth, tanpa Joyo Pro. Kamu memasang kunci dari penyedia AI pilihanmu (OpenRouter, OpenAI, Anthropic, Gemini) dan hanya membayar pemakaian ke mereka.",
     "ownCta": "Atur kunci sendiri",
     "signIn": "Masuk",
-    "noFood": "Kamu belum masuk ke JoyoRogo, jadi makan dan berat badan tidak tersambung. Jawaban tidak memakai data makan.",
+    "noFood": "Kamu belum masuk ke CoHealth, jadi makan dan berat badan tidak tersambung. Jawaban tidak memakai data makan.",
     "emptyOwn": "Joyo AI membaca ringkasan datamu dan, kalau perlu, data harian yang lebih lengkap dari ponsel ini. Jawaban ditulis oleh {{model}} lewat {{provider}}, dengan kunci milikmu.",
     "toolsOff": "Model ini tidak bisa membaca data tambahan, jadi jawabannya hanya dari ringkasan 14 hari. Pilih model lain kalau kamu mau jawaban yang lebih dalam.",
     "newTitle": "Percakapan baru",
@@ -55,8 +55,8 @@
     "editCancel": "Batal mengubah",
     "jump": "Ke terbaru",
     "tokens": "{{tokens}} token",
-    "hosted": "JoyoRogo",
-    "privacyOwn": "Pesanmu, ringkasan datamu, dan hasil data yang dibaca AI dikirim langsung dari ponsel ke {{provider}} ({{host}}), tidak lewat server JoyoRogo. Kunci hanya ada di ponsel ini. Obrolan hanya tersimpan di ponsel ini.",
+    "hosted": "CoHealth",
+    "privacyOwn": "Pesanmu, ringkasan datamu, dan hasil data yang dibaca AI dikirim langsung dari ponsel ke {{provider}} ({{host}}), tidak lewat server CoHealth. Kunci hanya ada di ponsel ini. Obrolan hanya tersimpan di ponsel ini.",
     "disclaimer": "Joyo AI memberi panduan umum tentang latihan, tidur, dan makan. Ini bukan saran medis. Kalau ada nyeri, pusing, atau keluhan lain, berhenti dan periksakan ke dokter.",
     "renameTitle": "Nama percakapan",
     "renameHint": "Ketuk untuk melihat judul lengkap dan mengganti namanya",
@@ -84,7 +84,7 @@
       "rows_other": "{{count}} baris",
       "empty": "tidak ada data",
       "failed": "gagal",
-      "notConnected": "perlu masuk JoyoRogo",
+      "notConnected": "perlu masuk CoHealth",
       "done": "selesai"
     },
     "field": {
@@ -156,13 +156,13 @@
       "noKey": "Kunci tidak ada di ponsel ini, jadi tidak ada yang dikirim. Masukkan kunci lagi.",
       "noConsent": "Izin berbagi data ke penyedia belum ada, jadi tidak ada yang dikirim. Setujui dulu di pengaturan kunci.",
       "noProvider": "Belum ada penyedia yang diatur, jadi tidak ada yang dikirim. Atur kunci sendiri dulu.",
-      "minor": "Chat dengan kunci sendiri tidak tersedia untuk usia di bawah 18 tahun. Mesin JoyoRogo tetap bisa dipakai.",
+      "minor": "Chat dengan kunci sendiri tidak tersedia untuk usia di bawah 18 tahun. Mesin CoHealth tetap bisa dipakai.",
       "badUrl": "Alamat server tidak bisa dipakai, jadi tidak ada yang dikirim. Perbaiki alamatnya di pengaturan kunci.",
       "other": "Permintaan tidak dikirim. Cek pengaturan Joyo AI."
     }
   },
   "gate": {
-    "useHosted": "Pakai mesin JoyoRogo",
+    "useHosted": "Pakai mesin CoHealth",
     "noProvider": {
       "title": "Kunci sendiri belum diatur",
       "body": "Joyo AI dengan kunci sendiri butuh satu kunci dari penyedia AI pilihanmu. Fiturnya gratis dari CoHealth; biaya pemakaian ada di akun penyedia.",
@@ -185,7 +185,7 @@
     },
     "minor": {
       "title": "Belum tersedia di bawah 18 tahun",
-      "body": "Chat dengan kunci sendiri hanya untuk usia 18 tahun ke atas, karena data tubuhmu dikirim ke penyedia luar. Mesin JoyoRogo tetap tersedia lewat Joyo Pro."
+      "body": "Chat dengan kunci sendiri hanya untuk usia 18 tahun ke atas, karena data tubuhmu dikirim ke penyedia luar. Mesin CoHealth tetap tersedia lewat Joyo Pro."
     }
   },
   "notes": {
@@ -225,7 +225,7 @@
     "afterTest": "Daftar model dari penyedia muncul setelah tes koneksi."
   },
   "consent": {
-    "to": "Dikirim langsung dari ponselmu ke {{provider}} ({{host}}), tanpa lewat server JoyoRogo.",
+    "to": "Dikirim langsung dari ponselmu ke {{provider}} ({{host}}), tanpa lewat server CoHealth.",
     "lead": "Setiap kamu bertanya, ponsel mengirim:",
     "noHost": "alamat belum diisi",
     "data": {
@@ -235,7 +235,7 @@
       "heart": "Detak jantung: detak istirahat dan HRV malam, satu angka per hari selama 14 hari. Detak per menit tidak dikirim.",
       "workouts": "Aktivitas dan latihan: langkah, kkal aktif, dan menit olahraga per hari, serta sampai 10 latihan dalam 14 hari (olahraga, menit, km, detak rata-rata).",
       "plan": "Rencana latihan: tujuan, level, minggu ke berapa, dan sesi yang selesai.",
-      "food": "Makan dan berat badan: kkal, protein, dan berat per hari. Hanya terkirim kalau kamu masuk ke JoyoRogo.",
+      "food": "Makan dan berat badan: kkal, protein, dan berat per hari. Hanya terkirim kalau kamu masuk ke CoHealth.",
       "notes": "Catatan coach: catatan yang kamu tulis sendiri, sampai 20.",
       "chat": "Percakapan: pertanyaan dan jawaban di chat ini, dan hasil data yang dibaca AI saat menjawab (sampai 90 hari tidur dan aktivitas, 14 hari makan, daftar latihan, rencana)."
     },
@@ -250,7 +250,7 @@
   },
   "setup": {
     "back": "Kembali",
-    "intro": "Pakai akun AI milikmu sendiri. Kunci disimpan hanya di ponsel ini, di penyimpanan aman. Kunci tidak dikirim ke server JoyoRogo dan tidak ikut sinkron.",
+    "intro": "Pakai akun AI milikmu sendiri. Kunci disimpan hanya di ponsel ini, di penyimpanan aman. Kunci tidak dikirim ke server CoHealth dan tidak ikut sinkron.",
     "step1": "1. Penyedia",
     "step2": "2. Kunci dan model",
     "step3": "3. Izin",
@@ -296,8 +296,8 @@
       "title": "Mesin",
       "rogo": "Joyo Pro",
       "rogoUsed": "{{used}} dari {{cap}} pesan hari ini",
-      "rogoPro": "Dijawab oleh AI JoyoRogo, dengan batas pesan harian",
-      "rogoSignedOut": "Perlu masuk ke JoyoRogo dan berlangganan Pro",
+      "rogoPro": "Dijawab oleh AI CoHealth, dengan batas pesan harian",
+      "rogoSignedOut": "Perlu masuk ke CoHealth dan berlangganan Pro",
       "rogoFree": "Perlu Joyo Pro",
       "rogoChecking": "Memeriksa akunmu...",
       "own": "Kunci sendiri",
@@ -348,14 +348,14 @@
       "deleteMemoryConfirm": "Hapus",
       "deleteKey": "Hapus kunci {{provider}}",
       "deleteKeyTitle": "Hapus kunci {{provider}}?",
-      "deleteKeyMessage": "Kunci dihapus dari ponsel ini, izin berbagi data ke {{provider}} dicabut, dan ringkasan yang sudah dibuat dihapus. Kunci itu sendiri masih berlaku di akun {{provider}}: cabut atau hapus di halaman kunci akunmu supaya tidak bisa dipakai lagi. Kalau ini penyedia yang sedang dipakai, Joyo AI kembali ke mesin JoyoRogo.",
+      "deleteKeyMessage": "Kunci dihapus dari ponsel ini, izin berbagi data ke {{provider}} dicabut, dan ringkasan yang sudah dibuat dihapus. Kunci itu sendiri masih berlaku di akun {{provider}}: cabut atau hapus di halaman kunci akunmu supaya tidak bisa dipakai lagi. Kalau ini penyedia yang sedang dipakai, Joyo AI kembali ke mesin CoHealth.",
       "deleteKeyConfirm": "Hapus kunci",
       "memoryDeleted": "Catatan dan percakapan dihapus",
       "keyDeleted": "Kunci dihapus dari ponsel ini",
       "deleteFailed": "Belum bisa dihapus. Coba lagi.",
       "deleteAll": "Hapus semua data Joyo AI",
       "deleteAllTitle": "Hapus semua data Joyo AI?",
-      "deleteAllMessage": "Semua kunci, izin, pengaturan, catatan coach, obrolan, ringkasan, dan hitungan pemakaian Joyo AI dihapus dari ponsel ini, dan Joyo AI kembali ke mesin JoyoRogo. Kunci masih berlaku di akun penyedia sampai kamu mencabutnya di sana.",
+      "deleteAllMessage": "Semua kunci, izin, pengaturan, catatan coach, obrolan, ringkasan, dan hitungan pemakaian Joyo AI dihapus dari ponsel ini, dan Joyo AI kembali ke mesin CoHealth. Kunci masih berlaku di akun penyedia sampai kamu mencabutnya di sana.",
       "deleteAllConfirm": "Hapus semua",
       "allDeleted": "Semua data Joyo AI dihapus dari ponsel ini"
     },
@@ -369,7 +369,7 @@
     "reload": "Muat ulang",
     "jsonTitle": "Dikirim dengan pertanyaan berikutnya",
     "size": "{{chars}} karakter yang dikirim, sekitar {{tokens}} token. Di sini ditata per baris supaya terbaca.",
-    "signedOut": "Kamu belum masuk ke JoyoRogo, jadi data makan dan berat badan tidak ikut.",
+    "signedOut": "Kamu belum masuk ke CoHealth, jadi data makan dan berat badan tidak ikut.",
     "notesTitle": "Catatan coach",
     "notesLine": "{{n}} catatan, sudah termasuk di data di atas.",
     "notesOpen": "Buka catatan",
@@ -381,7 +381,7 @@
       "get_sleep_night": "Satu malam tidur: jam tidur dan bangun, menit tiap tahap, terbangun",
       "list_workouts": "Daftar latihan dalam rentang tanggal",
       "get_workout": "Detail satu latihan: zona detak, efek, pemulihan, split",
-      "get_nutrition": "Total makan per hari sampai 14 hari (hanya kalau masuk ke JoyoRogo)",
+      "get_nutrition": "Total makan per hari sampai 14 hari (hanya kalau masuk ke CoHealth)",
       "get_plan": "Rencana latihan aktif dan sesi berikutnya",
       "propose_note": "Mengusulkan catatan. Tidak tersimpan sebelum kamu menyetujuinya"
     }
@@ -412,21 +412,21 @@
     "screenTitle": "Joyo AI dan datamu",
     "intro": "Joyo AI di Joyo Pro menjawab di server, bukan di ponselmu. Tidak ada yang dikirim sebelum kamu mengetuk Izinkan. Ini yang dikirim, siapa penerimanya, dan untuk apa.",
     "toTitle": "Siapa yang menerima datamu",
-    "to": "Server JoyoRogo (PT Joyo Digitama Solusi) meneruskan pertanyaanmu ke Cloudflare Workers AI (Cloudflare, Inc.), yang menjalankan model AI Gemma 4 26B di server Cloudflare sendiri. Gemma adalah model terbuka buatan Google; Google tidak menerima datamu. Tidak ada perusahaan AI lain yang menerimanya.",
+    "to": "Server CoHealth meneruskan pertanyaanmu ke Cloudflare Workers AI (Cloudflare, Inc.), yang menjalankan model AI Gemma 4 26B di server Cloudflare sendiri. Gemma adalah model terbuka buatan Google; Google tidak menerima datamu. Tidak ada perusahaan AI lain yang menerimanya.",
     "lead": "Setiap kamu mengirim pesan, CoHealth mengirim:",
     "data": {
       "chat": "Pesanmu: yang kamu ketik dan pesan sebelumnya di chat ini (12 terakhir), serta tanggal dan jam pertanyaanmu.",
-      "profile": "Profil dari akun JoyoRogo-mu: usia, jenis kelamin, tinggi, berat, tujuan, mode hamil atau menyusui bila kamu mengaturnya, target makan harian, dan perkiraan kalori yang terbakar.",
+      "profile": "Profil dari akun CoHealth-mu: usia, jenis kelamin, tinggi, berat, tujuan, mode hamil atau menyusui bila kamu mengaturnya, target makan harian, dan perkiraan kalori yang terbakar.",
       "recovery": "Pemulihan: kesiapan, beban latihan, HRV (terbaru dan dasar), strain, detak jantung istirahat, dan VO2max.",
       "sleep": "Tidur: lama tidurmu semalam dan utang tidur.",
       "workouts": "Latihan: sampai 10 dalam 14 hari terakhir (waktu mulai, olahraga, menit, km, detak jantung rata-rata).",
       "plan": "Rencana latihan: tujuan, level, minggu ke berapa, sesi yang selesai dan yang berikutnya, serta saran coach hari ini beserta alasannya.",
-      "food": "Makan: kalori dan protein hari ini, dan rata-rata 7 hari, dari catatan makan JoyoRogo-mu."
+      "food": "Makan: kalori dan protein hari ini, dan rata-rata 7 hari, dari catatan makan CoHealth-mu."
     },
     "notSentTitle": "Tidak pernah dikirim",
     "notSent": "Namamu, email, lokasi GPS dan rute, foto, ID perangkat, detak jantung per menit, data siklus haid, dan data Strava.",
     "whyTitle": "Untuk apa, dan berapa lama",
-    "why": "Hanya untuk menulis jawaban atas pertanyaanmu, dan untuk menghitung pesanmu untuk batas harian. Bukan untuk iklan, tidak pernah dijual. Server JoyoRogo tidak menyimpan pesan dan jawabannya; ia hanya mencatat hitungan, misalnya berapa pesan yang kamu kirim hari ini. Cloudflare Workers AI tidak menyimpan kontenmu setelah menjawab, tidak memakainya untuk melatih model AI, dan melindunginya setara dengan kebijakan privasi kami.",
+    "why": "Hanya untuk menulis jawaban atas pertanyaanmu, dan untuk menghitung pesanmu untuk batas harian. Bukan untuk iklan, tidak pernah dijual. Server CoHealth tidak menyimpan pesan dan jawabannya; ia hanya mencatat hitungan, misalnya berapa pesan yang kamu kirim hari ini. Cloudflare Workers AI tidak menyimpan kontenmu setelah menjawab, tidak memakainya untuk melatih model AI, dan melindunginya setara dengan kebijakan privasi kami.",
     "choice": "Ini pilihanmu. Dengan Nanti saja tidak ada yang dikirim dan chat tetap tertutup. Kamu bisa mencabutnya kapan saja di Pengaturan, AI dan datamu. Memakai kunci AI sendiri adalah cara lain: datanya tidak lewat server-server ini.",
     "privacy": "Baca kebijakan privasi (bagian Joyo AI)",
     "agree": "Izinkan",
@@ -435,14 +435,14 @@
     "agreedAt": "Kamu setuju pada {{date}}.",
     "withdraw": "Cabut persetujuanku",
     "withdrawTitle": "Cabut persetujuan?",
-    "withdrawBody": "Tidak ada lagi yang dikirim ke AI JoyoRogo. Chat yang sudah ada di ponsel ini tetap ada sampai kamu menghapusnya. Kamu bisa setuju lagi kapan saja.",
+    "withdrawBody": "Tidak ada lagi yang dikirim ke AI CoHealth. Chat yang sudah ada di ponsel ini tetap ada sampai kamu menghapusnya. Kamu bisa setuju lagi kapan saja.",
     "withdrawConfirm": "Cabut",
     "withdrawn": "Persetujuan dicabut. Tidak ada yang dikirim.",
     "agreed": "Persetujuan disimpan.",
     "settings": {
-      "title": "Data yang dikirim ke AI JoyoRogo",
-      "label": "Izinkan AI JoyoRogo menerima data-ku",
-      "on": "Aktif: pesanmu dan data yang tercantum di persetujuan dikirim ke server JoyoRogo dan Cloudflare Workers AI saat kamu bertanya.",
+      "title": "Data yang dikirim ke AI CoHealth",
+      "label": "Izinkan AI CoHealth menerima data-ku",
+      "on": "Aktif: pesanmu dan data yang tercantum di persetujuan dikirim ke server CoHealth dan Cloudflare Workers AI saat kamu bertanya.",
       "off": "Mati: tidak ada yang dikirim dan chat Joyo Pro tetap tertutup. Nyalakan untuk membaca apa yang dikirim dan menyetujuinya.",
       "review": "Apa yang dikirim dan siapa penerimanya"
     }
@@ -450,7 +450,7 @@
   "privacy": {
     "intro": "Semua cara CoHealth bisa mengirim datamu ke layanan AI, siapa penerimanya, dan jawabanmu. Tidak ada yang dikirim ke AI tanpa izinmu, dan kamu bisa mencabutnya di sini.",
     "hostedTitle": "Joyo AI di Joyo Pro",
-    "hostedTo": "Server JoyoRogo dan Cloudflare Workers AI (model Gemma 4)",
+    "hostedTo": "Server CoHealth dan Cloudflare Workers AI (model Gemma 4)",
     "ownTitle": "Joyo AI dengan kunci sendiri",
     "ownTo": "{{provider}} ({{host}}), langsung dari ponselmu",
     "ownNone": "Belum ada penyedia yang kamu izinkan. Atur kunci sendiri untuk menambahkannya.",

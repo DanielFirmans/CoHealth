@@ -1,16 +1,16 @@
 {
   "title": "Hubungkan ChatGPT atau Claude",
-  "subtitle": "Aplikasi AI yang boleh membaca datamu di JoyoRogo. Hanya membaca: tidak ada yang bisa diubah atau dihapus lewat koneksi ini.",
+  "subtitle": "Aplikasi AI yang boleh membaca datamu di CoHealth. Hanya membaca: tidak ada yang bisa diubah atau dihapus lewat koneksi ini.",
   "connector": {
     "title": "Alamat penyambung",
     "hint": "Tempel alamat ini di Claude atau ChatGPT saat menambah penyambung (connector).",
     "copy": "Salin",
     "copied": "Tersalin",
-    "guide": "Panduan: pakai Claude atau ChatGPT dengan data JoyoRogo"
+    "guide": "Panduan: pakai Claude atau ChatGPT dengan data CoHealth"
   },
   "consent": {
     "title": "Bagikan datamu ke aplikasi AI?",
-    "intro": "Saat kamu menambahkan alamat penyambung ke aplikasi AI, aplikasi itu bisa membaca data JoyoRogo-mu dan mengirimnya ke perusahaan yang menjalankannya. Sebelum alamatnya ditampilkan, baca dulu apa yang dibagikan dan siapa penerimanya, lalu setujui.",
+    "intro": "Saat kamu menambahkan alamat penyambung ke aplikasi AI, aplikasi itu bisa membaca data CoHealth-mu dan mengirimnya ke perusahaan yang menjalankannya. Sebelum alamatnya ditampilkan, baca dulu apa yang dibagikan dan siapa penerimanya, lalu setujui.",
     "toTitle": "Siapa yang menerima datamu",
     "to": "Anthropic (Claude), OpenAI (ChatGPT), atau perusahaan di balik aplikasi AI lain yang kamu sambungkan. Setiap aplikasi yang kamu sambungkan adalah penerima tersendiri, dan setelah data sampai di sana, aturan privasi perusahaan itu yang berlaku.",
     "lead": "Yang bisa dibaca aplikasi AI yang tersambung:",
@@ -104,8 +104,8 @@
     "subtitle": "Claude, ChatGPT, dan aplikasi AI lain yang boleh membaca datamu"
   },
   "signedOut": {
-    "title": "Masuk ke JoyoRogo dulu",
-    "description": "Koneksi AI memakai akun JoyoRogo yang sama dengan CoHealth. Masuk dulu untuk melihat aplikasi AI yang tersambung."
+    "title": "Masuk ke CoHealth dulu",
+    "description": "Koneksi AI memakai akun CoHealth yang sama dengan CoHealth. Masuk dulu untuk melihat aplikasi AI yang tersambung."
   },
   "disclaimer": "Jawaban dari AI bukan saran medis. Untuk keputusan kesehatan, tanyakan ke tenaga kesehatan.",
   "privacy": "Apa yang dibagikan dan ke mana, di kebijakan privasi"

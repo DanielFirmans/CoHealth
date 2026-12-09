@@ -48,8 +48,8 @@
     "caloriesSplit": "Aktif {{active}} + istirahat {{resting}}",
     "caloriesActiveOnly": "Aktif saja",
     "caloriesHint": "Isi tinggi, berat, dan tahun lahir di Pengaturan > Profil tubuh untuk melihat total kalori, termasuk istirahat.",
-    "aboutKcalRogo": "Kalori di sini = aktif (dari jam) + istirahat sampai sekarang. Istirahat adalah BMR dari JoyoRogo, dibagi rata sepanjang hari. JoyoRogo, Health Connect, dan layar lain tetap memakai kalori aktif saja.",
-    "aboutKcalProfile": "Kalori di sini = aktif (dari jam) + istirahat sampai sekarang. Istirahat adalah perkiraan BMR dari rumus Mifflin-St Jeor dengan tinggi, berat, dan umur di profilmu, dibagi rata sepanjang hari. Kalau jenis kelamin tidak diisi, dipakai nilai tengah. JoyoRogo, Health Connect, dan layar lain tetap memakai kalori aktif saja.",
+    "aboutKcalRogo": "Kalori di sini = aktif (dari jam) + istirahat sampai sekarang. Istirahat adalah BMR dari CoHealth, dibagi rata sepanjang hari. CoHealth, Health Connect, dan layar lain tetap memakai kalori aktif saja.",
+    "aboutKcalProfile": "Kalori di sini = aktif (dari jam) + istirahat sampai sekarang. Istirahat adalah perkiraan BMR dari rumus Mifflin-St Jeor dengan tinggi, berat, dan umur di profilmu, dibagi rata sepanjang hari. Kalau jenis kelamin tidak diisi, dipakai nilai tengah. CoHealth, Health Connect, dan layar lain tetap memakai kalori aktif saja.",
     "aboutKcalActive": "Kalori di sini hanya kalori aktif dari jam. Isi tinggi, berat, dan tahun lahir di profil agar istirahat ikut dihitung."
   },
   "hourly": {
@@ -70,11 +70,11 @@
   },
   "rogoCard": {
     "title": "Makan sesuai strain hari ini",
-    "signedIn": "Pemulihan, strain, dan tidur hari ini ada di buku harian makan JoyoRogo, lengkap dengan tips makan singkat untuk hari seperti ini.",
-    "openDiary": "Buka buku harian JoyoRogo",
-    "signedOut": "JoyoRogo adalah buku harian makan kami: foto makananmu dan kalorinya dihitung otomatis. Masuk, lalu skor ini muncul di samping apa yang kamu makan, plus tips makan setelah hari berat atau ringan. Asupanmu juga tampil di kartu kalori jam.",
-    "signIn": "Masuk dengan JoyoRogo",
-    "whatIs": "Apa itu JoyoRogo?"
+    "signedIn": "Pemulihan, strain, dan tidur hari ini ada di buku harian makan CoHealth, lengkap dengan tips makan singkat untuk hari seperti ini.",
+    "openDiary": "Buka buku harian CoHealth",
+    "signedOut": "CoHealth adalah buku harian makan kami: foto makananmu dan kalorinya dihitung otomatis. Masuk, lalu skor ini muncul di samping apa yang kamu makan, plus tips makan setelah hari berat atau ringan. Asupanmu juga tampil di kartu kalori jam.",
+    "signIn": "Masuk dengan CoHealth",
+    "whatIs": "Apa itu CoHealth?"
   },
   "scores": {
     "a11y": "Buka detail kesiapan, strain, dan tidur",
@@ -323,9 +323,9 @@
       "subtitle": "Opsional. Langkah, tidur, dan detak jantung muncul di sini setelah jam Huawei atau Honor terhubung."
     },
     "rogo": {
-      "title": "Latihanmu di JoyoRogo",
-      "signedIn": "Kalori setiap latihan beban yang kamu simpan dikirim ke buku harian makan JoyoRogo, jadi sisa kalori harianmu ikut menghitung latihan.",
-      "signedOut": "Masuk dengan JoyoRogo supaya kalori latihanmu masuk ke buku harian makan dan riwayat latihan tersimpan di cloud (cloud butuh Pro)."
+      "title": "Latihanmu di CoHealth",
+      "signedIn": "Kalori setiap latihan beban yang kamu simpan dikirim ke buku harian makan CoHealth, jadi sisa kalori harianmu ikut menghitung latihan.",
+      "signedOut": "Masuk dengan CoHealth supaya kalori latihanmu masuk ke buku harian makan dan riwayat latihan tersimpan di cloud (cloud butuh Pro)."
     }
   },
   "heartDay": {
@@ -497,11 +497,11 @@
       },
       "health": {
         "title": "Tulis ke {{store}}",
-        "hint": "Agar JoyoRogo dan aplikasi lain bisa membaca data jammu."
+        "hint": "Agar CoHealth dan aplikasi kesehatan lain bisa membaca data jammu."
       },
       "account": {
-        "title": "Masuk ke JoyoRogo",
-        "hint": "Mengirim energi latihan dan skor ke diary JoyoRogo."
+        "title": "Masuk ke CoHealth",
+        "hint": "Hubungkan akunmu untuk sinkronisasi latihan dan data kesehatan."
       },
       "profile": {
         "title": "Isi profil dan target",

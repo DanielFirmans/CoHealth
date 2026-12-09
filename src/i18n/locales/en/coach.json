@@ -4,7 +4,7 @@
   "access": {
     "signIn": {
       "title": "Sign in first",
-      "body": "Coach keeps your plan in your JoyoRogo account, so you need to sign in.",
+      "body": "Coach keeps your plan in your CoHealth account, so you need to sign in.",
       "cta": "Sign in"
     },
     "checking": "Checking your account..."
@@ -159,7 +159,7 @@
       "confirm": "End",
       "cancel": "Cancel"
     },
-    "synced": "Your plan is kept in your JoyoRogo account and follows you to other phones."
+    "synced": "Your plan is kept in your CoHealth account and follows you to other phones."
   },
   "setup": {
     "title": "New plan",
@@ -429,7 +429,7 @@
     "capReached": "Today's message limit is reached. Try again tomorrow.",
     "error": "The message was not sent: {{message}}",
     "flagged": "If the pain or symptoms continue, stop training and see a doctor or physiotherapist.",
-    "privacy": "Your message and a summary of your data go to JoyoRogo's AI to be answered, and are not stored on the server. The chat is kept only on your phone."
+    "privacy": "Your message and a summary of your data go to CoHealth's AI to be answered, and are not stored on the server. The chat is kept only on your phone."
   },
   "guide": {
     "title": "Session guide",
@@ -449,10 +449,22 @@
     "next": "Next: {{phase}} {{time}}",
     "elapsed": "{{elapsed}} of {{total}}",
     "cue": {
-      "jog": { "title": "Jog", "body": "Jog {{time}}, nice and slow." },
-      "walk": { "title": "Walk", "body": "Walk {{time}}. Breathe easy." },
-      "cooldown": { "title": "Cool-down", "body": "Walk {{time}} to cool down." },
-      "done": { "title": "Session done", "body": "Steady work. Mark it done, or let your watch workout match it." }
+      "jog": {
+        "title": "Jog",
+        "body": "Jog {{time}}, nice and slow."
+      },
+      "walk": {
+        "title": "Walk",
+        "body": "Walk {{time}}. Breathe easy."
+      },
+      "cooldown": {
+        "title": "Cool-down",
+        "body": "Walk {{time}} to cool down."
+      },
+      "done": {
+        "title": "Session done",
+        "body": "Steady work. Mark it done, or let your watch workout match it."
+      }
     },
     "hr": {
       "value": "Heart rate {{bpm}} bpm, zone {{zone}}",
@@ -469,7 +481,10 @@
       }
     },
     "retest": {
-      "ready": { "title": "Warm-up done", "body": "Start your 1 km when you are ready." }
+      "ready": {
+        "title": "Warm-up done",
+        "body": "Start your 1 km when you are ready."
+      }
     }
   },
   "retest": {

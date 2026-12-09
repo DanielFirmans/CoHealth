@@ -3,30 +3,30 @@
     "title": "Upgrade to Pro",
     "cta": "Upgrade to Pro",
     "later": "Later",
-    "openFailed": "The link could not be opened. Look for JoyoRogo in your app store.",
+    "openFailed": "The link could not be opened. Look for CoHealth in your app store.",
     "moment": {
-      "coach-chat": "Joyo AI on the JoyoRogo engine answers questions about your training and sleep from your watch data. This engine is part of Joyo Pro; your own API key stays free.",
-      "coach": "Daily training advice, run and strength plans, and the Joyo AI chat, all from your watch data. Your plan is saved in your JoyoRogo account.",
+      "coach-chat": "Joyo AI on the CoHealth engine answers questions about your training and sleep from your watch data. This engine is part of Joyo Pro; your own API key stays free.",
+      "coach": "Daily training advice, run and strength plans, and the Joyo AI chat, all from your watch data. Your plan is saved in your CoHealth account.",
       "coach-today": "Get today's training advice from your watch data, plus run and strength plans.",
       "cloud": "Back up every workout to the cloud with its route and analysis, then restore it on a new phone. Right now your workouts live on this phone only.",
       "workout": "See other people's heart-rate charts and routes. Your own are always free to view, and sharing them is free too.",
       "koneksi": "Let Claude, ChatGPT or another AI app read your data and answer questions about your training and sleep. With Pro, you first see what an AI app can read and who receives it, and nothing is shared until you agree.",
-      "onboarding": "Daily advice, cloud backup of every workout and Joyo AI on the JoyoRogo engine are part of Joyo Pro. CoHealth works fully without it.",
+      "onboarding": "Daily advice, cloud backup of every workout and Joyo AI on the CoHealth engine are part of Joyo Pro. CoHealth works fully without it.",
       "onboarding-cloud": "Back up every workout to the cloud with its route and analysis, then restore it on a new phone. Right now your workouts live on this phone only.",
       "family": "Monitoring up to 5 people, all notifications (heart rate, steps, sleep, blood oxygen), email, and up to 90 days of history are part of Joyo Pro. Only the person monitoring subscribes: the people you monitor are never charged. The \"Not synced\" notification stays free."
     }
   },
   "paywall": {
     "title": "Joyo Pro",
-    "intro": "Pro adds the parts of CoHealth that run on JoyoRogo's servers. Everything else in CoHealth stays free.",
+    "intro": "Pro adds the parts of CoHealth that run on CoHealth's servers. Everything else in CoHealth stays free.",
     "unlocksTitle": "What Pro unlocks in CoHealth",
     "unlocks": {
-      "coach": "Coach: daily training advice, run and strength plans, and the Joyo AI chat on the JoyoRogo engine, from your watch data.",
+      "coach": "Coach: daily training advice, run and strength plans, and the Joyo AI chat on the CoHealth engine, from your watch data.",
       "cloud": "Cloud backup of every workout with its route and analysis, restored on a new phone.",
       "koneksi": "Koneksi AI: after you agree to what is shared and with whom, let Claude, ChatGPT or another AI app read your data and answer questions about it.",
       "family": "Keluarga: monitor up to 5 people with all notifications and up to 90 days of history. The people you monitor are never charged."
     },
-    "sameAccount": "This is the same Joyo Pro that works in the JoyoRogo app and on the JoyoRogo website. It belongs to your JoyoRogo account, so it follows you across all of them.",
+    "sameAccount": "This is the same Joyo Pro that works in the CoHealth app and on the CoHealth website. It belongs to your CoHealth account, so it follows you across all of them.",
     "plansTitle": "Choose a plan",
     "plan": {
       "monthly": "Monthly",
@@ -44,19 +44,19 @@
     "manage": "Manage subscription",
     "signIn": {
       "title": "Sign in first",
-      "body": "Pro is tied to your JoyoRogo account and shared between CoHealth, the JoyoRogo app and the website. Sign in with your JoyoRogo account to subscribe or restore a purchase."
+      "body": "Pro is tied to your CoHealth account and shared between CoHealth, the CoHealth app and the website. Sign in with your CoHealth account to subscribe or restore a purchase."
     },
     "active": {
       "title": "Joyo Pro is active",
-      "body": "Pro is on for your JoyoRogo account: in CoHealth, in the JoyoRogo app and on the website."
+      "body": "Pro is on for your CoHealth account: in CoHealth, in the CoHealth app and on the website."
     },
     "activated": "Pro is on. Your screens are unlocking.",
     "pending": "The purchase is waiting for approval or payment (for example Ask to Buy, or a payment that is not completed yet). Pro turns on once it goes through.",
     "restored": "Purchases restored. Pro is on.",
     "restoredNone": "No active subscription was found for this Apple ID.",
-    "restoredOtherAccount": "The subscription on this Apple ID is linked to a different JoyoRogo account, so it cannot unlock Pro on this one.",
+    "restoredOtherAccount": "The subscription on this Apple ID is linked to a different CoHealth account, so it cannot unlock Pro on this one.",
     "restoredNonePlay": "No active CoHealth subscription was found for this Google account.",
-    "restoredOtherAccountPlay": "The subscription on this Google account is linked to a different JoyoRogo account, so it cannot unlock Pro on this one.",
+    "restoredOtherAccountPlay": "The subscription on this Google account is linked to a different CoHealth account, so it cannot unlock Pro on this one.",
     "oldVersion": "This version of CoHealth cannot take purchases. Update CoHealth to the latest version.",
     "unavailable": "Subscribing is not available right now. Try again later.",
     "offline": "Could not check whether subscriptions are available. Check your connection.",
@@ -68,13 +68,13 @@
     "privacy": "Privacy Policy"
   },
   "error": {
-    "signIn": "Sign in with your JoyoRogo account first.",
-    "otherAccount": "This subscription is already linked to a different JoyoRogo account, so it cannot unlock Pro on this one.",
+    "signIn": "Sign in with your CoHealth account first.",
+    "otherAccount": "This subscription is already linked to a different CoHealth account, so it cannot unlock Pro on this one.",
     "invalid": "The purchase could not be verified, so Pro was not turned on. If you were charged, tap Restore purchases or contact support.",
-    "processing": "JoyoRogo is still processing the purchase. Pro turns on in a moment; if it does not, tap Restore purchases.",
+    "processing": "CoHealth is still processing the purchase. Pro turns on in a moment; if it does not, tap Restore purchases.",
     "unavailable": "Pro cannot be turned on right now. If you were charged, it turns on by itself the next time you open CoHealth.",
-    "unreachable": "JoyoRogo could not be reached. If you were charged, Pro turns on by itself the next time you open CoHealth with a connection.",
-    "alreadyOwned": "This Google account already has a CoHealth subscription. Tap Restore purchases to turn Pro on for your JoyoRogo account.",
+    "unreachable": "CoHealth could not be reached. If you were charged, Pro turns on by itself the next time you open CoHealth with a connection.",
+    "alreadyOwned": "This Google account already has a CoHealth subscription. Tap Restore purchases to turn Pro on for your CoHealth account.",
     "failed": "The purchase did not go through. Try again."
   }
 }

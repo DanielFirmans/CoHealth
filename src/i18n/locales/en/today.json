@@ -48,8 +48,8 @@
     "caloriesSplit": "Active {{active}} + resting {{resting}}",
     "caloriesActiveOnly": "Active only",
     "caloriesHint": "Add height, weight and birth year in Settings > Body profile to see total calories, resting included.",
-    "aboutKcalRogo": "Calories here = active (from the watch) + resting so far. Resting is your JoyoRogo BMR, spread evenly over the day. JoyoRogo, Health Connect and other screens still use active calories only.",
-    "aboutKcalProfile": "Calories here = active (from the watch) + resting so far. Resting is a BMR estimate from the Mifflin-St Jeor formula with the height, weight and age in your profile, spread evenly over the day. If sex is not set, the midpoint is used. JoyoRogo, Health Connect and other screens still use active calories only.",
+    "aboutKcalRogo": "Calories here = active (from the watch) + resting so far. Resting is your CoHealth BMR, spread evenly over the day. CoHealth, Health Connect and other screens still use active calories only.",
+    "aboutKcalProfile": "Calories here = active (from the watch) + resting so far. Resting is a BMR estimate from the Mifflin-St Jeor formula with the height, weight and age in your profile, spread evenly over the day. If sex is not set, the midpoint is used. CoHealth, Health Connect and other screens still use active calories only.",
     "aboutKcalActive": "Calories here are the watch's active calories only. Add height, weight and birth year to your profile to include resting."
   },
   "hourly": {
@@ -72,11 +72,11 @@
   },
   "rogoCard": {
     "title": "Eat for today's strain",
-    "signedIn": "Today's Recovery, Strain and Sleep are in your JoyoRogo food diary, with a short food tip for a day like this.",
-    "openDiary": "Open JoyoRogo diary",
-    "signedOut": "JoyoRogo is our food diary: snap a photo of your meal and it counts the calories. Sign in and these scores appear next to what you ate, with a tip on what to eat after a hard or easy day. Your intake also shows on the watch's calorie card.",
-    "signIn": "Sign in with JoyoRogo",
-    "whatIs": "What's JoyoRogo?"
+    "signedIn": "Today's Recovery, Strain and Sleep are in your CoHealth food diary, with a short food tip for a day like this.",
+    "openDiary": "Open CoHealth diary",
+    "signedOut": "CoHealth is our food diary: snap a photo of your meal and it counts the calories. Sign in and these scores appear next to what you ate, with a tip on what to eat after a hard or easy day. Your intake also shows on the watch's calorie card.",
+    "signIn": "Sign in with CoHealth",
+    "whatIs": "What's CoHealth?"
   },
   "scores": {
     "a11y": "Open readiness, strain and sleep details",
@@ -340,9 +340,9 @@
       "subtitle": "Optional. Steps, sleep and heart rate show up here once a Huawei or Honor watch is connected."
     },
     "rogo": {
-      "title": "Your training in JoyoRogo",
-      "signedIn": "The energy of every strength workout you save goes to your JoyoRogo food diary, so your daily calories account for training.",
-      "signedOut": "Sign in with JoyoRogo so your workout energy lands in the food diary and your history is stored in the cloud (cloud needs Pro)."
+      "title": "Your training in CoHealth",
+      "signedIn": "The energy of every strength workout you save goes to your CoHealth food diary, so your daily calories account for training.",
+      "signedOut": "Sign in with CoHealth so your workout energy lands in the food diary and your history is stored in the cloud (cloud needs Pro)."
     }
   },
   "heartDay": {
@@ -520,11 +520,11 @@
       },
       "health": {
         "title": "Write to {{store}}",
-        "hint": "Lets JoyoRogo and other apps read your watch data."
+        "hint": "Lets CoHealth and other health apps share your watch data."
       },
       "account": {
-        "title": "Sign in to JoyoRogo",
-        "hint": "Sends workout energy and scores to your JoyoRogo diary."
+        "title": "Sign in to CoHealth",
+        "hint": "Connect your account to sync workouts and health data."
       },
       "profile": {
         "title": "Set your profile and goal",

@@ -1,7 +1,10 @@
 package com.joyodigitama.huaweiwear
 
+import java.util.TreeMap
+import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.json.JSONObject
 
 /**
  * Writes workouts into the shared database (`workouts`, `workout_points`; migration 3 in
@@ -42,6 +45,9 @@ internal class WorkoutStore(private val store: SyncStore, private val address: S
   fun backfillConnectedGps(session: ConnectedGpsSession): Int =
     ConnectedGpsMerger.backfillStored(AndroidWatchDb(store.db()), address, session)
 
+  fun saveLiveFallbackIfMissing(summary: LiveWorkoutSummary): Boolean =
+    WorkoutWriter(AndroidWatchDb(store.db()), address).saveLiveFallbackIfMissing(summary)
+
   companion object {
     /** 2000-01-01 00:00:00 UTC; GB's own fallback (2022-06-10) is an app-imposed limit this app does not keep. */
     const val DEFAULT_START_SEC = 946684800L
@@ -68,6 +74,11 @@ internal class WorkoutWriter(
    */
   fun save(rawRecord: WorkoutRecord): Boolean = db.transaction {
     if (!resolveDuplicates(rawRecord)) return@transaction false
+    val fallbacks = db.query(WatchSql.SELECT_OVERLAPPING_LIVE_FALLBACKS, rawRecord.end + 120L, rawRecord.start - 120L)
+    for (fb in fallbacks) {
+      db.exec(WatchSql.DELETE_WORKOUT_POINTS, fb[0])
+      db.exec(WatchSql.DELETE_WORKOUT, fb[0])
+    }
     val record = ConnectedGpsMerger.merge(rawRecord, gpsStore)
     val hasPhoneGps = record.points.size > rawRecord.points.size || record.summaryJson.contains("\"gpsSource\":\"phone\"")
     val wasComplete = db.query(WatchSql.SELECT_WORKOUT_COMPLETE, record.start).firstOrNull()?.let { (it[0] as Long) == 1L }
@@ -93,6 +104,97 @@ internal class WorkoutWriter(
     db.exec(WatchSql.DELETE_WORKOUT_POINTS, id)
     db.insertPoints(id, record.points)
     wasComplete != true
+  }
+
+  /**
+   * Saves a short (<60s) or band-discarded live workout session if no overlapping workout already exists in SQLite.
+   * Real watch-synced workouts that arrive later replace any overlapping `live_fallback` row in [save].
+   */
+  fun saveLiveFallbackIfMissing(summary: LiveWorkoutSummary): Boolean {
+    if (summary.durationSec < 1 || summary.startSec <= 0L) return false
+    return db.transaction {
+      val existing = db.query(WatchSql.SELECT_OVERLAPPING_WORKOUT, summary.endSec + 120L, summary.startSec - 120L)
+      if (existing.isNotEmpty()) return@transaction false
+
+      val bySec = TreeMap<Long, WorkoutPoint>()
+      var gpsCount = 0
+      if (summary.isOutdoor) {
+        for (fix in summary.gpsPoints) {
+          val sec = fix.timeMs / 1000L
+          if (sec > 0L && fix.lat.isFinite() && fix.lon.isFinite() && fix.lat in -90.0..90.0 && fix.lon in -180.0..180.0) {
+            if (!bySec.containsKey(sec)) gpsCount += 1
+            bySec[sec] = WorkoutPoint(
+              ts = sec,
+              lat = fix.lat,
+              lon = fix.lon,
+              alt = fix.altitudeM,
+              hr = null,
+              speed = fix.speedMps?.toDouble(),
+            )
+          }
+        }
+      }
+      for ((sec, bpm) in summary.hrPoints) {
+        if (sec <= 0L || bpm <= 0) continue
+        val prev = bySec[sec]
+        bySec[sec] = if (prev != null) {
+          WorkoutPoint(
+            ts = sec,
+            lat = prev.lat,
+            lon = prev.lon,
+            alt = prev.alt,
+            hr = bpm,
+            speed = prev.speed,
+          )
+        } else {
+          WorkoutPoint(ts = sec, lat = null, lon = null, alt = null, hr = bpm, speed = null)
+        }
+      }
+
+      val kind = WorkoutSportTypes.kind(summary.sportType)
+      val json = JSONObject()
+        .put("kind", kind)
+        .put("source", "live_fallback")
+        .put("shortWorkoutFallback", true)
+        .put("gps", if (gpsCount > 0) "ok" else "none")
+        .put("gpsPoints", gpsCount)
+      if (gpsCount > 0) json.put("gpsSource", "phone")
+      if (summary.distanceM > 0 && summary.durationSec > 0) {
+        val avgSpeed = summary.distanceM.toDouble() / summary.durationSec.toDouble()
+        json.put("avgSpeed", (avgSpeed * 100.0).roundToInt() / 100.0)
+        if (WorkoutSportTypes.isPace(kind) && avgSpeed > 0.0) {
+          json.put("avgPaceSecPerKm", (1000.0 / avgSpeed).roundToInt())
+        }
+      }
+      if (summary.riseM > 0.0) {
+        json.put("elevationGain", (summary.riseM * 10.0).roundToInt() / 10.0)
+      }
+
+      val deviceAddr: String? = address.ifBlank { null }
+      db.exec(
+        WatchSql.UPSERT_WORKOUT,
+        0,
+        summary.startSec,
+        summary.endSec,
+        summary.sportType,
+        summary.sportName,
+        summary.durationSec,
+        summary.distanceM,
+        summary.calories,
+        summary.avgHr,
+        summary.maxHr,
+        summary.steps,
+        json.toString(),
+        1,
+        deviceAddr,
+        if (gpsCount > 0) 1 else 0,
+      )
+      val id = db.query(WatchSql.SELECT_WORKOUT_ID, summary.startSec).first()[0] as Long
+      db.exec(WatchSql.DELETE_WORKOUT_POINTS, id)
+      val points = bySec.values.toList()
+      db.insertPoints(id, points)
+      true
+    }
   }
 
   /** The workout this watch recorded that started at [start], as the watch has to be asked for it; null for another watch's, an imported or an unknown one. */

@@ -11,8 +11,8 @@
   },
   "disclaimer": "This is not live monitoring. Data only arrives after the watch has synced to the phone and the phone is online, so it can be anywhere from a few minutes to several hours late. CoHealth is not an emergency tool and does not detect falls, heart attacks, or other serious conditions. If you are worried, call them directly or contact emergency services (112).",
   "gate": {
-    "signInTitle": "Sign in with JoyoRogo",
-    "signInDescription": "Family updates use your JoyoRogo account, the same one as the food diary and the Social tab."
+    "signInTitle": "Sign in with CoHealth",
+    "signInDescription": "Family updates use your CoHealth account, the same one as the food diary and the Social tab."
   },
   "chip": {
     "ok": "Good",
@@ -20,11 +20,23 @@
     "nosync": "Not synced"
   },
   "scope": {
-    "sync": { "label": "When the watch last connected, and battery", "hint": "Required, so it is clear when data stops arriving." },
-    "steps": { "label": "Daily steps" },
-    "sleep": { "label": "Last night's sleep" },
-    "restingHr": { "label": "Resting heart rate" },
-    "spo2": { "label": "Blood oxygen (SpO2)", "hint": "A reading from the watch, not a medical measurement." }
+    "sync": {
+      "label": "When the watch last connected, and battery",
+      "hint": "Required, so it is clear when data stops arriving."
+    },
+    "steps": {
+      "label": "Daily steps"
+    },
+    "sleep": {
+      "label": "Last night's sleep"
+    },
+    "restingHr": {
+      "label": "Resting heart rate"
+    },
+    "spo2": {
+      "label": "Blood oxygen (SpO2)",
+      "hint": "A reading from the watch, not a medical measurement."
+    }
   },
   "consent": {
     "title": "Let {{name}} see how you are doing?",
@@ -214,7 +226,7 @@
     "channelsSection": "How to be notified",
     "push": "Phone notifications",
     "email": "Email",
-    "emailHint": "Daily summary and alerts to your JoyoRogo account email.",
+    "emailHint": "Daily summary and alerts to your CoHealth account email.",
     "freeChannel": "\"Not synced\" alerts arrive as phone notifications.",
     "emailLocked": "Email and daily summary",
     "quietSection": "Quiet hours",
@@ -278,7 +290,7 @@
     "notActive": "Not possible yet, this person has not given permission or has paused sharing.",
     "notPending": "You have already answered this request.",
     "offline": "Could not connect. Check your internet and try again.",
-    "session": "The JoyoRogo session was rejected. Sign out and sign in again.",
+    "session": "The CoHealth session was rejected. Sign out and sign in again.",
     "forbidden": "You do not have access to this.",
     "notFound": "Not found. It may have been removed.",
     "server": "The server is having problems. Try again in a moment.",

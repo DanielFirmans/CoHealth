@@ -34,7 +34,7 @@
     "ownBody": "Free from CoHealth, no Joyo Pro needed. You add a key from the AI provider you choose (OpenRouter, OpenAI, Anthropic, Gemini) and only pay them for what you use.",
     "ownCta": "Set up your own key",
     "signIn": "Sign in",
-    "noFood": "You are not signed in to JoyoRogo, so food and weight are not connected. Answers leave food out.",
+    "noFood": "You are not signed in to CoHealth, so food and weight are not connected. Answers leave food out.",
     "emptyOwn": "Joyo AI reads a summary of your data and, when it needs to, fuller daily data from this phone. Answers are written by {{model}} through {{provider}}, with your own key.",
     "toolsOff": "This model cannot read extra data, so the answer comes from the 14-day summary only. Pick another model for deeper answers.",
     "newTitle": "New chat",
@@ -55,8 +55,8 @@
     "editCancel": "Cancel editing",
     "jump": "Jump to latest",
     "tokens": "{{tokens}} tokens",
-    "hosted": "JoyoRogo",
-    "privacyOwn": "Your message, a summary of your data and the data the AI reads go straight from this phone to {{provider}} ({{host}}), not through JoyoRogo's servers. The key only exists on this phone. The chat is kept only on this phone.",
+    "hosted": "CoHealth",
+    "privacyOwn": "Your message, a summary of your data and the data the AI reads go straight from this phone to {{provider}} ({{host}}), not through CoHealth's servers. The key only exists on this phone. The chat is kept only on this phone.",
     "disclaimer": "Joyo AI gives general guidance on training, sleep and food. It is not medical advice. If you have pain, dizziness or other symptoms, stop and see a doctor.",
     "renameTitle": "Chat name",
     "renameHint": "Tap to see the full title and rename it",
@@ -86,7 +86,7 @@
       "rows_other": "{{count}} rows",
       "empty": "no data",
       "failed": "failed",
-      "notConnected": "needs JoyoRogo sign-in",
+      "notConnected": "needs CoHealth sign-in",
       "done": "done"
     },
     "field": {
@@ -160,13 +160,13 @@
       "noKey": "The key is not on this phone, so nothing was sent. Enter the key again.",
       "noConsent": "There is no permission to share data with the provider, so nothing was sent. Agree first in the key settings.",
       "noProvider": "No provider is set up, so nothing was sent. Set up your own key first.",
-      "minor": "Chat with your own key is not available under 18. The JoyoRogo engine can still be used.",
+      "minor": "Chat with your own key is not available under 18. The CoHealth engine can still be used.",
       "badUrl": "The server address cannot be used, so nothing was sent. Fix the address in the key settings.",
       "other": "The request was not sent. Check the Joyo AI settings."
     }
   },
   "gate": {
-    "useHosted": "Use the JoyoRogo engine",
+    "useHosted": "Use the CoHealth engine",
     "noProvider": {
       "title": "Own key not set up",
       "body": "Joyo AI with your own key needs one key from the AI provider you choose. The feature is free from CoHealth; usage costs are on the provider's account.",
@@ -189,7 +189,7 @@
     },
     "minor": {
       "title": "Not available under 18",
-      "body": "Chat with your own key is only for people 18 or older, because your body data goes to an outside provider. The JoyoRogo engine stays available through Joyo Pro."
+      "body": "Chat with your own key is only for people 18 or older, because your body data goes to an outside provider. The CoHealth engine stays available through Joyo Pro."
     }
   },
   "notes": {
@@ -229,7 +229,7 @@
     "afterTest": "The provider's model list appears after the connection test."
   },
   "consent": {
-    "to": "Sent straight from your phone to {{provider}} ({{host}}), not through JoyoRogo's servers.",
+    "to": "Sent straight from your phone to {{provider}} ({{host}}), not through CoHealth's servers.",
     "lead": "Every time you ask a question, the phone sends:",
     "noHost": "address not entered yet",
     "data": {
@@ -239,7 +239,7 @@
       "heart": "Heart: resting heart rate and overnight HRV, one number a day for 14 days. Per-minute heart rate is not sent.",
       "workouts": "Activity and workouts: steps, active kcal and exercise minutes per day, and up to 10 workouts from 14 days (sport, minutes, km, average heart rate).",
       "plan": "Training plan: goal, level, which week, and the sessions done.",
-      "food": "Food and weight: kcal, protein and weight per day. Only sent when you are signed in to JoyoRogo.",
+      "food": "Food and weight: kcal, protein and weight per day. Only sent when you are signed in to CoHealth.",
       "notes": "Coach notes: the notes you wrote yourself, up to 20.",
       "chat": "Conversation: the questions and answers in this chat, and the data the AI reads to answer (up to 90 days of sleep and activity, 14 days of food, the workout list, the plan)."
     },
@@ -254,7 +254,7 @@
   },
   "setup": {
     "back": "Back",
-    "intro": "Use your own AI account. The key is kept only on this phone, in secure storage. It is not sent to JoyoRogo's servers and does not sync.",
+    "intro": "Use your own AI account. The key is kept only on this phone, in secure storage. It is not sent to CoHealth's servers and does not sync.",
     "step1": "1. Provider",
     "step2": "2. Key and model",
     "step3": "3. Permission",
@@ -301,8 +301,8 @@
       "title": "Engine",
       "rogo": "Joyo Pro",
       "rogoUsed": "{{used}} of {{cap}} messages today",
-      "rogoPro": "Answered by JoyoRogo's AI, with a daily message limit",
-      "rogoSignedOut": "Needs a JoyoRogo sign-in and a Pro subscription",
+      "rogoPro": "Answered by CoHealth's AI, with a daily message limit",
+      "rogoSignedOut": "Needs a CoHealth sign-in and a Pro subscription",
       "rogoFree": "Needs Joyo Pro",
       "rogoChecking": "Checking your account...",
       "own": "Own key",
@@ -353,14 +353,14 @@
       "deleteMemoryConfirm": "Delete",
       "deleteKey": "Delete {{provider}} key",
       "deleteKeyTitle": "Delete the {{provider}} key?",
-      "deleteKeyMessage": "The key is removed from this phone, permission to share data with {{provider}} is withdrawn, and the summaries already made are deleted. The key itself is still valid in your {{provider}} account: revoke or delete it on your account's key page so it can no longer be used. If this is the provider in use, Joyo AI goes back to the JoyoRogo engine.",
+      "deleteKeyMessage": "The key is removed from this phone, permission to share data with {{provider}} is withdrawn, and the summaries already made are deleted. The key itself is still valid in your {{provider}} account: revoke or delete it on your account's key page so it can no longer be used. If this is the provider in use, Joyo AI goes back to the CoHealth engine.",
       "deleteKeyConfirm": "Delete key",
       "memoryDeleted": "Notes and chat deleted",
       "keyDeleted": "Key removed from this phone",
       "deleteFailed": "Could not delete yet. Try again.",
       "deleteAll": "Delete all Joyo AI data",
       "deleteAllTitle": "Delete all Joyo AI data?",
-      "deleteAllMessage": "Every key, consent, setting, coach note, conversation, summary and usage count of Joyo AI is deleted from this phone, and Joyo AI goes back to the JoyoRogo engine. The keys stay valid in your provider accounts until you revoke them there.",
+      "deleteAllMessage": "Every key, consent, setting, coach note, conversation, summary and usage count of Joyo AI is deleted from this phone, and Joyo AI goes back to the CoHealth engine. The keys stay valid in your provider accounts until you revoke them there.",
       "deleteAllConfirm": "Delete all",
       "allDeleted": "All Joyo AI data deleted from this phone"
     },
@@ -374,7 +374,7 @@
     "reload": "Reload",
     "jsonTitle": "Sent with the next question",
     "size": "{{chars}} characters sent, about {{tokens}} tokens. Shown here with line breaks so it can be read.",
-    "signedOut": "You are not signed in to JoyoRogo, so food and weight data are left out.",
+    "signedOut": "You are not signed in to CoHealth, so food and weight data are left out.",
     "notesTitle": "Coach notes",
     "notesLine": "{{n}} notes, already included in the data above.",
     "notesOpen": "Open notes",
@@ -386,7 +386,7 @@
       "get_sleep_night": "One night of sleep: bed and wake times, minutes per stage, awakenings",
       "list_workouts": "The list of workouts in a date range",
       "get_workout": "Details of one workout: heart rate zones, effect, recovery, splits",
-      "get_nutrition": "Food totals per day up to 14 days (only when signed in to JoyoRogo)",
+      "get_nutrition": "Food totals per day up to 14 days (only when signed in to CoHealth)",
       "get_plan": "The active training plan and the next sessions",
       "propose_note": "Suggests a note. Nothing is saved until you approve it"
     }
@@ -417,21 +417,21 @@
     "screenTitle": "Joyo AI and your data",
     "intro": "Joyo AI on Joyo Pro answers on a server, not on your phone. Nothing is sent until you tap Allow. Here is what is sent, who receives it and why.",
     "toTitle": "Who gets your data",
-    "to": "JoyoRogo's server (PT Joyo Digitama Solusi) passes your question to Cloudflare Workers AI (Cloudflare, Inc.), which runs the AI model Gemma 4 26B on Cloudflare's own servers. Gemma is an open model made by Google; Google does not receive your data. No other AI company receives it.",
+    "to": "CoHealth's server (CoHealth) passes your question to Cloudflare Workers AI (Cloudflare, Inc.), which runs the AI model Gemma 4 26B on Cloudflare's own servers. Gemma is an open model made by Google; Google does not receive your data. No other AI company receives it.",
     "lead": "Every time you send a message, CoHealth sends:",
     "data": {
       "chat": "Your messages: what you type and the earlier messages of this chat (the last 12), and the date and time of your question.",
-      "profile": "Profile from your JoyoRogo account: age, sex, height, weight, goal, pregnancy or breastfeeding mode if you set one, daily eating target and estimated calorie burn.",
+      "profile": "Profile from your CoHealth account: age, sex, height, weight, goal, pregnancy or breastfeeding mode if you set one, daily eating target and estimated calorie burn.",
       "recovery": "Recovery: readiness, training load, HRV (recent and baseline), strain, resting heart rate and VO2max.",
       "sleep": "Sleep: how long you slept last night and your sleep debt.",
       "workouts": "Workouts: up to 10 from the last 14 days (start time, sport, minutes, km, average heart rate).",
       "plan": "Training plan: goal, level, week, sessions done and the next ones, and today's coach suggestion with its reason.",
-      "food": "Food: today's calories and protein, and the 7-day average, from your JoyoRogo food log."
+      "food": "Food: today's calories and protein, and the 7-day average, from your CoHealth food log."
     },
     "notSentTitle": "Never sent",
     "notSent": "Your name, email, GPS location and routes, photos, device IDs, per-minute heart rate, menstrual cycle data and Strava data.",
     "whyTitle": "Why, and how long",
-    "why": "Only to write the answer to your question, and to count your messages for the daily limit. Not for ads, never sold. JoyoRogo's server does not store your messages or the answers; it keeps only counts such as how many messages you sent today. Cloudflare Workers AI does not keep your content after it answers and does not use it to train AI models, and protects it as our privacy policy does.",
+    "why": "Only to write the answer to your question, and to count your messages for the daily limit. Not for ads, never sold. CoHealth's server does not store your messages or the answers; it keeps only counts such as how many messages you sent today. Cloudflare Workers AI does not keep your content after it answers and does not use it to train AI models, and protects it as our privacy policy does.",
     "choice": "It is your choice. With Not now nothing is sent and the chat stays closed. You can withdraw any time in Settings, AI and your data. Using your own AI key is another way: it does not go through these servers.",
     "privacy": "Read the privacy policy (Joyo AI section)",
     "agree": "Allow",
@@ -440,14 +440,14 @@
     "agreedAt": "You agreed on {{date}}.",
     "withdraw": "Withdraw my agreement",
     "withdrawTitle": "Withdraw agreement?",
-    "withdrawBody": "Nothing more is sent to JoyoRogo's AI. Chats already on this phone stay until you delete them. You can agree again any time.",
+    "withdrawBody": "Nothing more is sent to CoHealth's AI. Chats already on this phone stay until you delete them. You can agree again any time.",
     "withdrawConfirm": "Withdraw",
     "withdrawn": "Agreement withdrawn. Nothing is sent.",
     "agreed": "Agreement saved.",
     "settings": {
-      "title": "Data sent to JoyoRogo's AI",
-      "label": "Allow JoyoRogo's AI to receive my data",
-      "on": "On: your messages and the data listed in the agreement go to JoyoRogo's server and Cloudflare Workers AI when you ask.",
+      "title": "Data sent to CoHealth's AI",
+      "label": "Allow CoHealth's AI to receive my data",
+      "on": "On: your messages and the data listed in the agreement go to CoHealth's server and Cloudflare Workers AI when you ask.",
       "off": "Off: nothing is sent and the Joyo Pro chat stays closed. Turn on to read what is sent and agree.",
       "review": "What is sent and who gets it"
     }
@@ -455,7 +455,7 @@
   "privacy": {
     "intro": "Every way CoHealth can send your data to an AI service, who receives it, and your answer. Nothing goes to an AI without your yes, and you can withdraw it here.",
     "hostedTitle": "Joyo AI on Joyo Pro",
-    "hostedTo": "JoyoRogo's server and Cloudflare Workers AI (Gemma 4 model)",
+    "hostedTo": "CoHealth's server and Cloudflare Workers AI (Gemma 4 model)",
     "ownTitle": "Joyo AI with your own key",
     "ownTo": "{{provider}} ({{host}}), straight from your phone",
     "ownNone": "No provider has your permission. Set up your own key to add one.",

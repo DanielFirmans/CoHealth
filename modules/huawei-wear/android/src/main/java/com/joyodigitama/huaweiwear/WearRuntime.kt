@@ -236,6 +236,38 @@ internal class WearRuntime private constructor(context: Context) {
         }
       }
     }
+    liveWorkout.onSessionCompleted = { summary ->
+      scope.launch(Dispatchers.IO) {
+        kotlinx.coroutines.delay(4_000L)
+        if (link.currentState() == LinkState.CONNECTED.wire && !liveWorkout.isLive) {
+          runCatching { link.syncActivity(false) }
+        }
+        val addr = settings.watchAddress ?: ""
+        val saved = runCatching { WorkoutStore(syncStore, addr).saveLiveFallbackIfMissing(summary) }.getOrDefault(false)
+        if (saved) {
+          events.log(
+            LogDirection.INFO,
+            null,
+            null,
+            null,
+            "Live workout: band did not store this workout (${summary.durationSec}s); saved from phone live session",
+          )
+          events.syncComplete(
+            SyncSummary(
+              from = summary.startSec,
+              to = summary.endSec,
+              samples = 0,
+              sleep = 0,
+              totalSteps = 0,
+              totalCalories = 0,
+              totalDistance = 0,
+              workouts = 1,
+              address = addr.ifBlank { null },
+            ),
+          )
+        }
+      }
+    }
     DataSyncFeatures.install(this)
     repairSleepRules()
   }

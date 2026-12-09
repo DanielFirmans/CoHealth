@@ -240,7 +240,7 @@
       "strength": "Kekuatan",
       "other": "Lainnya"
     },
-    "strengthElsewhere_other": "{{count}} latihan beban dari JoyoRogo ada di riwayat latihan beban, tidak di daftar ini."
+    "strengthElsewhere_other": "{{count}} latihan beban dari CoHealth ada di riwayat latihan beban, tidak di daftar ini."
   },
   "progress": {
     "period": {
@@ -713,8 +713,8 @@
     "menu": "Menu latihan",
     "action": "Hapus latihan",
     "title": "Hapus latihan ini?",
-    "message": "{{sport}}, {{date}}. Latihan ini dihapus dari CoHealth di HP ini, dari cloud, dan dari catatan olahraga di JoyoRogo, dan jam-mu tidak akan membawanya kembali. Aktivitas di Strava tidak ikut terhapus.",
-    "withPost": "{{sport}}, {{date}}. Latihan ini dihapus dari CoHealth di HP ini, dari cloud, dan dari catatan olahraga di JoyoRogo, dan jam-mu tidak akan membawanya kembali. Aktivitas di Strava tidak ikut terhapus.\n\nHapus juga postingan di feed?",
+    "message": "{{sport}}, {{date}}. Latihan ini dihapus dari CoHealth di HP ini, dari cloud, dan dari catatan olahraga di CoHealth, dan jam-mu tidak akan membawanya kembali. Aktivitas di Strava tidak ikut terhapus.",
+    "withPost": "{{sport}}, {{date}}. Latihan ini dihapus dari CoHealth di HP ini, dari cloud, dan dari catatan olahraga di CoHealth, dan jam-mu tidak akan membawanya kembali. Aktivitas di Strava tidak ikut terhapus.\n\nHapus juga postingan di feed?",
     "confirm": "Hapus",
     "withPostYes": "Hapus latihan dan postingan",
     "withPostNo": "Hapus latihan saja",

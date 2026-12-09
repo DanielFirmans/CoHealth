@@ -149,10 +149,10 @@
     }
   },
   "import": {
-    "title": "Riwayat JoyoRogo kamu",
-    "offer_other": "Kamu mencatat {{count}} latihan di JoyoRogo. Mau dibawa ke CoHealth?",
-    "offerRoutines_other": "Kamu menyimpan {{count}} rutinitas di JoyoRogo. Mau dibawa ke CoHealth?",
-    "note": "Riwayatmu tetap bisa dibaca di JoyoRogo dan tidak ada yang dihapus di sana.",
+    "title": "Riwayat CoHealth kamu",
+    "offer_other": "Kamu mencatat {{count}} latihan di CoHealth. Mau dibawa ke CoHealth?",
+    "offerRoutines_other": "Kamu menyimpan {{count}} rutinitas di CoHealth. Mau dibawa ke CoHealth?",
+    "note": "Riwayatmu tetap bisa dibaca di CoHealth dan tidak ada yang dihapus di sana.",
     "action": {
       "import": "Impor",
       "notNow": "Nanti saja",
@@ -164,7 +164,7 @@
     "progress": "Mengimpor {{done}} dari {{total}}",
     "progressUnknown": "Mengimpor {{done}}",
     "success": {
-      "title": "Berhasil diimpor dari JoyoRogo",
+      "title": "Berhasil diimpor dari CoHealth",
       "body": "Latihan: {{workouts}}, rutinitas: {{routines}}"
     },
     "error": "Impor belum selesai. Cek koneksimu lalu coba lagi. Yang sudah masuk tetap tersimpan."

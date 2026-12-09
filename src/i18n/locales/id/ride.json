@@ -13,11 +13,11 @@
     "codePlaceholder": "000000",
     "action": "Gabung",
     "fromLink": "Kode dari QR sudah terisi. Cocokkan angkanya dengan layar, lalu tekan Gabung.",
-    "account": "Butuh akun JoyoRogo yang masuk di CoHealth. Gratis, tidak perlu Pro.",
+    "account": "Butuh akun CoHealth yang masuk di CoHealth. Gratis, tidak perlu Pro.",
     "ride": "Gabung memasang rekaman ride indoor di HP-mu. Hasilnya tersimpan seperti ride biasa, dengan jarak dan tanjakan dari game."
   },
   "error": {
-    "notSignedIn": "Masuk ke JoyoRogo dulu untuk memakai Main di web.",
+    "notSignedIn": "Masuk ke CoHealth dulu untuk memakai Main di web.",
     "notConfigured": "Server CoHealth belum diatur di build ini.",
     "notFound": "Kode tidak ketemu atau sudah kedaluwarsa. Kode berlaku 10 menit, minta kode baru di layar.",
     "taken": "Ruang ini sudah dipakai HP lain.",

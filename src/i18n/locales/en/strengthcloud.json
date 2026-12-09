@@ -5,10 +5,10 @@
     "nameEmpty": "Strength training"
   },
   "status": {
-    "synced": "Your strength history is saved to your JoyoRogo cloud.",
+    "synced": "Your strength history is saved to your CoHealth cloud.",
     "localOnly": "Strength history stays on this phone. Pro keeps it in the cloud.",
     "offline": "Offline. Changes wait for a connection to upload.",
-    "notSignedIn": "Sign in to JoyoRogo to keep your strength history in the cloud.",
+    "notSignedIn": "Sign in to CoHealth to keep your strength history in the cloud.",
     "pending_one": "{{count}} change waiting to upload.",
     "pending_other": "{{count}} changes waiting to upload."
   }

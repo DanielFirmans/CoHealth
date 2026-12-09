@@ -13,6 +13,35 @@ import { fitFileName } from '@/features/strava/activityFile';
 /** Strava's own page for uploading a file by hand. Neither the Strava nor the Garmin Connect app takes a file from the share sheet. */
 export const STRAVA_UPLOAD_URL = 'https://www.strava.com/upload/select';
 
+/** Strava's own web login page used for in-app browser authentication. */
+export const STRAVA_LOGIN_URL = 'https://www.strava.com/login';
+
+const AUTHENTICATED_PATHS = [
+  '/dashboard',
+  '/upload',
+  '/feed',
+  '/athletes/',
+  '/onboarding',
+  '/training',
+  '/settings',
+] as const;
+
+/**
+ * True when [url] is an authenticated Strava web destination rather than login/signup/oauth pages.
+ */
+export function isStravaLoggedInUrl(url: string): boolean {
+  try {
+    const parsed = new URL(url);
+    if (parsed.protocol !== 'https:') return false;
+    const host = parsed.hostname.toLowerCase();
+    if (host !== 'strava.com' && host !== 'www.strava.com') return false;
+    const path = parsed.pathname.toLowerCase();
+    return AUTHENTICATED_PATHS.some((prefix) => path === prefix || path.startsWith(prefix));
+  } catch {
+    return false;
+  }
+}
+
 /** The FIT file as it goes to Strava's page: the bytes the API upload sends, under the name the API upload gives it. */
 export function manualUploadFile(workoutStart: number, bytes: Uint8Array): { name: string; bytes: Uint8Array } {
   return { name: fitFileName(workoutStart), bytes };
@@ -63,7 +92,7 @@ export function answerFileRequest(file: ManualFile, request: PageFileRequest): F
  */
 export type ManualRoute = 'browser' | 'inApp';
 
-export const DEFAULT_MANUAL_ROUTE: ManualRoute = 'browser';
+export const DEFAULT_MANUAL_ROUTE: ManualRoute = 'inApp';
 
 /** The stored choice; anything else (never chosen, an unknown value) is the default. */
 export function parseManualRoute(value: string | null | undefined): ManualRoute {

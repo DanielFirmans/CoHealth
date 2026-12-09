@@ -53,7 +53,7 @@ describe('withinDeadline', () => {
     const error = await pending;
     expect(error).toBeInstanceOf(RogoUnreachableError);
     expect((error as RogoUnreachableError).reason).toBe('timeout');
-    expect((error as RogoUnreachableError).message).toBe('JoyoRogo lambat merespons, coba lagi.');
+    expect((error as RogoUnreachableError).message).toBe('CoHealth lambat merespons, coba lagi.');
     expect(signal?.aborted).toBe(true);
   });
 
@@ -80,7 +80,7 @@ describe('withinDeadline', () => {
     }).catch((e: unknown) => e);
     expect(error).toBeInstanceOf(RogoUnreachableError);
     expect((error as RogoUnreachableError).reason).toBe('network');
-    expect((error as RogoUnreachableError).message).toBe('JoyoRogo tidak terjangkau. Cek koneksi internetmu, lalu coba lagi.');
+    expect((error as RogoUnreachableError).message).toBe('CoHealth tidak terjangkau. Cek koneksi internetmu, lalu coba lagi.');
     expect((error as RogoUnreachableError).cause).toBe(cause);
   });
 });

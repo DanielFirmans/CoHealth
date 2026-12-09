@@ -122,7 +122,7 @@ export function useSourceFacts(): SourceFactsState {
         lastError: health?.lastError ?? null,
         counts: parseExportCounts(health?.lastCounts ?? null),
       },
-      strava: { connected: strava.settings.connectedAt !== null, lastUploadSec: week.strava.lastDoneAt, uploaded: week.strava.done, failed: week.strava.failed },
+      strava: { connected: strava.settings.connectedAt !== null || strava.webConnectedAt !== null, lastUploadSec: week.strava.lastDoneAt, uploaded: week.strava.done, failed: week.strava.failed },
       coros: { connected: coros.connected, lastUploadSec: week.coros.lastDoneAt, uploaded: week.coros.done, failed: week.coros.failed },
       huawei: {
         connected: huawei.connected,
@@ -148,6 +148,7 @@ export function useSourceFacts(): SourceFactsState {
     lastSync,
     health,
     strava.settings.connectedAt,
+    strava.webConnectedAt,
     coros.connected,
     huawei.connected,
     huawei.session?.displayName,

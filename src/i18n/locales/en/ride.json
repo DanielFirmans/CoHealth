@@ -13,11 +13,11 @@
     "codePlaceholder": "000000",
     "action": "Join",
     "fromLink": "The code from the QR is filled in. Check it matches the screen, then tap Join.",
-    "account": "Needs a JoyoRogo account signed in to CoHealth. Free, no Pro needed.",
+    "account": "Needs a CoHealth account signed in to CoHealth. Free, no Pro needed.",
     "ride": "Joining gets an indoor ride recording ready on your phone. It saves like any ride, with the game's distance and climb."
   },
   "error": {
-    "notSignedIn": "Sign in to JoyoRogo first to use Ride on the web.",
+    "notSignedIn": "Sign in to CoHealth first to use Ride on the web.",
     "notConfigured": "This build has no CoHealth server set up.",
     "notFound": "Code not found or expired. A code lasts 10 minutes, ask for a new one on the screen.",
     "taken": "Another phone already uses this room.",

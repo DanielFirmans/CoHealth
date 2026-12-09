@@ -124,11 +124,11 @@
   },
   "climbs": {
     "category": {
-      "hc": "HC",
       "1": "Kat. 1",
       "2": "Kat. 2",
       "3": "Kat. 3",
       "4": "Kat. 4",
+      "hc": "HC",
       "none": "Ringan"
     },
     "title": "Tanjakan {{n}}",

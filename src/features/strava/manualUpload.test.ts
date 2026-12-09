@@ -4,8 +4,10 @@ import { buildFit, buildUploadForm, type StravaPoint, type StravaWorkout } from 
 import {
   answerFileRequest,
   initialManualUpload,
+  isStravaLoggedInUrl,
   manualUploadFile,
   manualUploadReducer,
+  STRAVA_LOGIN_URL,
   STRAVA_UPLOAD_URL,
   parseManualRoute,
   takesWorkoutFile,
@@ -55,8 +57,19 @@ describe('the file', () => {
     expect(messages.recordMesgs?.length).toBeGreaterThan(0);
   });
 
-  it('opens Strava’s own upload page', () => {
+  it('opens Strava’s own upload and login pages', () => {
     expect(STRAVA_UPLOAD_URL).toBe(UPLOAD);
+    expect(STRAVA_LOGIN_URL).toBe('https://www.strava.com/login');
+  });
+
+  it('recognizes authenticated Strava web destinations', () => {
+    expect(isStravaLoggedInUrl('https://www.strava.com/dashboard')).toBe(true);
+    expect(isStravaLoggedInUrl('https://strava.com/upload/select')).toBe(true);
+    expect(isStravaLoggedInUrl('https://www.strava.com/athletes/12345')).toBe(true);
+    expect(isStravaLoggedInUrl('https://www.strava.com/login')).toBe(false);
+    expect(isStravaLoggedInUrl('https://www.strava.com/register')).toBe(false);
+    expect(isStravaLoggedInUrl('https://strava.com.evil.example/dashboard')).toBe(false);
+    expect(isStravaLoggedInUrl('not a url')).toBe(false);
   });
 });
 
@@ -112,7 +125,7 @@ describe('manualUploadReducer', () => {
   const step = (state: ManualUploadState, ...events: Parameters<typeof manualUploadReducer>[1][]) => events.reduce(manualUploadReducer, state);
 
   it('starts building, with nothing handed over and no mark', () => {
-    expect(initialManualUpload).toEqual({ stage: 'choose', preferred: 'browser', file: { status: 'building' }, handedOver: 0, markedAt: null });
+    expect(initialManualUpload).toEqual({ stage: 'choose', preferred: 'inApp', file: { status: 'building' }, handedOver: 0, markedAt: null });
   });
 
   it('counts hand-overs only once the file is written', () => {
@@ -141,9 +154,9 @@ describe('manualUploadReducer', () => {
 describe('manual upload chooser', () => {
   const step = (state: ManualUploadState, ...events: Parameters<typeof manualUploadReducer>[1][]) => events.reduce(manualUploadReducer, state);
 
-  it('reads the stored choice, defaulting to the browser', () => {
-    expect(parseManualRoute(null)).toBe('browser');
-    expect(parseManualRoute('webview')).toBe('browser');
+  it('reads the stored choice, defaulting to inApp', () => {
+    expect(parseManualRoute(null)).toBe('inApp');
+    expect(parseManualRoute('webview')).toBe('inApp');
     expect(parseManualRoute('browser')).toBe('browser');
     expect(parseManualRoute('inApp')).toBe('inApp');
   });

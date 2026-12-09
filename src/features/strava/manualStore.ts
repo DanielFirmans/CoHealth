@@ -54,3 +54,21 @@ export async function getManualRoute(db: SQLiteDatabase): Promise<ManualRoute> {
 export async function setManualRoute(db: SQLiteDatabase, route: ManualRoute): Promise<void> {
   await setCloudState(db, { [ROUTE_KEY]: route });
 }
+
+const WEB_CONNECTED_KEY = 'strava_web_connected_at';
+
+/** Unix seconds when the user signed in via the in-app Strava browser, or null when not connected. */
+export async function getStravaWebConnectedAt(db: SQLiteDatabase): Promise<number | null> {
+  const row = await db.getFirstAsync<{ value: string }>('SELECT value FROM cloud_state WHERE key = ?', WEB_CONNECTED_KEY);
+  if (!row?.value) return null;
+  const parsed = Number(row.value);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : null;
+}
+
+export async function setStravaWebConnectedAt(db: SQLiteDatabase, at: number | null): Promise<void> {
+  if (at === null) {
+    await db.runAsync('DELETE FROM cloud_state WHERE key = ?', WEB_CONNECTED_KEY);
+    return;
+  }
+  await setCloudState(db, { [WEB_CONNECTED_KEY]: String(at) });
+}

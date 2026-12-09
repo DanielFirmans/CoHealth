@@ -11,7 +11,16 @@ import {
   saveStravaUpload,
 } from '@/db/strava';
 
-import { clearManualUploadMark, ensureStravaManualSchema, getManualRoute, getManualUploadMark, markManualUpload, setManualRoute } from './manualStore';
+import {
+  clearManualUploadMark,
+  ensureStravaManualSchema,
+  getManualRoute,
+  getManualUploadMark,
+  getStravaWebConnectedAt,
+  markManualUpload,
+  setManualRoute,
+  setStravaWebConnectedAt,
+} from './manualStore';
 
 const START = 1_792_058_016;
 
@@ -82,12 +91,21 @@ describe('manual upload switch', () => {
 });
 
 describe('manual upload route memory', () => {
-  it('defaults to the browser and remembers the last choice', async () => {
+  it('defaults to inApp and remembers the last choice', async () => {
     const { db } = await open();
-    expect(await getManualRoute(db)).toBe('browser');
-    await setManualRoute(db, 'inApp');
     expect(await getManualRoute(db)).toBe('inApp');
     await setManualRoute(db, 'browser');
     expect(await getManualRoute(db)).toBe('browser');
+    await setManualRoute(db, 'inApp');
+    expect(await getManualRoute(db)).toBe('inApp');
+  });
+
+  it('stores and clears in-app Strava browser connection timestamp', async () => {
+    const { db } = await open();
+    expect(await getStravaWebConnectedAt(db)).toBeNull();
+    await setStravaWebConnectedAt(db, 1_792_058_016);
+    expect(await getStravaWebConnectedAt(db)).toBe(1_792_058_016);
+    await setStravaWebConnectedAt(db, null);
+    expect(await getStravaWebConnectedAt(db)).toBeNull();
   });
 });

@@ -30,7 +30,7 @@
     "covers2": "Pairing; the first sync then runs by itself in the background.",
     "covers3Ios": "Permissions: notifications, Apple Health, weather.",
     "covers3Android": "Permissions: notifications, Health Connect, weather, staying connected.",
-    "covers4": "Signing in with JoyoRogo, which is optional.",
+    "covers4": "Signing in with CoHealth, which is optional.",
     "reopen": "You can open this guide again any time from More, Setup guide.",
     "noWatch": {
       "title": "No watch yet, or your watch isn't supported?",
@@ -122,7 +122,7 @@
   },
   "health": {
     "title": "Share with {{store}}",
-    "intro": "CoHealth can write your steps, heart rate, blood oxygen, sleep and workouts to {{store}} after every sync, so other apps such as JoyoRogo can read them. Nothing is shared until you switch it on and allow it."
+    "intro": "CoHealth can write your steps, heart rate, blood oxygen, sleep and workouts to {{store}} after every sync, so other apps such as CoHealth can read them. Nothing is shared until you switch it on and allow it."
   },
   "weather": {
     "title": "Weather on the watch",
@@ -148,13 +148,13 @@
   },
   "pro": {
     "title": "Joyo Pro",
-    "intro": "CoHealth stays free to use in full: pairing, sync, workouts and the health apps all work on this phone without paying. Joyo Pro is optional, for people who want their watch data backed up to their own account and their meals in JoyoRogo planned from today's scores. One subscription covers JoyoRogo, CoHealth and JoyoArto.",
+    "intro": "CoHealth stays free to use in full: pairing, sync, workouts and the health apps all work on this phone without paying. Joyo Pro is optional, for people who want their watch data backed up to their own account and their meals in CoHealth planned from today's scores. One subscription covers CoHealth, CoHealth and JoyoArto.",
     "addsTitle": "What you get with Pro",
-    "adds1": "Cloud backup of your watch data (steps, heart rate, blood oxygen, sleep and workouts) to your own JoyoRogo account. CoHealth uploads it today; restoring it into the app is not built yet.",
-    "adds2": "Meal suggestions in JoyoRogo built from today's CoHealth scores. Without Pro the diary shows a short hint instead.",
+    "adds1": "Cloud backup of your watch data (steps, heart rate, blood oxygen, sleep and workouts) to your own CoHealth account. CoHealth uploads it today; restoring it into the app is not built yet.",
+    "adds2": "Meal suggestions in CoHealth built from today's CoHealth scores. Without Pro the diary shows a short hint instead.",
     "active": "Cloud backup is on for this account.",
     "locked": "This account is not on Pro, so nothing is uploaded. Everything else works as before.",
-    "signInFirst": "Pro belongs to your JoyoRogo account. Sign in in the previous step to use it.",
+    "signInFirst": "Pro belongs to your CoHealth account. Sign in in the previous step to use it.",
     "see": "See Joyo Pro",
     "price": {
       "monthly": "{{price}} a month",
@@ -164,9 +164,9 @@
       "lineWithRise": "{{prices}}. The monthly price is an introductory one and rises to {{next}} once the intro places are taken."
     },
     "scans": {
-      "both": "Up to {{pro}} AI meal scans a day in JoyoRogo, instead of {{free}}.",
-      "pro": "Up to {{pro}} AI meal scans a day in JoyoRogo.",
-      "generic": "A much higher daily limit of AI meal scans in JoyoRogo."
+      "both": "Up to {{pro}} AI meal scans a day in CoHealth, instead of {{free}}.",
+      "pro": "Up to {{pro}} AI meal scans a day in CoHealth.",
+      "generic": "A much higher daily limit of AI meal scans in CoHealth."
     }
   },
   "cloud": {
@@ -185,11 +185,11 @@
     "uploading": "Uploading {{done}} of {{total}} workouts",
     "backupOn": "Backup is on. Workouts already on this phone are uploaded in the background; you do not need to wait here.",
     "backupOff": "Backup is off. Workouts stay on this phone. You can turn it back on in More, Cloud sync.",
-    "checking": "Checking your JoyoRogo account...",
+    "checking": "Checking your CoHealth account...",
     "free": "Workout cloud is a Joyo Pro feature. Your account is not on Pro, so workouts stay on this phone only and everything keeps working as usual. If you get Pro later, existing workouts are uploaded too.",
     "see": "See Joyo Pro",
-    "signIn": "Sign in with your JoyoRogo account to use the cloud, or skip. CoHealth works fully without an account.",
-    "signInButton": "Sign in with JoyoRogo",
+    "signIn": "Sign in with your CoHealth account to use the cloud, or skip. CoHealth works fully without an account.",
+    "signInButton": "Sign in with CoHealth",
     "signInPrompt": "Sign in with"
   },
   "done": {
@@ -249,8 +249,8 @@
       "notifications": "Notifications",
       "weather": "Weather",
       "background": "Background connection",
-      "account": "JoyoRogo sign-in",
-      "cloud": "JoyoRogo Cloud"
+      "account": "CoHealth sign-in",
+      "cloud": "CoHealth Cloud"
     },
     "introNoWatch": "Today is ready to use, no watch needed. A few places worth knowing:"
   },
@@ -260,7 +260,7 @@
     "logger": "Log strength workouts: sets, reps, weight, rest timer and personal records. Calories come from your body weight and how long you trained.",
     "coach": "Coach (Pro) builds a training plan and a daily suggestion. With no watch data, the suggestion uses your plan and how you say you feel today.",
     "library": "An exercise library with pictures and how to do each move.",
-    "rogo": "JoyoRogo: your workout calories go to your food diary.",
+    "rogo": "CoHealth: your workout calories go to your food diary.",
     "weightIntro": "Your body weight is used to estimate workout calories. You can skip it; the estimate then uses 70 kg.",
     "weightLabel": "Body weight (kg)",
     "weightSave": "Save weight",

@@ -153,12 +153,12 @@
     }
   },
   "import": {
-    "title": "Your JoyoRogo history",
-    "offer_one": "You logged {{count}} workout in JoyoRogo. Bring it into CoHealth?",
-    "offer_other": "You logged {{count}} workouts in JoyoRogo. Bring them into CoHealth?",
-    "offerRoutines_one": "You saved {{count}} routine in JoyoRogo. Bring it into CoHealth?",
-    "offerRoutines_other": "You saved {{count}} routines in JoyoRogo. Bring them into CoHealth?",
-    "note": "Your history stays read-only in JoyoRogo and nothing is deleted there.",
+    "title": "Your CoHealth history",
+    "offer_one": "You logged {{count}} workout in CoHealth. Bring it into CoHealth?",
+    "offer_other": "You logged {{count}} workouts in CoHealth. Bring them into CoHealth?",
+    "offerRoutines_one": "You saved {{count}} routine in CoHealth. Bring it into CoHealth?",
+    "offerRoutines_other": "You saved {{count}} routines in CoHealth. Bring them into CoHealth?",
+    "note": "Your history stays read-only in CoHealth and nothing is deleted there.",
     "action": {
       "import": "Import",
       "notNow": "Not now",
@@ -170,7 +170,7 @@
     "progress": "Importing {{done}} of {{total}}",
     "progressUnknown": "Importing {{done}}",
     "success": {
-      "title": "Imported from JoyoRogo",
+      "title": "Imported from CoHealth",
       "body": "Workouts: {{workouts}}, routines: {{routines}}"
     },
     "error": "The import did not finish. Check your connection and try again. What was already imported is kept."

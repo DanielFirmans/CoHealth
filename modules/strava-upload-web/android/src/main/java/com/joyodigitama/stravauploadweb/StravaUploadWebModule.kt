@@ -11,6 +11,12 @@ class StravaUploadWebModule : Module() {
     // Android's WebView hands every file request to `onShowFileChooser` (API 21), so the app can always answer it.
     Constant("answersFileRequests") { true }
 
+    AsyncFunction("clearSession") {
+      val cm = android.webkit.CookieManager.getInstance()
+      cm.removeAllCookies(null)
+      cm.flush()
+    }
+
     View(StravaUploadWebView::class) {
       Events("onFileRequest", "onNavigation", "onLoadError")
 

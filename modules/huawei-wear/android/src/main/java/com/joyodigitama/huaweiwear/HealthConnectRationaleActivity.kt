@@ -29,8 +29,7 @@ internal class HealthConnectRationaleActivity : Activity() {
       "so that other apps you allow can read it.\n\n" +
       "CoHealth only writes to Health Connect. It never reads other apps' data. Writing to Health " +
       "Connect does not send anything over the internet and the data is not shared with anyone; " +
-      "it is not used for advertising. Other CoHealth features that use the internet (weather, the " +
-      "optional cloud) are described in the privacy policy at https://fit.joyorogo.com/privasi. " +
-      "You can switch the export off in CoHealth's Settings, and delete what was written from Health Connect."
+      "it is not used for advertising. You can switch the export off in CoHealth's Settings, " +
+      "and delete what was written from Health Connect."
   }
 }

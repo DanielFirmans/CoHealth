@@ -95,9 +95,9 @@ describe('wording from the config', () => {
   });
 
   test('the scan line uses the served numbers and never invents them', () => {
-    expect(scansLine(parseProConfig(LIVE))).toBe('Sampai 100 pindai makanan AI per hari di JoyoRogo, bukan 3.');
-    expect(scansLine(parseProConfig({ founderDailyCap: 100 }))).toBe('Sampai 100 pindai makanan AI per hari di JoyoRogo.');
-    expect(scansLine(null)).toBe('Batas harian pindai makanan AI di JoyoRogo jauh lebih tinggi.');
+    expect(scansLine(parseProConfig(LIVE))).toBe('Sampai 100 pindai makanan AI per hari di CoHealth, bukan 3.');
+    expect(scansLine(parseProConfig({ founderDailyCap: 100 }))).toBe('Sampai 100 pindai makanan AI per hari di CoHealth.');
+    expect(scansLine(null)).toBe('Batas harian pindai makanan AI di CoHealth jauh lebih tinggi.');
   });
 
   test('the lines read in English too', async () => {
@@ -106,7 +106,7 @@ describe('wording from the config', () => {
       expect(priceLine(parseProConfig(LIVE))).toBe(
         'Rp29.000 a month or Rp199.000 a year. The monthly price is an introductory one and rises to Rp49.000 once the intro places are taken.',
       );
-      expect(scansLine(parseProConfig(LIVE))).toBe('Up to 100 AI meal scans a day in JoyoRogo, instead of 3.');
+      expect(scansLine(parseProConfig(LIVE))).toBe('Up to 100 AI meal scans a day in CoHealth, instead of 3.');
     } finally {
       await applyLocale('id');
     }

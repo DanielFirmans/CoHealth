@@ -18,6 +18,12 @@ import {
   type StravaSettings,
 } from '@/db/strava';
 import {
+  getStravaWebConnectedAt,
+  setManualRoute,
+  setStravaWebConnectedAt,
+} from '@/features/strava/manualStore';
+import { clearStravaWebSession } from '../../modules/strava-upload-web';
+import {
   buildStravaAuthorizeUrl,
   exchangeStravaCode,
   parseStravaCallbackUrl,
@@ -54,8 +60,11 @@ export interface StravaContextValue {
   clientId: string;
   clientSecret: string;
   athleteName: string | null;
+  webConnectedAt: number | null;
   connect: (options?: { gear?: boolean; clientId?: string; clientSecret?: string }) => Promise<void>;
   disconnect: () => Promise<void>;
+  markWebConnected: () => Promise<void>;
+  disconnectWeb: () => Promise<void>;
   saveCredentials: (clientId: string, clientSecret: string) => Promise<void>;
   setAutoUpload: (on: boolean) => Promise<void>;
   setAddLink: (on: boolean) => Promise<void>;
@@ -99,20 +108,23 @@ export function StravaProvider({ children }: { children: ReactNode }) {
   const [clientId, setClientId] = useState('');
   const [clientSecret, setClientSecret] = useState('');
   const [athleteName, setAthleteName] = useState<string | null>(null);
+  const [webConnectedAt, setWebConnectedAt] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [foreground, setForeground] = useState(0);
 
   const reload = useCallback(async () => {
-    const [stored, creds, session] = await Promise.all([
+    const [stored, creds, session, webAt] = await Promise.all([
       getStravaSettings(db),
       getStravaCredentials(),
       getStravaSession(),
+      getStravaWebConnectedAt(db),
     ]);
     setSettings(stored);
     setClientId(creds.clientId);
     setClientSecret(creds.clientSecret);
     setAthleteName(session?.athleteName ?? null);
+    setWebConnectedAt(webAt);
   }, [db]);
 
   const refresh = useCallback(async () => {
@@ -124,16 +136,18 @@ export function StravaProvider({ children }: { children: ReactNode }) {
     let live = true;
     (async () => {
       await syncStravaStatus(db);
-      const [stored, creds, session] = await Promise.all([
+      const [stored, creds, session, webAt] = await Promise.all([
         getStravaSettings(db),
         getStravaCredentials(),
         getStravaSession(),
+        getStravaWebConnectedAt(db),
       ]);
       if (!live) return;
       setSettings(stored);
       setClientId(creds.clientId);
       setClientSecret(creds.clientSecret);
       setAthleteName(session?.athleteName ?? null);
+      setWebConnectedAt(webAt);
     })().catch(() => {});
     return () => {
       live = false;
@@ -238,6 +252,31 @@ export function StravaProvider({ children }: { children: ReactNode }) {
     }
   }, [db, reload]);
 
+  const markWebConnected = useCallback(async () => {
+    setError(null);
+    const now = Math.floor(Date.now() / 1000);
+    await setStravaWebConnectedAt(db, now);
+    await setManualRoute(db, 'inApp').catch(() => {});
+    await reload();
+  }, [db, reload]);
+
+  const disconnectWeb = useCallback(async () => {
+    setError(null);
+    setBusy(true);
+    try {
+      await clearStravaWebSession().catch(() => {});
+      await setStravaWebConnectedAt(db, null);
+      if (settings.connectedAt !== null) {
+        await disconnectStrava(db);
+      }
+      await reload();
+    } catch (e) {
+      setError(errorMessage(e));
+    } finally {
+      setBusy(false);
+    }
+  }, [db, reload, settings.connectedAt]);
+
   const setAutoUpload = useCallback(
     async (on: boolean) => {
       await setStravaAutoUpload(db, on);
@@ -274,15 +313,35 @@ export function StravaProvider({ children }: { children: ReactNode }) {
       clientId,
       clientSecret,
       athleteName,
+      webConnectedAt,
       connect,
       disconnect,
+      markWebConnected,
+      disconnectWeb,
       saveCredentials,
       setAutoUpload,
       setAddLink,
       setAddDevice,
       refresh,
     }),
-    [settings, busy, error, clientId, clientSecret, athleteName, connect, disconnect, saveCredentials, setAutoUpload, setAddLink, setAddDevice, refresh],
+    [
+      settings,
+      busy,
+      error,
+      clientId,
+      clientSecret,
+      athleteName,
+      webConnectedAt,
+      connect,
+      disconnect,
+      markWebConnected,
+      disconnectWeb,
+      saveCredentials,
+      setAutoUpload,
+      setAddLink,
+      setAddDevice,
+      refresh,
+    ],
   );
 
   return <StravaContext.Provider value={value}>{children}</StravaContext.Provider>;

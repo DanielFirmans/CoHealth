@@ -8,10 +8,11 @@
     "safety": "Safety",
     "health": "Health Connect",
     "strava": "Strava",
+    "stravaLogin": "Sign in to Strava",
     "coros": "COROS Training Hub",
     "koneksi": "Connect ChatGPT or Claude",
     "joyoAi": "Joyo AI",
-    "joyorogo": "JoyoRogo",
+    "joyorogo": "CoHealth",
     "scale": "Smart scale",
     "thermometer": "Room thermometer",
     "importHuawei": "Import from Huawei Health",
@@ -220,17 +221,17 @@
     "autoSync": "Automatic sync",
     "autoSyncHint": "Sync after each watch sync and when you open the app.",
     "wipe": "Delete cloud data",
-    "deleteWarning": "Deletes your JoyoRogo account (the one JoyoRogo uses) and everything it holds in the cloud: your JoyoRogo diary, groups and photos, and the data CoHealth backed up. Cannot be undone; you are signed out of both apps. Data on this phone stays.",
+    "deleteWarning": "Deletes your CoHealth account (the one CoHealth uses) and everything it holds in the cloud: your CoHealth diary, groups and photos, and the data CoHealth backed up. Cannot be undone; you are signed out of both apps. Data on this phone stays.",
     "deleteApple": "Apple will ask you to confirm first.",
     "deletePermanently": "Delete permanently",
-    "deleteAccount": "Delete JoyoRogo account",
+    "deleteAccount": "Delete CoHealth account",
     "mobileTitle": "Sync on mobile data?",
     "mobileMessage": "Wi-Fi only is on and this phone is not on Wi-Fi. Syncing now can use a lot of mobile data when workouts are waiting.",
     "wipeTitle": "Delete cloud data?",
     "wipeMessage": "Removes your workouts, steps and sleep from the cloud. This phone's data and your account stay, and automatic sync is turned off so nothing is uploaded again until you turn it back on.",
     "details": "Workouts, steps, heart rate, sleep and watch settings stay stored locally on this phone in joyofit.db. When you connect HUAWEI ID, Strava or COROS Training Hub, tokens stay encrypted on this phone only and CoHealth syncs directly with the selected service.",
     "support": {
-      "body": "Priority support: send a DM on Threads and say the email of your JoyoRogo account. Pro DMs are answered within 1 working day.",
+      "body": "Priority support: send a DM on Threads and say the email of your CoHealth account. Pro DMs are answered within 1 working day.",
       "open": "DM {{handle}} on Threads",
       "copy": "Copy account email",
       "copied": "Email copied"
@@ -381,7 +382,7 @@
     "missing": "Not allowed, so skipped: {{list}}.",
     "continue": "Continue",
     "writeAgain": "Write all again",
-    "details": "Sends steps, distance, calories, heart rate, blood oxygen, sleep and workouts (on Android with their GPS route) after every sync, so other apps such as JoyoRogo can read them. Turning it on also writes what is already stored."
+    "details": "Sends steps, distance, calories, heart rate, blood oxygen, sleep and workouts (on Android with their GPS route) after every sync, so other apps such as CoHealth can read them. Turning it on also writes what is already stored."
   },
   "healthyLiving": {
     "notAsked": "The watch has not asked for tasks yet. Open Healthy Living on the watch once.",
@@ -467,18 +468,18 @@
     "meals": "Meals found",
     "waterDays": "Days of water found",
     "profileFilled": "Your profile was empty, so it now has the {{height}} cm from the export (with its weight, birth year and sex). Check it in Profile.",
-    "rogoTitle": "In JoyoRogo",
-    "rogoSending": "Sending to JoyoRogo...",
+    "rogoTitle": "In CoHealth",
+    "rogoSending": "Sending to CoHealth...",
     "rogoWeighIns": "Weigh-ins",
     "rogoMeals": "Meals",
     "rogoWater": "Water days",
     "rogoSentOf": "{{sent}} sent of {{found}}",
-    "rogoNothingNew": "JoyoRogo already had all of it, or none of it fits a past day.",
-    "rogoError": "JoyoRogo answered: {{message}}. It stays waiting; try again after updating the app.",
-    "rogoWaiting_one": "One item is waiting to be sent. Sign in to JoyoRogo and check the connection.",
-    "rogoWaiting_other": "{{count}} items are waiting to be sent. Sign in to JoyoRogo and check the connection.",
-    "rogoSend": "Send to JoyoRogo",
-    "rogoDetails": "Weigh-ins, meals and water from the export are added to your JoyoRogo history on their real days, only for days before today. A day you already weighed or counted water, or a meal you already logged with the same kcal, is left as it is, so sending again adds nothing. Imported meals and weigh-ins do not count toward streaks or challenges, and an old weight never replaces your newest one.",
+    "rogoNothingNew": "CoHealth already had all of it, or none of it fits a past day.",
+    "rogoError": "CoHealth answered: {{message}}. It stays waiting; try again after updating the app.",
+    "rogoWaiting_one": "One item is waiting to be sent. Sign in to CoHealth and check the connection.",
+    "rogoWaiting_other": "{{count}} items are waiting to be sent. Sign in to CoHealth and check the connection.",
+    "rogoSend": "Send to CoHealth",
+    "rogoDetails": "Weigh-ins, meals and water from the export are added to your CoHealth history on their real days, only for days before today. A day you already weighed or counted water, or a meal you already logged with the same kcal, is left as it is, so sending again adds nothing. Imported meals and weigh-ins do not count toward streaks or challenges, and an old weight never replaces your newest one.",
     "weighIns": "Weigh-ins added",
     "sleepScores": "Sleep scores added",
     "metrics": "HRV and other readings added",
@@ -500,7 +501,7 @@
     "leftOutLine": "{{key}}: {{count}} readings",
     "filesFailed_one": "One file in the ZIP could not be read. The rest was imported; download the export again to fill the gap.",
     "filesFailed_other": "{{count}} files in the ZIP could not be read. The rest was imported; download the export again to fill the gap.",
-    "summaryDetails": "Weight and body composition go to your scale history, marked as not sent to JoyoRogo. Days that have only a daily total (no per-minute data in the export) show their steps at 12:00.",
+    "summaryDetails": "Weight and body composition go to your scale history, marked as not sent to CoHealth. Days that have only a daily total (no per-minute data in the export) show their steps at 12:00.",
     "errors": {
       "password": "That password did not open the ZIP. Use the one you set when you requested your data from Huawei.",
       "format": "This file is not a Huawei Health export. Pick the ZIP from the Huawei email, the one with your Health data.",
@@ -515,7 +516,7 @@
       "apply": "Import this file",
       "accountTitle": "Uploaded from the web",
       "accountHint": "A file you uploaded from the web (Joyo Pro). It is removed from the server once this phone has applied it; if applying fails it stays, so you can try again.",
-      "signedOut": "Sign in to JoyoRogo to see files you uploaded from the web.",
+      "signedOut": "Sign in to CoHealth to see files you uploaded from the web.",
       "loading": "Looking for uploaded files",
       "empty": "Nothing uploaded yet.",
       "listError": "Could not load the list: {{message}}",
@@ -534,7 +535,7 @@
         "line": "The file has a damaged part. Nothing was imported. Convert the export again and use the new file.",
         "corrupt": "The file is damaged or cut off. Nothing was imported. Download or send it again.",
         "gone": "That file is no longer on the server.",
-        "signIn": "Sign in to JoyoRogo first."
+        "signIn": "Sign in to CoHealth first."
       }
     }
   },
@@ -693,19 +694,19 @@
     "mealsValue_other": "{{count}} meals, {{kcal}} kcal",
     "mealsValueGoal_one": "{{count}} meal, {{kcal}} of {{goal}} kcal",
     "mealsValueGoal_other": "{{count}} meals, {{kcal}} of {{goal}} kcal",
-    "lastRead": "Last read from JoyoRogo",
+    "lastRead": "Last read from CoHealth",
     "lastPush": "Last push to watch",
     "lastResult": "Last result",
     "accepts": "Watch accepts",
     "notConnected": "Not connected",
     "nothing": "nothing",
-    "unsynced_one": "{{count}} meal logged on the watch will be written to JoyoRogo the next time the app reads it.",
-    "unsynced_other": "{{count}} meals logged on the watch will be written to JoyoRogo the next time the app reads it.",
+    "unsynced_one": "{{count}} meal logged on the watch will be written to CoHealth the next time the app reads it.",
+    "unsynced_other": "{{count}} meals logged on the watch will be written to CoHealth the next time the app reads it.",
     "pushNow": "Push now",
-    "details": "Your JoyoRogo food diary and calorie target feed the calorie card on the watch. CoHealth reads them when it opens, after each sync and when the watch connects, and sends them again when the watch asks or logs a meal itself. While the app is closed the background service answers from the last day it stored; it cannot read JoyoRogo then, because the sign-in is kept for the app only. Untested on the Fit 4 Pro so far. While signed in, the app also sends your daily Recovery, Strain and Sleep to the JoyoRogo diary so they sit next to your food, plus today's body metrics once computed (hours slept, resting heart rate, HRV, VO2max, training status, recovery time). Whatever cannot be computed yet is not sent."
+    "details": "Your CoHealth food diary and calorie target feed the calorie card on the watch. CoHealth reads them when it opens, after each sync and when the watch connects, and sends them again when the watch asks or logs a meal itself. While the app is closed the background service answers from the last day it stored; it cannot read CoHealth then, because the sign-in is kept for the app only. Untested on the Fit 4 Pro so far. While signed in, the app also sends your daily Recovery, Strain and Sleep to the CoHealth diary so they sit next to your food, plus today's body metrics once computed (hours slept, resting heart rate, HRV, VO2max, training status, recovery time). Whatever cannot be computed yet is not sent."
   },
   "signIn": {
-    "label": "Sign in with JoyoRogo",
+    "label": "Sign in with CoHealth",
     "prompt": "Sign in with",
     "apple": "Apple",
     "google": "Google"
@@ -761,9 +762,16 @@
     "sleepDetails": "Once each morning, after the first sync that holds last night, the watch shows how long you slept and the stages."
   },
   "strava": {
-    "intro": "Send watch workouts straight to Strava using your own free Strava API app, or use manual upload any time.",
+    "intro": "Sign in directly to Strava using CoHealth's built-in browser — works with free Strava accounts, no Client ID or Strava Premium needed.",
     "howTitle": "How does it work?",
-    "how": "Create a free API app at strava.com/settings/api (set Authorization Callback Domain to localhost), then enter its Client ID and Client Secret below. OAuth tokens stay only on this phone. Once connected, new workouts upload automatically when Auto-sync is on.",
+    "how": "Tap Connect with Strava to open strava.com/login right inside CoHealth. Your login session stays in the app's secure browser storage on this phone. When you send a workout to Strava, CoHealth automatically hands over the .fit file on Strava's upload page.",
+    "webModeLabel": "Connection mode",
+    "webModeValue": "In-app Strava browser (free account)",
+    "openWebLogin": "Open Strava in app browser",
+    "loginBanner": "Sign in with your Strava email and password (free account works). If you log in with Google, use Open in browser when uploading a workout.",
+    "loginSuccess": "Strava login detected. Your free account is ready — tap Done below or upload workouts directly.",
+    "loginDone": "Done / Signed in",
+    "loginReload": "Reload",
     "clientIdLabel": "Strava Client ID",
     "clientIdPlaceholder": "Enter Client ID from strava.com/settings/api",
     "clientSecretLabel": "Strava Client Secret",
@@ -774,27 +782,27 @@
     "autoUpload": "Auto-sync to Strava",
     "autoUploadHint": "Automatically upload newly finished watch workouts to Strava after syncing.",
     "noCloud": "No external cloud server is required for Strava.",
-    "serverNotReady": "Enter your Strava API Client ID and Client Secret first.",
-    "signInFirst": "Enter your Strava API credentials above to connect.",
+    "serverNotReady": "Sign in to Strava using the in-app browser first.",
+    "signInFirst": "Connect Strava in the in-app browser above.",
     "signIn": "Connect Strava",
     "connect": "Connect with Strava",
     "slots": {
       "fullTitle": "Strava slots full",
-      "full": "Uploading by hand with 'Upload to Strava (manual)' on the workout page always works.",
+      "full": "Uploading inside CoHealth works with any free Strava account.",
       "releasedTitle": "Strava connection released",
-      "released": "Released on {{date}}. Send workouts with 'Upload to Strava (manual)' or reconnect using your Strava Client ID."
+      "released": "Released on {{date}}. Sign in again using the in-app Strava browser."
     },
-    "connectedSince": "Connected, sending since",
+    "connectedSince": "Connected since",
     "addLink": "Add description link",
     "addLinkHint": "Plain text, never in the title.",
     "addDevice": "Name the watch in the description",
     "addDeviceHint": "For example: Recorded with HUAWEI WATCH FIT 4 Pro. Added below your description, never in the title.",
     "disconnect": "Disconnect Strava",
-    "signInToDisconnect": "Sign in with JoyoRogo to disconnect or send.",
+    "signInToDisconnect": "Sign in with CoHealth to disconnect or send.",
     "compatible": "Compatible with Strava",
-    "legal": "Compatible with Strava. CoHealth is not made, sponsored or endorsed by Strava. What you send follows your Strava privacy settings; you can remove CoHealth any time in Strava under Settings, My Apps.",
+    "legal": "Compatible with Strava. CoHealth is not made, sponsored or endorsed by Strava. Your Strava browser session stays only on this phone.",
     "remind": "Remind me after a workout",
-    "remindHint": "A notification when a new watch workout can be uploaded to Strava by hand."
+    "remindHint": "Notify me when a new watch workout is ready to send to Strava."
   },
   "coros": {
     "intro": "Upload workout .fit files directly from your phone to COROS Training Hub (t.coros.com).",
@@ -830,9 +838,9 @@
     "legal": "This integration uses COROS Training Hub's internal web upload protocol and is not affiliated with, sponsored, or endorsed by COROS. Your session token stays locally on this phone only."
   },
   "joyorogo": {
-    "title": "Exercise energy to JoyoRogo",
-    "intro": "The energy of workouts from the watch, phone recordings and strength training goes to JoyoRogo's diary as burned calories. A workout JoyoRogo also reads from Health Connect or Apple Health is not counted twice.",
-    "signedOut": "Sign in with your JoyoRogo account (More, account) so your exercise energy reaches JoyoRogo.",
+    "title": "Exercise energy to CoHealth",
+    "intro": "The energy of workouts from the watch, phone recordings and strength training goes to CoHealth's diary as burned calories. A workout CoHealth also reads from Health Connect or Apple Health is not counted twice.",
+    "signedOut": "Sign in with your CoHealth account (More, account) so your exercise energy reaches CoHealth.",
     "labels": {
       "lastSent": "Last sent",
       "sent": "Sent so far",
@@ -846,31 +854,31 @@
     "waiting_other": "{{n}} workouts",
     "nothingWaiting": "None",
     "errorValue": "{{message}} ({{when}})",
-    "waitingHint": "Sent at the next sync. The last 30 days of workouts go; those JoyoRogo already has are not duplicated.",
+    "waitingHint": "Sent at the next sync. The last 30 days of workouts go; those CoHealth already has are not duplicated.",
     "autoSyncOff": "Automatic sync is off. Tap Send now to send.",
     "sendNow": "Send now",
     "sleep": {
       "title": "Sleep insights",
-      "label": "Send sleep data to JoyoRogo (Sleep insights)",
-      "hint": "JoyoRogo looks for patterns in your sleep, like caffeine or a dinner that ran late. You see the results in JoyoRogo, Sleep tab.",
-      "viewIn": "Your sleep findings and patterns are in JoyoRogo, Sleep tab.",
+      "label": "Send sleep data to CoHealth (Sleep insights)",
+      "hint": "CoHealth looks for patterns in your sleep, like caffeine or a dinner that ran late. You see the results in CoHealth, Sleep tab.",
+      "viewIn": "Your sleep findings and patterns are in CoHealth, Sleep tab.",
       "state": {
-        "loading": "Checking the setting on JoyoRogo...",
-        "unsupported": "Your JoyoRogo does not have Sleep insights yet. Try again once JoyoRogo is updated.",
-        "offline": "Cannot reach JoyoRogo right now, so this setting cannot be read or changed. Try again later.",
-        "nights_one": "JoyoRogo holds {{n}} night of your sleep.",
-        "nights_other": "JoyoRogo holds {{n}} nights of your sleep.",
+        "loading": "Checking the setting on CoHealth...",
+        "unsupported": "Your CoHealth does not have Sleep insights yet. Try again once CoHealth is updated.",
+        "offline": "Cannot reach CoHealth right now, so this setting cannot be read or changed. Try again later.",
+        "nights_one": "CoHealth holds {{n}} night of your sleep.",
+        "nights_other": "CoHealth holds {{n}} nights of your sleep.",
         "retry": "Try again"
       },
       "consent": {
-        "title": "Send sleep data to JoyoRogo?",
-        "body": "Sent each night: when you fell asleep and woke up, time asleep and awake, how many times you woke, sleep stages (only if your watch produces them), the watch's sleep score, last night's HRV and resting heart rate when available, and naps.\n\nNot sent: per-minute data, all-day heart rate, location, and workouts.\n\nJoyoRogo keeps the last 90 nights and uses them to build your sleep insights. This data is not shared and not used for ads. You can turn it off any time, here or in JoyoRogo; when you turn it off, all sleep data on the JoyoRogo server is deleted.",
+        "title": "Send sleep data to CoHealth?",
+        "body": "Sent each night: when you fell asleep and woke up, time asleep and awake, how many times you woke, sleep stages (only if your watch produces them), the watch's sleep score, last night's HRV and resting heart rate when available, and naps.\n\nNot sent: per-minute data, all-day heart rate, location, and workouts.\n\nCoHealth keeps the last 90 nights and uses them to build your sleep insights. This data is not shared and not used for ads. You can turn it off any time, here or in CoHealth; when you turn it off, all sleep data on the CoHealth server is deleted.",
         "confirm": "Turn on",
         "cancel": "Cancel"
       },
       "disable": {
         "title": "Turn off Sleep insights?",
-        "body": "All your sleep data on JoyoRogo is deleted, including insights already made. Data on your phone does not change.",
+        "body": "All your sleep data on CoHealth is deleted, including insights already made. Data on your phone does not change.",
         "confirm": "Turn off and delete",
         "cancel": "Cancel"
       },
@@ -967,18 +975,18 @@
     }
   },
   "account": {
-    "signOutTitle": "Sign out of JoyoRogo?",
+    "signOutTitle": "Sign out of CoHealth?",
     "signOutMessage": "Data on this phone stays. Cloud sync stops until you sign in again.",
-    "deleteTitle": "Delete your JoyoRogo account?",
+    "deleteTitle": "Delete your CoHealth account?",
     "photo": {
       "title": "Profile photo",
       "change": "Change photo",
       "remove": "Remove photo",
       "askTitle": "Choose a photo from your gallery",
-      "askBody": "Pick a photo from your gallery for your profile picture. The photo is sent to your JoyoRogo account and is visible to other people in the feed and groups.",
+      "askBody": "Pick a photo from your gallery for your profile picture. The photo is sent to your CoHealth account and is visible to other people in the feed and groups.",
       "continue": "Continue",
       "removeTitle": "Remove profile photo?",
-      "removeBody": "The photo you uploaded is deleted from your JoyoRogo account. If your account used a Google photo before, that photo is used again; otherwise your initials show.",
+      "removeBody": "The photo you uploaded is deleted from your CoHealth account. If your account used a Google photo before, that photo is used again; otherwise your initials show.",
       "updated": "Profile photo updated.",
       "removed": "Profile photo removed.",
       "denied": "CoHealth cannot open the gallery. Allow photo access in settings, then try again.",
@@ -1093,7 +1101,7 @@
       "custom": "You changed the zone limits by hand.",
       "resetLimits": "Restore",
       "scope": "Applies to past workouts too (time per zone, Coach). Strain and intensity minutes always use % of max HR.",
-      "details": "The bpm and percent boxes are where each zone starts: tap a box and type to change it. Changing the method, max HR or resting HR works them out again. Time per zone in workouts, the daily heart-rate chart, Coach and the watch's workout screen use these limits. Strain, training load and intensity minutes always use fixed percentages of max HR (Edwards: 50, 60, 70, 80, 90), so changing the zones never changes them. Workouts already uploaded to JoyoRogo keep the zone time they were uploaded with.",
+      "details": "The bpm and percent boxes are where each zone starts: tap a box and type to change it. Changing the method, max HR or resting HR works them out again. Time per zone in workouts, the daily heart-rate chart, Coach and the watch's workout screen use these limits. Strain, training load and intensity minutes always use fixed percentages of max HR (Edwards: 50, 60, 70, 80, 90), so changing the zones never changes them. Workouts already uploaded to CoHealth keep the zone time they were uploaded with.",
       "head": {
         "zone": "Zone",
         "bpm": "Heart rate (bpm)",
@@ -1161,7 +1169,7 @@
   },
   "sources": {
     "title": "Sources & connections",
-    "entrySubtitle": "Watch, {{store}}, Strava, JoyoRogo and scale: through what, when each last synced, what it carried",
+    "entrySubtitle": "Watch, {{store}}, Strava, CoHealth and scale: through what, when each last synced, what it carried",
     "lead": "Where your data comes from and goes to, when each last moved, and what it carried.",
     "connected": "Connected",
     "available": "Not connected",
@@ -1193,7 +1201,7 @@
     "health": {
       "via": "CoHealth writes to {{store}}; other apps read it from there",
       "unavailable": "{{store}} is not available on this phone.",
-      "off": "Writing is off. Turn it on so JoyoRogo and other apps can read your watch data.",
+      "off": "Writing is off. Turn it on so CoHealth and other apps can read your watch data.",
       "neverWritten": "Nothing written yet",
       "lastWrite": "Last write {{time}}",
       "lastCounts": "Last write: {{what}}",
@@ -1239,9 +1247,9 @@
       "retry": "Open Account & HUAWEI ID to retry failed uploads."
     },
     "joyorogo": {
-      "via": "Your JoyoRogo account",
+      "via": "Your CoHealth account",
       "viaAccount": "Account {{email}}",
-      "off": "Not signed in. Sign in to send workout energy and scores to your JoyoRogo diary.",
+      "off": "Not signed in. Sign in to send workout energy and scores to your CoHealth diary.",
       "never": "Nothing sent yet",
       "lastSent": "Last sent {{time}}",
       "counts": "{{sent}} sent in total, {{waiting}} waiting for the next sync",
@@ -1255,8 +1263,8 @@
       "lastWeigh": "Last weigh-in {{time}}",
       "weighIns_one": "{{count}} weigh-in",
       "weighIns_other": "{{count}} weigh-ins",
-      "waiting_one": "{{count}} waiting for JoyoRogo",
-      "waiting_other": "{{count}} waiting for JoyoRogo"
+      "waiting_one": "{{count}} waiting for CoHealth",
+      "waiting_other": "{{count}} waiting for CoHealth"
     }
   },
   "offlineMapLab": {

@@ -48,7 +48,7 @@
     "downloading": "Masih mengunduh dari jam. Kirim setelah sinkronisasi berikutnya.",
     "check": "Cek Strava",
     "send": "Kirim ke Strava",
-    "signIn": "Masuk dengan JoyoRogo (Lainnya, Kesehatan dan cloud) untuk mengirim.",
+    "signIn": "Masuk dengan CoHealth (Lainnya, Kesehatan dan cloud) untuk mengirim.",
     "manual": {
       "action": "Unggah ke Strava (manual)",
       "actionHint": "Di halaman unggah Strava sendiri, tanpa sambungan. Kamu masuk ke Strava di sana sendiri.",

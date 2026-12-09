@@ -1,16 +1,16 @@
 {
   "title": "Connect ChatGPT or Claude",
-  "subtitle": "AI apps allowed to read your JoyoRogo data. Read-only: nothing can be changed or deleted through a connection.",
+  "subtitle": "AI apps allowed to read your CoHealth data. Read-only: nothing can be changed or deleted through a connection.",
   "connector": {
     "title": "Connector address",
     "hint": "Paste this address into Claude or ChatGPT when you add a connector.",
     "copy": "Copy",
     "copied": "Copied",
-    "guide": "Guide: use Claude or ChatGPT with your JoyoRogo data"
+    "guide": "Guide: use Claude or ChatGPT with your CoHealth data"
   },
   "consent": {
     "title": "Share your data with an AI app?",
-    "intro": "When you add the connector address to an AI app, that app can read your JoyoRogo data and send it to the company that runs it. Before the address is shown, please read what is shared and who gets it, and agree.",
+    "intro": "When you add the connector address to an AI app, that app can read your CoHealth data and send it to the company that runs it. Before the address is shown, please read what is shared and who gets it, and agree.",
     "toTitle": "Who gets your data",
     "to": "Anthropic (Claude), OpenAI (ChatGPT), or the company behind the other AI app you connect. Each app you connect is a separate recipient, and once the data reaches it, that company's privacy terms apply.",
     "lead": "What a connected AI app can read:",
@@ -105,8 +105,8 @@
     "subtitle": "Claude, ChatGPT and other AI apps allowed to read your data"
   },
   "signedOut": {
-    "title": "Sign in to JoyoRogo first",
-    "description": "AI connections use the same JoyoRogo account as CoHealth. Sign in to see the AI apps that are connected."
+    "title": "Sign in to CoHealth first",
+    "description": "AI connections use the same CoHealth account as CoHealth. Sign in to see the AI apps that are connected."
   },
   "disclaimer": "What the AI answers is not medical advice. For health decisions, ask a health professional.",
   "privacy": "What is shared and where it goes, in the privacy policy"

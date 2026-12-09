@@ -27,6 +27,7 @@ export default function SettingsLayout() {
       <Stack.Screen name="health" options={{ title: isIos ? t('screens.healthIos') : t('screens.health') }} />
       <Stack.Screen name="sources" options={{ title: t('sources.title') }} />
       <Stack.Screen name="strava" options={{ title: t('screens.strava') }} />
+      <Stack.Screen name="strava-login" options={{ title: t('screens.stravaLogin') }} />
       <Stack.Screen name="coros" options={{ title: t('screens.coros') }} />
       <Stack.Screen name="huawei-health" options={{ title: t('screens.huaweiHealth') }} />
       <Stack.Screen name="koneksi" options={{ title: t('screens.koneksi') }} />

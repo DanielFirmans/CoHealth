@@ -8,10 +8,11 @@
     "safety": "Keselamatan",
     "health": "Health Connect",
     "strava": "Strava",
+    "stravaLogin": "Masuk ke Strava",
     "coros": "COROS Training Hub",
     "koneksi": "Hubungkan ChatGPT atau Claude",
     "joyoAi": "Joyo AI",
-    "joyorogo": "JoyoRogo",
+    "joyorogo": "CoHealth",
     "scale": "Timbangan",
     "thermometer": "Termometer kamar",
     "importHuawei": "Impor dari Huawei Health",
@@ -217,17 +218,17 @@
     "autoSync": "Sinkron otomatis",
     "autoSyncHint": "Sinkron setiap kali jam selesai sinkron dan saat kamu membuka aplikasi.",
     "wipe": "Hapus data cloud",
-    "deleteWarning": "Menghapus akun JoyoRogo kamu (yang dipakai JoyoRogo) beserta semua isinya di cloud: catatan makan JoyoRogo, grup, foto, dan data yang dicadangkan CoHealth. Tidak bisa dibatalkan; kamu keluar dari kedua aplikasi. Data di ponsel ini tetap ada.",
+    "deleteWarning": "Menghapus akun CoHealth kamu (yang dipakai CoHealth) beserta semua isinya di cloud: catatan makan CoHealth, grup, foto, dan data yang dicadangkan CoHealth. Tidak bisa dibatalkan; kamu keluar dari kedua aplikasi. Data di ponsel ini tetap ada.",
     "deleteApple": "Apple akan meminta konfirmasi dulu.",
     "deletePermanently": "Hapus permanen",
-    "deleteAccount": "Hapus akun JoyoRogo",
+    "deleteAccount": "Hapus akun CoHealth",
     "mobileTitle": "Sinkron lewat data seluler?",
     "mobileMessage": "Hanya Wi-Fi sedang nyala dan ponsel ini tidak tersambung Wi-Fi. Sinkron sekarang bisa memakai banyak data seluler kalau ada latihan yang menunggu.",
     "wipeTitle": "Hapus data cloud?",
     "wipeMessage": "Menghapus latihan, langkah, dan tidurmu dari cloud. Data di ponsel ini dan akunmu tetap ada, dan sinkron otomatis dimatikan supaya tidak ada yang diunggah lagi sampai kamu menyalakannya kembali.",
     "details": "Latihan, langkah, detak jantung, tidur, dan pengaturan jam disimpan lokal di ponsel ini dalam joyofit.db. Jika kamu menghubungkan HUAWEI ID, Strava, atau COROS Training Hub, kredensialnya disimpan aman hanya di HP ini. Menghapus data atau memutus akun tidak menghapus data latihan lokal tanpa pilihanmu.",
     "support": {
-      "body": "Dukungan prioritas: kirim DM di Threads dan sebutkan email akun JoyoRogo-mu. DM dari Pro dibalas paling lambat 1 hari kerja.",
+      "body": "Dukungan prioritas: kirim DM di Threads dan sebutkan email akun CoHealth-mu. DM dari Pro dibalas paling lambat 1 hari kerja.",
       "open": "DM {{handle}} di Threads",
       "copy": "Salin email akun",
       "copied": "Email tersalin"
@@ -376,7 +377,7 @@
     "missing": "Tidak diizinkan, jadi dilewati: {{list}}.",
     "continue": "Lanjutkan",
     "writeAgain": "Tulis ulang semua",
-    "details": "Mengirim langkah, jarak, kalori, detak jantung, oksigen darah, tidur, dan latihan (di Android beserta rute GPS-nya) setiap selesai sinkron, supaya aplikasi lain seperti JoyoRogo bisa membacanya. Saat dinyalakan, data yang sudah tersimpan juga ikut ditulis."
+    "details": "Mengirim langkah, jarak, kalori, detak jantung, oksigen darah, tidur, dan latihan (di Android beserta rute GPS-nya) setiap selesai sinkron, supaya aplikasi lain seperti CoHealth bisa membacanya. Saat dinyalakan, data yang sudah tersimpan juga ikut ditulis."
   },
   "healthyLiving": {
     "notAsked": "Jam belum meminta tugas. Buka Healthy Living di jam sekali.",
@@ -461,18 +462,18 @@
     "meals": "Makanan ditemukan",
     "waterDays": "Hari minum ditemukan",
     "profileFilled": "Profilmu masih kosong, jadi sekarang berisi tinggi {{height}} cm dari ekspor (beserta berat, tahun lahir, dan jenis kelaminnya). Periksa di Profil.",
-    "rogoTitle": "Di JoyoRogo",
-    "rogoSending": "Mengirim ke JoyoRogo...",
+    "rogoTitle": "Di CoHealth",
+    "rogoSending": "Mengirim ke CoHealth...",
     "rogoWeighIns": "Penimbangan",
     "rogoMeals": "Makanan",
     "rogoWater": "Hari minum",
     "rogoSentOf": "{{sent}} terkirim dari {{found}}",
-    "rogoNothingNew": "JoyoRogo sudah punya semuanya, atau tidak ada yang cocok dengan hari yang lalu.",
-    "rogoError": "JoyoRogo menjawab: {{message}}. Tetap menunggu; coba lagi setelah memperbarui aplikasi.",
-    "rogoWaiting_one": "Satu item menunggu dikirim. Masuk ke JoyoRogo dan periksa koneksi.",
-    "rogoWaiting_other": "{{count}} item menunggu dikirim. Masuk ke JoyoRogo dan periksa koneksi.",
-    "rogoSend": "Kirim ke JoyoRogo",
-    "rogoDetails": "Penimbangan, makanan, dan minum dari ekspor ditambahkan ke riwayat JoyoRogo-mu pada hari aslinya, hanya untuk hari sebelum hari ini. Hari yang sudah kamu timbang atau catat minumnya, atau makanan yang sudah kamu catat dengan kalori sama, dibiarkan apa adanya, jadi mengirim lagi tidak menambah apa pun. Makanan dan penimbangan hasil impor tidak dihitung untuk streak atau tantangan, dan berat lama tidak pernah menggantikan beratmu yang terbaru.",
+    "rogoNothingNew": "CoHealth sudah punya semuanya, atau tidak ada yang cocok dengan hari yang lalu.",
+    "rogoError": "CoHealth menjawab: {{message}}. Tetap menunggu; coba lagi setelah memperbarui aplikasi.",
+    "rogoWaiting_one": "Satu item menunggu dikirim. Masuk ke CoHealth dan periksa koneksi.",
+    "rogoWaiting_other": "{{count}} item menunggu dikirim. Masuk ke CoHealth dan periksa koneksi.",
+    "rogoSend": "Kirim ke CoHealth",
+    "rogoDetails": "Penimbangan, makanan, dan minum dari ekspor ditambahkan ke riwayat CoHealth-mu pada hari aslinya, hanya untuk hari sebelum hari ini. Hari yang sudah kamu timbang atau catat minumnya, atau makanan yang sudah kamu catat dengan kalori sama, dibiarkan apa adanya, jadi mengirim lagi tidak menambah apa pun. Makanan dan penimbangan hasil impor tidak dihitung untuk streak atau tantangan, dan berat lama tidak pernah menggantikan beratmu yang terbaru.",
     "weighIns": "Penimbangan ditambahkan",
     "sleepScores": "Skor tidur ditambahkan",
     "metrics": "HRV dan bacaan lain ditambahkan",
@@ -494,7 +495,7 @@
     "leftOutLine": "{{key}}: {{count}} bacaan",
     "unreadable": "Tak terbaca, dilewati",
     "filesFailed_other": "{{count}} file di dalam ZIP tidak bisa dibaca. Sisanya sudah diimpor; unduh ulang ekspornya untuk menutup celahnya.",
-    "summaryDetails": "Berat badan dan komposisi tubuh masuk ke riwayat timbangan, ditandai tidak dikirim ke JoyoRogo. Hari yang hanya punya total harian (tanpa data per menit di ekspor) menampilkan langkahnya pada pukul 12.00.",
+    "summaryDetails": "Berat badan dan komposisi tubuh masuk ke riwayat timbangan, ditandai tidak dikirim ke CoHealth. Hari yang hanya punya total harian (tanpa data per menit di ekspor) menampilkan langkahnya pada pukul 12.00.",
     "errors": {
       "password": "Kata sandi itu tidak bisa membuka ZIP. Pakai yang kamu atur saat meminta data dari Huawei.",
       "format": "File ini bukan ekspor Huawei Health. Pilih ZIP dari email Huawei, yang berisi data Health kamu.",
@@ -509,7 +510,7 @@
       "apply": "Impor file ini",
       "accountTitle": "Diunggah dari web",
       "accountHint": "File yang kamu unggah dari web (Joyo Pro). File dihapus dari server setelah ponsel ini menerapkannya; kalau gagal, file tetap ada supaya bisa dicoba lagi.",
-      "signedOut": "Masuk ke JoyoRogo untuk melihat file yang kamu unggah dari web.",
+      "signedOut": "Masuk ke CoHealth untuk melihat file yang kamu unggah dari web.",
       "loading": "Mencari file yang diunggah",
       "empty": "Belum ada yang diunggah.",
       "listError": "Daftar tidak bisa dimuat: {{message}}",
@@ -528,7 +529,7 @@
         "line": "Ada bagian file yang rusak. Tidak ada yang diimpor. Ubah ekspor itu lagi dan pakai file yang baru.",
         "corrupt": "File rusak atau terpotong. Tidak ada yang diimpor. Unduh atau kirim lagi.",
         "gone": "File itu sudah tidak ada di server.",
-        "signIn": "Masuk ke JoyoRogo dulu."
+        "signIn": "Masuk ke CoHealth dulu."
       }
     }
   },
@@ -685,18 +686,18 @@
     "mealsLabel": "Makanan",
     "mealsValue_other": "{{count}} makanan, {{kcal}} kkal",
     "mealsValueGoal_other": "{{count}} makanan, {{kcal}} dari {{goal}} kkal",
-    "lastRead": "Terakhir dibaca dari JoyoRogo",
+    "lastRead": "Terakhir dibaca dari CoHealth",
     "lastPush": "Terakhir dikirim ke jam",
     "lastResult": "Hasil terakhir",
     "accepts": "Jam menerima",
     "notConnected": "Belum tersambung",
     "nothing": "tidak ada",
-    "unsynced_other": "{{count}} makanan yang dicatat di jam akan ditulis ke JoyoRogo saat aplikasi membacanya berikutnya.",
+    "unsynced_other": "{{count}} makanan yang dicatat di jam akan ditulis ke CoHealth saat aplikasi membacanya berikutnya.",
     "pushNow": "Kirim sekarang",
-    "details": "Catatan makan JoyoRogo dan target kalori kamu mengisi kartu kalori di jam. CoHealth membacanya saat dibuka, setelah tiap sinkron, dan saat jam tersambung, lalu mengirimnya lagi saat jam meminta atau mencatat makanan sendiri. Saat aplikasi ditutup, layanan latar belakang menjawab dari hari terakhir yang tersimpan; ia tidak bisa membaca JoyoRogo saat itu karena sesi masuk hanya disimpan untuk aplikasi. Sejauh ini belum diuji di Fit 4 Pro. Selama kamu masuk, aplikasi juga mengirim Recovery, Strain, dan Tidur harianmu ke catatan JoyoRogo supaya berdampingan dengan makananmu, plus ukuran tubuh hari ini yang sudah dihitung (jam tidur, detak jantung istirahat, HRV, VO2max, status latihan, waktu pemulihan). Yang belum bisa dihitung tidak dikirim."
+    "details": "Catatan makan CoHealth dan target kalori kamu mengisi kartu kalori di jam. CoHealth membacanya saat dibuka, setelah tiap sinkron, dan saat jam tersambung, lalu mengirimnya lagi saat jam meminta atau mencatat makanan sendiri. Saat aplikasi ditutup, layanan latar belakang menjawab dari hari terakhir yang tersimpan; ia tidak bisa membaca CoHealth saat itu karena sesi masuk hanya disimpan untuk aplikasi. Sejauh ini belum diuji di Fit 4 Pro. Selama kamu masuk, aplikasi juga mengirim Recovery, Strain, dan Tidur harianmu ke catatan CoHealth supaya berdampingan dengan makananmu, plus ukuran tubuh hari ini yang sudah dihitung (jam tidur, detak jantung istirahat, HRV, VO2max, status latihan, waktu pemulihan). Yang belum bisa dihitung tidak dikirim."
   },
   "signIn": {
-    "label": "Masuk dengan JoyoRogo",
+    "label": "Masuk dengan CoHealth",
     "prompt": "Masuk dengan",
     "apple": "Apple",
     "google": "Google"
@@ -752,9 +753,16 @@
     "sleepDetails": "Sekali tiap pagi, setelah sinkron pertama yang memuat semalam, jam menampilkan berapa lama kamu tidur dan tahapnya."
   },
   "strava": {
-    "intro": "Kirim latihan dari jam langsung ke Strava dengan aplikasi API Strava gratis milikmu, atau pakai unggah manual kapan saja.",
+    "intro": "Masuk langsung ke Strava lewat browser di dalam CoHealth — bisa pakai akun Strava gratisan, tanpa Client ID dan tanpa Strava Premium.",
     "howTitle": "Bagaimana caranya?",
-    "how": "Buat aplikasi gratis di strava.com/settings/api (Authorization Callback Domain isi localhost), lalu masukkan Client ID dan Client Secret di bawah. Token OAuth tersimpan hanya di ponsel ini. Setelah terhubung, latihan baru bisa diunggah otomatis sesuai pengaturan Auto-sync.",
+    "how": "Ketuk tombol hubungkan untuk membuka strava.com/login langsung di dalam aplikasi CoHealth. Sesi login tersimpan di browser aplikasi ini saja. Saat mengirim latihan ke Strava, CoHealth otomatis menyiapkan dan menyerahkan file .fit ke halaman unggah Strava.",
+    "webModeLabel": "Mode koneksi",
+    "webModeValue": "Browser Strava di dalam aplikasi (akun gratis)",
+    "openWebLogin": "Buka Strava di browser aplikasi",
+    "loginBanner": "Masuk pakai email dan kata sandi akun Strava (akun gratis bisa). Kalau akunmu pakai login Google, pilih Buka di browser saat mengunggah latihan.",
+    "loginSuccess": "Login Strava terdeteksi. Akun gratismu sudah siap — ketuk Selesai di bawah atau langsung unggah latihan.",
+    "loginDone": "Selesai / Sudah Login",
+    "loginReload": "Muat Ulang",
     "clientIdLabel": "Client ID Strava",
     "clientIdPlaceholder": "Masukkan Client ID dari strava.com/settings/api",
     "clientSecretLabel": "Client Secret Strava",
@@ -765,27 +773,27 @@
     "autoUpload": "Auto-sync ke Strava",
     "autoUploadHint": "Latihan baru dari jam otomatis dikirim ke Strava setelah selesai disinkron.",
     "noCloud": "Tidak diperlukan server tambahan untuk menghubungkan Strava.",
-    "serverNotReady": "Masukkan Client ID dan Client Secret Strava lebih dulu.",
-    "signInFirst": "Masukkan kredensial Strava API milikmu di atas untuk menghubungkan.",
+    "serverNotReady": "Masuk ke Strava lewat browser aplikasi lebih dulu.",
+    "signInFirst": "Hubungkan Strava lewat browser aplikasi di atas.",
     "signIn": "Hubungkan Strava",
     "connect": "Hubungkan dengan Strava",
     "slots": {
       "fullTitle": "Slot Strava penuh",
-      "full": "Unggah manual lewat 'Unggah ke Strava (manual)' di halaman latihan selalu bisa.",
+      "full": "Unggah di dalam CoHealth tetap bisa dipakai dengan akun Strava gratis.",
       "releasedTitle": "Koneksi Strava dilepas",
-      "released": "Dilepas pada {{date}}. Kirim latihan lewat 'Unggah ke Strava (manual)' atau hubungkan ulang dengan Client ID Strava milikmu."
+      "released": "Dilepas pada {{date}}. Masuk lagi lewat browser Strava di dalam aplikasi."
     },
-    "connectedSince": "Terhubung, mengirim sejak",
+    "connectedSince": "Terhubung sejak",
     "addLink": "Tambahkan tautan deskripsi",
     "addLinkHint": "Teks biasa, tidak pernah di judul.",
     "addDevice": "Tulis nama jam di deskripsi",
     "addDeviceHint": "Contoh: Direkam dengan HUAWEI WATCH FIT 4 Pro. Dibuat di bawah deskripsimu, tidak pernah di judul.",
     "disconnect": "Putuskan Strava",
-    "signInToDisconnect": "Masuk dengan JoyoRogo untuk memutuskan atau mengirim.",
+    "signInToDisconnect": "Masuk dengan CoHealth untuk memutuskan atau mengirim.",
     "compatible": "Kompatibel dengan Strava",
-    "legal": "Kompatibel dengan Strava. CoHealth tidak dibuat, disponsori, atau didukung oleh Strava. Yang kamu kirim mengikuti pengaturan privasi Strava kamu; kamu bisa menghapus CoHealth kapan saja di Strava lewat Settings, My Apps.",
+    "legal": "Kompatibel dengan Strava. CoHealth tidak dibuat, disponsori, atau didukung oleh Strava. Sesi login browser Strava tersimpan hanya di ponsel ini.",
     "remind": "Ingatkan setelah latihan",
-    "remindHint": "Notifikasi saat latihan baru dari jam bisa diunggah manual ke Strava."
+    "remindHint": "Notifikasi saat latihan baru dari jam siap dikirim ke Strava."
   },
   "coros": {
     "intro": "Unggah file .fit latihan langsung dari ponsel ke COROS Training Hub (t.coros.com).",
@@ -821,9 +829,9 @@
     "legal": "Integrasi ini memakai protokol web internal COROS Training Hub dan tidak berafiliasi dengan atau didukung oleh COROS. Token sesi disimpan lokal hanya di perangkat ini."
   },
   "joyorogo": {
-    "title": "Kalori olahraga ke JoyoRogo",
-    "intro": "Kalori latihan dari jam, rekaman ponsel, dan angkat beban dikirim ke buku harian JoyoRogo sebagai kalori terbakar. Latihan yang sama yang JoyoRogo baca dari Health Connect atau Apple Health tidak dihitung dua kali.",
-    "signedOut": "Masuk dengan akun JoyoRogo (Lainnya, akun) agar kalori olahragamu terkirim ke JoyoRogo.",
+    "title": "Kalori olahraga ke CoHealth",
+    "intro": "Kalori latihan dari jam, rekaman ponsel, dan angkat beban dikirim ke buku harian CoHealth sebagai kalori terbakar. Latihan yang sama yang CoHealth baca dari Health Connect atau Apple Health tidak dihitung dua kali.",
+    "signedOut": "Masuk dengan akun CoHealth (Lainnya, akun) agar kalori olahragamu terkirim ke CoHealth.",
     "labels": {
       "lastSent": "Terakhir terkirim",
       "sent": "Sudah terkirim",
@@ -835,30 +843,30 @@
     "waiting_other": "{{n}} latihan",
     "nothingWaiting": "Tidak ada",
     "errorValue": "{{message}} ({{when}})",
-    "waitingHint": "Dikirim saat sinkron berikutnya. Latihan 30 hari terakhir ikut terkirim; yang sudah ada di JoyoRogo tidak digandakan.",
+    "waitingHint": "Dikirim saat sinkron berikutnya. Latihan 30 hari terakhir ikut terkirim; yang sudah ada di CoHealth tidak digandakan.",
     "autoSyncOff": "Sinkron otomatis mati. Tekan Kirim sekarang untuk mengirim.",
     "sendNow": "Kirim sekarang",
     "sleep": {
       "title": "Wawasan tidur",
-      "label": "Kirim data tidur ke JoyoRogo (Wawasan tidur)",
-      "hint": "JoyoRogo mencari pola dari tidurmu, misalnya kafein atau makan malam yang terlalu larut. Hasilnya kamu lihat di JoyoRogo, tab Tidur.",
-      "viewIn": "Temuan dan pola tidurmu ada di JoyoRogo, tab Tidur.",
+      "label": "Kirim data tidur ke CoHealth (Wawasan tidur)",
+      "hint": "CoHealth mencari pola dari tidurmu, misalnya kafein atau makan malam yang terlalu larut. Hasilnya kamu lihat di CoHealth, tab Tidur.",
+      "viewIn": "Temuan dan pola tidurmu ada di CoHealth, tab Tidur.",
       "state": {
-        "loading": "Mengecek pengaturan di JoyoRogo...",
-        "unsupported": "JoyoRogo yang kamu pakai belum punya Wawasan tidur. Coba lagi setelah JoyoRogo diperbarui.",
-        "offline": "Belum bisa menghubungi JoyoRogo, jadi pengaturan ini belum bisa dilihat atau diubah. Coba lagi nanti.",
-        "nights_other": "JoyoRogo menyimpan {{n}} malam tidurmu.",
+        "loading": "Mengecek pengaturan di CoHealth...",
+        "unsupported": "CoHealth yang kamu pakai belum punya Wawasan tidur. Coba lagi setelah CoHealth diperbarui.",
+        "offline": "Belum bisa menghubungi CoHealth, jadi pengaturan ini belum bisa dilihat atau diubah. Coba lagi nanti.",
+        "nights_other": "CoHealth menyimpan {{n}} malam tidurmu.",
         "retry": "Coba lagi"
       },
       "consent": {
-        "title": "Kirim data tidur ke JoyoRogo?",
-        "body": "Dikirim tiap malam: jam tidur dan bangun, lama tidur dan terjaga, berapa kali terbangun, fase tidur (hanya kalau jammu menghasilkannya), skor tidur dari jam, HRV semalam dan detak jantung istirahat bila ada, serta tidur siang.\n\nTidak dikirim: data per menit, detak jantung seharian, lokasi, dan olahraga.\n\nJoyoRogo menyimpan 90 malam terakhir dan memakainya untuk membuat wawasan tidurmu. Data ini tidak dibagikan dan tidak dipakai untuk iklan. Kamu bisa mematikannya kapan saja, di sini atau di JoyoRogo; saat dimatikan, semua data tidur di server JoyoRogo ikut terhapus.",
+        "title": "Kirim data tidur ke CoHealth?",
+        "body": "Dikirim tiap malam: jam tidur dan bangun, lama tidur dan terjaga, berapa kali terbangun, fase tidur (hanya kalau jammu menghasilkannya), skor tidur dari jam, HRV semalam dan detak jantung istirahat bila ada, serta tidur siang.\n\nTidak dikirim: data per menit, detak jantung seharian, lokasi, dan olahraga.\n\nCoHealth menyimpan 90 malam terakhir dan memakainya untuk membuat wawasan tidurmu. Data ini tidak dibagikan dan tidak dipakai untuk iklan. Kamu bisa mematikannya kapan saja, di sini atau di CoHealth; saat dimatikan, semua data tidur di server CoHealth ikut terhapus.",
         "confirm": "Nyalakan",
         "cancel": "Batal"
       },
       "disable": {
         "title": "Matikan Wawasan tidur?",
-        "body": "Semua data tidur kamu di JoyoRogo dihapus, termasuk wawasan yang sudah dibuat. Data di HP-mu tidak berubah.",
+        "body": "Semua data tidur kamu di CoHealth dihapus, termasuk wawasan yang sudah dibuat. Data di HP-mu tidak berubah.",
         "confirm": "Matikan dan hapus",
         "cancel": "Batal"
       },
@@ -955,18 +963,18 @@
     }
   },
   "account": {
-    "signOutTitle": "Keluar dari JoyoRogo?",
+    "signOutTitle": "Keluar dari CoHealth?",
     "signOutMessage": "Data di ponsel ini tetap ada. Sinkron cloud berhenti sampai kamu masuk lagi.",
-    "deleteTitle": "Hapus akun JoyoRogo?",
+    "deleteTitle": "Hapus akun CoHealth?",
     "photo": {
       "title": "Foto profil",
       "change": "Ubah foto",
       "remove": "Hapus foto",
       "askTitle": "Pilih foto dari galeri",
-      "askBody": "Pilih foto dari galeri untuk foto profilmu. Foto dikirim ke akun JoyoRogo-mu dan terlihat oleh orang lain di feed dan grup.",
+      "askBody": "Pilih foto dari galeri untuk foto profilmu. Foto dikirim ke akun CoHealth-mu dan terlihat oleh orang lain di feed dan grup.",
       "continue": "Lanjut",
       "removeTitle": "Hapus foto profil?",
-      "removeBody": "Foto yang kamu unggah dihapus dari akun JoyoRogo-mu. Kalau akunmu sebelumnya memakai foto Google, foto itu dipakai lagi; kalau tidak, yang tampil inisial namamu.",
+      "removeBody": "Foto yang kamu unggah dihapus dari akun CoHealth-mu. Kalau akunmu sebelumnya memakai foto Google, foto itu dipakai lagi; kalau tidak, yang tampil inisial namamu.",
       "updated": "Foto profil diperbarui.",
       "removed": "Foto profil dihapus.",
       "denied": "CoHealth tidak bisa membuka galeri. Izinkan akses foto di pengaturan, lalu coba lagi.",
@@ -1077,7 +1085,7 @@
       "custom": "Batas zona kamu ubah sendiri.",
       "resetLimits": "Kembalikan",
       "scope": "Berlaku juga untuk latihan lama (waktu per zona, Coach). Strain dan menit intensitas selalu pakai % HR maks.",
-      "details": "Angka di kotak bpm dan persen adalah tempat tiap zona mulai: ketuk kotaknya dan ketik untuk mengubah. Mengganti metode, HR maks, atau HR istirahat menghitungnya ulang. Waktu per zona di latihan, grafik detak jantung harian, Coach, dan layar latihan di jam memakai batas ini. Strain, beban latihan, dan menit intensitas selalu memakai persentase tetap dari HR maks (Edwards: 50, 60, 70, 80, 90), jadi mengubah zona tidak mengubahnya. Latihan yang sudah terunggah ke JoyoRogo tetap membawa waktu per zona saat diunggah.",
+      "details": "Angka di kotak bpm dan persen adalah tempat tiap zona mulai: ketuk kotaknya dan ketik untuk mengubah. Mengganti metode, HR maks, atau HR istirahat menghitungnya ulang. Waktu per zona di latihan, grafik detak jantung harian, Coach, dan layar latihan di jam memakai batas ini. Strain, beban latihan, dan menit intensitas selalu memakai persentase tetap dari HR maks (Edwards: 50, 60, 70, 80, 90), jadi mengubah zona tidak mengubahnya. Latihan yang sudah terunggah ke CoHealth tetap membawa waktu per zona saat diunggah.",
       "head": {
         "zone": "Zona",
         "bpm": "Denyut jantung (bpm)",
@@ -1145,7 +1153,7 @@
   },
   "sources": {
     "title": "Sumber & koneksi",
-    "entrySubtitle": "Jam, {{store}}, Strava, JoyoRogo, dan timbangan: lewat apa, kapan terakhir sinkron, apa yang dibawa",
+    "entrySubtitle": "Jam, {{store}}, Strava, CoHealth, dan timbangan: lewat apa, kapan terakhir sinkron, apa yang dibawa",
     "lead": "Dari mana datamu datang dan ke mana perginya, kapan terakhir bergerak, dan apa yang dibawanya.",
     "connected": "Terhubung",
     "available": "Belum terhubung",
@@ -1174,7 +1182,7 @@
     "health": {
       "via": "CoHealth menulis ke {{store}}; aplikasi lain membacanya dari sana",
       "unavailable": "{{store}} tidak tersedia di ponsel ini.",
-      "off": "Penulisan mati. Nyalakan agar JoyoRogo dan aplikasi lain bisa membaca data jammu.",
+      "off": "Penulisan mati. Nyalakan agar CoHealth dan aplikasi lain bisa membaca data jammu.",
       "neverWritten": "Belum ada yang ditulis",
       "lastWrite": "Terakhir ditulis {{time}}",
       "lastCounts": "Tulisan terakhir: {{what}}",
@@ -1215,9 +1223,9 @@
       "retry": "Buka Akun & HUAWEI ID untuk mencoba lagi unggahan yang gagal."
     },
     "joyorogo": {
-      "via": "Akun JoyoRogo-mu",
+      "via": "Akun CoHealth-mu",
       "viaAccount": "Akun {{email}}",
-      "off": "Belum masuk. Masuk untuk mengirim energi latihan dan skor ke diary JoyoRogo.",
+      "off": "Belum masuk. Masuk untuk mengirim energi latihan dan skor ke diary CoHealth.",
       "never": "Belum ada yang terkirim",
       "lastSent": "Terakhir terkirim {{time}}",
       "counts": "{{sent}} terkirim seluruhnya, {{waiting}} menunggu sinkron berikutnya",
@@ -1230,7 +1238,7 @@
       "never": "Belum pernah menimbang",
       "lastWeigh": "Terakhir menimbang {{time}}",
       "weighIns_other": "{{count}} timbangan",
-      "waiting_other": "{{count}} menunggu JoyoRogo"
+      "waiting_other": "{{count}} menunggu CoHealth"
     }
   },
   "offlineMapLab": {

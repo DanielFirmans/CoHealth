@@ -165,13 +165,23 @@ internal object WatchSql {
   const val INSERT_WORKOUT_POINT =
     "INSERT INTO workout_points (workout_id, ts, lat, lon, alt, hr, speed, cadence, stride, power) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
 
-  /** (device) -> newest end of the workouts this watch recorded: stored ones and the ones dropped as duplicates. */
+  /** (device) -> newest end of the workouts this watch recorded: stored ones (excluding live fallbacks) and duplicates. */
   const val SELECT_WORKOUT_NEWEST_END =
     """SELECT MAX(e) FROM (
-         SELECT MAX(end) AS e FROM workouts WHERE imported = 0 AND device = ?
+         SELECT MAX(end) AS e FROM workouts WHERE imported = 0 AND device = ? AND summary_json NOT LIKE '%"source":"live_fallback"%'
          UNION ALL
          SELECT MAX(end) AS e FROM workout_shadow WHERE device = ?
        )"""
+
+  /** (windowEnd, windowStart) -> id of any workout overlapping [windowStart, windowEnd]. */
+  const val SELECT_OVERLAPPING_WORKOUT =
+    "SELECT id FROM workouts WHERE start <= ? AND MAX(COALESCE(end, 0), start + COALESCE(duration, 0)) >= ? LIMIT 1"
+
+  /** (windowEnd, windowStart) -> id of temporary `live_fallback` rows overlapping [windowStart, windowEnd]. */
+  const val SELECT_OVERLAPPING_LIVE_FALLBACKS =
+    """SELECT id FROM workouts
+       WHERE summary_json LIKE '%"source":"live_fallback"%'
+         AND start <= ? AND MAX(COALESCE(end, 0), start + COALESCE(duration, 0)) >= ?"""
 
   /** (device) -> start of the oldest incomplete workout this watch (or an unattributed row) holds. */
   const val SELECT_WORKOUT_OLDEST_INCOMPLETE = "SELECT MIN(start) FROM workouts WHERE complete = 0 AND (device = ? OR device IS NULL)"

@@ -242,8 +242,8 @@
       "strength": "Strength",
       "other": "Other"
     },
-    "strengthElsewhere_one": "{{count}} strength workout from JoyoRogo is in the strength history, not in this list.",
-    "strengthElsewhere_other": "{{count}} strength workouts from JoyoRogo are in the strength history, not in this list."
+    "strengthElsewhere_one": "{{count}} strength workout from CoHealth is in the strength history, not in this list.",
+    "strengthElsewhere_other": "{{count}} strength workouts from CoHealth are in the strength history, not in this list."
   },
   "progress": {
     "period": {
@@ -720,8 +720,8 @@
     "menu": "Workout menu",
     "action": "Delete workout",
     "title": "Delete this workout?",
-    "message": "{{sport}}, {{date}}. This workout is removed from CoHealth on this phone, from the cloud and from the JoyoRogo diary, and your watch will not bring it back. The activity on Strava is not deleted.",
-    "withPost": "{{sport}}, {{date}}. This workout is removed from CoHealth on this phone, from the cloud and from the JoyoRogo diary, and your watch will not bring it back. The activity on Strava is not deleted.\n\nAlso delete the post in the feed?",
+    "message": "{{sport}}, {{date}}. This workout is removed from CoHealth on this phone, from the cloud and from the CoHealth diary, and your watch will not bring it back. The activity on Strava is not deleted.",
+    "withPost": "{{sport}}, {{date}}. This workout is removed from CoHealth on this phone, from the cloud and from the CoHealth diary, and your watch will not bring it back. The activity on Strava is not deleted.\n\nAlso delete the post in the feed?",
     "confirm": "Delete",
     "withPostYes": "Delete workout and post",
     "withPostNo": "Delete workout only",
