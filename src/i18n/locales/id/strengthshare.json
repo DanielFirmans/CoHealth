@@ -1,0 +1,35 @@
+{
+  "fallbackName": "Latihan beban",
+  "unknownExercise": "Gerakan",
+  "stats": {
+    "volume": "Total volume",
+    "reps": "Repetisi",
+    "hold": "Waktu tahan",
+    "time": "Durasi",
+    "sets": "Set",
+    "kcal": "Energi"
+  },
+  "topSets": "Set terbaik",
+  "prBadge_other": "{{count}} rekor baru",
+  "setWeightReps": "{{weight}} {{unit}} x {{reps}}",
+  "setWeightSeconds": "{{weight}} {{unit}} x {{seconds}} dtk",
+  "setWeight": "{{weight}} {{unit}}",
+  "setReps_other": "{{reps}} repetisi",
+  "setSeconds": "{{seconds}} dtk",
+  "description": {
+    "totalsVolume_other": "Total volume {{volume}} {{unit}}, {{count}} set, {{reps}} repetisi.",
+    "totalsReps_other": "{{count}} set, {{reps}} repetisi.",
+    "totalsTime_other": "{{count}} set, tahan {{time}}.",
+    "hold": "Waktu tahan total {{time}}.",
+    "topSets": "Set terbaik: {{sets}}."
+  },
+  "share": {
+    "heading": "Bagikan latihan",
+    "caption": "Dicatat dengan CoHealth"
+  },
+  "actions": {
+    "title": "Bagikan dan kirim",
+    "connect": "Hubungkan Strava",
+    "connectHint": "Hubungkan Strava untuk mengirim latihan ini lengkap dengan setiap set."
+  }
+}

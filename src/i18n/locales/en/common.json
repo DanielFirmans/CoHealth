@@ -1,0 +1,244 @@
+{
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "close": "Close",
+    "ok": "OK",
+    "retry": "Try again",
+    "back": "Back",
+    "next": "Next",
+    "done": "Done",
+    "edit": "Edit",
+    "add": "Add",
+    "share": "Share",
+    "open": "Open",
+    "later": "Later"
+  },
+  "state": {
+    "loading": "Loading…",
+    "error": "Something went wrong",
+    "empty": "No data yet",
+    "on": "On",
+    "off": "Off"
+  },
+  "time": {
+    "justNow": "just now",
+    "minutesAgo_one": "{{count}} min ago",
+    "minutesAgo_other": "{{count}} min ago",
+    "hoursAgo_one": "{{count}} h ago",
+    "hoursAgo_other": "{{count}} h ago",
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "duration": {
+    "hm": "{{h}} h {{m}} min",
+    "m": "{{m}} min"
+  },
+  "units": {
+    "km": "{{value}} km",
+    "m": "{{value}} m",
+    "bpm": "{{value}} bpm",
+    "kcal": "{{value}} kcal",
+    "steps": "{{value}} steps",
+    "spm": "{{value}} spm",
+    "w": "{{value}} W",
+    "kb": "{{value}} KB",
+    "mb": "{{value}} MB"
+  },
+  "nav": {
+    "today": "Today",
+    "workouts": "Workouts",
+    "watch": "Watch",
+    "social": "Social",
+    "more": "More",
+    "start": "Start workout"
+  },
+  "dbRecovery": {
+    "inline": "The data on your phone is being repaired. Wait a moment, then try again.",
+    "repairingTitle": "Repairing your data",
+    "repairingBody": "The data file on your phone is damaged. We are saving what can still be read first.",
+    "repairedTitle": "Your data is repaired",
+    "repairedBody": "The data file on your phone was damaged. Everything that could still be read is saved, and nothing is lost.",
+    "lostTitle": "Part of your data is saved",
+    "lostBody": "The data file on your phone was damaged. What could still be read is saved. We fetch the rest again from the cloud if you are signed in, and from your watch at the next sync. The old file is kept, not deleted.",
+    "recreatedTitle": "Your data file was rebuilt",
+    "recreatedBody": "The data file on your phone is damaged and could not be read at all, so we made a new one. Your workouts come back from the cloud if you are signed in, and your watch data is fetched again at the next sync. The old file is kept, not deleted.",
+    "failedTitle": "Your data could not be repaired yet",
+    "failedBody": "The data file on your phone is damaged and the automatic repair did not work. Your data is not deleted. Try again, or close the app and open it again.",
+    "pendingTitle": "Close the app to finish the repair",
+    "pendingBody": "The data file on your phone is damaged. A fresh copy is ready and goes in when the app opens again. Close the app completely, then open it again. Your data is not deleted.",
+    "retry": "Try again",
+    "continue": "Open the app anyway",
+    "dismiss": "Got it"
+  },
+  "language": {
+    "title": "Language",
+    "auto": "Automatic",
+    "id": "Indonesia",
+    "en": "English",
+    "hint": "Automatic follows your phone's language. Your choice applies across the whole app."
+  },
+  "details": {
+    "title": "Details",
+    "more": "More",
+    "less": "Less"
+  },
+  "iosNotYet": "This is not available on iOS yet.",
+  "errors": {
+    "notSignedIn": "Not signed in to JoyoRogo.",
+    "cloudNotConfigured": "The cloud server URL is not set. Set EXPO_PUBLIC_JOYOFIT_CLOUD_URL (or expo.extra.cloudUrl in app.json) and rebuild.",
+    "cloudUrlMissing": "The cloud server URL is not set in this build.",
+    "sessionRejected": "The JoyoRogo session was rejected. Sign out and sign in again.",
+    "sessionRejectedRetry": "The JoyoRogo session was rejected. Sign out, sign in again and retry.",
+    "sessionRejectedShort": "The JoyoRogo session was rejected. Sign in again.",
+    "serverAnswered": "Cloud server answered {{status}}.",
+    "serverAnsweredCode": "Cloud server answered {{status}} ({{code}}).",
+    "cloudLocked": "Cloud backup is part of Joyo Pro.",
+    "rogoAnswered": "JoyoRogo answered {{status}}.",
+    "rogoSlow": "JoyoRogo is slow to respond. Try again.",
+    "rogoUnreachable": "Could not reach JoyoRogo. Check your connection and try again.",
+    "appleNoData": "Apple did not send sign-in data. Try again.",
+    "appleNoCode": "Apple did not send an authorization code. Try again.",
+    "appleFailed": "Sign in with Apple failed. Try again in a moment.",
+    "signInFailed": "Sign-in failed.",
+    "deleteCloudFailed": "Deleting the CoHealth cloud data failed ({{status}}). Try again in a moment.",
+    "deleteAccountFailed": "Deleting the account failed ({{status}}). Try again in a moment.",
+    "workoutGone": "This workout is no longer stored.",
+    "dbNewer": "Database schema v{{current}} is newer than this app supports (v{{max}})."
+  },
+  "strava": {
+    "stravaNotConnected": "Strava is not connected. Connect it again in More, Strava.",
+    "appInactive": "Strava is refusing every upload from CoHealth right now (a problem on our side, not your account). No need to reconnect; try again later. Meanwhile you can use Upload to Strava (manual).",
+    "refused": "Strava refused the file ({{status}}).",
+    "rateLimit": "Strava rate limit reached; will retry later.",
+    "answered": "Strava answered {{status}}.",
+    "accessDenied": "Strava was not connected: access was declined.",
+    "scopeMissing": "Strava was not connected: CoHealth needs the \"upload your activities\" permission. Connect again and keep it ticked.",
+    "invalidState": "The Strava connection took too long. Try again.",
+    "failed": "Strava could not be connected. Try again.",
+    "slotsFull": "Strava slots full. See More, Strava."
+  },
+  "cloudLine": {
+    "stays": "Cloud: stays on this phone (Joyo Pro syncs it)",
+    "notUploaded": "Cloud: not uploaded yet (about {{size}})",
+    "inCloud": "Cloud: in cloud ({{size}})",
+    "inCloudStale": "Cloud: in cloud ({{size}}), update waiting (about {{estimate}})"
+  },
+  "gps": {
+    "title": "Phone GPS for outdoor workouts",
+    "body": "When you start an outdoor workout on your watch, the watch asks for this phone's GPS. CoHealth then reads your precise location while the workout runs and sends it to the watch over Bluetooth. It is not stored or uploaded, and CoHealth does not ask for location access in the background.",
+    "notNow": "Not now",
+    "continue": "Continue"
+  },
+  "meals": {
+    "watchMealName": "Logged on the watch",
+    "watchMealFailed": "a watch meal could not be written to JoyoRogo: {{error}}",
+    "goalsNotRead": "goals not read: {{error}}",
+    "watchNoAnswer": "The watch link did not confirm in time. Try Push now again.",
+    "withIssues": "{{note}}; {{issues}}",
+    "noteSent_one": "{{count}} meal, {{kcal}} kcal, sent to the watch",
+    "noteSent_other": "{{count}} meals, {{kcal}} kcal, sent to the watch",
+    "noteStored_one": "{{count}} meal, {{kcal}} kcal, stored for the watch",
+    "noteStored_other": "{{count}} meals, {{kcal}} kcal, stored for the watch",
+    "noteSentGoal_one": "{{count}} meal, {{kcal}} of {{goal}} kcal, sent to the watch",
+    "noteSentGoal_other": "{{count}} meals, {{kcal}} of {{goal}} kcal, sent to the watch",
+    "noteStoredGoal_one": "{{count}} meal, {{kcal}} of {{goal}} kcal, stored for the watch",
+    "noteStoredGoal_other": "{{count}} meals, {{kcal}} of {{goal}} kcal, stored for the watch"
+  },
+  "theme": {
+    "classic": {
+      "name": "Classic",
+      "tagline": "Warm paper and ink teal. Follows the phone."
+    },
+    "sport": {
+      "name": "Sport",
+      "tagline": "Black and volt, bold numbers. Always dark."
+    },
+    "ocean": {
+      "name": "Ocean",
+      "tagline": "Clean blue and white. Follows the phone."
+    },
+    "amoled": {
+      "name": "AMOLED",
+      "tagline": "True black with white accents. Always dark."
+    },
+    "neon": {
+      "name": "Neon",
+      "tagline": "Night run: hot pink and cyan on near-black, digital numbers. Always dark."
+    },
+    "sunset": {
+      "name": "Sunset",
+      "tagline": "Dusk plum and ember orange, with a gradient watch panel. Always dark."
+    },
+    "sogan": {
+      "name": "Sogan",
+      "tagline": "Batik sogan browns, indigo and gold, a kawung motif in the header, serif titles. Follows the phone."
+    },
+    "retro": {
+      "name": "Retro",
+      "tagline": "Cream paper, orange and chunky race numbers. Always light."
+    },
+    "forest": {
+      "name": "Forest",
+      "tagline": "Moss green and bark, trail-sign numbers. Follows the phone."
+    },
+    "soft": {
+      "name": "Soft",
+      "tagline": "Pastel blush and very round shapes. Follows the phone."
+    },
+    "mono": {
+      "name": "Mono",
+      "tagline": "Black and white, square corners, mono numbers. Follows the phone."
+    },
+    "sakura": {
+      "name": "Sakura",
+      "tagline": "Blossom pink and deep rose, serif titles, petals in the header. Follows the phone."
+    },
+    "lavender": {
+      "name": "Lavender",
+      "tagline": "Pale lilac and plum with soft rounded titles. Follows the phone."
+    },
+    "peach": {
+      "name": "Peach",
+      "tagline": "Warm peach, a coral accent and serif titles. Always light."
+    },
+    "rosegold": {
+      "name": "Rose Gold",
+      "tagline": "Dark with blush text, rose-gold accents and a copper watch panel. Always dark."
+    },
+    "strawberry": {
+      "name": "Strawberry Milk",
+      "tagline": "Milky pink, cream cards and the roundest shapes. Always light."
+    },
+    "matcha": {
+      "name": "Matcha Latte",
+      "tagline": "Cream and matcha green with gentle rounded text. Always light."
+    },
+    "titik": {
+      "name": "Titik",
+      "tagline": "Black and off-white, thin outlines, dot-matrix figures and one red for what is live. Follows the phone."
+    }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "This link doesn't lead to any page in CoHealth. If an update just came out, close the app and open it again.",
+    "home": "Go home"
+  },
+  "chart": {
+    "hint": "Tap a bar to see its value",
+    "noValue": "No value"
+  },
+  "metric": {
+    "range": {
+      "D": "Day",
+      "W": "Week",
+      "M": "Month",
+      "3M": "3 mo",
+      "Y": "Year"
+    },
+    "previous": "Previous period",
+    "next": "Next period",
+    "backToToday": "Back to today"
+  }
+}

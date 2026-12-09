@@ -1,0 +1,269 @@
+{
+  "supportedLink": "Lihat jam yang cocok",
+  "progress": {
+    "stepOf": "Langkah {{index}} dari {{total}}",
+    "label": "Kemajuan penyiapan"
+  },
+  "badge": {
+    "optional": "Opsional",
+    "optionalPaid": "Opsional, berbayar"
+  },
+  "footer": {
+    "getStarted": "Mulai",
+    "skipSetup": "Lewati penyiapan",
+    "continue": "Lanjut",
+    "finish": "Selesai",
+    "later": "Nanti",
+    "notNow": "Jangan sekarang",
+    "skip": "Lewati"
+  },
+  "welcome": {
+    "title": "Siapkan CoHealth",
+    "intro": "CoHealth terhubung langsung ke jam Huawei atau Honor kamu, tanpa Huawei Health. Panduan ini butuh beberapa menit dan setiap langkah boleh dilewati.",
+    "beforeTitle": "Sebelum mulai",
+    "before1": "Siapkan jam di dekatmu, sudah terisi daya, dan menyala.",
+    "before2Ios": "Bluetooth di iPhone ini menyala.",
+    "before2Android": "Bluetooth di HP ini menyala.",
+    "before3": "Tahu jam sedang terhubung ke HP atau aplikasi mana. Jam hanya menerima satu aplikasi dalam satu waktu, jadi harus dilepas dari sana dulu.",
+    "coversTitle": "Yang dibahas",
+    "covers1": "Melepas jam dari Huawei Health, sambil menyimpan riwayat lamamu.",
+    "covers2": "Memasangkan jam; sinkron pertama lalu berjalan sendiri di latar belakang.",
+    "covers3Ios": "Izin: notifikasi, Apple Health, cuaca.",
+    "covers3Android": "Izin: notifikasi, Health Connect, cuaca, tetap terhubung.",
+    "covers4": "Masuk dengan JoyoRogo, ini opsional.",
+    "reopen": "Kamu bisa membuka panduan ini lagi kapan saja dari Lainnya, Panduan penyiapan.",
+    "noWatch": {
+      "title": "Belum punya jam, atau jam-mu belum didukung?",
+      "body": "Tidak masalah. Latihan beban, Coach, dan perpustakaan gerakan jalan sepenuhnya tanpa jam. Jam bisa disambungkan nanti dari Lainnya, Jam.",
+      "button": "Aku belum punya jam / jamku belum didukung",
+      "supported": "Jam apa saja yang didukung?"
+    }
+  },
+  "unbind": {
+    "title": "Lepas jam dari Huawei Health",
+    "intro": "Jam Huawei atau Honor hanya bicara dengan satu aplikasi. Selama Huawei Health memegangnya, jam menolak CoHealth.",
+    "account": "Masuk ke Huawei Health dengan HUAWEI ID? Hubungkan akun yang sama di sini dulu. CoHealth lalu memberi tahu jam bahwa pemiliknya sama, jadi saat dipasangkan jam tidak meminta reset, dan nanti jam bisa dipindah antara Huawei Health dan CoHealth tanpa reset.",
+    "accountNone": "Saya tidak pakai HUAWEI ID",
+    "accountChoose": "Hubungkan akunnya atau pilih tidak pakai untuk lanjut.",
+    "accountSkipped": "Tanpa HUAWEI ID. CoHealth tidak mengirim akun, jadi jam yang pernah dipasang di Huawei Health bisa minta reset saat dipasangkan: ketuk Batal di jam kalau itu muncul. Akun bisa dihubungkan nanti di Jam, Tampilan jam.",
+    "accountUndo": "Hubungkan HUAWEI ID saja",
+    "step1": "Buka Huawei Health dan tarik layar pertamanya ke bawah untuk sinkron sekali lagi. Data yang hanya ada di jam dan belum masuk ke akun Huawei hilang saat kamu melepas pasangan.",
+    "step2": "Opsional: simpan riwayatmu. Huawei bisa mengirim semua yang tersimpan di Huawei Health sebagai file ZIP, yang diimpor CoHealth di HP ini. File itu bisa butuh sampai 7 hari, jadi minta sekarang dan impor kapan pun sudah datang.",
+    "step3": "Di Huawei Health, buka jam di bagian Perangkat lalu lepas (hapus) pasangannya. Kalau jam masih terhubung ke HP lain, putuskan di sana juga.",
+    "hideImport": "Sembunyikan impor riwayat",
+    "showImport": "Minta atau impor riwayat Huawei Health saya",
+    "note": "Tidak yakin pasangan sudah terlepas? Lanjut saja: saat dipasangkan akan ketahuan kalau jam masih menolak. Impor nanti tetap bisa dari Lainnya, Impor dari Huawei Health."
+  },
+  "pair": {
+    "title": "Pasangkan jam kamu",
+    "intro": "Nyalakan jam dan taruh di dekat HP. CoHealth langsung mencarinya begitu Bluetooth diizinkan; pertama kali, jam meminta konfirmasi di layarnya sendiri.",
+    "connected": "Terhubung. Sinkron pertama berjalan di latar belakang sambil kamu menyelesaikan penyiapan.",
+    "helpTitle": "Jam menolak dipasangkan?",
+    "help": "Pastikan pasangannya sudah dilepas dari Huawei Health dan jam tidak terhubung ke HP atau aplikasi lain, jam menyala dan dekat, lalu coba Hubungkan lagi. Kalau masih menolak setelah jam dihidupkan ulang, reset jam dari Pengaturan di jam adalah jalan terakhir. Reset menghapus data yang tersimpan di jam (latihan dan hari yang belum pernah disinkronkan), jadi sinkronkan dulu kalau bisa, dan jangan mulai dari sini.",
+    "keepAwake": "Biarkan jam menyala. Saat layarnya meminta pemasangan, terima di jam. Ini bisa sampai satu menit.",
+    "keepAwakeIos": "Biarkan jam menyala. Saat layarnya meminta pemasangan, terima di jam, lalu ketuk Pasangkan kalau iOS menampilkan permintaan pemasangannya. Ini bisa sampai satu menit.",
+    "cardLinked": "Terhubung",
+    "cardPicked": "Model kamu",
+    "scan": {
+      "searching": "Mencari jam kamu...",
+      "found_other": "{{count}} perangkat ditemukan",
+      "none": "Jam tidak ditemukan",
+      "keepClose": "Biarkan jam menyala dan dekat dengan HP.",
+      "again": "Cari lagi",
+      "stop": "Berhenti"
+    },
+    "confirm": {
+      "title": "Ketuk ✓ di jam kamu",
+      "body": "CoHealth sedang menghubungkan {{name}}.",
+      "thisWatch": "jam kamu",
+      "elapsed": "{{seconds}} dtk",
+      "helpTitle": "Tidak ada apa-apa di jam?",
+      "helpAwake": "Nyalakan layar jam dan biarkan tetap menyala: permintaannya hanya muncul di layar yang menyala.",
+      "helpNear": "Dekatkan jam tepat di samping HP.",
+      "helpUnpaired": "Pastikan Huawei Health, atau HP lain, sudah tidak memegang jam. Lepas pasangannya di sana, lalu ketuk Hubungkan lagi.",
+      "helpIos": "Cari juga permintaan pemasangan Bluetooth dari iPhone lalu ketuk Pasangkan."
+    },
+    "manual": {
+      "title": "Tambah manual",
+      "open": "Tambah manual",
+      "search": "Cari model, misalnya Fit 4",
+      "count_other": "{{count}} model",
+      "none": "Tidak ada model yang cocok. Jam Huawei atau Honor yang tidak ada di daftar tetap dicoba: tutup daftar ini lalu cari.",
+      "promptTitle": "Belum ketemu?",
+      "prompt": "Pilih model kamu untuk melihat cara memasukkannya ke mode pemasangan. CoHealth lalu mencari lagi dan menandai jam kamu.",
+      "change": "Model lain",
+      "clear": "Hapus pilihan"
+    },
+    "mode": {
+      "title": "Mode pemasangan",
+      "huaweiWatch": "Jam yang siap dipasangkan menampilkan layar pemasangan (kode QR atau nama Bluetooth-nya) setelah bahasanya dipilih. Kalau jam menampilkan tampilan jam biasa, ia masih terpasang ke sebuah HP: lepas pasangannya di Huawei Health dulu, yang biasanya mengembalikan jam ke layar itu.",
+      "huaweiBand": "Band yang siap dipasangkan menampilkan layar pemasangan setelah dinyalakan dan bahasanya dipilih. Kalau band menampilkan jam, ia masih terpasang ke sebuah HP: lepas pasangannya di Huawei Health dulu. Band tidak muncul di pengaturan Bluetooth HP; hanya pencarian CoHealth yang menemukannya.",
+      "honor": "Jam dan band Honor bekerja seperti Huawei: layar pemasangan muncul setelah bahasanya dipilih. Yang menampilkan jam masih terpasang dan harus dilepas dulu di Honor Health atau Huawei Health. Jam Honor terbaru (Watch 5 dan sesudahnya) belum bisa dipasangkan.",
+      "then": "Lalu taruh di dekat HP: jam muncul sebagai kartu di sini begitu pencarian melihatnya.",
+      "thenIos": "Lalu taruh di dekat iPhone: jam muncul sebagai kartu di sini begitu daftar melihatnya."
+    }
+  },
+  "firstSync": {
+    "running": "Membaca riwayat dari jam kamu di latar belakang. Kamu bisa lanjut.",
+    "done": "Riwayat dari jam sudah masuk.",
+    "doneCounts": "Riwayat dari jam sudah masuk. Latihan: {{workouts}} · Segmen tidur: {{sleep}} · Sampel aktivitas: {{samples}}.",
+    "failed": "Sinkron pertama berhenti: {{error}}. Sinkron nanti dari Lainnya, Jam, atau tarik ke bawah di Hari ini.",
+    "failedNoReason": "Sinkron pertama berhenti. Sinkron nanti dari Lainnya, Jam, atau tarik ke bawah di Hari ini."
+  },
+  "notifications": {
+    "title": "Notifikasi di jam",
+    "introIos": "Jam menampilkan notifikasi iPhone kamu sendiri lewat Bluetooth. iOS baru membagikannya setelah kamu mengizinkannya untuk jam.",
+    "introAndroid": "CoHealth bisa menampilkan notifikasi HP kamu di jam. Android meminta kamu memberi akses notifikasi ke CoHealth dulu.",
+    "iosNotice": "Di iPhone buka Pengaturan, Bluetooth, ketuk i di samping jam kamu, lalu nyalakan Tampilkan Notifikasi. Aplikasi mana yang muncul dipilih di Pengaturan iPhone, Notifikasi.",
+    "chooseApps": "Pilih aplikasi yang diteruskan",
+    "appsTitle": "Aplikasi notifikasi"
+  },
+  "health": {
+    "title": "Bagikan ke {{store}}",
+    "intro": "CoHealth bisa menulis langkah, detak jantung, oksigen darah, tidur, dan latihan kamu ke {{store}} setiap selesai sinkron, supaya aplikasi lain seperti JoyoRogo bisa membacanya. Tidak ada yang dibagikan sampai kamu menyalakannya dan mengizinkannya."
+  },
+  "weather": {
+    "title": "Cuaca di jam",
+    "intro": "CoHealth bisa mengirim prakiraan cuaca ke jam. Ini butuh lokasi HP ini, atau kamu bisa memilih kota tanpa membagikan lokasi sama sekali."
+  },
+  "background": {
+    "title": "Tetap terhubung di latar belakang",
+    "intro": "Kalau menyala, CoHealth menjaga jam tetap terhubung dan sinkron berkala saat aplikasi ditutup, jadi Hari ini sudah terbaru saat kamu membukanya.",
+    "notice": "Beberapa HP (Huawei, Honor, Xiaomi, Oppo, Vivo, Samsung, dan lainnya) menghentikan aplikasi latar belakang untuk menghemat baterai. Kalau jam terus terputus saat layar mati, buka pengaturan aplikasi CoHealth, masuk ke Baterai lalu pilih Tanpa batasan.",
+    "openSettings": "Buka pengaturan aplikasi"
+  },
+  "account": {
+    "title": "HUAWEI ID & Huawei Health Kit",
+    "intro": "Opsional. Sambungkan akun HUAWEI ID untuk sinkron dua arah langsung antara aplikasi ini dan cloud Huawei Health Kit. CoHealth tetap berfungsi penuh secara lokal tanpa masuk.",
+    "givesTitle": "Yang kamu dapat",
+    "gives1": "Tarik riwayat latihan, detak jantung, rute GPS, dan langkah dari Huawei Health Kit ke CoHealth.",
+    "gives2": "Kirim latihan baru dari jam yang terhubung ke CoHealth ke cloud Huawei Health Kit secara otomatis.",
+    "gives3": "Kredensial OAuth maupun Access Token tersimpan aman hanya di HP ini.",
+    "note": "Tidak ada server pihak ketiga atau akun lain yang dibutuhkan. Kamu bisa menghubungkan atau memutusnya kapan saja lewat Lainnya, Akun.",
+    "signedIn": "HUAWEI ID terhubung.",
+    "signedInAs": "HUAWEI ID terhubung ({{email}}).",
+    "openHuawei": "Hubungkan HUAWEI ID"
+  },
+  "pro": {
+    "title": "Joyo Pro",
+    "intro": "CoHealth tetap gratis dipakai penuh: memasangkan, sinkron, latihan, dan aplikasi kesehatan jalan di HP ini tanpa bayar. Joyo Pro opsional, untuk yang mau data jamnya tercadang di akun sendiri dan makannya di JoyoRogo disusun dari skor hari ini. Satu langganan berlaku untuk JoyoRogo, CoHealth, dan JoyoArto.",
+    "addsTitle": "Yang kamu dapat dengan Pro",
+    "adds1": "Cadangan cloud data jam kamu (langkah, detak jantung, oksigen darah, tidur, dan latihan) ke akun JoyoRogo kamu sendiri. CoHealth mengunggahnya sekarang; memulihkannya ke aplikasi belum tersedia.",
+    "adds2": "Saran makan di JoyoRogo yang disusun dari skor CoHealth hari ini. Tanpa Pro, catatan makan menampilkan petunjuk singkat.",
+    "active": "Cadangan cloud menyala untuk akun ini.",
+    "locked": "Akun ini belum Pro, jadi tidak ada yang diunggah. Semua yang lain tetap jalan seperti biasa.",
+    "signInFirst": "Pro terikat ke akun JoyoRogo kamu. Masuk di langkah sebelumnya untuk memakainya.",
+    "see": "Lihat Joyo Pro",
+    "price": {
+      "monthly": "{{price}} per bulan",
+      "yearly": "{{price}} per tahun",
+      "both": "{{monthly}} atau {{yearly}}",
+      "line": "{{prices}}.",
+      "lineWithRise": "{{prices}}. Harga bulanan itu harga perkenalan dan naik menjadi {{next}} setelah kuota perkenalan habis."
+    },
+    "scans": {
+      "both": "Sampai {{pro}} pindai makanan AI per hari di JoyoRogo, bukan {{free}}.",
+      "pro": "Sampai {{pro}} pindai makanan AI per hari di JoyoRogo.",
+      "generic": "Batas harian pindai makanan AI di JoyoRogo jauh lebih tinggi."
+    }
+  },
+  "cloud": {
+    "title": "Cadangan cloud",
+    "badge": "Opsional",
+    "intro": "Semua latihan dari jam disimpan aman secara lokal di HP ini dan bisa disinkronkan langsung ke HUAWEI ID, Strava, atau COROS sesuai pilihanmu.",
+    "whyTitle": "Kenapa simpan analisis lokal?",
+    "whyIntro": "Health Connect menyimpan ringkasan dasar di ponsel. CoHealth juga menyimpan detail lengkapnya secara lokal:",
+    "why1": "Analisisnya ikut tersimpan: split per kilometer, zona detak jantung, best effort, training effect, VO2max, dan waktu pemulihan.",
+    "why2": "Langsung bisa diekspor sebagai file .fit atau diunggah ke Strava, COROS, dan HUAWEI Health Kit.",
+    "why3": "Tetap berjalan penuh tanpa server pihak ketiga.",
+    "backup": "Cadangkan latihan ke cloud",
+    "backupHint": "Latihan lama dan baru diunggah otomatis setelah sinkron jam.",
+    "wifiOnly": "Hanya Wi-Fi",
+    "wifiOnlyHint": "Unggahan menunggu Wi-Fi supaya tidak memakai kuota.",
+    "uploading": "Mengunggah {{done}} dari {{total}} latihan",
+    "backupOn": "Cadangan menyala. Latihan yang sudah ada di HP ini ikut diunggah di latar belakang; kamu tidak perlu menunggu di sini.",
+    "backupOff": "Cadangan mati. Latihan tetap di HP ini. Kamu bisa menyalakannya lagi di Lainnya, Sinkron cloud.",
+    "checking": "Memeriksa akun JoyoRogo kamu...",
+    "free": "Cloud latihan adalah fitur Joyo Pro. Akunmu belum Pro, jadi latihan tetap hanya di HP ini dan semuanya tetap jalan seperti biasa. Kalau nanti Pro, latihan yang sudah ada ikut diunggah.",
+    "see": "Lihat Joyo Pro",
+    "signIn": "Masuk dengan akun JoyoRogo untuk memakai cloud, atau lewati. CoHealth tetap jalan penuh tanpa akun.",
+    "signInButton": "Masuk dengan JoyoRogo",
+    "signInPrompt": "Masuk dengan"
+  },
+  "done": {
+    "title": "Semua sudah siap",
+    "intro": "CoHealth sinkron sendiri mulai sekarang. Beberapa tempat yang perlu kamu tahu:",
+    "open": "Masih terbuka: {{list}}.",
+    "openItem": "{{name}} ({{where}})",
+    "reopen": "Buka panduan ini lagi dari Lainnya, Panduan penyiapan.",
+    "healthSettings": "{{store}} dan cloud",
+    "tip": {
+      "today": {
+        "title": "Hari ini",
+        "text": "Langkah, detak jantung, tidur, dan skor Pemulihan, Strain, dan Kesiapan kamu. Tarik ke bawah untuk sinkron."
+      },
+      "workouts": {
+        "title": "Latihan",
+        "text": "Semua latihan yang direkam di jam, lengkap dengan rutenya dan kartu untuk dibagikan."
+      },
+      "strava": {
+        "title": "Strava",
+        "text": "Lainnya, Strava: kirim latihan jam ke Strava, gratis selama slot masih ada."
+      },
+      "findWatch": {
+        "title": "Cari jam",
+        "text": "Lainnya, Jam: buat jam berbunyi saat hilang di dalam rumah."
+      },
+      "strength": {
+        "title": "Latihan",
+        "text": "Hari ini: Mulai latihan, atau pilih rutinitas. Riwayat, kalender, dan rekor ada di tab Latihan."
+      },
+      "coach": {
+        "title": "Coach",
+        "text": "Rencana latihan dan saran harian di Hari ini. Jawab \"Gimana badanmu hari ini?\" supaya saran pas."
+      },
+      "library": {
+        "title": "Perpustakaan gerakan",
+        "text": "Cara melakukan tiap gerakan, dengan gambar, dari kartu di Hari ini."
+      },
+      "watchLater": {
+        "title": "Jam, kapan pun",
+        "text": "Lainnya, Jam: pasangkan jam Huawei atau Honor, atau minta dukungan untuk jam-mu."
+      }
+    },
+    "where": {
+      "unbind": "Lainnya, Impor dari Huawei Health",
+      "pair": "Lainnya, Jam",
+      "notifications": "Lainnya, Notifikasi dan panggilan",
+      "health": "Lainnya, {{place}}",
+      "weather": "Lainnya, Cuaca",
+      "background": "Lainnya, Latar belakang dan sinkron",
+      "account": "Lainnya, {{place}}",
+      "cloud": "Lainnya, Sinkron cloud"
+    },
+    "name": {
+      "unbind": "Riwayat Huawei Health",
+      "pair": "Pemasangan",
+      "notifications": "Notifikasi",
+      "weather": "Cuaca",
+      "background": "Koneksi latar belakang",
+      "account": "Masuk JoyoRogo",
+      "cloud": "JoyoRogo Cloud"
+    },
+    "introNoWatch": "Hari ini sudah siap dipakai, tanpa jam. Beberapa tempat yang perlu kamu tahu:"
+  },
+  "phone": {
+    "title": "Latihan tanpa jam",
+    "intro": "Semua yang kamu butuhkan untuk berlatih sudah ada di HP ini.",
+    "logger": "Catat latihan beban: set, repetisi, beban, timer istirahat, dan rekor pribadi. Kalori dihitung dari berat badanmu dan lama latihan.",
+    "coach": "Coach (Pro) membuat rencana latihan dan saran harian. Tanpa data dari jam, saran memakai rencanamu dan jawabanmu soal badan hari ini.",
+    "library": "Perpustakaan gerakan dengan gambar dan cara melakukannya.",
+    "rogo": "JoyoRogo: kalori latihan ikut masuk ke buku harian makan.",
+    "weightIntro": "Berat badanmu dipakai untuk memperkirakan kalori latihan. Boleh dilewati, perkiraan memakai 70 kg.",
+    "weightLabel": "Berat badan (kg)",
+    "weightSave": "Simpan berat",
+    "weightSaved": "Tersimpan: {{kg}} kg. Tinggi dan tahun lahir bisa diisi di Lainnya, Profil.",
+    "weightInvalid": "Isi berat antara 20 dan 300 kg.",
+    "later": "Punya jam Huawei atau Honor nanti? Pasangkan dari Lainnya, Jam kapan saja, tanpa mengulang panduan ini."
+  }
+}

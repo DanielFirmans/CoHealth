@@ -1,0 +1,512 @@
+{
+  "units": {
+    "h": "j",
+    "min": "mnt"
+  },
+  "hero": {
+    "linkA11y": "Status koneksi: {{state}}",
+    "stepsA11y": "Langkah hari ini: {{steps}} dari {{goal}}",
+    "of": "dari {{goal}}",
+    "heartRate": "Detak jantung",
+    "heartA11y": "Detak jantung {{bpm}} bpm, {{when}}",
+    "live": "Langsung",
+    "turnOn": "Nyalakan",
+    "turnOnA11y": "Nyalakan detak jantung berkelanjutan",
+    "battery": "Baterai",
+    "batteryUnknown": "Baterai: tidak diketahui",
+    "batteryA11y": "Baterai {{level}} persen",
+    "lastSync": "Sinkron terakhir",
+    "notSynced": "Belum pernah sinkron"
+  },
+  "home": {
+    "connectWatch": "Hubungkan jam",
+    "workoutInProgress": "{{sport}} sedang berjalan",
+    "workoutPaused": "{{sport}} dijeda",
+    "workoutSearching": "{{sport}}: menunggu mulai di jam",
+    "workoutSearchingSubtitle": "Waktu mulai berjalan setelah latihan berjalan di jam",
+    "workoutDefault": "Latihan",
+    "workoutSubtitle": "{{elapsed}} · lemak {{fat}} g, karbo {{carbs}} g",
+    "workoutSubtitleHr": "{{elapsed}} · {{bpm}} bpm · lemak {{fat}} g, karbo {{carbs}} g",
+    "loadError": "Gagal membaca data tersimpan: {{error}}",
+    "calories": "Kalori",
+    "distance": "Jarak",
+    "kcal": "kcal",
+    "heartTitle": "Detak jantung",
+    "latest": "Terbaru {{time}}",
+    "low": "Terendah",
+    "high": "Tertinggi",
+    "noHeart": "Belum ada detak jantung tersimpan hari ini.",
+    "stepsTitle": "Langkah",
+    "sleepTitle": "Ringkasan tidur",
+    "healthTitle": "Metrik kesehatan",
+    "healthSubtitle": "Suhu kulit, HRV, stres, dan lainnya",
+    "aboutTitle": "Tentang angka-angka ini",
+    "aboutWatch": "Kalori dan jarak sesuai laporan jam saat sinkron terakhir. Tarik ke bawah untuk sinkron.",
+    "aboutSamples": "Kalori dan jarak dijumlahkan dari sampel per menit yang tersimpan. Tarik ke bawah untuk sinkron.",
+    "aboutNone": "Belum ada data tersimpan untuk hari ini. Sinkron untuk mengambil data hari ini dari jam. Tarik ke bawah untuk sinkron.",
+    "strengthOnWatch": "Latihan beban berjalan di jam",
+    "caloriesSplit": "Aktif {{active}} + istirahat {{resting}}",
+    "caloriesActiveOnly": "Aktif saja",
+    "caloriesHint": "Isi tinggi, berat, dan tahun lahir di Pengaturan > Profil tubuh untuk melihat total kalori, termasuk istirahat.",
+    "aboutKcalRogo": "Kalori di sini = aktif (dari jam) + istirahat sampai sekarang. Istirahat adalah BMR dari JoyoRogo, dibagi rata sepanjang hari. JoyoRogo, Health Connect, dan layar lain tetap memakai kalori aktif saja.",
+    "aboutKcalProfile": "Kalori di sini = aktif (dari jam) + istirahat sampai sekarang. Istirahat adalah perkiraan BMR dari rumus Mifflin-St Jeor dengan tinggi, berat, dan umur di profilmu, dibagi rata sepanjang hari. Kalau jenis kelamin tidak diisi, dipakai nilai tengah. JoyoRogo, Health Connect, dan layar lain tetap memakai kalori aktif saja.",
+    "aboutKcalActive": "Kalori di sini hanya kalori aktif dari jam. Isi tinggi, berat, dan tahun lahir di profil agar istirahat ikut dihitung."
+  },
+  "hourly": {
+    "peak_other": "Jam tersibuk {{hour}}, {{steps}} langkah"
+  },
+  "sleep": {
+    "emptyTitle": "Tidak ada tidur tersimpan",
+    "emptyDescription": "Tidak ada data dalam 36 jam terakhir. Sinkron setelah bangun.",
+    "sleptA11y": "Tidur {{duration}}",
+    "napsIncluded": "termasuk tidur siang {{duration}}",
+    "nap": "Tidur siang, {{start}} sampai {{end}}",
+    "rangeStages": "{{start}} sampai {{end}}, tanpa waktu terjaga",
+    "rangeNoStages": "{{start}} sampai {{end}}, tanpa tahap tidur",
+    "stagesNote": "Tahap tidur berasal dari data tidur jam. Rentang tanpa tahap hanya dihitung di total.",
+    "type": "Tipe {{type}}",
+    "typeValue_other": "{{count}} segmen, {{duration}}",
+    "typesNote": "Tipe adalah byte status mentah dari jam. Artinya belum diterjemahkan."
+  },
+  "rogoCard": {
+    "title": "Makan sesuai strain hari ini",
+    "signedIn": "Pemulihan, strain, dan tidur hari ini ada di buku harian makan JoyoRogo, lengkap dengan tips makan singkat untuk hari seperti ini.",
+    "openDiary": "Buka buku harian JoyoRogo",
+    "signedOut": "JoyoRogo adalah buku harian makan kami: foto makananmu dan kalorinya dihitung otomatis. Masuk, lalu skor ini muncul di samping apa yang kamu makan, plus tips makan setelah hari berat atau ringan. Asupanmu juga tampil di kartu kalori jam.",
+    "signIn": "Masuk dengan JoyoRogo",
+    "whatIs": "Apa itu JoyoRogo?"
+  },
+  "scores": {
+    "a11y": "Buka detail kesiapan, strain, dan tidur",
+    "recovery": "Pemulihan",
+    "readiness": "Kesiapan",
+    "strain": "Strain",
+    "sleep": "Tidur",
+    "hint": {
+      "nights_other": "butuh {{count}} malam lagi",
+      "readings_other": "butuh {{count}} pengukuran lagi",
+      "hrvOff": "HRV malam mati",
+      "spot": "Butuh pengukuran HRV 1 menit",
+      "recoveryNone": "Belum ada HRV semalam",
+      "recoveryPrefix": "Pemulihan: {{hint}}",
+      "strainNone": "Belum ada detak jantung hari ini",
+      "sleepNone": "Tidur semalam belum tercatat"
+    }
+  },
+  "readiness": {
+    "title": "Kesiapan",
+    "hrvDayTitle": "HRV seharian",
+    "hrvDaySubtitle": "Bacaan sepanjang hari, malam, dan pengukuran satu menit",
+    "stressDayTitle": "Stres seharian",
+    "stressDaySubtitle": "Tingkat sepanjang hari dan waktu di tiap rentang",
+    "screenTitle": "Kesiapan",
+    "headline": {
+      "primed": "Prima",
+      "balanced": "Seimbang",
+      "strained": "Terbebani",
+      "runDown": "Kelelahan"
+    },
+    "hint": {
+      "primed": "Semua sinyal bagus. Hari yang pas untuk tancap gas.",
+      "balanced": "Tidak ada yang menonjol. Latihan sesuai rencana.",
+      "strained": "Satu sinyal kurang baik. Latihan ringan atau lebih singkat.",
+      "runDown": "Beberapa sinyal kurang baik. Istirahat atau bergerak santai."
+    },
+    "headlineRecovery": "{{headline}}, pemulihan {{percent}}%",
+    "notEnough": "Belum cukup data. Pakai jam siang dan malam, lalu sinkron tiap hari.",
+    "howTitle": "Bagaimana ini dihitung?",
+    "howRecovery": "Pemulihan: HRV biasamu bernilai 50 %, satu simpangan baku di atasnya 75 %. Perkiraan dari riwayatmu sendiri, bukan saran medis.",
+    "how": "Perkiraan dari riwayatmu sendiri, bukan saran medis.",
+    "loadError": "Gagal membaca data tersimpan: {{error}}",
+    "trendsTitle": "Tren",
+    "trendsSubtitle": "Pemulihan, strain, tidur, HRV, dan detak jantung istirahat selama 30 atau 90 hari",
+    "signal": {
+      "hrvNightTitle": "HRV semalam",
+      "hrvSpotTitle": "HRV (pengukuran 1 menit)",
+      "hrvNightDetail_other": "{{z}} SD dari biasanya {{baseline}} ms ({{count}} malam)",
+      "hrvSpotDetail_other": "{{z}} SD dari biasanya {{baseline}} ms ({{count}} pengukuran)",
+      "rhrTitle": "Detak jantung istirahat",
+      "rhrDetail_other": "{{delta}} dari rata-rata {{count}} harimu, {{baseline}}",
+      "sleepTitle": "Tidur",
+      "sleepDetail": "{{slept}} dari {{need}} yang kamu butuhkan",
+      "sleepDetailStrain": "{{slept}} dari {{need}} yang kamu butuhkan setelah strain {{strain}}",
+      "loadTitle": "Beban latihan",
+      "loadDetail": "rata-rata 7 hari terakhir {{acute}} TRIMP per hari, dibanding 28 hari {{chronic}}",
+      "loadDetailRise": "rata-rata 7 hari terakhir {{acute}} TRIMP per hari, dibanding 28 hari {{chronic}}, naik tajam",
+      "loadDetailLight": "rata-rata 7 hari terakhir {{acute}} TRIMP per hari, dibanding 28 hari {{chronic}}, lebih ringan dari biasanya"
+    },
+    "missing": {
+      "rhrNone": "Detak jantung istirahat: jam belum melaporkannya hari ini.",
+      "rhrShort": "Detak jantung istirahat: baru {{have}} dari {{need}} hari riwayat.",
+      "sleepNone": "Tidur: tidak ada data tersimpan untuk semalam.",
+      "loadShort": "Beban latihan: baru {{have}} dari {{need}} hari dengan data detak jantung.",
+      "loadNone": "Beban latihan: tidak ada strain dalam 28 hari terakhir."
+    },
+    "note": {
+      "spot": "HRV di sini adalah pengukuran 1 menit sebagai pengganti HRV malam.",
+      "spotWhy": "HRV di sini adalah pengukuran 1 menit sebagai pengganti HRV malam: {{why}}.",
+      "noNight": "Kesiapan di sini memakai tidur, detak jantung istirahat, dan beban latihan, tanpa HRV malam: {{why}}."
+    }
+  },
+  "recovery": {
+    "offWaiting": "{{message}}. {{detail}}",
+    "unavailable": "{{message}}. Ukur HRV selama semenit untuk mendapat skor pemulihan.",
+    "noReadings": "HRV: belum ada pengukuran. Ukur HRV selama semenit, atau sinkron setelah semalam memakai jam.",
+    "noRecent": "HRV: belum ada pengukuran dari semalam atau hari ini.",
+    "baselineNights_other": "HRV: {{have}} dari {{count}} malam sebelumnya yang dibutuhkan untuk baselinemu.",
+    "baselineReadings_other": "HRV: {{have}} dari {{count}} pengukuran sebelumnya yang dibutuhkan untuk baselinemu."
+  },
+  "nightHrv": {
+    "ios": {
+      "message": "HRV malam belum dibaca di iPhone",
+      "detail": "CoHealth di iPhone belum membaca HRV jam saat tidur, tetapi pengukuran 1 menit tetap bisa."
+    },
+    "unsupported": {
+      "message": "HRV malam tidak tersedia di jam ini",
+      "detail": "Jam ini tidak punya stres otomatis, sumber HRV saat tidur, tetapi pengukuran 1 menit tetap bisa."
+    },
+    "off": {
+      "message": "HRV malam mati",
+      "detail": "Nyalakan Stres otomatis di Lainnya > Detak jantung dan sensor supaya jam mencatat HRV saat kamu tidur."
+    },
+    "noneRecorded": {
+      "message": "HRV malam tidak tersedia di jam ini",
+      "detail_other": "Stres otomatis sudah menyala selama {{count}} malam dan jam tidak mencatat HRV saat tidur, jadi mungkin jam ini tidak mengukurnya semalaman; pengukuran 1 menit tetap bisa."
+    },
+    "waiting": {
+      "message": "HRV malam: menunggu beberapa malam pertama",
+      "detail": "Pakai jam saat tidur lalu sinkron. {{done}} dari {{total}} malam sudah dicek."
+    },
+    "trendEmpty": "Belum ada HRV malam tersimpan. Pakai jam saat tidur lalu sinkron.",
+    "recoveryEmptyNoNight": "Belum ada pemulihan. {{message}}, jadi butuh pengukuran 1 menit: ukur HRV selama semenit di 5 hari berbeda.",
+    "recoveryEmpty": "Belum ada pemulihan. Butuh data HRV (semalam memakai jam, atau pengukuran 1 menit) dan 4 data sebelumnya dari jenis yang sama dalam 30 hari terakhir.",
+    "noWatch": {
+      "message": "Belum ada jam terhubung",
+      "detail": "HRV malam dan pemulihan berasal dari jam. Tanpa jam, Coach memakai jawabanmu soal badanmu."
+    }
+  },
+  "strain": {
+    "title": "Strain",
+    "light": "Ringan",
+    "moderate": "Sedang",
+    "high": "Tinggi",
+    "allOut": "Habis-habisan",
+    "ofMax": "dari {{max}}",
+    "ringA11y": "Strain {{value}} dari {{max}}",
+    "ringNoneA11y": "Belum ada strain hari ini",
+    "none": "Belum ada detak jantung hari ini",
+    "zones": "{{hard}} mnt di atas 70 % detak jantung maksimal, {{easy}} mnt di 50 sampai 70 %.",
+    "details": "Dari detak jantung yang tersimpan di jam (maks {{maxHr}} bpm). Sinkron untuk memperbarui.",
+    "barValue": "{{value}} dari {{max}}",
+    "noneDay": "Tidak ada detak jantung hari itu"
+  },
+  "checkin": {
+    "title": "Check-in pagi",
+    "body": "1 menit untuk menambah HRV hari ini.",
+    "measure": "Ukur HRV",
+    "notToday": "Lain kali"
+  },
+  "family": {
+    "start": "Pantau kabar keluarga",
+    "title": "Keluarga"
+  },
+  "trends": {
+    "title": "Tren",
+    "range_other": "{{count}} hari",
+    "loadError": "Gagal membaca data tersimpan: {{error}}",
+    "today": "hari ini",
+    "yesterday": "kemarin",
+    "daysAgo_other": "{{count}} hari lalu",
+    "summary": "Rata-rata {{average}}, {{count}} dari {{total}} hari",
+    "chartA11y": "{{title}}, {{count}} hari terakhir. Terbaru {{latest}} {{when}}, rata-rata {{average}}.",
+    "recovery": "Pemulihan",
+    "strain": "Strain",
+    "sleep": "Tidur",
+    "hrvNights": "HRV, malam",
+    "hrvSpot": "HRV, pengukuran 1 menit",
+    "resting": "Detak jantung istirahat",
+    "emptyStrain": "Tidak ada detak jantung tersimpan di rentang ini. Pakai jam lalu sinkron.",
+    "emptySleep": "Tidak ada malam tersimpan di rentang ini. Pakai jam saat tidur lalu sinkron.",
+    "emptySpot": "Belum ada pengukuran 1 menit. Ukur HRV selama semenit untuk menambahnya.",
+    "emptyResting": "Tidak ada detak jantung istirahat tersimpan di rentang ini. Pakai jam siang dan malam, lalu sinkron.",
+    "howTitle": "Bagaimana ini dihitung?",
+    "howRecovery": "Pemulihan: HRV-mu dibanding baseline 30 harimu sendiri, 50% berarti biasa. Perkiraan, bukan saran medis.",
+    "howStrain": "Strain: dihitung dari detak jantung yang tersimpan di jam (maks {{maxHr}} bpm). Hari dengan sedikit data detak jantung terbaca rendah.",
+    "howSleep": "Tidur: waktu tidur, tidur siang di bawah 3 j tidak dihitung. Garis putus-putus: tidur yang kamu butuhkan, 7 j 30 mnt ditambah sampai 1 j setelah hari berat.",
+    "howHrv": "HRV: RMSSD. Data malam dirata-rata selama tidur dari catatan jam; pengukuran 1 menit kamu ambil sendiri dan levelnya berbeda, jadi dipisahkan.",
+    "howResting": "Detak jantung istirahat: nilai istirahat terendah yang dilaporkan jam tiap hari. Di grafik garis, garis putus-putus adalah rata-ratamu. Hari tanpa data dibiarkan kosong, tidak diisi."
+  },
+  "cycle": {
+    "loading": "Memuat catatan siklusmu",
+    "disclaimer": "Hanya perkiraan, bukan saran medis. Jangan dipakai untuk menghindari atau merencanakan kehamilan.",
+    "next": {
+      "title": "Haid berikutnya",
+      "estimatedStart": "Perkiraan mulai",
+      "late_other": "{{date}} (terlambat {{count}} hari)",
+      "dueToday": "{{date}} (hari ini)",
+      "dueIn_other": "{{date}} ({{count}} hari lagi)",
+      "estimatedLength": "Perkiraan lama",
+      "days_other": "{{count}} hari",
+      "fertile": "Masa subur",
+      "fertileRange": "{{start}} sampai {{end}}",
+      "averageCycle": "Siklus rata-rata",
+      "details": "Haid berikutnya dan masa subur sebelumnya diperkirakan dari rata-rata siklus yang kamu catat. Perkiraan ini tidak bisa mendeteksi siklus tidak teratur, sakit, stres, hormon, atau kehamilan.",
+      "emptyHint": "Catat haid untuk mendapat perkiraan.",
+      "emptyDetails": "Catat hari pertama haid dan CoHealth memperkirakan haid berikutnya. Dengan satu siklus dipakai 28 hari, dengan lebih banyak siklus dirata-rata. Perkiraan tidak bisa mendeteksi siklus tidak teratur, sakit, stres, hormon, atau kehamilan."
+    },
+    "log": {
+      "title": "Catat",
+      "endedToday": "Haid selesai hari ini",
+      "endedOn": "Haid selesai {{date}}",
+      "startedToday": "Haid mulai hari ini",
+      "startedOn": "Haid mulai {{date}}",
+      "flowToday": "Aliran hari ini",
+      "flowOn": "Aliran pada {{date}}",
+      "cramps": "Kram"
+    },
+    "level": {
+      "none": "Tidak ada",
+      "light": "Ringan",
+      "medium": "Sedang",
+      "heavy": "Berat"
+    },
+    "cramp": {
+      "none": "Tidak ada",
+      "mild": "Ringan",
+      "medium": "Sedang",
+      "strong": "Kuat"
+    },
+    "periods": {
+      "title": "Haid yang kamu catat",
+      "none": "Belum ada catatan.",
+      "range": "{{start}} sampai {{end}}",
+      "ongoing": "{{start}} (masih berlangsung)",
+      "length_other": "{{count}} hari",
+      "addEarlier": "Tambah haid sebelumnya",
+      "firstDay": "Hari pertama",
+      "lastDay": "Hari terakhir",
+      "add": "Tambah haid"
+    },
+    "watch": {
+      "title": "Di jam",
+      "calendar": "Kalender siklus di jam",
+      "unavailable": "Belum tersedia saat ini: {{note}}.",
+      "reminders": "Pengingat di jam",
+      "periodStart": "Haid akan segera mulai",
+      "periodEnd": "Haid akan segera selesai",
+      "fertileStart": "Masa subur akan segera mulai",
+      "fertileEnd": "Masa subur akan segera selesai",
+      "easyPregnancy": "Pengingat mudah hamil",
+      "detailsSupported": "Mengirim perkiraan dan gejalamu ke jam saat jam memintanya. Mati secara bawaan. Sakelar pengingat adalah sakelar utama untuk pengingat di bawahnya.",
+      "detailsPending": "Dikirim saat berikutnya terhubung dengan jam yang mendukungnya. Sakelar pengingat adalah sakelar utama untuk pengingat di bawahnya."
+    }
+  },
+  "noWatch": {
+    "strength": {
+      "title": "Latihan",
+      "none": "Belum ada latihan tercatat. Mulai yang pertama, jam tidak diperlukan.",
+      "last_other": "Terakhir {{date}}: {{name}}. {{count}} latihan dalam 7 hari.",
+      "untitled": "Latihan",
+      "start": "Mulai latihan",
+      "routines": "Rutinitas"
+    },
+    "library": {
+      "title": "Perpustakaan gerakan",
+      "subtitle": "Cara melakukan tiap gerakan, dengan gambar"
+    },
+    "history": {
+      "title": "Riwayat latihan",
+      "subtitle": "Kalender, rekor, dan volume otot"
+    },
+    "connect": {
+      "title": "Sambungkan jam",
+      "subtitle": "Opsional. Langkah, tidur, dan detak jantung muncul di sini setelah jam Huawei atau Honor terhubung."
+    },
+    "rogo": {
+      "title": "Latihanmu di JoyoRogo",
+      "signedIn": "Kalori setiap latihan beban yang kamu simpan dikirim ke buku harian makan JoyoRogo, jadi sisa kalori harianmu ikut menghitung latihan.",
+      "signedOut": "Masuk dengan JoyoRogo supaya kalori latihanmu masuk ke buku harian makan dan riwayat latihan tersimpan di cloud (cloud butuh Pro)."
+    }
+  },
+  "heartDay": {
+    "title": "Detak jantung seharian",
+    "today": "Hari ini",
+    "yesterday": "Kemarin",
+    "prevDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
+    "min": "Terendah",
+    "avg": "Rata-rata",
+    "max": "Tertinggi",
+    "resting": "Istirahat",
+    "restingNotShared": "Jammu belum mengirim detak jantung istirahat dalam dua minggu terakhir. Beberapa jam menghitungnya tapi menyimpannya di jam saja, jadi CoHealth tidak bisa menampilkannya.",
+    "hint": "Sentuh dan geser grafik untuk melihat jam dan bpm",
+    "readoutAvg": "rata-rata",
+    "readoutMax": "tertinggi",
+    "readoutNone": "Tidak ada bacaan",
+    "peak": "Puncak {{bpm}} bpm pukul {{time}}",
+    "peakA11y": "Puncak {{bpm}} bpm pukul {{time}}. Tandai di grafik.",
+    "emptyToday": "Belum ada detak jantung tersimpan hari ini. Sinkron untuk mengambil dari jam.",
+    "emptyPast": "Tidak ada detak jantung tersimpan pada tanggal ini.",
+    "zonesTitle": "Waktu di tiap zona",
+    "zone": "Z{{n}} {{name}}",
+    "zoneRange": "{{from}} bpm ke atas",
+    "zonesNote": "Warna garis di grafik mengikuti zona detak jantungmu (HR maks {{max}} bpm; bisa diubah di Pengaturan > Zona HR). Celah di grafik berarti jam tidak mencatat.",
+    "loadError": "Gagal membaca detak jantung: {{error}}",
+    "chartLabel": "Grafik detak jantung {{day}}"
+  },
+  "metricDay": {
+    "today": "Hari ini",
+    "yesterday": "Kemarin",
+    "prevDay": "Hari sebelumnya",
+    "nextDay": "Hari berikutnya",
+    "min": "Terendah",
+    "avg": "Rata-rata",
+    "max": "Tertinggi",
+    "latest": "Terakhir",
+    "hint": "Sentuh dan geser grafik untuk melihat jam dan nilainya",
+    "readoutAvg": "rata-rata",
+    "readoutMax": "tertinggi",
+    "readoutNone": "Tidak ada bacaan"
+  },
+  "hrvDay": {
+    "title": "HRV seharian",
+    "unit": "ms",
+    "chartLabel": "Grafik HRV {{day}}",
+    "loadError": "Gagal membaca HRV: {{error}}",
+    "emptyToday": "Belum ada HRV tersimpan hari ini. Sinkron untuk mengambil dari jam, atau ukur sekarang.",
+    "emptyPast": "Tidak ada HRV tersimpan pada tanggal ini.",
+    "nightTitle": "Malam",
+    "nightDetail_other": "Rata-rata RMSSD dari {{count}} bacaan, {{from}} sampai {{to}}",
+    "spotTitle": "Pengukuran satu menit",
+    "measure": "Ukur HRV sekarang",
+    "note": "HRV di sini adalah RMSSD dalam milidetik. Garis hanya menyambung bacaan yang terlewat satu kali; celah lebih panjang berarti tidak ada yang tercatat."
+  },
+  "stressDay": {
+    "title": "Stres seharian",
+    "unit": "dari 100",
+    "chartLabel": "Grafik stres {{day}}",
+    "loadError": "Gagal membaca stres: {{error}}",
+    "emptyToday": "Belum ada tingkat stres tersimpan hari ini. Sinkron untuk mengambil dari jam.",
+    "emptyPast": "Tidak ada tingkat stres tersimpan pada tanggal ini.",
+    "bandsTitle": "Waktu di tiap rentang",
+    "band": {
+      "relaxed": "Santai",
+      "normal": "Normal",
+      "medium": "Sedang",
+      "high": "Tinggi"
+    },
+    "bandRange": "{{from}} sampai {{to}}",
+    "bandsNote": "Waktu dihitung dari tiap rentang yang ada bacaan dari jam. Celah di grafik berarti tidak ada yang tercatat. Tingkat ini perkiraan kebugaran, bukan alat ukur medis."
+  },
+  "cards": {
+    "entry": "Atur kartu Beranda",
+    "entrySubtitle": "Pilih kartu yang tampil dan urutannya",
+    "title": "Kartu Beranda",
+    "lead": "Laporan harian ada di atas, kartu lain di bawah. Matikan kartu yang tidak kamu perlukan atau pindahkan urutannya. Kartu jam di paling atas tetap di tempatnya.",
+    "moveUp": "Naikkan {{card}}",
+    "moveDown": "Turunkan {{card}}",
+    "position": "{{card}}, urutan {{n}} dari {{total}}",
+    "reset": "Kembalikan urutan awal",
+    "names": {
+      "insight": "Ringkasan hari ini",
+      "glance": "Petak langkah dan detak jantung",
+      "scores": "Pemulihan, strain, dan tidur",
+      "activity": "Kalori dan jarak",
+      "heart": "Detak jantung",
+      "steps": "Langkah, 7 hari terakhir",
+      "sleep": "Ringkasan tidur",
+      "energy": "Energi Tubuh",
+      "fitness": "Intensitas mingguan dan Kebugaran",
+      "coach": "Saran Coach",
+      "checkin": "Check-in pagi",
+      "family": "Pantau kabar keluarga",
+      "loop": "Loop baru dari rumah",
+      "health": "Metrik kesehatan"
+    }
+  },
+  "insight": {
+    "a11y": "Ringkasan hari ini, {{n}} dari {{total}}",
+    "dotA11y": "Ringkasan {{n}} dari {{total}}",
+    "eyebrow": {
+      "steps": "Langkah",
+      "readiness": "Kesiapan: {{headline}}",
+      "readinessRecovery": "Kesiapan: {{headline}}, pemulihan {{percent}}%",
+      "sleep": "Tidur",
+      "coach": "Saran Coach"
+    },
+    "text": {
+      "stepsReached": "Target langkahmu hari ini tercapai: {{steps}} langkah. Kerja bagus.",
+      "stepsClose_other": "Tinggal {{left}} langkah lagi menuju targetmu hari ini.",
+      "sleepGood": "Tidurmu cukup semalam: {{detail}}.",
+      "sleepClose": "Tidurmu hampir cukup semalam: {{detail}}.",
+      "sleepShort": "Tidurmu kurang semalam: {{detail}}. Coba tidur lebih awal malam ini.",
+      "coach": "{{headline}}. {{body}}",
+      "coachShort": "{{headline}}."
+    },
+    "action": {
+      "steps": "Lihat langkah",
+      "readiness": "Lihat kesiapan",
+      "sleep": "Lihat tidur",
+      "coach": "Buka Coach"
+    }
+  },
+  "glance": {
+    "goal": "Target {{goal}}",
+    "stepsA11y": "Langkah hari ini: {{steps}} dari target {{goal}}. Buka langkah.",
+    "heartA11y": "Detak jantung hari ini, terakhir {{bpm}} bpm pukul {{time}}, antara {{min}} dan {{max}} bpm. Buka detak jantung.",
+    "heartNone": "Belum ada detak jantung hari ini"
+  },
+  "week": {
+    "bar_other": "{{steps}} langkah",
+    "detail": "Detail",
+    "detailA11y": "Buka langkah per hari, minggu, bulan, dan tahun",
+    "left": "{{value}} lagi hari ini",
+    "reached": "Target hari ini tercapai",
+    "total": "{{value}} dalam 7 hari",
+    "legend": "Garis putus-putus: target langkah harianmu",
+    "legendDefault": "Garis putus-putus: target harian bawaan. Atur targetmu di Profil."
+  },
+  "steps": {
+    "title": "Langkah",
+    "unit": "langkah",
+    "unitPerDay": "langkah / hari",
+    "perDay": "{{value}} langkah / hari",
+    "steps_other": "{{value}} langkah",
+    "average_other": "Rata-rata per hari, dari {{count}} hari yang ada langkahnya",
+    "daysAtGoal_other": "{{hit}} dari {{days}} hari capai target",
+    "empty": "Belum ada langkah tersimpan untuk periode ini. Sinkronkan jam untuk mengisinya.",
+    "noData": "Tidak ada data",
+    "loadError": "Tidak bisa membaca langkah tersimpan: {{error}}",
+    "goalTitle": "Target harian",
+    "goalValue": "{{value}} langkah",
+    "goalDefault": "Bawaan. Ketuk untuk mengatur sendiri.",
+    "about": "Langkah dijumlahkan dari menit yang disimpan jam; hari tanpa menit tersimpan berarti tidak ada data, bukan nol langkah. Minggu mulai hari Senin. Garis target memakai target hari ini untuk semua hari, karena perubahan target tidak disimpan."
+  },
+  "setup": {
+    "title": "Selesaikan penyiapan",
+    "dismiss": "Sembunyikan daftar penyiapan",
+    "done": "selesai",
+    "rows": {
+      "pair": {
+        "title": "Pasangkan jam",
+        "hint": "Tanpa jam, tidak ada data harian untuk ditampilkan."
+      },
+      "sync": {
+        "title": "Jalankan sinkron pertama",
+        "hint": "Menarik langkah, tidur, dan detak jantung dari jam."
+      },
+      "health": {
+        "title": "Tulis ke {{store}}",
+        "hint": "Agar JoyoRogo dan aplikasi lain bisa membaca data jammu."
+      },
+      "account": {
+        "title": "Masuk ke JoyoRogo",
+        "hint": "Mengirim energi latihan dan skor ke diary JoyoRogo."
+      },
+      "profile": {
+        "title": "Isi profil dan target",
+        "hint": "Tinggi, berat, dan tahun lahir menyesuaikan zona detak jantung dan kalori denganmu."
+      }
+    }
+  }
+}

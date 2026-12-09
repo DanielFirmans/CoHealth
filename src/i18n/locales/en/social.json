@@ -1,0 +1,257 @@
+{
+  "nav": {
+    "post": "Post",
+    "groups": "Groups",
+    "group": "Group",
+    "myProfile": "My profile",
+    "profile": "Profile"
+  },
+  "feed": {
+    "title": "Social",
+    "caption": "Workouts, meals and groups from JoyoRogo",
+    "groups": "Groups",
+    "myProfile": "My profile",
+    "tabFollowing": "Following",
+    "tabExplore": "Explore",
+    "emptyFollowingTitle": "Nothing here yet",
+    "emptyFollowingDescription": "Posts from you, the people you follow and your groups show up here. Share a workout from its screen to start.",
+    "emptyExploreTitle": "No public posts yet",
+    "emptyExploreDescription": "Public posts from JoyoRogo show up here."
+  },
+  "list": {
+    "loadMore": "Load more"
+  },
+  "gate": {
+    "title": "Sign in with JoyoRogo",
+    "description": "The feed, your groups and sharing a workout use your JoyoRogo account, the same one as the food diary."
+  },
+  "post": {
+    "visibilityPublic": "Public",
+    "visibilityGroup": "Group only",
+    "openProfile": "Open the profile of {{name}}",
+    "open": "Open post: {{title}}",
+    "kudosGive": "Give kudos",
+    "kudosRemove": "Remove kudos",
+    "kudosCount": "{{count}} kudos",
+    "comments_one": "{{count}} comment",
+    "comments_other": "{{count}} comments",
+    "commentsOpen_one": "{{count}} comment, open post",
+    "commentsOpen_other": "{{count}} comments, open post",
+    "figure": {
+      "time": "Time",
+      "distance": "Distance",
+      "pace": "Pace",
+      "paceValue": "{{pace}} /km",
+      "speed": "Speed",
+      "speedValue": "{{kmh}} km/h",
+      "elevation": "Elev gain",
+      "energy": "Energy",
+      "avgHr": "Avg HR",
+      "maxHr": "Max HR"
+    },
+    "map": {
+      "alt": "Route map of {{title}}",
+      "start": "Start",
+      "finish": "Finish",
+      "hint": "Simplified line. The first and last 200 m are not shown.",
+      "show": "Show map",
+      "showHint": "Simplified route, first and last 200 m cut."
+    }
+  },
+  "comments": {
+    "title": "Comments",
+    "empty": "No comments yet.",
+    "loadMore": "Load more comments",
+    "add": "Add a comment",
+    "send": "Post comment",
+    "jumpCount_one": "{{count}} comment, see all",
+    "jumpCount_other": "{{count}} comments, see all",
+    "addReply": "Write a reply to {{name}}",
+    "sendReply": "Post reply",
+    "deleted": "This comment was deleted.",
+    "reply": "Reply",
+    "replyTo": "Reply to {{name}}'s comment",
+    "replyingTo": "Replying to {{name}}",
+    "cancelReply": "Cancel reply",
+    "showReplies_one": "View {{count}} reply",
+    "showReplies_other": "View {{count}} replies",
+    "hideReplies": "Hide replies",
+    "moreRepliesCount_one": "View {{count}} more reply",
+    "moreRepliesCount_other": "View {{count}} more replies",
+    "delete": "Delete",
+    "deleteTitle": "Delete this comment?",
+    "deleteDescription": "It disappears for everyone.",
+    "deleteWithReplies": "Replies under it stay, and this comment is replaced by a deleted note.",
+    "deleteConfirm": "Delete",
+    "deleteCancel": "Cancel",
+    "photoAlt": "Photo in {{name}}'s comment",
+    "photoFailed": "The photo could not be loaded.",
+    "attach": {
+      "open": "Attach",
+      "title": "Attach to comment",
+      "photo": "Photo from gallery",
+      "fromApp": "From the app",
+      "remove": "Remove attachment",
+      "uploading": "Uploading photo",
+      "imageFailed": "The photo could not be prepared. Try another one.",
+      "emptyList": "Nothing to attach here yet.",
+      "loadFailed": "The list could not be loaded.",
+      "pick": "Pick {{title}}",
+      "attached": "Attached: {{title}}",
+      "kind": {
+        "image": "Photo",
+        "workout": "Workout",
+        "route": "Route",
+        "food": "Food",
+        "weight": "Weight",
+        "recap": "Weekly recap"
+      },
+      "meal": {
+        "breakfast": "Breakfast",
+        "lunch": "Lunch",
+        "dinner": "Dinner",
+        "snack": "Snack"
+      },
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "figure": {
+        "distance": "Distance",
+        "time": "Time",
+        "energy": "Energy",
+        "avgHr": "Avg heart rate",
+        "sets": "Sets",
+        "volume": "Volume",
+        "meal": "Meal",
+        "protein": "Protein",
+        "carbs": "Carbs",
+        "fat": "Fat",
+        "items": "Items",
+        "weight": "Weight",
+        "delta": "Change",
+        "avgKcal": "Avg energy",
+        "daysOnTarget": "Days on target",
+        "streak": "Streak",
+        "exercise": "Exercise",
+        "weightChange": "Weight"
+      }
+    }
+  },
+  "profile": {
+    "myPosts": "My posts",
+    "myPostsEmptyTitle": "No posts yet",
+    "myPostsEmptyDescription": "Share a workout from its screen and it shows up here.",
+    "publicPosts": "Public posts",
+    "publicEmptyTitle": "No public posts",
+    "publicEmptyDescription": "Nothing shared publicly yet.",
+    "private": "This profile is private.",
+    "posts": "Posts",
+    "followers": "Followers",
+    "following": "Following",
+    "shareMaps": "Route map on posts",
+    "shareMapsHint": "Workouts with GPS show a route map. The line is simplified and the first and last 200 m are cut."
+  },
+  "groups": {
+    "memberCount_one": "{{count}} member",
+    "memberCount_other": "{{count}} members",
+    "emptyTitle": "No groups yet",
+    "emptyDescription": "Join one with an invite code from a friend, or create one in JoyoRogo.",
+    "joinTitle": "Join a group",
+    "inviteCode": "Invite code",
+    "join": "Join"
+  },
+  "group": {
+    "fallbackTitle": "Group",
+    "members": "Members",
+    "inviteCode": "Invite code {{code}}",
+    "sharingTitle": "Sharing with this group",
+    "shareFitness": "Share CoHealth scores",
+    "shareFitnessHint": "Today's recovery, strain, sleep and readiness, visible to the members.",
+    "shareFood": "Share food names",
+    "shareFoodHint": "Members see what you ate, not only the calories."
+  },
+  "member": {
+    "you": "{{name}} (you)",
+    "noScores": "No CoHealth scores today",
+    "notSharing": "Not sharing CoHealth scores",
+    "recovery": "Recovery",
+    "strain": "Strain",
+    "sleep": "Sleep",
+    "readiness": "Readiness",
+    "readinessValue": {
+      "Primed": "Primed",
+      "Balanced": "Balanced",
+      "Strained": "Strained",
+      "Run down": "Run down"
+    }
+  },
+  "share": {
+    "button": "Share to JoyoRogo",
+    "title": "Share to JoyoRogo",
+    "posted": "Posted to JoyoRogo.",
+    "needsProfile": {
+      "title": "Complete your JoyoRogo profile first",
+      "body": "The feed is only for accounts with a profile, so it stays full of real people and free of spam. Enter your height, weight and goal once in JoyoRogo.",
+      "open": "Open JoyoRogo",
+      "later": "Later"
+    },
+    "viewPost": "View post",
+    "caption": "Caption",
+    "captionHint": "Optional.",
+    "whoCanSee": "Who can see it",
+    "visibilityGroup": "Group",
+    "visibilityPublic": "Public",
+    "hintGroup": "Only people who share a JoyoRogo group with you.",
+    "hintPublic": "Anyone on JoyoRogo. Your JoyoRogo profile has to be public.",
+    "includeHr": "Heart-rate data",
+    "includeRoute": "Show map",
+    "includeRouteHint": "The line is simplified and the first and last 200 m are cut, same as on stickers. Switched off, the route is not sent at all.",
+    "includeComparison": "Comparison with earlier workouts",
+    "note": "Everyone you share with sees the summary. The full analysis (map, charts, splits, zones, best efforts and more) is visible to Joyo Pro members and to you.",
+    "post": "Post"
+  },
+  "moderation": {
+    "kind": {
+      "post": "post",
+      "comment": "comment",
+      "profile": "profile"
+    },
+    "more": "Options for this {{kind}}",
+    "menuTitle": "{{name}}",
+    "menuMessage": "Report content that breaks the rules, or block this user.",
+    "report": {
+      "action": "Report {{kind}}",
+      "title": "Report {{kind}}",
+      "ask": "Why are you reporting this {{kind}}? The JoyoRogo team will review it.",
+      "reason": {
+        "spam": "Spam or promotion",
+        "kasar": "Abusive content",
+        "salah_info": "Misleading information",
+        "lainnya": "Other"
+      },
+      "noteCount": "Note (optional) · {{n}}/{{max}}",
+      "noteLabel": "Report note",
+      "notePlaceholder": "Briefly explain...",
+      "send": "Send report",
+      "thanksTitle": "Thanks, we will review it",
+      "thanks": "Your report went to the JoyoRogo team. We hide this content from you.",
+      "done": "Done"
+    },
+    "block": {
+      "action": "Block user",
+      "title": "Block {{name}}?",
+      "message": "You will no longer see each other's posts, comments or profile, and follows between you are removed. They are not told. You can unblock any time in Settings, Account, Blocked users.",
+      "confirm": "Block"
+    },
+    "blocked": {
+      "title": "Blocked users",
+      "description": "Their posts, comments and profile are hidden from you, and yours from them.",
+      "row": "Blocked users",
+      "empty": "You have not blocked anyone.",
+      "unblock": "Unblock",
+      "unblockLabel": "Unblock {{name}}"
+    },
+    "profileHidden": "You reported or blocked this profile, so it is hidden.",
+    "postHidden": "You reported this post or blocked its author, so it is hidden.",
+    "commentReported": "A comment you reported is hidden."
+  }
+}

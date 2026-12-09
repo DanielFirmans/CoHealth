@@ -1,0 +1,52 @@
+{
+  "pager": {
+    "position": "Slide {{n}} dari {{total}}"
+  },
+  "slides": {
+    "title": "Slide",
+    "hint": "Pilih slide yang ikut dan atur urutannya. Threads menerima maksimal {{max}} gambar per posting.",
+    "empty": "Latihan ini belum punya data untuk dibuat slide.",
+    "limit": "Threads menerima maksimal {{max}} gambar per posting. Matikan satu slide dulu.",
+    "moveUp": "Naikkan slide {{name}}",
+    "moveDown": "Turunkan slide {{name}}"
+  },
+  "route": {
+    "show": {
+      "label": "Tampilkan rute",
+      "hint": "Matikan untuk memakai angka saja, tanpa peta rute."
+    }
+  },
+  "name": {
+    "label": "Tampilkan namamu",
+    "hint": "Namamu ikut tampil di slide."
+  },
+  "displayName": {
+    "label": "Nama di slide",
+    "placeholder": "Nama panggilan atau namamu"
+  },
+  "caption": {
+    "title": "Teks postingan",
+    "label": "Teks postingan",
+    "counter": "{{n}} dari {{max}} karakter",
+    "question": "Pertanyaan untuk pembaca",
+    "noQuestion": "Tanpa pertanyaan",
+    "hashtag": {
+      "label": "Tagar #CoHealth",
+      "hint": "Ditaruh di baris terakhir teks."
+    }
+  },
+  "branding": "Logo CoHealth selalu ada di slide Threads, juga untuk akun Pro.",
+  "actions": {
+    "share": "Bagikan ke Threads",
+    "saveOpen": "Simpan semua dan buka Threads",
+    "copy": "Salin teks",
+    "pasteHint": "Threads hanya mengambil gambar dari menu bagikan, teksnya tidak ikut. Teks disalin otomatis, jadi tempel di kolom teks Threads.",
+    "saveOpenHint": "Kalau Threads tidak menerima semua gambar sekaligus, pakai tombol simpan: gambar masuk ke foto kamu, teks terisi di Threads, lalu tombol foto di Threads memilih semuanya."
+  },
+  "toasts": {
+    "captionCopied": "Teks disalin, tempel di Threads"
+  },
+  "progress": {
+    "title": "Menyiapkan gambar {{n}}/{{total}}"
+  }
+}

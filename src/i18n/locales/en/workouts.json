@@ -1,0 +1,785 @@
+{
+  "analysis": {
+    "section": {
+      "charts": "Charts",
+      "splits": "Splits",
+      "hrZones": "Heart rate zones",
+      "paceZones": "Pace zones",
+      "bestEfforts": "Best efforts",
+      "effort": "Relative effort",
+      "load": "Training load",
+      "laps": "Laps",
+      "comparison": "Compared with similar workouts",
+      "route": "Route",
+      "heartRate": "Heart rate"
+    },
+    "unit": {
+      "km": "km",
+      "m": "m",
+      "kmh": "km/h",
+      "perKm": "/km",
+      "bpm": "bpm",
+      "spm": "spm",
+      "rpm": "rpm",
+      "w": "W",
+      "kcal": "kcal",
+      "kcalPerHour": "kcal/h",
+      "hours": "h",
+      "g": "g",
+      "time": "time"
+    },
+    "summary": {
+      "distance": "Distance",
+      "time": "Time",
+      "movingTime": "Moving time",
+      "elapsed": "Elapsed {{time}}",
+      "avgPace": "Avg pace",
+      "avgSpeed": "Avg speed",
+      "elevation": "Elevation",
+      "calories": "Calories",
+      "heartRate": "Heart rate",
+      "maxHr": "max {{value}} bpm",
+      "cadence": "Cadence",
+      "maxCadence": "max {{value}}",
+      "stride": "Step length",
+      "power": "Avg power",
+      "normalizedPower": "NP {{value}} W",
+      "fuel": "Estimated fuel",
+      "fuelValue": "{{label}}: {{parts}}",
+      "fat": "fat {{value}} g",
+      "carbs": "carbs {{value}} g",
+      "a11y": "Workout summary"
+    },
+    "metric": {
+      "pace": "Pace",
+      "speed": "Speed",
+      "hr": "Heart rate",
+      "elevation": "Elevation",
+      "cadence": "Cadence",
+      "stride": "Step length",
+      "power": "Power"
+    },
+    "chart": {
+      "hint": "Touch and drag the chart to inspect the workout",
+      "clear": "Clear marker",
+      "a11y": "{{metric}} chart. Swipe up or down to move the marker.",
+      "noData": "Not enough data for this chart."
+    },
+    "map": {
+      "legend": "Route coloured by {{metric}}, from {{low}} to {{high}} {{unit}}"
+    },
+    "splits": {
+      "km": "Km",
+      "pace": "Pace",
+      "speed": "Speed",
+      "elev": "Elev",
+      "hr": "HR",
+      "cad": "Cad",
+      "stride": "Step",
+      "a11yRowPace": "Split {{label}}, {{value}} per kilometre",
+      "a11yRowSpeed": "Split {{label}}, {{value}} kilometres per hour",
+      "a11yHint": "Moves the marker on the charts and the map"
+    },
+    "zone": {
+      "recovery": "Recovery",
+      "endurance": "Endurance",
+      "tempo": "Tempo",
+      "threshold": "Threshold",
+      "vo2": "Anaerobic / VO2 max"
+    },
+    "zones": {
+      "maxHrAge": "Max HR {{value}} bpm (from your age)",
+      "maxHrSetting": "Max HR {{value}} bpm (your setting)",
+      "hrNote": "Zones 1 to 5 follow your heart-rate zones as set now; by default they are 50-60, 60-70, 70-80, 80-90 and 90-100 percent of max heart rate. Percentages are shares of the time spent in a zone.",
+      "below": "Below zone 1: {{time}}",
+      "thresholdPace": "Threshold pace {{pace}} /km",
+      "slowerThan": "slower than {{pace}}",
+      "fasterThan": "faster than {{pace}}",
+      "paceRange": "{{from}}-{{to}} /km",
+      "hrRange": "{{from}}-{{to}} bpm",
+      "zoneLabel": "Z{{n}} {{name}}",
+      "a11yRow": "Zone {{n}}, {{name}}, {{range}}, {{time}}, {{percent}} percent"
+    },
+    "best": {
+      "400m": "400 m",
+      "1k": "1 km",
+      "1mi": "1 mile",
+      "5k": "5 km",
+      "10k": "10 km",
+      "half": "Half marathon",
+      "pr": "PR",
+      "2nd": "2nd",
+      "3rd": "3rd",
+      "note": "Fastest stretch of each distance in this workout. Ranked against your similar workouts of the last 120 days.",
+      "a11yRow": "{{label}}, {{time}}, {{pace}} per kilometre",
+      "a11yRank": "rank {{rank}}",
+      "paceValue": "{{pace}} /km"
+    },
+    "effort": {
+      "band": {
+        "light": "Light",
+        "moderate": "Moderate",
+        "hard": "Hard",
+        "max": "All out"
+      },
+      "outOf": "of 21",
+      "addedToDay": "+{{value}} to the day",
+      "explain": "Relative Effort is CoHealth's strain for this workout on a 0 to 21 scale: the longer your heart works at a high level, the higher it goes.",
+      "a11y": "Relative effort {{value}} of 21, {{band}}"
+    },
+    "load": {
+      "thisWorkout": "This workout",
+      "trimp": "TRIMP",
+      "last7": "Last 7 days",
+      "weeklyAverage": "Weekly average",
+      "verdict": {
+        "under": "Under",
+        "steady": "Steady",
+        "high": "High",
+        "spike": "Spike"
+      },
+      "verdictText": {
+        "under": "Lighter than your usual week.",
+        "steady": "In line with your usual week.",
+        "high": "Heavier than your usual week.",
+        "spike": "A big jump on your usual week. Plan some easy days."
+      },
+      "ratio": "{{percent}}% of your weekly average",
+      "verdictLine": "{{verdict}} {{ratio}}",
+      "aerobic": "Aerobic effect",
+      "anaerobic": "Anaerobic effect",
+      "recovery": "Recovery",
+      "recoveryHours": "{{value}} h",
+      "watchLoad": "Watch load",
+      "a11y": "Training load {{verdict}}"
+    },
+    "laps": {
+      "lap": "Lap",
+      "time": "Time",
+      "dist": "Dist",
+      "pace": "Pace",
+      "speed": "Speed",
+      "hr": "HR",
+      "cad": "Cad",
+      "a11yRow": "Lap {{n}}, {{time}}"
+    },
+    "compare": {
+      "thisWorkout": "This workout",
+      "previous": "Previous",
+      "previousOn": "Previous {{date}}",
+      "average": "Average of {{n}}",
+      "vsPrevious": "vs previous",
+      "vsAverage": "vs average",
+      "dist": "Dist",
+      "distKm": "Dist km",
+      "time": "Time",
+      "pace": "Pace",
+      "speed": "Speed",
+      "hr": "Avg HR",
+      "basisDistance_one": "Compared with your last workout of similar distance (within 20%).",
+      "basisDistance_other": "Compared with your last {{count}} workouts of similar distance (within 20%).",
+      "basisDuration_one": "Compared with your last workout of similar duration (within 25%).",
+      "basisDuration_other": "Compared with your last {{count}} workouts of similar duration (within 25%)."
+    },
+    "note": {
+      "effort": "Each minute of heart rate counts by the zone it falls in (Edwards TRIMP) and the total is mapped onto the 0 to 21 scale. It relies on your max heart rate, so set it in your profile for best results.",
+      "load": "Load is the Edwards TRIMP: minutes in each heart rate zone multiplied by the zone number. The last 7 days add up to this workout; the weekly average is the mean of the 28 days before it.",
+      "threshold": "Threshold pace is estimated from your best 1 mile, 5 km, 10 km and half marathon efforts over all your runs of the last 90 days (walks and hikes do not count), slowed to a one hour effort. It does not slow down just because your latest runs were easy. Zones are set as shares of it."
+    },
+    "empty": {
+      "noSeries": "Charts, map and splits are not available for this workout because no detailed samples were recorded."
+    },
+    "basic": {
+      "noData": "No heart rate or route was shared with this workout.",
+      "hrChart": "Heart rate chart",
+      "hrRange": "{{min}} to {{max}} bpm",
+      "routeA11y": "Route map of the workout"
+    }
+  },
+  "list": {
+    "title": "Workouts",
+    "start": {
+      "title": "Start a workout",
+      "record": {
+        "title": "Record on phone",
+        "subtitle": "Run, walk, ride, hike or treadmill"
+      },
+      "strength": {
+        "title": "Strength workout",
+        "subtitle": "Log sets or start a routine"
+      },
+      "manual": {
+        "title": "Log by hand",
+        "subtitle": "Add a workout you already did"
+      },
+      "fit": {
+        "title": "Import FIT file",
+        "subtitle": "From a bike computer or another app"
+      }
+    },
+    "pickError": "Could not open the file picker: {{error}}",
+    "readError": "Could not read stored workouts: {{error}}",
+    "connectToSync": "Connect your watch to sync.",
+    "connectWatch": "Connect your watch",
+    "empty": {
+      "title": "No workouts yet",
+      "description": "Start one above. Watch sessions also appear here after a sync.",
+      "descriptionNoWatch": "Workouts you record on the phone, log or import from a FIT file show up here. No watch needed."
+    },
+    "partial": "Partly downloaded; next sync fetches the rest.",
+    "cardA11y": "{{sport}}, {{date}}",
+    "unit": {
+      "kcal": "kcal",
+      "bpmAvg": "bpm avg",
+      "strain": "strain"
+    },
+    "filter": {
+      "all": "All",
+      "run": "Run",
+      "walk": "Walk",
+      "ride": "Ride",
+      "swim": "Swim",
+      "strength": "Strength",
+      "other": "Other"
+    },
+    "strengthElsewhere_one": "{{count}} strength workout from JoyoRogo is in the strength history, not in this list.",
+    "strengthElsewhere_other": "{{count}} strength workouts from JoyoRogo are in the strength history, not in this list."
+  },
+  "progress": {
+    "period": {
+      "week": "Week",
+      "month": "Month"
+    },
+    "periodA11y": "Chart range",
+    "current": {
+      "week": "This week",
+      "month": "This month"
+    },
+    "chart": {
+      "week": "Distance per week",
+      "month": "Distance per month"
+    },
+    "stat": {
+      "time": "Time",
+      "elevation": "Elevation",
+      "count": "Activities"
+    },
+    "compare": {
+      "up": {
+        "week": "{{value}} more than last week",
+        "month": "{{value}} more than last month"
+      },
+      "down": {
+        "week": "{{value}} less than last week",
+        "month": "{{value}} less than last month"
+      },
+      "same": {
+        "week": "Same as last week",
+        "month": "Same as last month"
+      },
+      "none": {
+        "week": "No activity last week",
+        "month": "No activity last month"
+      }
+    },
+    "kind": {
+      "run": "running",
+      "walk": "walking",
+      "ride": "cycling",
+      "swim": "swimming"
+    },
+    "empty": {
+      "week": "No {{sport}} activity in the last 12 weeks.",
+      "month": "No {{sport}} activity in the last 12 months."
+    },
+    "weekOf": "Week of {{date}}"
+  },
+  "detail": {
+    "title": "Workout",
+    "errors": {
+      "notStored": "This workout is no longer stored",
+      "analysis": "The analysis could not be computed: {{message}}"
+    },
+    "figure": {
+      "movingTime": "Moving time",
+      "duration": "Duration",
+      "elapsed": "Elapsed time",
+      "distance": "Distance",
+      "calories": "Calories",
+      "jumps": "Jumps",
+      "steps": "Steps",
+      "avgHr": "Avg HR",
+      "maxHr": "Max HR"
+    },
+    "unit": {
+      "kcal": "kcal",
+      "bpm": "bpm"
+    },
+    "gpsFailed": "The watch did not provide a GPS file for this workout.",
+    "dynamics": {
+      "title": "Running dynamics",
+      "gct": "Ground contact time",
+      "gctValue": "{{value}} ms",
+      "vo": "Vertical oscillation",
+      "voValue": "{{value}} cm",
+      "vr": "Vertical ratio",
+      "vrValue": "{{value}} %",
+      "gtb": "Left/right balance",
+      "gtbValue": "{{left}} / {{right}} %",
+      "chartLabel": "{{metric}}, average per minute",
+      "minute": "Minute {{n}}",
+      "how": "Where do these numbers come from?",
+      "explain": "The watch sends these while you run, and CoHealth averages them per minute. They only show when your watch sends them. For workouts synced before this feature, the figures can be fetched again from the watch for as long as it still holds them. Balance: the first figure is the left side as the watch sends it; we have not matched it against Huawei Health yet."
+    },
+    "effect": {
+      "title": "Training effect",
+      "aerobic": "Aerobic effect",
+      "anaerobic": "Anaerobic effect",
+      "points": "Training points",
+      "watchLoad": "Watch training load",
+      "recovery": "Recovery time",
+      "recoveryValue_other": "{{value}} hours ({{source}})",
+      "recoveryValue_one": "{{value}} hour ({{source}})",
+      "vo2max": "VO2max",
+      "vo2Value": "{{value}} ml/kg/min ({{source}})",
+      "valueWord": "{{value}}, {{word}} ({{source}})",
+      "valueSource": "{{value}} ({{source}})",
+      "how": "How is this calculated?",
+      "explainWatch": "Figures from the watch are what the watch reported after this workout, as is. Training effect runs from 0 to 5. We have not confirmed the units of the watch training points and load, and the watch load is not TRIMP. VO2max from the watch is rounded down to a whole number; values outside 10 to 90 are not shown.",
+      "explainEstimate": "Figures from the watch are what the watch reported after this workout, as is. Training effect runs from 0 to 5. The watch did not report an aerobic effect, so this is a CoHealth estimate from the TRIMP of this workout: 5 x (1 - e^(-TRIMP / 150)). We have not confirmed the units of the watch training points and load, and the watch load is not TRIMP. VO2max from the watch is rounded down to a whole number; values outside 10 to 90 are not shown."
+    },
+    "burn": {
+      "title": "Fat and carbs burned",
+      "fat": "Fat",
+      "carbs": "Carbs",
+      "zoneRow": "Zone {{zone}} {{label}}",
+      "grams": "fat {{fat}} g, carbs {{carbs}} g",
+      "how": "How is this calculated?",
+      "explain": "An estimate by CoHealth, the watch does not measure it: the {{kcal}} kcal are split over the time you actually spent at each heart rate, with a maximum of {{maxHr}} bpm (from HR zones in Settings, 220 minus your age by default). Easier effort burns a larger share of fat.",
+      "below": "Below zones"
+    },
+    "more": {
+      "title": "More stats",
+      "avgPace": "Average pace",
+      "bestPace": "Best pace",
+      "avgSpeed": "Average speed",
+      "topSpeed": "Top speed",
+      "lowestHr": "Lowest heart rate",
+      "highest": "Highest point",
+      "lowest": "Lowest point",
+      "peakPower": "Peak power",
+      "maxDepth": "Maximum depth",
+      "imported": "Imported from a {{brand}} FIT file. Stays on this phone, not sent to the cloud or {{health}}.",
+      "healthIos": "Apple Health",
+      "healthAndroid": "Health Connect",
+      "partial": "Partly downloaded; the next sync fetches the rest.",
+      "missing": "Some data for this workout never arrived from the watch, so parts may be missing.",
+      "recordedBy": "Recorded by",
+      "removedWatch": "A removed watch",
+      "phone": "Phone",
+      "sensor": "Sensor",
+      "sensorSilent": "no data received",
+      "sensorNoDataNotice": "{{name}} sent no data during this workout. A bike sensor sleeps until the pedals turn, so turn them for a moment before you start and check its status on the recording screen.",
+      "sensorSpeedNotice": "{{name}} was in speed mode, so this workout has no cadence data. If it sits on the crank, switch it to cadence mode in the sensor's app.",
+      "kcalHr": "Calories are calculated from heart rate.",
+      "kcalMet": "Calories are an estimate (MET). Wear a heart rate strap for a more accurate count."
+    },
+    "value": {
+      "perMin": "{{value}} /min"
+    },
+    "swim": {
+      "title": "Swimming",
+      "style": "Style",
+      "laps": "Laps",
+      "pool": "Pool length",
+      "strokes": "Strokes",
+      "strokeRate": "Stroke rate",
+      "swolf": "SWOLF"
+    },
+    "route": {
+      "none": "No GPS track stored for this workout.",
+      "a11y_other": "Route with {{count}} GPS points",
+      "a11y_one": "Route with {{count}} GPS point"
+    }
+  },
+  "sport": {
+    "running": "Running",
+    "walking": "Walking",
+    "biking": "Cycling",
+    "mountain_hike": "Mountain Hike",
+    "indoor_running": "Indoor Running",
+    "pool_swimming": "Pool Swimming",
+    "indoor_cycling": "Indoor Cycling",
+    "swimming_open_water": "Swimming (Open water)",
+    "trail_run": "Trail run",
+    "indoor_walking": "Indoor Walking",
+    "hiking": "Hiking",
+    "jumping_rope": "Jumping Rope",
+    "free_diving": "Free Diving",
+    "apnea_training": "Apnea Training",
+    "apnea_test": "Apnea Test",
+    "scuba_diving": "SCUBA Diving",
+    "ping_pong": "Ping Pong",
+    "badminton": "Badminton",
+    "tennis": "Tennis",
+    "soccer": "Soccer",
+    "basketball": "Basketball",
+    "volleyball": "Volleyball",
+    "elliptical_trainer": "Elliptical Trainer",
+    "rowing_machine": "Rowing Machine",
+    "stepper": "Stepper",
+    "yoga": "Yoga",
+    "pilates": "Pilates",
+    "aerobics": "Aerobics",
+    "strength_training": "Strength Training",
+    "spinning": "Spinning",
+    "air_walker": "Air walker",
+    "high_intensity_interval_training": "High-intensity Interval Training",
+    "crossfit": "Crossfit",
+    "functional_training": "Functional training",
+    "physical_training": "Physical training",
+    "taekwondo": "Taekwondo",
+    "boxing": "Boxing",
+    "free_sparring": "Free sparring",
+    "karate": "Karate",
+    "fencing": "Fencing",
+    "belly_dance": "Belly dance",
+    "jazz_dance": "Jazz dance",
+    "latin_dance": "Latin dance",
+    "ballet": "Ballet",
+    "core_training": "Core Training",
+    "body_combat": "Body combat",
+    "kendo": "Kendo",
+    "horizontal_bar": "Horizontal bar",
+    "parallel_bars": "Parallel bars",
+    "street_dance": "Street Dance",
+    "roller_skating": "Roller skating",
+    "martial_arts": "Martial arts",
+    "plaza_dancing": "Plaza dancing",
+    "tai_chi": "Tai chi",
+    "dance": "Dance",
+    "hula_hoop": "Hula hoop",
+    "frisbee": "Frisbee",
+    "darts": "Darts",
+    "archery": "Archery",
+    "horse_riding": "Horse riding",
+    "laser_tag": "Laser tag",
+    "kite_flying": "Kite Flying",
+    "tug_of_war": "Tug of war",
+    "swing": "Swing",
+    "stairs": "Stairs",
+    "obstacle_race": "Obstacle race",
+    "pool": "Pool",
+    "bowling": "Bowling",
+    "shuttlecock": "Shuttlecock",
+    "handball": "Handball",
+    "baseball": "Baseball",
+    "softball": "Softball",
+    "cricket": "Cricket",
+    "rugby": "Rugby",
+    "beach_soccer": "Beach Soccer",
+    "beach_volleyball": "Beach Volleyball",
+    "gateball": "Gateball",
+    "hockey": "Hockey",
+    "squash": "Squash",
+    "sepak_takraw": "Sepak Takraw",
+    "dodgeball": "Dodgeball",
+    "sailing": "Sailing",
+    "surfing": "Surfing",
+    "fishing": "Fishing",
+    "rafting": "Rafting",
+    "dragon_boat": "Dragon boat",
+    "canoeing": "Canoeing",
+    "rowing": "Rowing",
+    "water_scooter": "Water scooter",
+    "standup_paddleboarding": "Standup Paddleboarding",
+    "ice_skating": "Ice Skating",
+    "ice_hockey": "Ice hockey",
+    "curling": "Curling",
+    "bobsleigh": "Bobsleigh",
+    "sledding": "Sledding",
+    "biathlon": "Biathlon",
+    "skateboarding": "Skateboarding",
+    "rock_climbing": "Rock climbing",
+    "bungee_jumping": "Bungee jumping",
+    "parkour": "Parkour",
+    "bmx": "BMX",
+    "orienteering": "Orienteering",
+    "parachuting": "Parachuting",
+    "auto_racing": "Auto racing",
+    "esports": "Esports",
+    "padel": "Padel",
+    "exercise": "Exercise",
+    "run": "Run",
+    "walk": "Walk",
+    "ride": "Ride",
+    "treadmill_run": "Treadmill run",
+    "indoor_ride": "Indoor ride",
+    "hike": "Hike",
+    "workout": "Workout",
+    "outdoor_run": "Outdoor Run",
+    "unknownType": "Workout (type {{type}})",
+    "withBrand": "{{sport}} ({{brand}})"
+  },
+  "manual": {
+    "title": "Log a workout",
+    "intro": "For a run, walk or ride no watch recorded. There is no heart rate or route, and calories are estimated.",
+    "day": "Day",
+    "days": {
+      "0": "Today",
+      "1": "Yesterday",
+      "2": "2 days ago"
+    },
+    "start": "Start (hh:mm)",
+    "minutes": "Duration (min)",
+    "km": "Distance (km)",
+    "kcal": "Calories",
+    "optional": "Optional",
+    "estimate": "Calories estimated at {{kcal}} kcal with a weight of {{kg}} kg. Fill in Calories to use your own figure.",
+    "save": "Save workout",
+    "errors": {
+      "clock": "Enter a start time like 07:30.",
+      "minutes": "Enter a duration between 1 and 1440 minutes.",
+      "km": "Distance must be between 0.01 and 500 km, or leave it empty.",
+      "kcal": "Calories must be a number above 0, or leave it empty.",
+      "future": "That start time has not happened yet."
+    }
+  },
+  "record": {
+    "title": "Record workout",
+    "setup": {
+      "sensors": "Sensors",
+      "noSensors": "No sensors paired yet. You can add a heart rate strap or a bike sensor any time, none is required.",
+      "sensorsNote": "Sensors set to connect automatically connect as soon as you press Start.",
+      "stepsOn": "Steps and cadence are counted by the phone's step counter. Nothing leaves the phone.",
+      "aboutTitle": "What do these indicators mean?",
+      "chip": {
+        "gpsOff": "No GPS",
+        "gpsPermission": "Location access",
+        "gpsSearching": "Finding GPS",
+        "gpsWeak": "Weak GPS",
+        "gpsMeters": "GPS {{meters}} m",
+        "sensors_one": "{{count}} sensor",
+        "sensors_other": "{{count}} sensors",
+        "sensorsA11y_one": "{{count}} sensor will connect when you start. Open the sensor list.",
+        "sensorsA11y_other": "{{count}} sensors will connect when you start. Open the sensor list.",
+        "sensorsNoneA11y": "No sensors connect automatically yet. Open the sensor list.",
+        "steps": "Steps",
+        "stepsOnA11y": "Steps and cadence from the phone are on. Tap for an explanation.",
+        "stepsOffA11y": "Steps and cadence from the phone are not on yet. Tap to turn them on.",
+        "band": "Band",
+        "bandConnectedA11y": "The band is connected. Open the Watch tab.",
+        "bandConnectingA11y": "The band is connecting. Open the Watch tab.",
+        "bandDisconnectedA11y": "The band isn't connected. Open the Watch tab to connect it."
+      },
+      "map": {
+        "searching": "Finding where you are. The map appears once the GPS has a signal.",
+        "needsLocation": "The map shows where you are once location access is allowed."
+      },
+      "actions": {
+        "routes": "Routes",
+        "loop": "Loop"
+      },
+      "gpsNote": "The phone's GPS records the route and distance of this workout.",
+      "noGpsNote": "No GPS. Distance and speed come from your sensors, if you have any.",
+      "gnssHint": "Watch says GNSS data expired? That's normal. GPS still works, it just needs 30–60 seconds outdoors. Wait for the GPS icon before you start.",
+      "gnssWhy": "Why?",
+      "gnssWhyBody": "Huawei watches only get GPS assistance data from Huawei Health. CoHealth sends your phone's location and time to help the first fix. Nothing is wrong with the watch.",
+      "start": "Start",
+      "prepareError": "Could not get the recording ready: {{error}}",
+      "bluetoothOff": "Bluetooth is off. Turn it on so your sensors can connect."
+    },
+    "permission": {
+      "continue": "Continue",
+      "openSettings": "Open settings",
+      "location": {
+        "title": "Precise location",
+        "body": "Route, distance and pace come from the phone's GPS. Your location is only used while you record a workout.",
+        "denied": "Precise location is not allowed yet, so outdoor workouts cannot be recorded. Open settings to allow it, or pick an indoor sport."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "body": "Used to connect the heart rate strap and other sensors you paired.",
+        "denied": "Bluetooth is not allowed yet, so your sensors will not connect. You can still record without sensors, or open settings to allow it."
+      },
+      "steps": {
+        "title": "Count steps and cadence from the phone",
+        "body": "Optional. The phone's step counter gives the cadence and step count of a run, walk or hike when the phone is in a pocket, in your hand or in an armband. Nothing leaves the phone. You can start without this permission.",
+        "denied": "Step counter access is not allowed yet, so this recording has no cadence or steps from the phone. It still records. Open settings if you want to allow it."
+      }
+    },
+    "gps": {
+      "searching": "Looking for a GPS signal",
+      "ready": "GPS ready, accuracy {{meters}} m",
+      "readyNoAccuracy": "GPS ready",
+      "fair": "GPS signal good enough, accuracy {{meters}} m. It keeps improving while you record.",
+      "weak": "Weak GPS signal, accuracy {{meters}} m. Find a more open spot."
+    },
+    "ready": {
+      "hint": "You can start without waiting for GPS. Distance counts as soon as the signal is ready.",
+      "hintNoGps": "Press Start when you are ready.",
+      "noPhoneSteps": "The phone step counter is off, so cadence and steps are only recorded when a running pod is connected.",
+      "noService": "A dark screen can stop the recording. Allow notifications and turn off battery saver for CoHealth in the phone's settings so it keeps running.",
+      "start": "Start",
+      "cancel": "Cancel"
+    },
+    "sensor": {
+      "connected": "Connected",
+      "connecting": "Connecting",
+      "disconnected": "Not connected",
+      "willConnect": "Connects automatically when you start",
+      "a11y": "{{name}}, {{state}}",
+      "role": {
+        "hr": "Heart rate",
+        "speed": "Speed",
+        "cadence": "Cadence",
+        "power": "Power",
+        "pod": "Foot pod"
+      }
+    },
+    "sensorError": {
+      "off": "Bluetooth is off, so your sensors are not connected. Turn Bluetooth on to read them.",
+      "permission": "Bluetooth is not allowed yet, so your sensors are not connected.",
+      "unavailable": "This phone has no Bluetooth LE, so sensors cannot be used.",
+      "other": "A sensor could not connect. The recording still works without it."
+    },
+    "live": {
+      "status": {
+        "recording": "Recording",
+        "paused": "Paused"
+      },
+      "time": "Time",
+      "timeA11y": "Workout time {{value}}",
+      "distance": "Distance",
+      "pace": "Pace",
+      "speed": "Speed",
+      "hr": "Heart rate",
+      "cadence": "Cadence",
+      "power": "Power",
+      "calories": "Calories",
+      "zone": "Zone {{zone}}: {{label}}",
+      "pausedBanner": "Recording paused. Time and distance stop until you resume.",
+      "sensors": "Sensors",
+      "pause": "Pause",
+      "resume": "Resume",
+      "lap": "Lap",
+      "finish": "Finish",
+      "lapName": "Lap {{number}}",
+      "lapNow": "Current lap",
+      "lapStats": "{{distance}} · {{time}}",
+      "laps": "Earlier laps",
+      "lapStatsHr": "{{distance}} · {{time}} · {{hr}} bpm",
+      "saving": "Saving workout",
+      "saveFailed": "The workout was not saved: {{error}}. Your data is safe, try saving again.",
+      "saveAgain": "Save again"
+    },
+    "finish": {
+      "title": "Finish workout?",
+      "time": "Time",
+      "distance": "Distance",
+      "calories": "Calories",
+      "strava": "Send to Strava",
+      "stravaHint": "Uploaded once the workout is saved.",
+      "save": "Save workout",
+      "resume": "Keep going",
+      "discard": "Discard workout",
+      "nothing": "Nothing was recorded yet, so no workout was saved.",
+      "discardTitle": "Discard this workout?",
+      "discardMessage": "This recording is deleted and cannot be brought back.",
+      "discardConfirm": "Discard"
+    },
+    "banner": {
+      "recording": "Recording now",
+      "paused": "Recording paused",
+      "unsaved": "Workout not saved",
+      "ready": "Ready to record",
+      "progress": "{{sport}} · {{time}} · {{distance}}",
+      "a11y": "{{title}}. {{detail}}. Open the recording."
+    },
+    "bandLink": {
+      "starting": "Starting on the band…",
+      "linked": "Band linked",
+      "refused": "The band didn't start the workout. Recording on the phone only.",
+      "connecting": "The band isn't connected. Recording on the phone; the band starts as soon as it connects.",
+      "unsupported": "This band can't start a workout from the phone. Recording on the phone; the band's heart rate is still used.",
+      "nobuild": "This app version can't start the band. Recording on the phone only.",
+      "ended": "The band stopped its workout. The phone recording is paused.",
+      "setting": "Start the band with the run",
+      "settingHint": "The band starts, pauses and stops with the run and sends its heart rate to the phone. If it refuses, the phone keeps recording alone."
+    }
+  },
+  "liveEntry": {
+    "ready": "Ready to record",
+    "recording": "Recording",
+    "paused": "Paused",
+    "unsaved": "Not saved",
+    "detail": "{{sport}} · {{time}}",
+    "a11y": "{{status}}. {{detail}}. Open the recording."
+  },
+  "delete": {
+    "menu": "Workout menu",
+    "action": "Delete workout",
+    "title": "Delete this workout?",
+    "message": "{{sport}}, {{date}}. This workout is removed from CoHealth on this phone, from the cloud and from the JoyoRogo diary, and your watch will not bring it back. The activity on Strava is not deleted.",
+    "withPost": "{{sport}}, {{date}}. This workout is removed from CoHealth on this phone, from the cloud and from the JoyoRogo diary, and your watch will not bring it back. The activity on Strava is not deleted.\n\nAlso delete the post in the feed?",
+    "confirm": "Delete",
+    "withPostYes": "Delete workout and post",
+    "withPostNo": "Delete workout only",
+    "done": "Workout deleted",
+    "undo": "Undo",
+    "undoA11y": "Undo deleting {{sport}}"
+  },
+  "export": {
+    "title": "Export file",
+    "formats": ".fit · GPX",
+    "save": {
+      "fit": "Save .fit file",
+      "gpx": "Save GPX file"
+    },
+    "saveFiles": {
+      "fit": "Save .fit to Files",
+      "gpx": "Save GPX to Files"
+    },
+    "share": {
+      "fit": "Share .fit file",
+      "gpx": "Share GPX file"
+    },
+    "saved": "Saved to {{folder}}",
+    "otherFolder": "Save to another folder"
+  },
+  "refetch": {
+    "action": "Fetch again from the watch",
+    "hint": "This run was synced before running dynamics were kept. If the watch still holds its data, CoHealth can read it again.",
+    "running": "Fetching the run data from the watch...",
+    "progress": "Fetching {{done}} of {{total}}",
+    "single": {
+      "updated": "Running dynamics updated from the watch.",
+      "unchanged": "The watch sent the same figures that are already stored. Nothing changed.",
+      "no_dynamics": "The watch still holds this workout, but without running dynamics. The watch or its sport mode may not measure them.",
+      "gone": "The watch no longer holds this workout, so it cannot be fetched again.",
+      "failed": "The watch did not answer properly. Bring it closer to the phone and try again."
+    },
+    "result": {
+      "updated_one": "{{count}} run updated",
+      "updated_other": "{{count}} runs updated",
+      "unchanged_one": "{{count}} already complete",
+      "unchanged_other": "{{count}} already complete",
+      "noDynamics_one": "{{count}} without dynamics on the watch",
+      "noDynamics_other": "{{count}} without dynamics on the watch",
+      "gone_one": "{{count}} no longer on the watch",
+      "gone_other": "{{count}} no longer on the watch",
+      "failed_one": "{{count}} failed, try again",
+      "failed_other": "{{count}} failed, try again",
+      "none": "Nothing was fetched.",
+      "stopped": "Stopped part way: {{message}}"
+    },
+    "bulkHint": "For runs synced before running dynamics were kept: CoHealth asks the watch to send their data again, only for the ones still on the watch. Only the dynamics figures are added, nothing else changes.",
+    "bulkAction": "Fetch running dynamics again",
+    "bulkCount_one": "{{count}} run can be tried",
+    "bulkCount_other": "{{count}} runs can be tried",
+    "bulkNone": "No runs need fetching again."
+  },
+  "zones": {
+    "hrNote": "Zones follow your heart-rate zones as set now, also for past workouts. By default there are five, at 50-60, 60-70, 70-80, 80-90 and 90-100 percent of max heart rate; with the heart rate reserve method there are six, as on the watch (warm-up from 50 percent of the reserve, then basic aerobic and so on). Percentages are shares of the time spent in a zone. Strain does not use these zones: it always counts fixed percentages of max heart rate."
+  }
+}

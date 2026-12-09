@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "915036968874",
+    "project_id": "joyorogo",
+    "storage_bucket": "joyorogo.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:915036968874:android:daca707d8b9c88a869bdd3",
+        "android_client_info": {
+          "package_name": "com.cowei.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "915036968874-0ne1edkq0laljg6cdlnksor1hqpj9gfr.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_GKsWhS6Go-mPiyGg5Pev4EKFBLn2hvE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "915036968874-0ne1edkq0laljg6cdlnksor1hqpj9gfr.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

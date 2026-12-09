@@ -1,0 +1,40 @@
+{
+  "fallbackName": "Strength workout",
+  "unknownExercise": "Exercise",
+  "stats": {
+    "volume": "Total volume",
+    "reps": "Reps",
+    "hold": "Hold time",
+    "time": "Time",
+    "sets": "Sets",
+    "kcal": "Energy"
+  },
+  "topSets": "Top sets",
+  "prBadge_one": "{{count}} new PR",
+  "prBadge_other": "{{count}} new PRs",
+  "setWeightReps": "{{weight}} {{unit}} x {{reps}}",
+  "setWeightSeconds": "{{weight}} {{unit}} x {{seconds}} s",
+  "setWeight": "{{weight}} {{unit}}",
+  "setReps_one": "{{reps}} rep",
+  "setReps_other": "{{reps}} reps",
+  "setSeconds": "{{seconds}} s",
+  "description": {
+    "totalsVolume_one": "Total volume {{volume}} {{unit}}, {{count}} set, {{reps}} reps.",
+    "totalsVolume_other": "Total volume {{volume}} {{unit}}, {{count}} sets, {{reps}} reps.",
+    "totalsReps_one": "{{count}} set, {{reps}} reps.",
+    "totalsReps_other": "{{count}} sets, {{reps}} reps.",
+    "totalsTime_one": "{{count}} set, {{time}} held.",
+    "totalsTime_other": "{{count}} sets, {{time}} held.",
+    "hold": "Total hold time {{time}}.",
+    "topSets": "Top sets: {{sets}}."
+  },
+  "share": {
+    "heading": "Share workout",
+    "caption": "Tracked with CoHealth"
+  },
+  "actions": {
+    "title": "Share and send",
+    "connect": "Connect Strava",
+    "connectHint": "Connect Strava to send this workout with every set."
+  }
+}

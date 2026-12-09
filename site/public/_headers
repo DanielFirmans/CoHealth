@@ -1,0 +1,14 @@
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/brand/*
+  Cache-Control: public, max-age=86400
+
+/shots/*
+  Cache-Control: public, max-age=86400
+
+/keluarga
+  Referrer-Policy: no-referrer
+
+/keluarga/*
+  Referrer-Policy: no-referrer

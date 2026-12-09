@@ -1,0 +1,250 @@
+{
+  "nav": {
+    "post": "Postingan",
+    "groups": "Grup",
+    "group": "Grup",
+    "myProfile": "Profil saya",
+    "profile": "Profil"
+  },
+  "feed": {
+    "title": "Sosial",
+    "caption": "Latihan, makanan, dan grup dari JoyoRogo",
+    "groups": "Grup",
+    "myProfile": "Profil saya",
+    "tabFollowing": "Diikuti",
+    "tabExplore": "Jelajah",
+    "emptyFollowingTitle": "Belum ada apa-apa",
+    "emptyFollowingDescription": "Postingan kamu, orang yang kamu ikuti, dan grupmu muncul di sini. Bagikan latihan dari layar latihannya untuk memulai.",
+    "emptyExploreTitle": "Belum ada postingan publik",
+    "emptyExploreDescription": "Postingan publik dari JoyoRogo muncul di sini."
+  },
+  "list": {
+    "loadMore": "Muat lebih banyak"
+  },
+  "gate": {
+    "title": "Masuk dengan JoyoRogo",
+    "description": "Feed, grup, dan membagikan latihan memakai akun JoyoRogo kamu, akun yang sama dengan catatan makan."
+  },
+  "post": {
+    "visibilityPublic": "Publik",
+    "visibilityGroup": "Hanya grup",
+    "openProfile": "Buka profil {{name}}",
+    "open": "Buka postingan: {{title}}",
+    "kudosGive": "Beri kudos",
+    "kudosRemove": "Batalkan kudos",
+    "kudosCount": "{{count}} kudos",
+    "comments_other": "{{count}} komentar",
+    "commentsOpen_other": "{{count}} komentar, buka postingan",
+    "figure": {
+      "time": "Waktu",
+      "distance": "Jarak",
+      "pace": "Pace",
+      "paceValue": "{{pace}} /km",
+      "speed": "Kecepatan",
+      "speedValue": "{{kmh}} km/j",
+      "elevation": "Tanjakan",
+      "energy": "Energi",
+      "avgHr": "Detak rata-rata",
+      "maxHr": "Detak maks"
+    },
+    "map": {
+      "alt": "Peta rute {{title}}",
+      "start": "Mulai",
+      "finish": "Selesai",
+      "hint": "Garis disederhanakan. 200 m pertama dan terakhir tidak ditampilkan.",
+      "show": "Tampilkan peta",
+      "showHint": "Rute disederhanakan, 200 m awal dan akhir dipotong."
+    }
+  },
+  "comments": {
+    "title": "Komentar",
+    "empty": "Belum ada komentar.",
+    "loadMore": "Muat komentar lainnya",
+    "add": "Tulis komentar",
+    "send": "Kirim komentar",
+    "jumpCount_other": "{{count}} komentar, lihat semua",
+    "addReply": "Tulis balasan untuk {{name}}",
+    "sendReply": "Kirim balasan",
+    "deleted": "Komentar ini dihapus.",
+    "reply": "Balas",
+    "replyTo": "Balas komentar {{name}}",
+    "replyingTo": "Membalas {{name}}",
+    "cancelReply": "Batal membalas",
+    "showReplies_other": "Lihat {{count}} balasan",
+    "hideReplies": "Sembunyikan balasan",
+    "moreRepliesCount_other": "Lihat {{count}} balasan lainnya",
+    "delete": "Hapus",
+    "deleteTitle": "Hapus komentar ini?",
+    "deleteDescription": "Komentarnya hilang untuk semua orang.",
+    "deleteWithReplies": "Balasan di bawahnya tetap ada, dan komentar ini diganti keterangan dihapus.",
+    "deleteConfirm": "Hapus",
+    "deleteCancel": "Batal",
+    "photoAlt": "Foto di komentar {{name}}",
+    "photoFailed": "Foto tidak bisa dimuat.",
+    "attach": {
+      "open": "Lampirkan",
+      "title": "Lampirkan ke komentar",
+      "photo": "Foto dari galeri",
+      "fromApp": "Dari aplikasi",
+      "remove": "Hapus lampiran",
+      "uploading": "Mengunggah foto",
+      "imageFailed": "Fotonya tidak bisa disiapkan. Coba foto lain.",
+      "emptyList": "Belum ada yang bisa dilampirkan di sini.",
+      "loadFailed": "Daftarnya tidak bisa dimuat.",
+      "pick": "Pilih {{title}}",
+      "attached": "Terlampir: {{title}}",
+      "kind": {
+        "image": "Foto",
+        "workout": "Latihan",
+        "route": "Rute",
+        "food": "Makanan",
+        "weight": "Berat badan",
+        "recap": "Rekap mingguan"
+      },
+      "meal": {
+        "breakfast": "Sarapan",
+        "lunch": "Makan siang",
+        "dinner": "Makan malam",
+        "snack": "Camilan"
+      },
+      "days_other": "{{count}} hari",
+      "figure": {
+        "distance": "Jarak",
+        "time": "Waktu",
+        "energy": "Energi",
+        "avgHr": "Detak rata-rata",
+        "sets": "Set",
+        "volume": "Volume",
+        "meal": "Waktu makan",
+        "protein": "Protein",
+        "carbs": "Karbo",
+        "fat": "Lemak",
+        "items": "Item",
+        "weight": "Berat",
+        "delta": "Perubahan",
+        "avgKcal": "Rata-rata energi",
+        "daysOnTarget": "Hari sesuai target",
+        "streak": "Beruntun",
+        "exercise": "Olahraga",
+        "weightChange": "Berat"
+      }
+    }
+  },
+  "profile": {
+    "myPosts": "Postingan saya",
+    "myPostsEmptyTitle": "Belum ada postingan",
+    "myPostsEmptyDescription": "Bagikan latihan dari layar latihannya dan postingannya muncul di sini.",
+    "publicPosts": "Postingan publik",
+    "publicEmptyTitle": "Tidak ada postingan publik",
+    "publicEmptyDescription": "Belum ada yang dibagikan secara publik.",
+    "private": "Profil ini bersifat pribadi.",
+    "posts": "Postingan",
+    "followers": "Pengikut",
+    "following": "Mengikuti",
+    "shareMaps": "Peta rute di postingan",
+    "shareMapsHint": "Latihan ber-GPS tampil dengan peta rute. Garis disederhanakan dan 200 m awal dan akhir dipotong."
+  },
+  "groups": {
+    "memberCount_other": "{{count}} anggota",
+    "emptyTitle": "Belum ada grup",
+    "emptyDescription": "Gabung dengan kode undangan dari temanmu, atau buat grup di JoyoRogo.",
+    "joinTitle": "Gabung ke grup",
+    "inviteCode": "Kode undangan",
+    "join": "Gabung"
+  },
+  "group": {
+    "fallbackTitle": "Grup",
+    "members": "Anggota",
+    "inviteCode": "Kode undangan {{code}}",
+    "sharingTitle": "Berbagi dengan grup ini",
+    "shareFitness": "Bagikan skor CoHealth",
+    "shareFitnessHint": "Pemulihan, strain, tidur, dan kesiapan hari ini, terlihat oleh anggota.",
+    "shareFood": "Bagikan nama makanan",
+    "shareFoodHint": "Anggota melihat apa yang kamu makan, bukan hanya kalorinya."
+  },
+  "member": {
+    "you": "{{name}} (kamu)",
+    "noScores": "Belum ada skor CoHealth hari ini",
+    "notSharing": "Tidak membagikan skor CoHealth",
+    "recovery": "Pemulihan",
+    "strain": "Strain",
+    "sleep": "Tidur",
+    "readiness": "Kesiapan",
+    "readinessValue": {
+      "Primed": "Prima",
+      "Balanced": "Seimbang",
+      "Strained": "Tertekan",
+      "Run down": "Lelah"
+    }
+  },
+  "share": {
+    "button": "Bagikan ke JoyoRogo",
+    "title": "Bagikan ke JoyoRogo",
+    "posted": "Terkirim ke JoyoRogo.",
+    "needsProfile": {
+      "title": "Lengkapi profil JoyoRogo dulu",
+      "body": "Feed hanya untuk akun dengan profil, supaya isinya orang sungguhan dan bebas spam. Isi tinggi, berat, dan targetmu sekali saja di JoyoRogo.",
+      "open": "Buka JoyoRogo",
+      "later": "Nanti"
+    },
+    "viewPost": "Lihat postingan",
+    "caption": "Keterangan",
+    "captionHint": "Opsional.",
+    "whoCanSee": "Siapa yang bisa melihat",
+    "visibilityGroup": "Grup",
+    "visibilityPublic": "Publik",
+    "hintGroup": "Hanya orang yang satu grup JoyoRogo denganmu.",
+    "hintPublic": "Siapa saja di JoyoRogo. Profil JoyoRogo kamu harus publik.",
+    "includeHr": "Data detak jantung",
+    "includeRoute": "Tampilkan peta",
+    "includeRouteHint": "Garis disederhanakan dan 200 m awal dan akhir dipotong, sama seperti stiker. Kalau dimatikan, rute tidak ikut terkirim.",
+    "includeComparison": "Perbandingan dengan latihan sebelumnya",
+    "note": "Semua yang kamu bagikan melihat ringkasannya. Analisis lengkap (peta, grafik, split, zona, best effort, dan lainnya) hanya terlihat oleh anggota Joyo Pro dan kamu.",
+    "post": "Kirim"
+  },
+  "moderation": {
+    "kind": {
+      "post": "postingan",
+      "comment": "komentar",
+      "profile": "profil"
+    },
+    "more": "Opsi untuk {{kind}}",
+    "menuTitle": "{{name}}",
+    "menuMessage": "Laporkan konten yang melanggar aturan, atau blokir pengguna ini.",
+    "report": {
+      "action": "Laporkan {{kind}}",
+      "title": "Laporkan {{kind}}",
+      "ask": "Kenapa kamu melaporkan {{kind}} ini? Tim JoyoRogo akan meninjaunya.",
+      "reason": {
+        "spam": "Spam atau promosi",
+        "kasar": "Konten kasar",
+        "salah_info": "Informasi menyesatkan",
+        "lainnya": "Lainnya"
+      },
+      "noteCount": "Catatan (opsional) · {{n}}/{{max}}",
+      "noteLabel": "Catatan laporan",
+      "notePlaceholder": "Jelaskan singkat...",
+      "send": "Kirim laporan",
+      "thanksTitle": "Terima kasih, kami tinjau",
+      "thanks": "Laporanmu terkirim ke tim JoyoRogo. Konten ini kami sembunyikan dari kamu.",
+      "done": "Selesai"
+    },
+    "block": {
+      "action": "Blokir pengguna",
+      "title": "Blokir {{name}}?",
+      "message": "Kalian tidak akan saling melihat postingan, komentar, dan profil, dan saling mengikuti diputus. Dia tidak diberi tahu. Kamu bisa membuka blokir kapan saja di Pengaturan, Akun, Pengguna diblokir.",
+      "confirm": "Blokir"
+    },
+    "blocked": {
+      "title": "Pengguna diblokir",
+      "description": "Postingan, komentar, dan profil mereka disembunyikan darimu, dan sebaliknya.",
+      "row": "Pengguna diblokir",
+      "empty": "Belum ada pengguna yang kamu blokir.",
+      "unblock": "Buka blokir",
+      "unblockLabel": "Buka blokir {{name}}"
+    },
+    "profileHidden": "Profil ini kamu laporkan atau blokir, jadi disembunyikan.",
+    "postHidden": "Postingan ini kamu laporkan atau dari pengguna yang kamu blokir, jadi disembunyikan.",
+    "commentReported": "Komentar yang kamu laporkan disembunyikan."
+  }
+}

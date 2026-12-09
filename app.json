@@ -1,0 +1,534 @@
+{
+  "expo": {
+    "name": "CoHealth",
+    "slug": "cohealth",
+    "version": "1.2.1",
+    "orientation": "default",
+    "icon": "./assets/icon.png",
+    "scheme": "joyofit",
+    "userInterfaceStyle": "automatic",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.cowei.app",
+      "buildNumber": "2",
+      "appleTeamId": "F6Q6UFUK69",
+      "supportsTablet": false,
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSBluetoothAlwaysUsageDescription": "CoHealth uses Bluetooth to connect to your smartwatch or fitness band and sync its data, to heart rate straps, cycling sensors and running pods you pair, to record their heart rate, speed, cadence and power during a workout, and to a Bluetooth bathroom scale you pick, to read your weight.",
+        "NSBluetoothPeripheralUsageDescription": "CoHealth uses Bluetooth to connect to your smartwatch or fitness band and sync its data, to heart rate straps, cycling sensors and running pods you pair, to record their heart rate, speed, cadence and power during a workout, and to a Bluetooth bathroom scale you pick, to read your weight.",
+        "NSLocationWhenInUseUsageDescription": "CoHealth uses your location to look up the weather for your area (only coordinates rounded to about 1 km go to the weather service, Open-Meteo), to send your position to your watch while a workout you started on the watch is running, and to record the route, distance and pace of an outdoor workout you start on the phone, also with the screen locked while that workout runs. Nothing else leaves your phone.",
+        "NSMotionUsageDescription": "CoHealth reads the step counter of your iPhone to show and record the cadence, steps and stride of a run, walk or hike you start on the phone or on your watch. Nothing leaves your phone.",
+        "NSHealthShareUsageDescription": "CoHealth reads your Apple Health history once, only when you tap Import history from Apple Health, to bring the steps, heart rate, sleep, blood oxygen, active energy and workouts your watch's own app saved there into CoHealth. It stays on your phone.",
+        "NSHealthUpdateUsageDescription": "Allow CoHealth to save the steps, distance, calories, heart rate, blood oxygen, sleep, workouts and workout routes recorded by your watch to Apple Health.",
+        "UIBackgroundModes": [
+          "bluetooth-central",
+          "location",
+          "audio"
+        ],
+        "NSSupportsLiveActivities": true,
+        "LSSupportsOpeningDocumentsInPlace": false,
+        "CFBundleDocumentTypes": [
+          {
+            "CFBundleTypeName": "FIT activity",
+            "CFBundleTypeRole": "Viewer",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "com.cowei.app.fit"
+            ]
+          },
+          {
+            "CFBundleTypeName": "GPX route",
+            "CFBundleTypeRole": "Viewer",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "com.cowei.app.gpx"
+            ]
+          },
+          {
+            "CFBundleTypeName": "TCX route",
+            "CFBundleTypeRole": "Viewer",
+            "LSHandlerRank": "Alternate",
+            "LSItemContentTypes": [
+              "com.cowei.app.tcx"
+            ]
+          }
+        ],
+        "UTImportedTypeDeclarations": [
+          {
+            "UTTypeIdentifier": "com.cowei.app.fit",
+            "UTTypeDescription": "FIT activity file",
+            "UTTypeConformsTo": [
+              "public.data"
+            ],
+            "UTTypeTagSpecification": {
+              "public.filename-extension": [
+                "fit"
+              ],
+              "public.mime-type": [
+                "application/vnd.ant.fit"
+              ]
+            }
+          },
+          {
+            "UTTypeIdentifier": "com.cowei.app.gpx",
+            "UTTypeDescription": "GPX route file",
+            "UTTypeConformsTo": [
+              "public.xml"
+            ],
+            "UTTypeTagSpecification": {
+              "public.filename-extension": [
+                "gpx"
+              ],
+              "public.mime-type": [
+                "application/gpx+xml"
+              ]
+            }
+          },
+          {
+            "UTTypeIdentifier": "com.cowei.app.tcx",
+            "UTTypeDescription": "TCX route file",
+            "UTTypeConformsTo": [
+              "public.xml"
+            ],
+            "UTTypeTagSpecification": {
+              "public.filename-extension": [
+                "tcx"
+              ],
+              "public.mime-type": [
+                "application/vnd.garmin.tcx+xml"
+              ]
+            }
+          }
+        ]
+      },
+      "entitlements": {
+        "com.apple.developer.healthkit": true,
+        "com.apple.developer.healthkit.access": []
+      }
+    },
+    "android": {
+      "package": "com.cowei.app",
+      "googleServicesFile": "./google-services.json",
+      "allowBackup": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#FFFFFF",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "mimeType": "application/vnd.ant.fit"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "host": "*",
+              "mimeType": "application/octet-stream"
+            },
+            {
+              "pathPattern": ".*\\\\.fit"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.fit"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.fit"
+            },
+            {
+              "pathPattern": ".*\\\\.FIT"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.FIT"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.FIT"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "host": "*"
+            },
+            {
+              "pathPattern": ".*\\\\.fit"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.fit"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.fit"
+            },
+            {
+              "pathPattern": ".*\\\\.FIT"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.FIT"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.FIT"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "mimeType": "application/zip"
+            },
+            {
+              "scheme": "content",
+              "mimeType": "application/x-zip-compressed"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "host": "*",
+              "mimeType": "application/octet-stream"
+            },
+            {
+              "pathPattern": ".*\\\\.zip"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.zip"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.zip"
+            },
+            {
+              "pathPattern": ".*\\\\.ZIP"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.ZIP"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.ZIP"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "host": "*"
+            },
+            {
+              "pathPattern": ".*\\\\.zip"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.zip"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.zip"
+            },
+            {
+              "pathPattern": ".*\\\\.ZIP"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.ZIP"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.ZIP"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "mimeType": "application/gpx+xml"
+            },
+            {
+              "scheme": "content",
+              "mimeType": "application/vnd.garmin.tcx+xml"
+            },
+            {
+              "scheme": "content",
+              "mimeType": "application/xml"
+            },
+            {
+              "scheme": "content",
+              "mimeType": "text/xml"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "host": "*",
+              "mimeType": "application/octet-stream"
+            },
+            {
+              "pathPattern": ".*\\\\.gpx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.gpx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.gpx"
+            },
+            {
+              "pathPattern": ".*\\\\.GPX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.GPX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.GPX"
+            },
+            {
+              "pathPattern": ".*\\\\.tcx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.tcx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.tcx"
+            },
+            {
+              "pathPattern": ".*\\\\.TCX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.TCX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.TCX"
+            }
+          ]
+        },
+        {
+          "action": "VIEW",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "scheme": "content",
+              "host": "*"
+            },
+            {
+              "pathPattern": ".*\\\\.gpx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.gpx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.gpx"
+            },
+            {
+              "pathPattern": ".*\\\\.GPX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.GPX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.GPX"
+            },
+            {
+              "pathPattern": ".*\\\\.tcx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.tcx"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.tcx"
+            },
+            {
+              "pathPattern": ".*\\\\.TCX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\.TCX"
+            },
+            {
+              "pathPattern": ".*\\\\..*\\\\..*\\\\.TCX"
+            }
+          ]
+        },
+        {
+          "action": "SEND",
+          "category": [
+            "DEFAULT"
+          ],
+          "data": [
+            {
+              "mimeType": "application/vnd.ant.fit"
+            },
+            {
+              "mimeType": "application/octet-stream"
+            },
+            {
+              "mimeType": "application/zip"
+            },
+            {
+              "mimeType": "application/x-zip-compressed"
+            },
+            {
+              "mimeType": "application/gpx+xml"
+            },
+            {
+              "mimeType": "application/vnd.garmin.tcx+xml"
+            },
+            {
+              "mimeType": "application/xml"
+            },
+            {
+              "mimeType": "text/xml"
+            }
+          ]
+        }
+      ],
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.ACCESS_WIFI_STATE",
+        "android.permission.READ_MEDIA_VISUAL_USER_SELECTED"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-sqlite",
+      "./plugins/with-release-signing",
+      "./plugins/with-version-code",
+      "./plugins/with-shared-fit",
+      "./plugins/with-no-badge-permissions",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "minSdkVersion": 29,
+            "enableMinifyInReleaseBuilds": true,
+            "enableShrinkResourcesInReleaseBuilds": true
+          }
+        }
+      ],
+      "expo-secure-store",
+      "expo-apple-authentication",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/android-icon-monochrome.png",
+          "color": "#0A6580",
+          "defaultChannel": "family"
+        }
+      ],
+      "expo-font",
+      [
+        "expo-screen-orientation",
+        {
+          "initialOrientation": "PORTRAIT"
+        }
+      ],
+      "@maplibre/maplibre-react-native",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CoHealth reads a photo only when you pick one, for a watch face or for the image of a workout you share, and when you send that image to Instagram.",
+          "cameraPermission": "CoHealth uses the camera only when you take a photo to put behind the numbers of a workout you share.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "CoHealth reads a photo only when you pick one, for a watch face or for the image of a workout you share, and when you send that image to Instagram.",
+          "savePhotosPermission": "CoHealth saves the image of a workout or day you share to your photos, only when you tap Save.",
+          "granularPermissions": [],
+          "isAccessMediaLocationEnabled": false
+        }
+      ],
+      [
+        "react-native-share",
+        {
+          "android": [
+            "com.instagram.android"
+          ],
+          "ios": [
+            "instagram",
+            "instagram-stories"
+          ]
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#FFFFFF",
+          "dark": {
+            "image": "./assets/splash-icon-dark.png",
+            "backgroundColor": "#0D1112"
+          }
+        }
+      ],
+      "@bacons/apple-targets"
+    ],
+    "extra": {
+      "facebookAppId": "1016598258111944"
+    },
+    "runtimeVersion": {
+      "policy": "fingerprint"
+    },
+    "updates": {
+      "enabled": false,
+      "checkAutomatically": "ON_LOAD",
+      "fallbackToCacheTimeout": 0
+    }
+  }
+}

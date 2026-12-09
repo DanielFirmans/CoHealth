@@ -1,0 +1,147 @@
+{
+  "title": "Smart scale",
+  "live": {
+    "title": "Your scale",
+    "stepOn": "Step on the scale…",
+    "unsettled": "Wait for the number to settle…",
+    "settled": "Saved to your history",
+    "weight": "{{value}} kg",
+    "status": {
+      "starting": "Getting ready…",
+      "waiting": "Waiting for you to step on the scale",
+      "connecting": "Connecting to the scale…",
+      "connected": "Connected, wait for the number to settle…",
+      "off": "Not listening. Turn on Capture automatically or tap Try a weigh-in."
+    },
+    "test": "Try a weigh-in",
+    "stop": "Stop",
+    "needsKey": "Enter the scale key below first, then this scale can be read."
+  },
+  "problem": {
+    "permission": "CoHealth is not allowed to use Bluetooth yet. Open settings to allow it.",
+    "off": "Bluetooth is off. Turn it on, then try again.",
+    "unavailable": "Bluetooth can't be used right now.",
+    "openSettings": "Open settings"
+  },
+  "card": {
+    "kind": "Type: {{label}}",
+    "rename": "Rename",
+    "renameTitle": "Scale name",
+    "forget": "Forget",
+    "forgetTitle": "Forget this scale?",
+    "forgetMessage": "Your weigh-in history stays.",
+    "empty": "No scale yet. Find yours below.",
+    "kindWeightOnly": "Type: {{label}} (weight only)",
+    "weightOnlyNote": "Weight only: this scale sends no body fat or impedance, so CoHealth shows none."
+  },
+  "picker": {
+    "title": "Find your scale",
+    "explain": "CoHealth will scan for Bluetooth devices around you to find your scale. The scan results are only used on this phone.",
+    "continue": "Continue",
+    "hint": "Step on the scale until its display lights up, then search. Many scales are only visible while they are awake.",
+    "search": "Search for scale",
+    "stopSearch": "Stop searching",
+    "searching": "Searching…",
+    "none": "Nothing in sight yet. Make sure the scale's display is on and your phone's Bluetooth is on.",
+    "scales": "Recognised scales",
+    "others": "Other devices",
+    "pick": "Use this one",
+    "chosen": "In use",
+    "reading": "Reading {{value}} kg",
+    "unnamed": "No name",
+    "kindWeightOnly": "{{label}} (weight only)",
+    "needsKey": "Needs the scale key"
+  },
+  "settings": {
+    "title": "Settings",
+    "auto": "Capture automatically",
+    "autoHint": "While the app is open and you step on the scale, your weight is saved right away.",
+    "rogo": "Send to JoyoRogo",
+    "rogoHint": "Your weight goes into JoyoRogo's weight log: one number per day, the latest one counts.",
+    "guard": "Ask \"Is this you?\"",
+    "guardHint": "If the weight is far from your last weigh-in, for example someone else stepped on, you are asked first.",
+    "guardOff": "Off",
+    "guardNormal": "Normal",
+    "guardLoose": "Relaxed"
+  },
+  "confirm": {
+    "title": "Is this you?",
+    "message": "The scale read {{weight}} kg, but your last weight was {{last}} kg. Save it as your weight?",
+    "mine": "Yes, it's me",
+    "notMine": "Not me"
+  },
+  "history": {
+    "title": "Weigh-in history",
+    "empty": "No weigh-ins saved yet.",
+    "delete": "Delete",
+    "sent": "Sent to JoyoRogo",
+    "pending": "Waiting to be sent to JoyoRogo",
+    "skipped": "Not sent to JoyoRogo",
+    "waiting": "{{count}} weigh-ins not sent to JoyoRogo yet",
+    "retry": "Send again",
+    "imported": "From Huawei Health export",
+    "more": "Show {{count}} more"
+  },
+  "body": {
+    "measured": "From the scale",
+    "estimate": "Estimate",
+    "estimateNote": "An estimate from a general formula using the impedance and the height, age and sex in your profile. It can differ from the number in the scale's own app.",
+    "fat": "Fat {{value}}%",
+    "water": "Water {{value}}%",
+    "muscle": "Muscle {{value}}%",
+    "bone": "Bone {{value}} kg",
+    "visceral": "Visceral fat {{value}}",
+    "bmr": "BMR {{value}} kcal",
+    "bmi": "BMI {{value}}",
+    "needProfile": "Fill in height, birth year and sex in Profile so body composition can be estimated."
+  },
+  "record": {
+    "title": "Record scale data",
+    "body": "Scale not recognised? Pick its device in the search list, start recording, then step on the scale. CoHealth writes everything the scale sends to the app log. Copy or share the result so support for it can be added.",
+    "connect": "Also connect to the device",
+    "connectHint": "Also records the data sent over a connection. Nothing is sent to the scale.",
+    "start": "Start recording",
+    "stop": "Stop recording",
+    "recording": "Recording {{count}} devices…",
+    "pick": "Pick a device",
+    "picked": "Picked",
+    "none": "Search first, then pick the devices to record.",
+    "copy": "Copy recording",
+    "share": "Share recording",
+    "copied": "Copied",
+    "lines": "{{count}} lines recorded",
+    "shareTitle": "CoHealth scale recording"
+  },
+  "supported": {
+    "title": "Supported scales",
+    "body": "CoHealth reads scales with the protocols below. Others can be added through Record scale data."
+  },
+  "secret": {
+    "title": "Scale key (advanced)",
+    "saved": "Key saved on this phone.",
+    "remove": "Remove key",
+    "show": "Show",
+    "hide": "Hide",
+    "save": "Save key",
+    "length": "{{length}}/{{max}} characters",
+    "rejected": "The scale refused the saved key. Remove the key, then enter it again.",
+    "addressExplain": "The iPhone does not tell the scale's Bluetooth address, so enter it too (for example AA:BB:CC:DD:EE:FF).",
+    "fields": {
+      "key": "Local key (16 characters)",
+      "cak": "CAK (32 hex digits)",
+      "c1": "C1 (32 hex digits)",
+      "c2": "C2 (32 hex digits)",
+      "address": "Scale's Bluetooth address (12 hex digits)"
+    },
+    "tuya-local-key": {
+      "summary": "This scale encrypts its weight, so it needs its local key (16 characters) before it can be read.",
+      "explain": "Tuya scales encrypt their weight, so CoHealth needs your scale's local key. It comes from the Tuya developer platform (iot.tuya.com): create a cloud project, link the app account the scale is paired in, then copy that device's local_key. This is a technical step. The key is stored encrypted on this phone and is not sent anywhere.",
+      "invalid": "The local key must be exactly 16 characters (letters, digits or plain symbols)."
+    },
+    "huawei-hagrid": {
+      "summary": "This scale needs 3 keys (CAK, C1, C2) before it will send data.",
+      "explain": "The keys are stored encrypted on this phone and are not sent anywhere.",
+      "invalid": "CAK, C1 and C2 must each be exactly 32 hex digits (0-9, a-f), and the Bluetooth address 12 hex digits."
+    }
+  }
+}

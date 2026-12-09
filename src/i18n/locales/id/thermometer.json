@@ -1,0 +1,132 @@
+{
+  "title": "Termometer kamar",
+  "problem": {
+    "permission": "CoHealth belum boleh memakai Bluetooth. Buka pengaturan untuk mengizinkan.",
+    "off": "Bluetooth mati. Nyalakan dulu, lalu coba lagi.",
+    "notAllowed": "Android menolak layanan latar. Buka CoHealth lalu coba lagi.",
+    "unavailable": "Bluetooth tidak bisa dipakai sekarang.",
+    "openSettings": "Buka pengaturan"
+  },
+  "card": {
+    "empty": "Belum ada termometer. Cari termometermu di bawah.",
+    "a11y": "{{temp}} °C, {{tempStatus}}. {{rh}}% RH, {{rhStatus}}.",
+    "tempUnit": "°C",
+    "rhUnit": "% RH",
+    "noReading": "Belum ada pembacaan. Dekatkan HP ke termometer dan biarkan CoHealth terbuka sebentar.",
+    "lastAt": "Pembacaan terakhir {{ago}}",
+    "lastAtBattery": "Pembacaan terakhir {{ago}} · {{battery}}",
+    "forget": "Lupakan",
+    "forgetTitle": "Lupakan termometer ini?",
+    "forgetMessage": "Pembacaan suhu dan kelembapan yang tersimpan di HP ini ikut dihapus. Rata-rata malam yang sudah terkirim ke Wawasan tidur tidak berubah.",
+    "noReadingKey": "Belum ada pembacaan. Termometer menyiarkan suhu dan kelembapan terpisah; biasanya muncul dalam semenit kalau HP dekat dan CoHealth terbuka.",
+    "noReadingGatt": "Belum ada pembacaan. Tekan Baca sekarang dengan HP dekat termometer.",
+    "readNow": "Baca sekarang",
+    "link": {
+      "bindkey": "Dibaca dari siaran terenkripsi dengan bindkey-mu, tanpa menyambung.",
+      "gatt": "Dibaca lewat sambungan singkat tiap 10 menit selama CoHealth terbuka."
+    }
+  },
+  "ideal": {
+    "temp": {
+      "cold": "Terlalu dingin untuk tidur",
+      "cool": "Agak dingin untuk tidur",
+      "ideal": "Pas untuk tidur",
+      "warm": "Agak hangat untuk tidur",
+      "hot": "Terlalu panas untuk tidur"
+    },
+    "humidity": {
+      "dry": "Terlalu kering",
+      "ideal": "Pas",
+      "damp": "Agak lembap",
+      "wet": "Terlalu lembap"
+    },
+    "tempRange": "Ideal {{from}}–{{to}} °C",
+    "humidityRange": "Ideal {{from}}–{{to}}% RH"
+  },
+  "picker": {
+    "title": "Cari termometer",
+    "explain": "CoHealth akan memindai perangkat Bluetooth di sekitar untuk menemukan termometermu. Hasil pindai hanya dipakai di HP ini.",
+    "continue": "Lanjut",
+    "hint": "Taruh HP dekat termometer. Termometer yang bisa dibaca muncul dengan suhunya.",
+    "search": "Cari termometer",
+    "stopSearch": "Berhenti mencari",
+    "searching": "Mencari…",
+    "none": "Belum ada yang terlihat. Pastikan Bluetooth HP aktif dan termometer dekat.",
+    "pick": "Pakai ini",
+    "chosen": "Dipakai",
+    "unnamed": "Tanpa nama",
+    "reading": "Terbaca {{temp}} °C · {{rh}}% RH",
+    "unreadable": "Firmware bawaan Xiaomi: angkanya tidak disiarkan terbuka. Pilih salah satu cara di bawah, atau pasang firmware komunitas."
+  },
+  "firmware": {
+    "title": "Syarat termometer",
+    "body": "CoHealth membaca Xiaomi LYWSD03MMC (dan MHO-C401, CGG1 sejenis) dengan tiga cara. Firmware komunitas pvvx/ATC_MiThermometer (ATC1441, PVVX custom, BTHome v2): dari siarannya, tanpa menyambung. Firmware bawaan Xiaomi: siarannya terenkripsi dengan bindkey yang disimpan Xiaomi, jadi CoHealth bisa membukanya kalau kamu memasukkan bindkey-nya, atau tersambung singkat tiap 10 menit selama aplikasi terbuka tanpa kunci. Firmware komunitas dipasang dari peramban lewat Bluetooth; cek versi hardware dulu, unit yang dijual sejak Maret 2025 (B1.5 dan B1.6) tidak disarankan oleh pembuat firmware."
+  },
+  "night": {
+    "title": "Pantau semalaman",
+    "explain": "Tiap 5 menit satu pembacaan disimpan di HP ini. Rata-rata malamnya baru dikirim ke Wawasan tidur kalau kamu menyalakannya.",
+    "running": "Berjalan sampai {{time}}",
+    "idle": "Tidak berjalan",
+    "start": "Pantau malam ini",
+    "stop": "Berhenti",
+    "ios": "iPhone membatasi pemindaian Bluetooth di latar, jadi CoHealth hanya membaca termometer saat aplikasi terbuka. Rata-rata malam baru terkumpul kalau CoHealth dibiarkan terbuka semalaman.",
+    "oldBuild": "Pemantauan semalaman butuh pembaruan aplikasi dari toko, bukan pembaruan cepat. Sampai saat itu CoHealth hanya membaca termometer saat aplikasi terbuka.",
+    "auto": "Mulai otomatis malam hari",
+    "autoHint": "Kalau kamu membuka CoHealth antara pukul 19.00 dan pagi, pemantauan mulai sendiri. Notifikasi tetap muncul selama berjalan.",
+    "until": "Berhenti pukul",
+    "gatt": "Termometer ini dibaca lewat sambungan dan hanya saat CoHealth terbuka. Untuk memantau semalaman, pakai bindkey.",
+    "oldBuildKey": "Memantau semalaman dengan bindkey butuh pembaruan aplikasi dari toko, bukan pembaruan cepat. Sampai saat itu CoHealth hanya membaca termometer saat aplikasi terbuka."
+  },
+  "privacy": {
+    "title": "Data kamarmu",
+    "body": "Pembacaan mentah tersimpan di HP ini saja dan dihapus setelah 120 hari. Yang bisa keluar dari HP hanya rata-rata suhu dan kelembapan per malam (rata-rata, terendah, tertinggi, dan jumlah pembacaan), dan hanya kalau Wawasan tidur menyala di Lainnya, Koneksi, JoyoRogo. Malam dengan pembacaan terlalu sedikit tidak dikirim datanya."
+  },
+  "capture": {
+    "notification": {
+      "title": "Memantau suhu kamar",
+      "text": "CoHealth mendengarkan termometer kamarmu sampai pagi.",
+      "stop": "Berhenti"
+    }
+  },
+  "stock": {
+    "choose": "Termometer ini memakai firmware bawaan Xiaomi. Pilih cara membacanya:",
+    "direct": "Hubungkan langsung",
+    "bindkey": "Pakai bindkey",
+    "connecting": "Menyambung…",
+    "gatt": {
+      "unreachable": "Tidak bisa tersambung. Termometer hanya melayani satu sambungan: tutup Mi Home / Xiaomi Home (atau matikan Bluetooth di HP lain yang memegangnya), dekatkan HP, lalu coba lagi.",
+      "noService": "Tersambung, tetapi termometer ini tidak punya layanan baca bawaan Xiaomi. Coba Pakai bindkey, atau pasang firmware komunitas.",
+      "noData": "Tersambung, tetapi termometer tidak mengirim angka. Coba lagi sebentar lagi.",
+      "bluetooth": "Bluetooth mati. Nyalakan dulu, lalu coba lagi.",
+      "permission": "CoHealth belum boleh memakai Bluetooth. Buka pengaturan HP untuk mengizinkan.",
+      "error": "Gagal membaca termometer. Coba lagi."
+    },
+    "key": {
+      "label": "Bindkey (32 digit heksadesimal)",
+      "length": "{{length}} dari 32 digit",
+      "show": "Tampilkan",
+      "hide": "Sembunyikan",
+      "save": "Simpan dan pakai",
+      "back": "Kembali",
+      "invalid": "Itu bukan bindkey. Bindkey terdiri dari 32 digit heksadesimal (0-9 dan a-f).",
+      "wrongKey": "Bindkey ini bukan milik termometer ini: siarannya tidak terbuka dengannya. Periksa lagi, satu digit salah saja sudah gagal.",
+      "noFrames": "Belum ada siaran yang bisa diperiksa. Dekatkan HP ke termometer, tunggu beberapa detik, lalu coba lagi.",
+      "unsupported": "Termometer ini memakai MiBeacon versi lama (kunci 24 digit) atau tidak menyertakan alamatnya, dan itu belum didukung. Coba Hubungkan langsung."
+    },
+    "help": {
+      "title": "Cara mendapatkan bindkey",
+      "where": "Bindkey dibuat Xiaomi saat termometer didaftarkan di Mi Home / Xiaomi Home. Hanya kamu yang memilikinya, lewat salah satu dua cara ini:",
+      "extractor": "1. Xiaomi Cloud Tokens Extractor: skrip di komputer. Masuk dengan akun Xiaomi-mu, ia menampilkan BLE key tiap perangkat. Tidak mengubah apa pun di termometer.",
+      "openExtractor": "Buka Xiaomi Cloud Tokens Extractor",
+      "flasher": "2. Telink Flasher (di Chrome, lewat Bluetooth): hubungkan termometer lalu pilih Get Mi Bind Key.",
+      "openFlasher": "Buka Telink Flasher",
+      "warning": "Telink Flasher melepas termometer dari Mi Home. Sesudahnya Mi Home tidak lagi menampilkannya; kalau kamu mendaftarkannya lagi, Xiaomi membuat bindkey baru dan yang tersimpan di CoHealth tidak berlaku lagi.",
+      "privacy": "Bindkey itu rahasia. CoHealth hanya menyimpannya di Keychain / Keystore HP ini, tidak pernah mencatatnya di log, mengirimnya, atau ikut tersinkron."
+    },
+    "compare": {
+      "title": "Mana yang cocok?",
+      "direct": "Hubungkan langsung: tanpa kunci. CoHealth tersambung beberapa detik tiap 10 menit selama aplikasi terbuka lalu melepasnya. Tidak berjalan semalaman, dan selama tersambung Mi Home tidak bisa membacanya.",
+      "bindkey": "Pakai bindkey: CoHealth hanya mendengar siaran, tidak menyambung, sehingga Mi Home tetap bisa dipakai. Bisa juga semalaman dengan aplikasi dari toko. Butuh bindkey dari langkah di atas."
+    }
+  }
+}

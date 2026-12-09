@@ -1,0 +1,11 @@
+{
+  "huaweiHealth": {
+    "title": "Watch cloud account",
+    "fromHuawei": "Already sourced from your watch's own app",
+    "connectHint": "Connect your watch account to upload workouts to its cloud.",
+    "setUp": "Set up watch account",
+    "failed": "Could not send to watch cloud account",
+    "sendNow": "Send to watch cloud",
+    "resend": "Resend to watch cloud"
+  }
+}

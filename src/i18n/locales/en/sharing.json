@@ -1,0 +1,289 @@
+{
+  "share": {
+    "caption": "Tracked with CoHealth",
+    "workout": {
+      "heading": "Share workout"
+    },
+    "targets": {
+      "instagram": "Instagram",
+      "copy": "Copy",
+      "save": "Save",
+      "more": "More",
+      "threads": "Threads"
+    },
+    "toasts": {
+      "copied": "Copied",
+      "saved": "Saved to your photos"
+    },
+    "errors": {
+      "photoTake": "Could not take the photo: {{error}}",
+      "photoLoad": "Could not load the photo: {{error}}",
+      "copy": "Could not copy the image: {{error}}",
+      "save": "Could not save the image: {{error}}",
+      "share": "Could not share the image: {{error}}",
+      "photosDenied": "Photos access is off for CoHealth. Turn it on in Settings.",
+      "openSettings": "Open Settings"
+    },
+    "photosDialog": {
+      "title": "Photos access",
+      "instagram": "Instagram opens an image from your photo library, so CoHealth saves this one there first. Your phone asks for permission next.",
+      "save": "CoHealth adds this image to your photos. It does not read the photos you already have. Your phone asks for permission next.",
+      "confirm": "Continue"
+    }
+  },
+  "strava": {
+    "title": "Strava",
+    "recordedWith": "Recorded with {{device}}",
+    "viewOn": "View on Strava",
+    "connectHint": "Connect Strava to send this workout with its distance, calories, heart rate and route.",
+    "setUp": "Set up Strava",
+    "status": "Status",
+    "notSent": "Not sent",
+    "statuses": {
+      "processing": "Strava is still processing it",
+      "done": "Sent to Strava",
+      "failed": "Could not be sent, try again",
+      "rejected": "Strava refused the file"
+    },
+    "downloading": "Still downloading from the watch. Send after the next sync.",
+    "check": "Check Strava",
+    "send": "Send to Strava",
+    "signIn": "Sign in with JoyoRogo (More, Health and cloud) to send.",
+    "manual": {
+      "action": "Upload to Strava (manual)",
+      "actionHint": "On Strava's own upload page, no connection needed. You log in to Strava there yourself.",
+      "title": "Upload to Strava",
+      "preparing": "Preparing the .fit file…",
+      "loginHint": "Log in to Strava with your email and password. Google login does not work here: Google blocks it inside apps.",
+      "direct": "Tap Choose files on Strava: CoHealth gives it {{file}} straight away. Then finish on Strava.",
+      "files": "This iPhone cannot hand Strava the file. Save {{file}} to Files first, then tap Choose files on Strava and pick it from Files.",
+      "saveToFiles": "Save to Files",
+      "handedOver": "{{file}} went to Strava. Once Strava shows the activity, tap Already uploaded.",
+      "loadError": "Strava's page did not load: {{error}}",
+      "retry": "Try again",
+      "markDone": "Already uploaded",
+      "openBrowser": "Open in browser (Google login works)",
+      "status": "Uploaded by hand",
+      "markedOn": "Marked on {{date}}",
+      "unmark": "Not uploaded after all",
+      "inApp": "Inside CoHealth (email & password login)",
+      "chooseTitle": "Upload this workout on Strava's page. Choose how:",
+      "browserHint": "Pick {{file}} from Downloads/Files. If the page asks, turn on Desktop site.",
+      "otherWay": "Other way",
+      "remind": {
+        "channel": "Ready for Strava",
+        "title": "Ready for Strava",
+        "body": "Your {{workout}} can go to Strava. Tap to upload it by hand.",
+        "bodyMore": "Your {{workout}} and {{more}} more can go to Strava. Tap to upload by hand."
+      }
+    }
+  },
+  "coros": {
+    "title": "COROS Training Hub",
+    "viewOn": "View on COROS Training Hub",
+    "connectHint": "Connect your COROS Training Hub account to upload this workout directly with its distance, calories, heart rate and route.",
+    "setUp": "Set up COROS Training Hub",
+    "status": "Status",
+    "notSent": "Not sent",
+    "statuses": {
+      "processing": "COROS is still processing it",
+      "done": "Sent to COROS Training Hub",
+      "failed": "Could not be sent, try again",
+      "manual": "Uploaded by hand"
+    },
+    "downloading": "Still downloading from the watch. Send after the next sync.",
+    "check": "Check COROS status",
+    "send": "Send to COROS Training Hub",
+    "notConnected": "COROS Training Hub is not connected. Sign in under Settings first.",
+    "sessionMissing": "No COROS session token is stored on this phone. Sign in again under COROS Training Hub settings.",
+    "importRejected": "COROS refused this workout file.",
+    "stsFailed": "COROS rejected the upload storage request. Try uploading manually in your browser.",
+    "manual": {
+      "action": "Upload to COROS Training Hub",
+      "actionHint": "Save the .fit file and import it on t.coros.com/admin/views/activities without linking an account.",
+      "title": "Upload to COROS Training Hub",
+      "lead": "Send this workout's .fit file directly to COROS Training Hub or save and import it from the activities page.",
+      "preparing": "Preparing the .fit file…",
+      "openBrowser": "Save .fit & open COROS Training Hub",
+      "browserHint": "On t.coros.com/admin/views/activities, tap Import Data and pick {{file}} from Downloads/Files.",
+      "markDone": "Already uploaded",
+      "status": "Uploaded by hand",
+      "markedOn": "Marked on {{date}}",
+      "unmark": "Not uploaded after all"
+    }
+  },
+  "huaweiHealth": {
+    "title": "Huawei Health Kit",
+    "status": "Status",
+    "fromHuawei": "Already sourced from Huawei Health",
+    "connectHint": "Connect HUAWEI ID to upload watch workouts to Huawei Health Kit cloud.",
+    "setUp": "Set up HUAWEI ID",
+    "syncedOn": "Synced {{date}}",
+    "failed": "Could not send to Huawei Health Kit",
+    "downloading": "Still downloading from the watch. Send after the next sync.",
+    "sendNow": "Send to Huawei Health Kit",
+    "resend": "Resend to Huawei"
+  },
+  "fitImport": {
+    "sports": {
+      "RUNNING": "Run",
+      "WALKING": "Walk",
+      "CYCLING": "Ride",
+      "INDOOR_RUNNING": "Treadmill run",
+      "INDOOR_CYCLING": "Indoor ride",
+      "TRAIL_RUN": "Trail run",
+      "INDOOR_WALKING": "Indoor walk",
+      "HIKING": "Hike",
+      "EXERCISE": "Workout"
+    },
+    "done": "Imported {{sport}} {{distance}}, {{duration}}",
+    "doneNoDistance": "Imported {{sport}}, {{duration}}",
+    "duplicate": "Already imported: {{sport}} on {{when}} is in your workouts, so nothing was added.",
+    "overlap": "Your watch already recorded this workout ({{sport}}, {{when}}), so the file was not imported. The watch's workout is kept.",
+    "unfinished": "The import did not finish.",
+    "tooLarge": "This file is too large to be a FIT activity.",
+    "cannotOpen": "Could not open the file: {{error}}",
+    "errors": {
+      "notFit": "This is not a FIT file. Pick the .fit file your bike computer recorded.",
+      "checksum": "This FIT file is damaged or was cut short (its checksum does not match).",
+      "unreadable": "This FIT file could not be read; it looks damaged.",
+      "notActivity": "This is a FIT {{type}} file, not an activity file. Pick the file of a recorded ride or run.",
+      "noSession": "This FIT file has no activity session (no totals for a ride or run), so there is nothing to import.",
+      "noStart": "This FIT file has no real start time (the device had no clock set), so it cannot be placed in your history.",
+      "noDuration": "This FIT file has no duration, so there is nothing to import."
+    }
+  },
+  "live": {
+    "title": "Live workout",
+    "emptyTitle": "No workout running",
+    "emptyDescription": "Outdoor walks, runs and rides started on the watch open here. Indoors, start on the watch, then tap Start.",
+    "start": "Start",
+    "finish": "Finish",
+    "finishOnWatch": "Finish the workout on the watch. This screen ends with it.",
+    "stopFollowing": "Stop following on the phone",
+    "workout": "Workout",
+    "status": {
+      "searching": "Waiting for the start on the watch…",
+      "preparing": "Waiting for the start on the watch",
+      "running": "Live",
+      "paused": "Paused",
+      "ended": "Finished"
+    },
+    "searchingHint": "The workout has not started. The timer begins once the watch has GPS and the workout is really running on the watch.",
+    "endPrompt": {
+      "title": "The watch seems to have stopped",
+      "body": "The watch reports no workout running but has not confirmed it finished. End this live workout?",
+      "finish": "End",
+      "keep": "Keep going"
+    },
+    "timeA11y": "Time {{value}}",
+    "zone": "Zone {{zone}} · {{label}}",
+    "tiles": {
+      "distance": "Distance",
+      "speed": "Speed",
+      "pace": "Pace"
+    },
+    "burned": {
+      "title": "Burned so far",
+      "fat": "Fat",
+      "carbs": "Carbs",
+      "calories": "Calories",
+      "figureA11y": "{{label}} {{value}} grams",
+      "fuel": "Right now {{fat}}% from fat, {{carbs}}% from carbs"
+    },
+    "calc": {
+      "title": "How is this calculated?",
+      "watch": "An estimate by CoHealth, the watch does not measure it: each calorie is split by your heart rate at that moment, with a maximum of {{max}} bpm (220 minus your age from the profile). Easier effort burns a larger share of fat.",
+      "phone": "An estimate by CoHealth, the watch does not measure it: each calorie is split by your heart rate at that moment, with a maximum of {{max}} bpm (220 minus your age from the profile). Easier effort burns a larger share of fat. The watch sends no live calories to CoHealth, so they too come from its live heart rate, your weight, age and sex (Keytel 2005); the watch screen may differ."
+    },
+    "more": {
+      "title": "More",
+      "steps": "Steps",
+      "cadence": "Cadence",
+      "stepRate": "{{value}} steps/min",
+      "speed": "Speed",
+      "altitude": "Altitude",
+      "climb": "Climb",
+      "descent": "Descent",
+      "aerobicEffect": "Aerobic effect",
+      "anaerobicEffect": "Anaerobic effect",
+      "waiting": "Waiting for the first numbers from the watch.",
+      "ended": "The full record (route, splits, heart-rate chart) arrives with the next sync and appears under Workouts."
+    },
+    "logStrength": "Log as strength workout",
+    "sport": {
+      "run": "Run",
+      "walk": "Walk",
+      "ride": "Ride",
+      "hike": "Hike",
+      "inferred": "The watch asked for GPS, so this looks like an outdoor workout. Which one is it?"
+    },
+    "map": {
+      "waiting": "Waiting for the phone’s GPS position",
+      "needsLocation": "Location permission is required to record the watch's GPS route.",
+      "allowLocation": "Allow location",
+      "openSettings": "Open settings"
+    },
+    "steps": {
+      "ask": "Cadence, steps and stride come from your phone’s step counter (the watch sends none). To show them here, CoHealth asks for access to it.",
+      "denied": "The step counter is not allowed for CoHealth. Turn on Physical activity (Android) or Motion & Fitness (iPhone) in the phone’s settings; counting starts when you come back.",
+      "openSettings": "Open settings"
+    },
+    "route": {
+      "title": "Route on the map",
+      "none": "No route",
+      "choose": "Add a route",
+      "chosen": "Route {{name}}, tap to change",
+      "empty": "No saved routes yet. Import a GPX file under Routes to draw it here."
+    },
+    "fields": {
+      "title": "Data fields",
+      "edit": "Edit data fields",
+      "close": "Close",
+      "back": "Back",
+      "done": "Done",
+      "count": "Number of fields",
+      "big": "Large first field",
+      "bigHint": "Readable at a glance, for someone pacing you with your phone.",
+      "slotTitle": "Field {{number}}",
+      "shownIn": "Now in field {{number}}, swaps with it",
+      "longPress": "Hold to change this field",
+      "phoneLabel": "{{label}} (phone)",
+      "page": "Page {{current}} of {{total}}",
+      "pagesHint": "More than {{count}} fields go on further pages: swipe the fields sideways.",
+      "metric": {
+        "duration": "Time",
+        "distance": "Distance",
+        "pace": "Pace",
+        "avgPace": "Average pace",
+        "speed": "Speed",
+        "hr": "Heart rate",
+        "hrZone": "Heart-rate zone",
+        "avgHr": "Average heart rate",
+        "maxHr": "Max heart rate",
+        "calories": "Calories",
+        "cadence": "Cadence",
+        "steps": "Steps",
+        "stride": "Stride length",
+        "elevationGain": "Elevation gain",
+        "altitude": "Altitude"
+      }
+    },
+    "metronome": {
+      "title": "Metronome",
+      "hint": {
+        "vibration": "A buzz on every step beat",
+        "sound": "A click on every step beat, mixed with your music",
+        "both": "A click and a buzz on every step beat"
+      },
+      "mode": {
+        "vibration": "Vibration",
+        "sound": "Sound",
+        "both": "Both"
+      },
+      "slower": "Slower",
+      "faster": "Faster",
+      "value": "{{bpm}} beats per minute"
+    }
+  }
+}

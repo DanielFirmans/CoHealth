@@ -1,0 +1,535 @@
+{
+  "units": {
+    "h": "h",
+    "min": "min"
+  },
+  "hero": {
+    "linkA11y": "Link state: {{state}}",
+    "stepsA11y": "Steps today: {{steps}} of {{goal}}",
+    "of": "of {{goal}}",
+    "heartRate": "Heart rate",
+    "heartA11y": "Heart rate {{bpm}} bpm, {{when}}",
+    "live": "Live",
+    "turnOn": "Turn on",
+    "turnOnA11y": "Turn on continuous heart rate",
+    "battery": "Battery",
+    "batteryUnknown": "Battery: unknown",
+    "batteryA11y": "Battery {{level}} percent",
+    "lastSync": "Last sync",
+    "notSynced": "Not synced yet"
+  },
+  "home": {
+    "connectWatch": "Connect watch",
+    "workoutInProgress": "{{sport}} in progress",
+    "workoutPaused": "{{sport}} paused",
+    "workoutSearching": "{{sport}}: waiting for the start on the watch",
+    "workoutSearchingSubtitle": "The timer starts once the workout runs on the watch",
+    "workoutDefault": "Workout",
+    "workoutSubtitle": "{{elapsed}} · fat {{fat}} g, carbs {{carbs}} g",
+    "workoutSubtitleHr": "{{elapsed}} · {{bpm}} bpm · fat {{fat}} g, carbs {{carbs}} g",
+    "loadError": "Could not read stored data: {{error}}",
+    "calories": "Calories",
+    "distance": "Distance",
+    "kcal": "kcal",
+    "heartTitle": "Heart rate",
+    "latest": "Latest {{time}}",
+    "low": "Low",
+    "high": "High",
+    "noHeart": "No heart rate stored today.",
+    "stepsTitle": "Steps",
+    "sleepTitle": "Sleep summary",
+    "healthTitle": "Health metrics",
+    "healthSubtitle": "Skin temp, HRV, stress and more",
+    "aboutTitle": "About these numbers",
+    "aboutWatch": "Calories and distance are as reported by the watch at the last sync. Pull down to sync.",
+    "aboutSamples": "Calories and distance are added up from stored one-minute samples. Pull down to sync.",
+    "aboutNone": "Nothing stored for today yet. Sync to pull today from the watch. Pull down to sync.",
+    "strengthOnWatch": "Strength training running on the watch",
+    "caloriesSplit": "Active {{active}} + resting {{resting}}",
+    "caloriesActiveOnly": "Active only",
+    "caloriesHint": "Add height, weight and birth year in Settings > Body profile to see total calories, resting included.",
+    "aboutKcalRogo": "Calories here = active (from the watch) + resting so far. Resting is your JoyoRogo BMR, spread evenly over the day. JoyoRogo, Health Connect and other screens still use active calories only.",
+    "aboutKcalProfile": "Calories here = active (from the watch) + resting so far. Resting is a BMR estimate from the Mifflin-St Jeor formula with the height, weight and age in your profile, spread evenly over the day. If sex is not set, the midpoint is used. JoyoRogo, Health Connect and other screens still use active calories only.",
+    "aboutKcalActive": "Calories here are the watch's active calories only. Add height, weight and birth year to your profile to include resting."
+  },
+  "hourly": {
+    "peak_one": "Busiest hour {{hour}}, {{steps}} step",
+    "peak_other": "Busiest hour {{hour}}, {{steps}} steps"
+  },
+  "sleep": {
+    "emptyTitle": "No sleep stored",
+    "emptyDescription": "Nothing in the last 36 hours. Sync after waking.",
+    "sleptA11y": "Slept {{duration}}",
+    "napsIncluded": "includes naps, {{duration}}",
+    "nap": "Nap, {{start}} to {{end}}",
+    "rangeStages": "{{start}} to {{end}}, awake excluded",
+    "rangeNoStages": "{{start}} to {{end}}, no stages",
+    "stagesNote": "Stages come from the watch's sleep data. Spans without a stage count only in the total.",
+    "type": "Type {{type}}",
+    "typeValue_one": "{{count}} segment, {{duration}}",
+    "typeValue_other": "{{count}} segments, {{duration}}",
+    "typesNote": "Types are the raw state bytes from the watch. Their meanings are not decoded."
+  },
+  "rogoCard": {
+    "title": "Eat for today's strain",
+    "signedIn": "Today's Recovery, Strain and Sleep are in your JoyoRogo food diary, with a short food tip for a day like this.",
+    "openDiary": "Open JoyoRogo diary",
+    "signedOut": "JoyoRogo is our food diary: snap a photo of your meal and it counts the calories. Sign in and these scores appear next to what you ate, with a tip on what to eat after a hard or easy day. Your intake also shows on the watch's calorie card.",
+    "signIn": "Sign in with JoyoRogo",
+    "whatIs": "What's JoyoRogo?"
+  },
+  "scores": {
+    "a11y": "Open readiness, strain and sleep details",
+    "recovery": "Recovery",
+    "readiness": "Readiness",
+    "strain": "Strain",
+    "sleep": "Sleep",
+    "hint": {
+      "nights_one": "{{count}} more night needed",
+      "nights_other": "{{count}} more nights needed",
+      "readings_one": "{{count}} more reading needed",
+      "readings_other": "{{count}} more readings needed",
+      "hrvOff": "Night HRV is off",
+      "spot": "Needs a 1-minute HRV reading",
+      "recoveryNone": "No HRV from last night yet",
+      "recoveryPrefix": "Recovery: {{hint}}",
+      "strainNone": "No heart rate yet today",
+      "sleepNone": "No sleep stored for last night"
+    }
+  },
+  "readiness": {
+    "title": "Readiness",
+    "hrvDayTitle": "HRV all day",
+    "hrvDaySubtitle": "Readings through the day, the night and one-minute measurements",
+    "stressDayTitle": "Stress all day",
+    "stressDaySubtitle": "Level through the day and time in each band",
+    "screenTitle": "Readiness",
+    "headline": {
+      "primed": "Primed",
+      "balanced": "Balanced",
+      "strained": "Strained",
+      "runDown": "Run down"
+    },
+    "hint": {
+      "primed": "Everything points up. A good day to push.",
+      "balanced": "Nothing stands out. Train as planned.",
+      "strained": "One signal is off. Keep it easy or shorter.",
+      "runDown": "Several signals are off. Rest or move gently."
+    },
+    "headlineRecovery": "{{headline}}, recovery {{percent}}%",
+    "notEnough": "Not enough data yet. Wear the watch day and night and sync daily.",
+    "howTitle": "How is this calculated?",
+    "howRecovery": "Recovery: your usual HRV is 50 %, one standard deviation above it 75 %. Estimates from your own history, not medical advice.",
+    "how": "Estimates from your own history, not medical advice.",
+    "loadError": "Could not read stored data: {{error}}",
+    "trendsTitle": "Trends",
+    "trendsSubtitle": "Recovery, strain, sleep, HRV and resting heart rate over 30 or 90 days",
+    "signal": {
+      "hrvNightTitle": "HRV last night",
+      "hrvSpotTitle": "HRV (1-minute reading)",
+      "hrvNightDetail_one": "{{z}} SD against your usual {{baseline}} ms ({{count}} night)",
+      "hrvNightDetail_other": "{{z}} SD against your usual {{baseline}} ms ({{count}} nights)",
+      "hrvSpotDetail_one": "{{z}} SD against your usual {{baseline}} ms ({{count}} reading)",
+      "hrvSpotDetail_other": "{{z}} SD against your usual {{baseline}} ms ({{count}} readings)",
+      "rhrTitle": "Resting heart rate",
+      "rhrDetail_one": "{{delta}} against your {{count}}-day average of {{baseline}}",
+      "rhrDetail_other": "{{delta}} against your {{count}}-day average of {{baseline}}",
+      "sleepTitle": "Sleep",
+      "sleepDetail": "{{slept}} of the {{need}} you needed",
+      "sleepDetailStrain": "{{slept}} of the {{need}} you needed after strain {{strain}}",
+      "loadTitle": "Training load",
+      "loadDetail": "last 7 days average {{acute}} TRIMP a day against 28 days {{chronic}}",
+      "loadDetailRise": "last 7 days average {{acute}} TRIMP a day against 28 days {{chronic}}, a sharp rise",
+      "loadDetailLight": "last 7 days average {{acute}} TRIMP a day against 28 days {{chronic}}, lighter than usual"
+    },
+    "missing": {
+      "rhrNone": "Resting heart rate: the watch has not reported one today.",
+      "rhrShort": "Resting heart rate: {{have}} of {{need}} days of history so far.",
+      "sleepNone": "Sleep: nothing stored for last night.",
+      "loadShort": "Training load: {{have}} of {{need}} days with heart rate so far.",
+      "loadNone": "Training load: no strain in the last 28 days."
+    },
+    "note": {
+      "spot": "HRV here is a 1-minute reading standing in for night HRV.",
+      "spotWhy": "HRV here is a 1-minute reading standing in for night HRV: {{why}}.",
+      "noNight": "Readiness here uses sleep, resting heart rate and training load, no night HRV: {{why}}."
+    }
+  },
+  "recovery": {
+    "offWaiting": "{{message}}. {{detail}}",
+    "unavailable": "{{message}}. Measure HRV for a minute to get a recovery score.",
+    "noReadings": "HRV: no readings yet. Measure HRV for a minute, or sync after a night with the watch on.",
+    "noRecent": "HRV: no reading from last night or today yet.",
+    "baselineNights_one": "HRV: {{have}} of {{count}} earlier night needed for your baseline.",
+    "baselineNights_other": "HRV: {{have}} of {{count}} earlier nights needed for your baseline.",
+    "baselineReadings_one": "HRV: {{have}} of {{count}} earlier reading needed for your baseline.",
+    "baselineReadings_other": "HRV: {{have}} of {{count}} earlier readings needed for your baseline."
+  },
+  "nightHrv": {
+    "ios": {
+      "message": "Night HRV is not read on iPhone yet",
+      "detail": "CoHealth on iPhone does not read the watch's overnight HRV yet, but a 1-minute reading still works."
+    },
+    "unsupported": {
+      "message": "Night HRV not available on this watch",
+      "detail": "It does not offer automatic stress, which is where overnight HRV comes from, but a 1-minute reading still works."
+    },
+    "off": {
+      "message": "Night HRV is off",
+      "detail": "Turn on Automatic stress in Settings > Heart rate and sensors so the watch records HRV while you sleep."
+    },
+    "noneRecorded": {
+      "message": "Night HRV not available on this watch",
+      "detail_one": "Automatic stress has been on for {{count}} night and the watch recorded no HRV during sleep, so it may not measure it overnight; a 1-minute reading still works.",
+      "detail_other": "Automatic stress has been on for {{count}} nights and the watch recorded no HRV during sleep, so it may not measure it overnight; a 1-minute reading still works."
+    },
+    "waiting": {
+      "message": "Night HRV: waiting for the first nights",
+      "detail": "Wear the watch asleep and sync. {{done}} of {{total}} nights checked."
+    },
+    "trendEmpty": "No night HRV stored. Wear the watch asleep and sync.",
+    "recoveryEmptyNoNight": "No recovery yet. {{message}}, so it needs 1-minute readings: measure HRV for a minute on 5 different days.",
+    "recoveryEmpty": "No recovery yet. Needs HRV readings (a night with the watch on, or a 1-minute reading) and 4 earlier ones of the same kind in the 30 days before.",
+    "noWatch": {
+      "message": "No watch connected",
+      "detail": "Night HRV and recovery come from a watch. Without one, Coach uses how you say you feel."
+    }
+  },
+  "strain": {
+    "title": "Strain",
+    "light": "Light",
+    "moderate": "Moderate",
+    "high": "High",
+    "allOut": "All out",
+    "ofMax": "of {{max}}",
+    "ringA11y": "Strain {{value}} of {{max}}",
+    "ringNoneA11y": "No strain yet today",
+    "none": "No heart rate yet today",
+    "zones": "{{hard}} min above 70 % of max heart rate, {{easy}} min at 50 to 70 %.",
+    "details": "From the heart rate the watch stored (max {{maxHr}} bpm). Sync to update.",
+    "barValue": "{{value}} of {{max}}",
+    "noneDay": "No heart rate that day"
+  },
+  "checkin": {
+    "title": "Morning check-in",
+    "body": "1 minute adds today's HRV.",
+    "measure": "Measure HRV",
+    "notToday": "Not today"
+  },
+  "family": {
+    "start": "Follow your family's updates",
+    "title": "Family"
+  },
+  "trends": {
+    "title": "Trends",
+    "range_one": "{{count}} day",
+    "range_other": "{{count}} days",
+    "loadError": "Could not read stored data: {{error}}",
+    "today": "today",
+    "yesterday": "yesterday",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago",
+    "summary": "Avg {{average}}, {{count}} of {{total}} days",
+    "chartA11y": "{{title}}, last {{count}} days. Latest {{latest}} {{when}}, average {{average}}.",
+    "recovery": "Recovery",
+    "strain": "Strain",
+    "sleep": "Sleep",
+    "hrvNights": "HRV, nights",
+    "hrvSpot": "HRV, 1-minute readings",
+    "resting": "Resting heart rate",
+    "emptyStrain": "No heart rate stored in this range. Wear the watch and sync.",
+    "emptySleep": "No nights stored in this range. Wear the watch to bed and sync.",
+    "emptySpot": "No 1-minute readings yet. Measure HRV for a minute to add one.",
+    "emptyResting": "No resting heart rate stored in this range. Wear the watch day and night and sync.",
+    "howTitle": "How are these calculated?",
+    "howRecovery": "Recovery: your HRV against your own 30-day baseline, 50% is your usual. An estimate, not medical advice.",
+    "howStrain": "Strain: worked out from the heart rate the watch stored (max {{maxHr}} bpm). A day with little stored heart rate reads low.",
+    "howSleep": "Sleep: time asleep, naps under 3 h left out. Dashed line: the sleep you needed, 7 h 30 min plus up to 1 h after a hard day.",
+    "howHrv": "HRV: RMSSD. Nights are averaged over sleep from the watch's records; 1-minute readings are ones you took yourself and run at a different level, so they are kept apart.",
+    "howResting": "Resting heart rate: the lowest resting value the watch reported each day. On line charts the dashed line is your average. Days without data are left empty, not filled in."
+  },
+  "cycle": {
+    "loading": "Loading your cycle log",
+    "disclaimer": "Estimates only, not medical advice. Do not use them to avoid or plan a pregnancy.",
+    "next": {
+      "title": "Next period",
+      "estimatedStart": "Estimated start",
+      "late_one": "{{date}} ({{count}} day late)",
+      "late_other": "{{date}} ({{count}} days late)",
+      "dueToday": "{{date}} (today)",
+      "dueIn_one": "{{date}} (in {{count}} day)",
+      "dueIn_other": "{{date}} (in {{count}} days)",
+      "estimatedLength": "Estimated length",
+      "days_one": "{{count}} day",
+      "days_other": "{{count}} days",
+      "fertile": "Fertile window",
+      "fertileRange": "{{start}} to {{end}}",
+      "averageCycle": "Average cycle",
+      "details": "The next period and the fertile window before it are estimated from the average of your logged cycles. They cannot tell irregular cycles, illness, stress, hormones or pregnancy.",
+      "emptyHint": "Log a period to get an estimate.",
+      "emptyDetails": "Log the first day of a period and CoHealth estimates the next one. With one cycle it assumes 28 days, with more it averages them. Estimates cannot tell irregular cycles, illness, stress, hormones or pregnancy."
+    },
+    "log": {
+      "title": "Log",
+      "endedToday": "Period ended today",
+      "endedOn": "Period ended {{date}}",
+      "startedToday": "Period started today",
+      "startedOn": "Period started {{date}}",
+      "flowToday": "Flow today",
+      "flowOn": "Flow on {{date}}",
+      "cramps": "Cramps"
+    },
+    "level": {
+      "none": "None",
+      "light": "Light",
+      "medium": "Medium",
+      "heavy": "Heavy"
+    },
+    "cramp": {
+      "none": "None",
+      "mild": "Mild",
+      "medium": "Medium",
+      "strong": "Strong"
+    },
+    "periods": {
+      "title": "Periods you logged",
+      "none": "Nothing logged yet.",
+      "range": "{{start}} to {{end}}",
+      "ongoing": "{{start}} (going on)",
+      "length_one": "{{count}} day",
+      "length_other": "{{count}} days",
+      "addEarlier": "Add an earlier period",
+      "firstDay": "First day",
+      "lastDay": "Last day",
+      "add": "Add period"
+    },
+    "watch": {
+      "title": "On the watch",
+      "calendar": "Cycle calendar on the watch",
+      "unavailable": "Not available right now: {{note}}.",
+      "reminders": "Reminders on the watch",
+      "periodStart": "Period is about to start",
+      "periodEnd": "Period is about to end",
+      "fertileStart": "Fertile window is about to start",
+      "fertileEnd": "Fertile window is about to end",
+      "easyPregnancy": "Easy-pregnancy reminders",
+      "detailsSupported": "Sends your estimates and symptoms to the watch when it asks. Off by default. The reminders switch is the master switch for the reminders below it.",
+      "detailsPending": "Sent on the next connection with a watch that supports it. The reminders switch is the master switch for the reminders below it."
+    }
+  },
+  "noWatch": {
+    "strength": {
+      "title": "Training",
+      "none": "No workouts logged yet. Start the first one, no watch needed.",
+      "last_one": "Last {{date}}: {{name}}. {{count}} workout in 7 days.",
+      "last_other": "Last {{date}}: {{name}}. {{count}} workouts in 7 days.",
+      "untitled": "Workout",
+      "start": "Start workout",
+      "routines": "Routines"
+    },
+    "library": {
+      "title": "Exercise library",
+      "subtitle": "How to do each move, with pictures"
+    },
+    "history": {
+      "title": "Workout history",
+      "subtitle": "Calendar, records and muscle volume"
+    },
+    "connect": {
+      "title": "Connect a watch",
+      "subtitle": "Optional. Steps, sleep and heart rate show up here once a Huawei or Honor watch is connected."
+    },
+    "rogo": {
+      "title": "Your training in JoyoRogo",
+      "signedIn": "The energy of every strength workout you save goes to your JoyoRogo food diary, so your daily calories account for training.",
+      "signedOut": "Sign in with JoyoRogo so your workout energy lands in the food diary and your history is stored in the cloud (cloud needs Pro)."
+    }
+  },
+  "heartDay": {
+    "title": "Heart rate all day",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "min": "Lowest",
+    "avg": "Average",
+    "max": "Highest",
+    "resting": "Resting",
+    "restingNotShared": "Your watch has not sent a resting heart rate in the last two weeks. Some watches work it out but keep it on the watch, so CoHealth cannot show it.",
+    "hint": "Touch and drag the chart to see the time and bpm",
+    "readoutAvg": "average",
+    "readoutMax": "highest",
+    "readoutNone": "No reading",
+    "peak": "Peak {{bpm}} bpm at {{time}}",
+    "peakA11y": "Peak {{bpm}} bpm at {{time}}. Mark it on the chart.",
+    "emptyToday": "No heart rate stored yet today. Sync to fetch it from the watch.",
+    "emptyPast": "No heart rate stored for this date.",
+    "zonesTitle": "Time in each zone",
+    "zone": "Z{{n}} {{name}}",
+    "zoneRange": "{{from}} bpm and up",
+    "zonesNote": "The line colour follows your heart-rate zones (max HR {{max}} bpm; change it in Settings > HR zones). A gap in the chart means the watch recorded nothing.",
+    "loadError": "Could not read heart rate: {{error}}",
+    "chartLabel": "Heart rate chart, {{day}}"
+  },
+  "metricDay": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "prevDay": "Previous day",
+    "nextDay": "Next day",
+    "min": "Lowest",
+    "avg": "Average",
+    "max": "Highest",
+    "latest": "Latest",
+    "hint": "Touch and drag the chart to see the time and value",
+    "readoutAvg": "average",
+    "readoutMax": "highest",
+    "readoutNone": "No reading"
+  },
+  "hrvDay": {
+    "title": "HRV all day",
+    "unit": "ms",
+    "chartLabel": "HRV chart, {{day}}",
+    "loadError": "Could not read HRV: {{error}}",
+    "emptyToday": "No HRV stored yet today. Sync to fetch it from the watch, or measure it now.",
+    "emptyPast": "No HRV stored for this date.",
+    "nightTitle": "Night",
+    "nightDetail_one": "Average RMSSD of {{count}} reading, {{from}} to {{to}}",
+    "nightDetail_other": "Average RMSSD of {{count}} readings, {{from}} to {{to}}",
+    "spotTitle": "One-minute measurements",
+    "measure": "Measure HRV now",
+    "note": "HRV here is RMSSD in milliseconds. The line joins readings only across one missed reading; a longer gap means nothing was recorded."
+  },
+  "stressDay": {
+    "title": "Stress all day",
+    "unit": "of 100",
+    "chartLabel": "Stress chart, {{day}}",
+    "loadError": "Could not read stress: {{error}}",
+    "emptyToday": "No stress level stored yet today. Sync to fetch it from the watch.",
+    "emptyPast": "No stress level stored for this date.",
+    "bandsTitle": "Time in each band",
+    "band": {
+      "relaxed": "Relaxed",
+      "normal": "Normal",
+      "medium": "Medium",
+      "high": "High"
+    },
+    "bandRange": "{{from}} to {{to}}",
+    "bandsNote": "Time counts each stretch the watch gave a reading for. A gap in the chart means nothing was recorded. The level is a wellness estimate, not a medical measurement."
+  },
+  "cards": {
+    "entry": "Arrange Home cards",
+    "entrySubtitle": "Choose which cards show and in what order",
+    "title": "Home cards",
+    "lead": "The daily report is at the top, the other cards below. Turn off cards you do not need or change their order. The watch card at the very top stays put.",
+    "moveUp": "Move {{card}} up",
+    "moveDown": "Move {{card}} down",
+    "position": "{{card}}, position {{n}} of {{total}}",
+    "reset": "Restore the original order",
+    "names": {
+      "insight": "Today's insight",
+      "glance": "Steps and heart rate tiles",
+      "scores": "Recovery, strain and sleep",
+      "activity": "Calories and distance",
+      "heart": "Heart rate",
+      "steps": "Steps, last 7 days",
+      "sleep": "Sleep summary",
+      "energy": "Body Energy",
+      "fitness": "Weekly intensity and Fitness",
+      "coach": "Coach suggestion",
+      "checkin": "Morning check-in",
+      "family": "Family check-ins",
+      "loop": "New loop from home",
+      "health": "Health metrics"
+    }
+  },
+  "insight": {
+    "a11y": "Today's insight, {{n}} of {{total}}",
+    "dotA11y": "Insight {{n}} of {{total}}",
+    "eyebrow": {
+      "steps": "Steps",
+      "readiness": "Readiness: {{headline}}",
+      "readinessRecovery": "Readiness: {{headline}}, recovery {{percent}}%",
+      "sleep": "Sleep",
+      "coach": "Coach suggestion"
+    },
+    "text": {
+      "stepsReached": "You reached today's step goal: {{steps}} steps. Nice work.",
+      "stepsClose_one": "Just {{left}} more step to today's goal.",
+      "stepsClose_other": "Just {{left}} more steps to today's goal.",
+      "sleepGood": "You slept enough last night: {{detail}}.",
+      "sleepClose": "You almost slept enough last night: {{detail}}.",
+      "sleepShort": "You slept short last night: {{detail}}. Try an earlier night tonight.",
+      "coach": "{{headline}}. {{body}}",
+      "coachShort": "{{headline}}."
+    },
+    "action": {
+      "steps": "See steps",
+      "readiness": "See readiness",
+      "sleep": "See sleep",
+      "coach": "Open Coach"
+    }
+  },
+  "glance": {
+    "goal": "Goal {{goal}}",
+    "stepsA11y": "Steps today: {{steps}} of a {{goal}} goal. Open steps.",
+    "heartA11y": "Heart rate today, latest {{bpm}} bpm at {{time}}, between {{min}} and {{max}} bpm. Open heart rate.",
+    "heartNone": "No heart rate yet today"
+  },
+  "week": {
+    "bar_one": "{{steps}} step",
+    "bar_other": "{{steps}} steps",
+    "detail": "Details",
+    "detailA11y": "Open steps by day, week, month and year",
+    "left": "{{value}} to go today",
+    "reached": "Today's goal reached",
+    "total": "{{value}} in 7 days",
+    "legend": "Dashed line: your daily step goal",
+    "legendDefault": "Dashed line: the default daily goal. Set your own in Profile."
+  },
+  "steps": {
+    "title": "Steps",
+    "unit": "steps",
+    "unitPerDay": "steps / day",
+    "perDay": "{{value}} steps / day",
+    "steps_one": "{{value}} step",
+    "steps_other": "{{value}} steps",
+    "average_one": "Average per day, over {{count}} day with stored steps",
+    "average_other": "Average per day, over {{count}} days with stored steps",
+    "daysAtGoal_one": "{{hit}} of {{days}} day at goal",
+    "daysAtGoal_other": "{{hit}} of {{days}} days at goal",
+    "empty": "No steps stored for this period. Sync the watch to fill it.",
+    "noData": "No data",
+    "loadError": "Could not read stored steps: {{error}}",
+    "goalTitle": "Daily goal",
+    "goalValue": "{{value}} steps",
+    "goalDefault": "Default. Tap to set your own.",
+    "about": "Steps are summed from the minutes the watch stored; a day with no stored minute is no data, not zero steps. Weeks start on Monday. The goal line is today's goal applied to every day, because goal changes are not stored."
+  },
+  "setup": {
+    "title": "Finish setting up",
+    "dismiss": "Hide the setup checklist",
+    "done": "done",
+    "rows": {
+      "pair": {
+        "title": "Pair your watch",
+        "hint": "Without a watch there is no daily data to show."
+      },
+      "sync": {
+        "title": "Run the first sync",
+        "hint": "Pulls steps, sleep and heart rate from the watch."
+      },
+      "health": {
+        "title": "Write to {{store}}",
+        "hint": "Lets JoyoRogo and other apps read your watch data."
+      },
+      "account": {
+        "title": "Sign in to JoyoRogo",
+        "hint": "Sends workout energy and scores to your JoyoRogo diary."
+      },
+      "profile": {
+        "title": "Set your profile and goal",
+        "hint": "Height, weight and birth year fit heart-rate zones and calories to you."
+      }
+    }
+  }
+}

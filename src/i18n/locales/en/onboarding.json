@@ -1,0 +1,271 @@
+{
+  "supportedLink": "See which watches work",
+  "progress": {
+    "stepOf": "Step {{index}} of {{total}}",
+    "label": "Setup progress"
+  },
+  "badge": {
+    "optional": "Optional",
+    "optionalPaid": "Optional, paid"
+  },
+  "footer": {
+    "getStarted": "Get started",
+    "skipSetup": "Skip setup",
+    "continue": "Continue",
+    "finish": "Finish",
+    "later": "Later",
+    "notNow": "Not now",
+    "skip": "Skip"
+  },
+  "welcome": {
+    "title": "Set up CoHealth",
+    "intro": "CoHealth works with your Huawei or Honor watch directly, without Huawei Health. This guide takes a few minutes and you can skip any step.",
+    "beforeTitle": "Before you start",
+    "before1": "Have the watch next to you, charged and awake.",
+    "before2Ios": "Bluetooth on this iPhone.",
+    "before2Android": "Bluetooth on this phone.",
+    "before3": "Know which phone or app the watch is paired with now. A watch accepts one app at a time, so it has to be released there first.",
+    "coversTitle": "What this covers",
+    "covers1": "Releasing the watch from Huawei Health, and keeping your old history.",
+    "covers2": "Pairing; the first sync then runs by itself in the background.",
+    "covers3Ios": "Permissions: notifications, Apple Health, weather.",
+    "covers3Android": "Permissions: notifications, Health Connect, weather, staying connected.",
+    "covers4": "Signing in with JoyoRogo, which is optional.",
+    "reopen": "You can open this guide again any time from More, Setup guide.",
+    "noWatch": {
+      "title": "No watch yet, or your watch isn't supported?",
+      "body": "That is fine. Strength logging, Coach and the exercise library work fully without a watch. You can connect one later from More, Watch.",
+      "button": "I don't have a watch / my watch isn't supported yet",
+      "supported": "Which watches are supported?"
+    }
+  },
+  "unbind": {
+    "title": "Release the watch from Huawei Health",
+    "intro": "A Huawei or Honor watch talks to one app at a time. While Huawei Health holds it, the watch refuses CoHealth.",
+    "account": "Signed in to Huawei Health with a HUAWEI ID? Connect the same account here first. CoHealth then tells the watch it is the same owner, so pairing does not ask you to reset the watch, and you can move it between Huawei Health and CoHealth later without a reset.",
+    "accountNone": "I don't use a HUAWEI ID",
+    "accountChoose": "Connect the account or choose that you don't use one to continue.",
+    "accountSkipped": "No HUAWEI ID. CoHealth sends no account, so a watch that was set up in Huawei Health may ask to be reset when it pairs: tap Cancel on the watch if it does. You can connect the account later under Watch, Watch faces.",
+    "accountUndo": "Connect a HUAWEI ID after all",
+    "step1": "Open Huawei Health and pull down on its first screen to sync once more. Anything that is only on the watch and not yet in your Huawei account is lost when you unbind.",
+    "step2": "Optional: keep your history. Huawei can send everything Huawei Health stored as a ZIP file, which CoHealth imports on this phone. It can take up to 7 days to arrive, so request it now and import it whenever it comes.",
+    "step3": "In Huawei Health, open the watch under Devices and unbind (remove) it. If it is still connected to another phone, disconnect it there too.",
+    "hideImport": "Hide the history import",
+    "showImport": "Request or import my Huawei Health history",
+    "note": "Not sure the unbind worked? Go on: pairing tells you if the watch still refuses. Importing later is always possible from More, Import from Huawei Health."
+  },
+  "pair": {
+    "title": "Pair your watch",
+    "intro": "Wake the watch and keep it next to the phone. CoHealth looks for it as soon as Bluetooth is allowed; the first time, the watch asks you to confirm on its own screen.",
+    "connected": "Connected. The first sync runs in the background while you finish setting up.",
+    "helpTitle": "The watch refuses to pair?",
+    "help": "Check that it is unbound from Huawei Health and not connected to another phone or app, that it is awake and close, and try Connect again. If it still refuses after a restart of the watch, a reset of the watch from its own Settings is the last resort. A reset erases the data stored on the watch (workouts and days that were never synced), so sync first if you can, and do not start here.",
+    "keepAwake": "Keep the watch awake. When its screen asks to pair, accept it on the watch. This can take up to a minute.",
+    "keepAwakeIos": "Keep the watch awake. When its screen asks to pair, accept it on the watch, then tap Pair if iOS shows its pairing request. This can take up to a minute.",
+    "cardLinked": "Connected",
+    "cardPicked": "Your model",
+    "scan": {
+      "searching": "Looking for your watch...",
+      "found_one": "{{count}} device found",
+      "found_other": "{{count}} devices found",
+      "none": "No watch found",
+      "keepClose": "Keep the watch awake and next to the phone.",
+      "again": "Scan again",
+      "stop": "Stop"
+    },
+    "confirm": {
+      "title": "Tap ✓ on your watch",
+      "body": "CoHealth is connecting to {{name}}.",
+      "thisWatch": "your watch",
+      "elapsed": "{{seconds}} s",
+      "helpTitle": "Nothing on the watch?",
+      "helpAwake": "Wake the watch and keep its screen on: the request only shows on a lit screen.",
+      "helpNear": "Hold the watch right next to the phone.",
+      "helpUnpaired": "Check that Huawei Health, or another phone, no longer holds the watch. Unbind it there, then tap Connect again.",
+      "helpIos": "Also look for the iPhone's Bluetooth pairing request and tap Pair."
+    },
+    "manual": {
+      "title": "Add manually",
+      "open": "Add manually",
+      "search": "Search a model, e.g. Fit 4",
+      "count_one": "{{count}} model",
+      "count_other": "{{count}} models",
+      "none": "No model matches. A Huawei or Honor watch that is not listed is still tried: close this list and scan.",
+      "promptTitle": "Not found yet?",
+      "prompt": "Pick your model to see how to put it in pairing mode. CoHealth then scans again and marks your watch.",
+      "change": "Other model",
+      "clear": "Clear"
+    },
+    "mode": {
+      "title": "Pairing mode",
+      "huaweiWatch": "A watch that is ready to pair shows a pairing screen (a QR code or its Bluetooth name) once its language is chosen. If it shows its normal watch face, it is still paired with a phone: unbind it in Huawei Health first, which usually resets it to that screen.",
+      "huaweiBand": "A band that is ready to pair shows a pairing screen once it is switched on and its language is chosen. If it shows the time, it is still paired with a phone: unbind it in Huawei Health first. Bands do not appear in the phone's Bluetooth settings; only CoHealth's scan finds them.",
+      "honor": "Honor watches and bands work like Huawei ones: a pairing screen once the language is chosen. One that shows the time is still paired and has to be unbound in Honor Health or Huawei Health first. The newest Honor watches (Watch 5 and later) cannot be paired yet.",
+      "then": "Then keep it next to the phone: it appears as a card here when the scan sees it.",
+      "thenIos": "Then keep it next to the iPhone: it appears as a card here when the list sees it."
+    }
+  },
+  "firstSync": {
+    "running": "Reading the history from your watch in the background. You can carry on.",
+    "done": "History from the watch is in.",
+    "doneCounts": "History from the watch is in. Workouts: {{workouts}} · Sleep segments: {{sleep}} · Activity samples: {{samples}}.",
+    "failed": "The first sync stopped: {{error}}. Sync later from More, Watch, or pull down on Today.",
+    "failedNoReason": "The first sync stopped. Sync later from More, Watch, or pull down on Today."
+  },
+  "notifications": {
+    "title": "Notifications on the watch",
+    "introIos": "The watch shows your iPhone notifications itself, over Bluetooth. iOS only shares them once you allow it for the watch.",
+    "introAndroid": "CoHealth can show your phone notifications on the watch. Android asks you to grant notification access to CoHealth first.",
+    "iosNotice": "On the iPhone open Settings, Bluetooth, tap the i next to your watch and turn on Show Notifications. Which apps appear is chosen in iPhone Settings, Notifications.",
+    "chooseApps": "Choose which apps are forwarded",
+    "appsTitle": "Notification apps"
+  },
+  "health": {
+    "title": "Share with {{store}}",
+    "intro": "CoHealth can write your steps, heart rate, blood oxygen, sleep and workouts to {{store}} after every sync, so other apps such as JoyoRogo can read them. Nothing is shared until you switch it on and allow it."
+  },
+  "weather": {
+    "title": "Weather on the watch",
+    "intro": "CoHealth can send the forecast to the watch. It needs this phone's location, or you can pick a city and share no location at all."
+  },
+  "background": {
+    "title": "Stay connected in the background",
+    "intro": "With this on, CoHealth keeps the watch connected and syncs on a timer while the app is closed, so Today is current when you open it.",
+    "notice": "Some phones (Huawei, Honor, Xiaomi, Oppo, Vivo, Samsung and others) stop background apps to save battery. If the watch keeps disconnecting while the screen is off, open CoHealth's app settings, go to Battery and choose Unrestricted or No restrictions.",
+    "openSettings": "Open app settings"
+  },
+  "account": {
+    "title": "HUAWEI ID & Huawei Health Kit",
+    "intro": "Optional. Connect your HUAWEI ID for direct two-way sync between this app and Huawei Health Kit cloud. CoHealth works completely offline without signing in.",
+    "givesTitle": "What it gives you",
+    "gives1": "Pull workouts, heart rate, GPS routes and steps from Huawei Health Kit into CoHealth.",
+    "gives2": "Automatically push newly synced watch workouts and steps from CoHealth to Huawei Health Kit cloud.",
+    "gives3": "OAuth credentials and tokens stay stored securely only on this phone.",
+    "note": "No third-party server or extra account is required. Connect or disconnect any time in More, Account.",
+    "signedIn": "HUAWEI ID connected.",
+    "signedInAs": "HUAWEI ID connected ({{email}}).",
+    "openHuawei": "Connect HUAWEI ID"
+  },
+  "pro": {
+    "title": "Joyo Pro",
+    "intro": "CoHealth stays free to use in full: pairing, sync, workouts and the health apps all work on this phone without paying. Joyo Pro is optional, for people who want their watch data backed up to their own account and their meals in JoyoRogo planned from today's scores. One subscription covers JoyoRogo, CoHealth and JoyoArto.",
+    "addsTitle": "What you get with Pro",
+    "adds1": "Cloud backup of your watch data (steps, heart rate, blood oxygen, sleep and workouts) to your own JoyoRogo account. CoHealth uploads it today; restoring it into the app is not built yet.",
+    "adds2": "Meal suggestions in JoyoRogo built from today's CoHealth scores. Without Pro the diary shows a short hint instead.",
+    "active": "Cloud backup is on for this account.",
+    "locked": "This account is not on Pro, so nothing is uploaded. Everything else works as before.",
+    "signInFirst": "Pro belongs to your JoyoRogo account. Sign in in the previous step to use it.",
+    "see": "See Joyo Pro",
+    "price": {
+      "monthly": "{{price}} a month",
+      "yearly": "{{price}} a year",
+      "both": "{{monthly}} or {{yearly}}",
+      "line": "{{prices}}.",
+      "lineWithRise": "{{prices}}. The monthly price is an introductory one and rises to {{next}} once the intro places are taken."
+    },
+    "scans": {
+      "both": "Up to {{pro}} AI meal scans a day in JoyoRogo, instead of {{free}}.",
+      "pro": "Up to {{pro}} AI meal scans a day in JoyoRogo.",
+      "generic": "A much higher daily limit of AI meal scans in JoyoRogo."
+    }
+  },
+  "cloud": {
+    "title": "Cloud sync",
+    "badge": "Optional",
+    "intro": "Every workout from the watch stays safely stored on this phone and can sync directly to your HUAWEI ID, Strava or COROS account.",
+    "whyTitle": "Why keep full local analysis?",
+    "whyIntro": "Health Connect and Apple Health keep raw records on the device. CoHealth keeps the full analysis locally too:",
+    "why1": "The analysis is saved too: splits per kilometre, heart-rate zones, best efforts, training effect, VO2max and recovery time.",
+    "why2": "Ready to export as .fit files or upload directly to Strava, COROS and Huawei Health Kit.",
+    "why3": "Works completely without third-party servers.",
+    "backup": "Back up workouts to the cloud",
+    "backupHint": "Old and new workouts upload automatically after a watch sync.",
+    "wifiOnly": "Wi-Fi only",
+    "wifiOnlyHint": "Uploads wait for Wi-Fi so they do not use mobile data.",
+    "uploading": "Uploading {{done}} of {{total}} workouts",
+    "backupOn": "Backup is on. Workouts already on this phone are uploaded in the background; you do not need to wait here.",
+    "backupOff": "Backup is off. Workouts stay on this phone. You can turn it back on in More, Cloud sync.",
+    "checking": "Checking your JoyoRogo account...",
+    "free": "Workout cloud is a Joyo Pro feature. Your account is not on Pro, so workouts stay on this phone only and everything keeps working as usual. If you get Pro later, existing workouts are uploaded too.",
+    "see": "See Joyo Pro",
+    "signIn": "Sign in with your JoyoRogo account to use the cloud, or skip. CoHealth works fully without an account.",
+    "signInButton": "Sign in with JoyoRogo",
+    "signInPrompt": "Sign in with"
+  },
+  "done": {
+    "title": "You are set up",
+    "intro": "CoHealth keeps syncing on its own from here. A few places worth knowing:",
+    "open": "Still open: {{list}}.",
+    "openItem": "{{name}} ({{where}})",
+    "reopen": "Open this guide again from More, Setup guide.",
+    "healthSettings": "{{store}} and cloud",
+    "tip": {
+      "today": {
+        "title": "Today",
+        "text": "Steps, heart rate, sleep and your Recovery, Strain and Readiness scores. Pull down to sync."
+      },
+      "workouts": {
+        "title": "Workouts",
+        "text": "Every workout recorded on the watch, with its route and a card to share."
+      },
+      "strava": {
+        "title": "Strava",
+        "text": "More, Strava: send watch workouts to Strava, free while slots are spare."
+      },
+      "findWatch": {
+        "title": "Find my watch",
+        "text": "More, Watch: make the watch ring when it is lost in the house."
+      },
+      "strength": {
+        "title": "Training",
+        "text": "On Today: Start workout, or pick a routine. History, calendar and records are in the Workouts tab."
+      },
+      "coach": {
+        "title": "Coach",
+        "text": "A training plan and a daily suggestion on Today. Answer \"How does your body feel today?\" so the suggestion fits."
+      },
+      "library": {
+        "title": "Exercise library",
+        "text": "How to do each move, with pictures, from the card on Today."
+      },
+      "watchLater": {
+        "title": "A watch, any time",
+        "text": "More, Watch: pair a Huawei or Honor watch, or request support for yours."
+      }
+    },
+    "where": {
+      "unbind": "More, Import from Huawei Health",
+      "pair": "More, Watch",
+      "notifications": "More, Notifications and calls",
+      "health": "More, {{place}}",
+      "weather": "More, Weather",
+      "background": "More, Background and sync",
+      "account": "More, {{place}}",
+      "cloud": "More, Cloud sync"
+    },
+    "name": {
+      "unbind": "Huawei Health history",
+      "pair": "Pairing",
+      "notifications": "Notifications",
+      "weather": "Weather",
+      "background": "Background connection",
+      "account": "JoyoRogo sign-in",
+      "cloud": "JoyoRogo Cloud"
+    },
+    "introNoWatch": "Today is ready to use, no watch needed. A few places worth knowing:"
+  },
+  "phone": {
+    "title": "Training without a watch",
+    "intro": "Everything you need to train is already on this phone.",
+    "logger": "Log strength workouts: sets, reps, weight, rest timer and personal records. Calories come from your body weight and how long you trained.",
+    "coach": "Coach (Pro) builds a training plan and a daily suggestion. With no watch data, the suggestion uses your plan and how you say you feel today.",
+    "library": "An exercise library with pictures and how to do each move.",
+    "rogo": "JoyoRogo: your workout calories go to your food diary.",
+    "weightIntro": "Your body weight is used to estimate workout calories. You can skip it; the estimate then uses 70 kg.",
+    "weightLabel": "Body weight (kg)",
+    "weightSave": "Save weight",
+    "weightSaved": "Saved: {{kg}} kg. Height and birth year can be added in More, Profile.",
+    "weightInvalid": "Enter a weight between 20 and 300 kg.",
+    "later": "Got a Huawei or Honor watch later? Pair it from More, Watch any time, without repeating this guide."
+  }
+}

@@ -1,0 +1,122 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+  <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+  <!-- "Scan nearby devices" on the Watch tab and the developer Bluetooth LE mode: list Huawei/Honor watches in range by name or service. It never derives a location from the scan. -->
+  <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+  <!-- Bike computer: the phone advertises itself as a Bluetooth LE heart-rate sensor relaying the watch's heart rate (HrSensorPeripheral). -->
+  <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+  <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
+  <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+  <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+  <uses-permission android:name="android.permission.WAKE_LOCK" />
+  <!-- Sideload builds only (removed from the Play build, src/play): the system's "allow JoyoFit to ignore battery optimization" dialog, so the watch link survives Doze with the screen off. -->
+  <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+  <!-- Health Connect: write-only; JoyoFit never reads Health Connect. -->
+  <uses-permission android:name="android.permission.health.WRITE_STEPS" />
+  <uses-permission android:name="android.permission.health.WRITE_HEART_RATE" />
+  <uses-permission android:name="android.permission.health.WRITE_OXYGEN_SATURATION" />
+  <uses-permission android:name="android.permission.health.WRITE_RESTING_HEART_RATE" />
+  <uses-permission android:name="android.permission.health.WRITE_DISTANCE" />
+  <uses-permission android:name="android.permission.health.WRITE_ACTIVE_CALORIES_BURNED" />
+  <uses-permission android:name="android.permission.health.WRITE_SLEEP" />
+  <uses-permission android:name="android.permission.health.WRITE_EXERCISE" />
+  <!-- The GPS route of a workout recorded with GPS, attached to its exercise session. Asked with the others; optional. -->
+  <uses-permission android:name="android.permission.health.WRITE_EXERCISE_ROUTE" />
+  <!-- Find my phone vibration; incoming calls, caller name and number, and answering/rejecting them from the watch. -->
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+  <uses-permission android:name="android.permission.READ_CALL_LOG" />
+  <uses-permission android:name="android.permission.READ_CONTACTS" />
+  <uses-permission android:name="android.permission.ANSWER_PHONE_CALLS" />
+  <uses-feature android:name="android.hardware.telephony" android:required="false" />
+  <!-- SOS relay: sends the SMS the watch asks for, only with the user's switch on. Also declares SMS as a telephony feature that may be missing. -->
+  <uses-permission android:name="android.permission.SEND_SMS" />
+  <uses-feature android:name="android.hardware.telephony.messaging" android:required="false" />
+  <!-- Weather: Open-Meteo over HTTPS, and the phone's coarse location (LocationManager, no Google Play services). -->
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+  <!-- Workouts: the watch asks for the phone's GPS while it records (GpsAndTime 18/02); fixes need precise location. -->
+  <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+  <uses-feature android:name="android.hardware.location" android:required="false" />
+  <!-- AGPS: the phone answers the watch's ephemeris request with 100007 when it has no network (Huawei Health does the same). -->
+  <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+  <uses-feature android:name="android.hardware.bluetooth" android:required="true" />
+  <!-- Huawei and Honor bands are reached over Bluetooth LE (GATT, BleTransport); the Classic-only watches do not need it. Connecting by address needs no BLUETOOTH_SCAN or location. -->
+  <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+
+  <!-- Lets the notification app chooser list launcher apps without QUERY_ALL_PACKAGES. -->
+  <queries>
+    <intent>
+      <action android:name="android.intent.action.MAIN" />
+      <category android:name="android.intent.category.LAUNCHER" />
+    </intent>
+    <!-- HealthConnectClient.getSdkStatus() needs to see the Health Connect app on Android 11 to 13. -->
+    <package android:name="com.google.android.apps.healthdata" />
+  </queries>
+
+  <application>
+    <service
+      android:name="com.joyodigitama.huaweiwear.WatchService"
+      android:exported="false"
+      android:foregroundServiceType="connectedDevice|location" />
+
+    <service
+      android:name="com.joyodigitama.huaweiwear.WatchNotificationListener"
+      android:exported="true"
+      android:label="CoHealth"
+      android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+      <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+      </intent-filter>
+    </service>
+
+    <receiver
+      android:name="com.joyodigitama.huaweiwear.BootReceiver"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.BOOT_COMPLETED" />
+        <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+      </intent-filter>
+    </receiver>
+
+    <!-- Calls: PHONE_STATE shows incoming calls on the watch (READ_PHONE_STATE; the number also needs READ_CALL_LOG). -->
+    <receiver
+      android:name="com.joyodigitama.huaweiwear.PhoneStateReceiver"
+      android:exported="true">
+      <intent-filter>
+        <action android:name="android.intent.action.PHONE_STATE" />
+      </intent-filter>
+    </receiver>
+
+    <!-- Find my phone: the Stop action of its notification. -->
+    <receiver
+      android:name="com.joyodigitama.huaweiwear.FindPhoneStopReceiver"
+      android:exported="false" />
+
+    <!-- Health Connect: the privacy-policy screen its permission dialog links to (Android 13 and older). -->
+    <activity
+      android:name="com.joyodigitama.huaweiwear.HealthConnectRationaleActivity"
+      android:exported="true"
+      android:label="CoHealth and Health Connect"
+      android:theme="@android:style/Theme.DeviceDefault.DayNight">
+      <intent-filter>
+        <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+      </intent-filter>
+    </activity>
+
+    <!-- Android 14+: the same screen, reached through "View permission usage". -->
+    <activity-alias
+      android:name="com.joyodigitama.huaweiwear.ViewPermissionUsageActivity"
+      android:exported="true"
+      android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+      android:targetActivity="com.joyodigitama.huaweiwear.HealthConnectRationaleActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+      </intent-filter>
+    </activity-alias>
+  </application>
+</manifest>

@@ -1,0 +1,25 @@
+# JoyoFit
+
+> JoyoFit adalah aplikasi independen open source (AGPL-3.0) untuk Android dan iPhone yang menyinkronkan jam pintar yang kompatibel lewat Bluetooth ke HP, tanpa akun tambahan (dan juga pencatat latihan beban yang jalan tanpa jam). Langkah, detak jantung, tidur, SpO2, dan olahraga disimpan di HP. Empat model jam sudah diuji; jam lain eksperimen, daftarnya ada di halaman Jam yang didukung. Cloud opsional. Protokol jamnya adalah port dari Gadgetbridge. JoyoFit tidak dibuat, didukung, atau disponsori oleh Huawei maupun Honor.
+
+## Halaman
+
+- [Beranda](https://fit.joyorogo.com/): fitur, tanya jawab, dan cara memakai.
+- [Panduan](https://fit.joyorogo.com/panduan): memasang dan memakai JoyoFit langkah demi langkah, termasuk panduan awal di aplikasi dan tab Social (Indonesia dan English).
+- [Blog](https://fit.joyorogo.com/blog): tulisan tentang fitur yang sudah bisa dipakai: JoyoFit Web, Ride, Coach, tab Social, bagikan latihan ke JoyoRogo, panduan awal, upload ke Strava, kartu bagikan, tidur dan HRV, pembaruan di aplikasi.
+- [JoyoFit Web](https://fit.joyorogo.com/blog/joyofit-web): analisis latihan di browser (app.fit.joyorogo.com, JoyoRogo Pro) dan Studio untuk merancang tampilan jam, gratis.
+- [Ride](https://fit.joyorogo.com/ride): permainan sepeda virtual indoor di browser, gratis; penjelasannya di [blog](https://fit.joyorogo.com/blog/joyofit-ride).
+- [Jam yang didukung](https://fit.joyorogo.com/jam): yang sudah diuji, eksperimen, dan yang belum bisa.
+- [Timbangan](https://fit.joyorogo.com/timbangan): timbangan badan Bluetooth yang dibaca JoyoFit lewat protokol openScale, per merek, dengan data yang didapat; baru satu jenis (Tuya beacon, HAN RIVER HRTZC01, berat saja) yang diuji di timbangan asli.
+- [Dukung jam](https://fit.joyorogo.com/dukung-jam): membantu jam baru masuk daftar uji.
+- [Strava](https://fit.joyorogo.com/strava): kirim olahraga dari jam ke Strava; slot penuh, ada daftar tunggu.
+- [iPhone](https://fit.joyorogo.com/iphone): tersedia gratis di App Store (https://apps.apple.com/app/id6823324343), iOS 16.4 ke atas.
+- [Pasang cloud sendiri](https://fit.joyorogo.com/self-host): server cloud JoyoFit di CloudAgni.
+- [Privasi](https://fit.joyorogo.com/privasi): data yang disimpan dan cara menghapusnya.
+
+- [Roadmap](https://fit.joyorogo.com/#roadmap): yang sedang dikerjakan, berikutnya, dan nanti, tanpa tanggal. Jam kedua, sensor Bluetooth, dan data bersepeda masih Segera hadir.
+
+## Sumber
+
+- [Kode di GitHub](https://github.com/dzulfikar08/joyofit)
+- [Discord JoyoDigitama](https://discord.gg/vtud8UYekp): lapor bug, masukan, dan pengumuman rilis JoyoFit, JoyoRogo, dan JoyoArto.

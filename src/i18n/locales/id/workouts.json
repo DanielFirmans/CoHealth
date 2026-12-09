@@ -1,0 +1,772 @@
+{
+  "analysis": {
+    "section": {
+      "charts": "Grafik",
+      "splits": "Split",
+      "hrZones": "Zona detak jantung",
+      "paceZones": "Zona pace",
+      "bestEfforts": "Performa terbaik",
+      "effort": "Usaha relatif",
+      "load": "Beban latihan",
+      "laps": "Lap",
+      "comparison": "Dibandingkan dengan latihan serupa",
+      "route": "Rute",
+      "heartRate": "Detak jantung"
+    },
+    "unit": {
+      "km": "km",
+      "m": "m",
+      "kmh": "km/j",
+      "perKm": "/km",
+      "bpm": "bpm",
+      "spm": "spm",
+      "rpm": "rpm",
+      "w": "W",
+      "kcal": "kcal",
+      "kcalPerHour": "kcal/j",
+      "hours": "j",
+      "g": "g",
+      "time": "waktu"
+    },
+    "summary": {
+      "distance": "Jarak",
+      "time": "Waktu",
+      "movingTime": "Waktu bergerak",
+      "elapsed": "Total {{time}}",
+      "avgPace": "Pace rata-rata",
+      "avgSpeed": "Kecepatan rata-rata",
+      "elevation": "Elevasi",
+      "calories": "Kalori",
+      "heartRate": "Detak jantung",
+      "maxHr": "maks {{value}} bpm",
+      "cadence": "Kadens",
+      "maxCadence": "maks {{value}}",
+      "stride": "Panjang langkah",
+      "power": "Daya rata-rata",
+      "normalizedPower": "NP {{value}} W",
+      "fuel": "Perkiraan bahan bakar",
+      "fuelValue": "{{label}}: {{parts}}",
+      "fat": "lemak {{value}} g",
+      "carbs": "karbo {{value}} g",
+      "a11y": "Ringkasan latihan"
+    },
+    "metric": {
+      "pace": "Pace",
+      "speed": "Kecepatan",
+      "hr": "Detak jantung",
+      "elevation": "Elevasi",
+      "cadence": "Kadens",
+      "stride": "Panjang langkah",
+      "power": "Daya"
+    },
+    "chart": {
+      "hint": "Sentuh dan geser grafik untuk melihat detail latihan",
+      "clear": "Hapus penanda",
+      "a11y": "Grafik {{metric}}. Geser ke atas atau bawah untuk memindahkan penanda.",
+      "noData": "Data belum cukup untuk grafik ini."
+    },
+    "map": {
+      "legend": "Rute diwarnai menurut {{metric}}, dari {{low}} sampai {{high}} {{unit}}"
+    },
+    "splits": {
+      "km": "Km",
+      "pace": "Pace",
+      "speed": "Kecepatan",
+      "elev": "Elev",
+      "hr": "HR",
+      "cad": "Kad",
+      "stride": "Lgk",
+      "a11yRowPace": "Split {{label}}, {{value}} per kilometer",
+      "a11yRowSpeed": "Split {{label}}, {{value}} kilometer per jam",
+      "a11yHint": "Memindahkan penanda di grafik dan peta"
+    },
+    "zone": {
+      "recovery": "Pemulihan",
+      "endurance": "Daya tahan",
+      "tempo": "Tempo",
+      "threshold": "Ambang",
+      "vo2": "Anaerobik / VO2 max"
+    },
+    "zones": {
+      "maxHrAge": "HR maks {{value}} bpm (dari usiamu)",
+      "maxHrSetting": "HR maks {{value}} bpm (pengaturanmu)",
+      "hrNote": "Zona 1 sampai 5 mengikuti zona detak jantungmu yang sekarang; bawaannya 50-60, 60-70, 70-80, 80-90, dan 90-100 persen dari HR maksimal. Persentase menunjukkan porsi waktu yang dihabiskan di tiap zona.",
+      "below": "Di bawah zona 1: {{time}}",
+      "thresholdPace": "Pace ambang {{pace}} /km",
+      "slowerThan": "lebih lambat dari {{pace}}",
+      "fasterThan": "lebih cepat dari {{pace}}",
+      "paceRange": "{{from}}-{{to}} /km",
+      "hrRange": "{{from}}-{{to}} bpm",
+      "zoneLabel": "Z{{n}} {{name}}",
+      "a11yRow": "Zona {{n}}, {{name}}, {{range}}, {{time}}, {{percent}} persen"
+    },
+    "best": {
+      "400m": "400 m",
+      "1k": "1 km",
+      "1mi": "1 mil",
+      "5k": "5 km",
+      "10k": "10 km",
+      "half": "Half marathon",
+      "pr": "PR",
+      "2nd": "Ke-2",
+      "3rd": "Ke-3",
+      "note": "Bagian tercepat untuk setiap jarak dalam latihan ini. Diperingkat terhadap latihan serupa dalam 120 hari terakhir.",
+      "a11yRow": "{{label}}, {{time}}, {{pace}} per kilometer",
+      "a11yRank": "peringkat {{rank}}",
+      "paceValue": "{{pace}} /km"
+    },
+    "effort": {
+      "band": {
+        "light": "Ringan",
+        "moderate": "Sedang",
+        "hard": "Berat",
+        "max": "Habis-habisan"
+      },
+      "outOf": "dari 21",
+      "addedToDay": "+{{value}} ke hari ini",
+      "explain": "Usaha Relatif adalah strain CoHealth untuk latihan ini dalam skala 0 sampai 21: makin lama jantungmu bekerja di level tinggi, makin besar angkanya.",
+      "a11y": "Usaha relatif {{value}} dari 21, {{band}}"
+    },
+    "load": {
+      "thisWorkout": "Latihan ini",
+      "trimp": "TRIMP",
+      "last7": "7 hari terakhir",
+      "weeklyAverage": "Rata-rata mingguan",
+      "verdict": {
+        "under": "Rendah",
+        "steady": "Stabil",
+        "high": "Tinggi",
+        "spike": "Melonjak"
+      },
+      "verdictText": {
+        "under": "Lebih ringan dari minggu biasamu.",
+        "steady": "Sesuai dengan minggu biasamu.",
+        "high": "Lebih berat dari minggu biasamu.",
+        "spike": "Lonjakan besar dari minggu biasamu. Sisipkan beberapa hari santai."
+      },
+      "ratio": "{{percent}}% dari rata-rata mingguanmu",
+      "verdictLine": "{{verdict}} {{ratio}}",
+      "aerobic": "Efek aerobik",
+      "anaerobic": "Efek anaerobik",
+      "recovery": "Pemulihan",
+      "recoveryHours": "{{value}} j",
+      "watchLoad": "Beban dari jam",
+      "a11y": "Beban latihan: {{verdict}}"
+    },
+    "laps": {
+      "lap": "Lap",
+      "time": "Waktu",
+      "dist": "Jarak",
+      "pace": "Pace",
+      "speed": "Kecepatan",
+      "hr": "HR",
+      "cad": "Kad",
+      "a11yRow": "Lap {{n}}, {{time}}"
+    },
+    "compare": {
+      "thisWorkout": "Latihan ini",
+      "previous": "Sebelumnya",
+      "previousOn": "Sebelumnya {{date}}",
+      "average": "Rata-rata {{n}}",
+      "vsPrevious": "vs sebelumnya",
+      "vsAverage": "vs rata-rata",
+      "dist": "Jarak",
+      "distKm": "Jarak km",
+      "time": "Waktu",
+      "pace": "Pace",
+      "speed": "Kecepatan",
+      "hr": "HR rata-rata",
+      "basisDistance_other": "Dibandingkan dengan {{count}} latihan terakhirmu dengan jarak serupa (selisih maks 20%).",
+      "basisDuration_other": "Dibandingkan dengan {{count}} latihan terakhirmu dengan durasi serupa (selisih maks 25%)."
+    },
+    "note": {
+      "effort": "Tiap menit detak jantung dihitung menurut zona tempatnya berada (TRIMP Edwards), lalu totalnya dipetakan ke skala 0 sampai 21. Hasilnya bergantung pada detak jantung maksimalmu, jadi isi di profil untuk hasil terbaik.",
+      "load": "Beban adalah TRIMP Edwards: menit di tiap zona detak jantung dikali nomor zonanya. 7 hari terakhir dijumlahkan sampai latihan ini; rata-rata mingguan adalah rata-rata 28 hari sebelumnya.",
+      "threshold": "Pace ambang diperkirakan dari performa terbaikmu di 1 mil, 5 km, 10 km, dan half marathon pada semua lari 90 hari terakhir (jalan dan hiking tidak dihitung), lalu diperlambat ke usaha satu jam. Pace ini tidak melambat hanya karena lari terbaru santai. Zona ditentukan sebagai persentase dari pace ini."
+    },
+    "empty": {
+      "noSeries": "Grafik, peta, dan split tidak tersedia untuk latihan ini karena tidak ada sampel detail yang direkam."
+    },
+    "basic": {
+      "noData": "Tidak ada detak jantung atau rute yang dibagikan bersama latihan ini.",
+      "hrChart": "Grafik detak jantung",
+      "hrRange": "{{min}} sampai {{max}} bpm",
+      "routeA11y": "Peta rute latihan"
+    }
+  },
+  "list": {
+    "title": "Latihan",
+    "start": {
+      "title": "Mulai latihan",
+      "record": {
+        "title": "Rekam di HP",
+        "subtitle": "Lari, jalan, sepeda, hiking, atau treadmill"
+      },
+      "strength": {
+        "title": "Latihan beban",
+        "subtitle": "Catat set atau mulai dari rutinitas"
+      },
+      "manual": {
+        "title": "Catat manual",
+        "subtitle": "Tambah latihan yang sudah kamu lakukan"
+      },
+      "fit": {
+        "title": "Impor file FIT",
+        "subtitle": "Dari bike computer atau aplikasi lain"
+      }
+    },
+    "pickError": "Tidak bisa membuka pemilih file: {{error}}",
+    "readError": "Tidak bisa membaca latihan tersimpan: {{error}}",
+    "connectToSync": "Hubungkan jam-mu untuk sinkronisasi.",
+    "connectWatch": "Hubungkan jam-mu",
+    "empty": {
+      "title": "Belum ada latihan",
+      "description": "Mulai satu di atas. Sesi dari jam-mu juga muncul di sini setelah sinkronisasi.",
+      "descriptionNoWatch": "Latihan yang kamu rekam di HP, catat, atau impor dari file FIT muncul di sini. Jam tidak diperlukan."
+    },
+    "partial": "Baru terunduh sebagian; sinkronisasi berikutnya mengambil sisanya.",
+    "cardA11y": "{{sport}}, {{date}}",
+    "unit": {
+      "kcal": "kcal",
+      "bpmAvg": "bpm rata-rata",
+      "strain": "strain"
+    },
+    "filter": {
+      "all": "Semua",
+      "run": "Lari",
+      "walk": "Jalan",
+      "ride": "Sepeda",
+      "swim": "Renang",
+      "strength": "Kekuatan",
+      "other": "Lainnya"
+    },
+    "strengthElsewhere_other": "{{count}} latihan beban dari JoyoRogo ada di riwayat latihan beban, tidak di daftar ini."
+  },
+  "progress": {
+    "period": {
+      "week": "Minggu",
+      "month": "Bulan"
+    },
+    "periodA11y": "Rentang grafik",
+    "current": {
+      "week": "Minggu ini",
+      "month": "Bulan ini"
+    },
+    "chart": {
+      "week": "Jarak per minggu",
+      "month": "Jarak per bulan"
+    },
+    "stat": {
+      "time": "Waktu",
+      "elevation": "Tanjakan",
+      "count": "Sesi"
+    },
+    "compare": {
+      "up": {
+        "week": "{{value}} lebih jauh dari minggu lalu",
+        "month": "{{value}} lebih jauh dari bulan lalu"
+      },
+      "down": {
+        "week": "{{value}} lebih pendek dari minggu lalu",
+        "month": "{{value}} lebih pendek dari bulan lalu"
+      },
+      "same": {
+        "week": "Sama dengan minggu lalu",
+        "month": "Sama dengan bulan lalu"
+      },
+      "none": {
+        "week": "Tidak ada aktivitas minggu lalu",
+        "month": "Tidak ada aktivitas bulan lalu"
+      }
+    },
+    "kind": {
+      "run": "lari",
+      "walk": "jalan",
+      "ride": "sepeda",
+      "swim": "renang"
+    },
+    "empty": {
+      "week": "Tidak ada aktivitas {{sport}} dalam 12 minggu terakhir.",
+      "month": "Tidak ada aktivitas {{sport}} dalam 12 bulan terakhir."
+    },
+    "weekOf": "Minggu {{date}}"
+  },
+  "detail": {
+    "title": "Latihan",
+    "errors": {
+      "notStored": "Latihan ini sudah tidak tersimpan",
+      "analysis": "Analisis tidak bisa dihitung: {{message}}"
+    },
+    "figure": {
+      "movingTime": "Waktu bergerak",
+      "duration": "Durasi",
+      "elapsed": "Waktu total",
+      "distance": "Jarak",
+      "calories": "Kalori",
+      "jumps": "Lompatan",
+      "steps": "Langkah",
+      "avgHr": "HR rata-rata",
+      "maxHr": "HR maks"
+    },
+    "unit": {
+      "kcal": "kcal",
+      "bpm": "bpm"
+    },
+    "gpsFailed": "Jam tidak menyediakan file GPS untuk latihan ini.",
+    "dynamics": {
+      "title": "Dinamika lari",
+      "gct": "Waktu kontak tanah",
+      "gctValue": "{{value}} ms",
+      "vo": "Osilasi vertikal",
+      "voValue": "{{value}} cm",
+      "vr": "Rasio vertikal",
+      "vrValue": "{{value}} %",
+      "gtb": "Keseimbangan kiri/kanan",
+      "gtbValue": "{{left}} / {{right}} %",
+      "chartLabel": "{{metric}}, rata-rata per menit",
+      "minute": "Menit {{n}}",
+      "how": "Dari mana angka ini?",
+      "explain": "Jam mengirim angka ini saat kamu berlari, dan CoHealth merata-ratakannya per menit. Hanya tampil kalau jam kamu mengirimnya. Untuk latihan yang disinkronkan sebelum fitur ini ada, angkanya bisa diambil ulang dari jam selama jam masih menyimpannya. Keseimbangan: angka pertama adalah sisi kiri sesuai kiriman jam; belum kami cocokkan dengan Huawei Health."
+    },
+    "effect": {
+      "title": "Efek latihan",
+      "aerobic": "Efek aerobik",
+      "anaerobic": "Efek anaerobik",
+      "points": "Poin latihan",
+      "watchLoad": "Beban latihan jam",
+      "recovery": "Waktu pulih",
+      "recoveryValue_other": "{{value}} jam ({{source}})",
+      "vo2max": "VO2max",
+      "vo2Value": "{{value}} ml/kg/mnt ({{source}})",
+      "valueWord": "{{value}}, {{word}} ({{source}})",
+      "valueSource": "{{value}} ({{source}})",
+      "how": "Cara dihitung",
+      "explainWatch": "Angka dari jam adalah yang dilaporkan jam setelah latihan ini, apa adanya. Efek latihan berskala 0 sampai 5. Satuan poin latihan dan beban dari jam belum kami pastikan, dan beban jam bukan TRIMP. VO2max dari jam dibulatkan ke bawah ke bilangan bulat; nilai di luar 10 sampai 90 tidak ditampilkan.",
+      "explainEstimate": "Angka dari jam adalah yang dilaporkan jam setelah latihan ini, apa adanya. Efek latihan berskala 0 sampai 5. Jam tidak melaporkan efek aerobik, jadi ini perkiraan CoHealth dari TRIMP latihan ini: 5 x (1 - e^(-TRIMP / 150)). Satuan poin latihan dan beban dari jam belum kami pastikan, dan beban jam bukan TRIMP. VO2max dari jam dibulatkan ke bawah ke bilangan bulat; nilai di luar 10 sampai 90 tidak ditampilkan."
+    },
+    "burn": {
+      "title": "Lemak dan karbo terbakar",
+      "fat": "Lemak",
+      "carbs": "Karbo",
+      "zoneRow": "Zona {{zone}} {{label}}",
+      "grams": "lemak {{fat}} g, karbo {{carbs}} g",
+      "how": "Bagaimana ini dihitung?",
+      "explain": "Perkiraan dari CoHealth, jam tidak mengukurnya: {{kcal}} kcal dibagi menurut waktu yang benar-benar kamu habiskan di tiap detak jantung, dengan maksimum {{maxHr}} bpm (dari Zona HR di Pengaturan, bawaannya 220 dikurangi usiamu). Usaha yang lebih ringan membakar porsi lemak yang lebih besar.",
+      "below": "Di bawah zona"
+    },
+    "more": {
+      "title": "Statistik lainnya",
+      "avgPace": "Pace rata-rata",
+      "bestPace": "Pace terbaik",
+      "avgSpeed": "Kecepatan rata-rata",
+      "topSpeed": "Kecepatan tertinggi",
+      "lowestHr": "Detak jantung terendah",
+      "highest": "Titik tertinggi",
+      "lowest": "Titik terendah",
+      "peakPower": "Daya puncak",
+      "maxDepth": "Kedalaman maksimum",
+      "imported": "Diimpor dari file FIT {{brand}}. Tetap di ponsel ini, tidak dikirim ke cloud atau {{health}}.",
+      "healthIos": "Apple Health",
+      "healthAndroid": "Health Connect",
+      "partial": "Baru terunduh sebagian; sinkronisasi berikutnya mengambil sisanya.",
+      "missing": "Sebagian data latihan ini tidak sampai dari jam, jadi sebagian mungkin hilang.",
+      "recordedBy": "Direkam oleh",
+      "removedWatch": "Jam yang sudah dihapus",
+      "phone": "HP",
+      "sensor": "Sensor",
+      "sensorSilent": "tidak ada data masuk",
+      "sensorNoDataNotice": "{{name}} tidak mengirim data selama latihan ini. Sensor sepeda tidur sampai pedal diputar, jadi putar pedal sebentar sebelum mulai dan lihat statusnya di layar rekam.",
+      "sensorSpeedNotice": "{{name}} dalam mode kecepatan, jadi latihan ini tidak punya data kadence. Kalau dipasang di engkol, ganti ke mode kadence di aplikasi sensornya.",
+      "kcalHr": "Kalori dihitung dari detak jantung.",
+      "kcalMet": "Kalori perkiraan (MET). Pasang strap detak jantung untuk hitungan yang lebih akurat."
+    },
+    "value": {
+      "perMin": "{{value}} /mnt"
+    },
+    "swim": {
+      "title": "Berenang",
+      "style": "Gaya",
+      "laps": "Lap",
+      "pool": "Panjang kolam",
+      "strokes": "Ayunan",
+      "strokeRate": "Laju ayunan",
+      "swolf": "SWOLF"
+    },
+    "route": {
+      "none": "Tidak ada jejak GPS tersimpan untuk latihan ini.",
+      "a11y_other": "Rute dengan {{count}} titik GPS"
+    }
+  },
+  "sport": {
+    "running": "Lari",
+    "walking": "Jalan kaki",
+    "biking": "Bersepeda",
+    "mountain_hike": "Mendaki gunung",
+    "indoor_running": "Lari dalam ruangan",
+    "pool_swimming": "Berenang di kolam",
+    "indoor_cycling": "Bersepeda dalam ruangan",
+    "swimming_open_water": "Berenang (air terbuka)",
+    "trail_run": "Lari trail",
+    "indoor_walking": "Jalan kaki dalam ruangan",
+    "hiking": "Hiking",
+    "jumping_rope": "Lompat tali",
+    "free_diving": "Freediving",
+    "apnea_training": "Latihan apnea",
+    "apnea_test": "Tes apnea",
+    "scuba_diving": "Menyelam scuba",
+    "ping_pong": "Tenis meja",
+    "badminton": "Bulu tangkis",
+    "tennis": "Tenis",
+    "soccer": "Sepak bola",
+    "basketball": "Bola basket",
+    "volleyball": "Bola voli",
+    "elliptical_trainer": "Elliptical",
+    "rowing_machine": "Mesin dayung",
+    "stepper": "Stepper",
+    "yoga": "Yoga",
+    "pilates": "Pilates",
+    "aerobics": "Aerobik",
+    "strength_training": "Latihan kekuatan",
+    "spinning": "Spinning",
+    "air_walker": "Air walker",
+    "high_intensity_interval_training": "Latihan interval intensitas tinggi",
+    "crossfit": "CrossFit",
+    "functional_training": "Latihan fungsional",
+    "physical_training": "Latihan fisik",
+    "taekwondo": "Taekwondo",
+    "boxing": "Tinju",
+    "free_sparring": "Sparring bebas",
+    "karate": "Karate",
+    "fencing": "Anggar",
+    "belly_dance": "Tari perut",
+    "jazz_dance": "Tari jazz",
+    "latin_dance": "Tari latin",
+    "ballet": "Balet",
+    "core_training": "Latihan inti",
+    "body_combat": "Body combat",
+    "kendo": "Kendo",
+    "horizontal_bar": "Palang tunggal",
+    "parallel_bars": "Palang sejajar",
+    "street_dance": "Street dance",
+    "roller_skating": "Sepatu roda",
+    "martial_arts": "Bela diri",
+    "plaza_dancing": "Dansa lapangan",
+    "tai_chi": "Tai chi",
+    "dance": "Menari",
+    "hula_hoop": "Hula hoop",
+    "frisbee": "Frisbee",
+    "darts": "Dart",
+    "archery": "Panahan",
+    "horse_riding": "Berkuda",
+    "laser_tag": "Laser tag",
+    "kite_flying": "Main layangan",
+    "tug_of_war": "Tarik tambang",
+    "swing": "Ayunan",
+    "stairs": "Tangga",
+    "obstacle_race": "Lomba rintangan",
+    "pool": "Biliar",
+    "bowling": "Boling",
+    "shuttlecock": "Shuttlecock",
+    "handball": "Bola tangan",
+    "baseball": "Bisbol",
+    "softball": "Sofbol",
+    "cricket": "Kriket",
+    "rugby": "Rugbi",
+    "beach_soccer": "Sepak bola pantai",
+    "beach_volleyball": "Bola voli pantai",
+    "gateball": "Gateball",
+    "hockey": "Hoki",
+    "squash": "Squash",
+    "sepak_takraw": "Sepak takraw",
+    "dodgeball": "Dodgeball",
+    "sailing": "Berlayar",
+    "surfing": "Selancar",
+    "fishing": "Memancing",
+    "rafting": "Arung jeram",
+    "dragon_boat": "Perahu naga",
+    "canoeing": "Kano",
+    "rowing": "Mendayung",
+    "water_scooter": "Skuter air",
+    "standup_paddleboarding": "Stand-up paddleboarding",
+    "ice_skating": "Seluncur es",
+    "ice_hockey": "Hoki es",
+    "curling": "Curling",
+    "bobsleigh": "Bobsleigh",
+    "sledding": "Meluncur salju",
+    "biathlon": "Biatlon",
+    "skateboarding": "Skateboard",
+    "rock_climbing": "Panjat tebing",
+    "bungee_jumping": "Bungee jumping",
+    "parkour": "Parkour",
+    "bmx": "BMX",
+    "orienteering": "Orienteering",
+    "parachuting": "Terjun payung",
+    "auto_racing": "Balap mobil",
+    "esports": "Esports",
+    "padel": "Padel",
+    "exercise": "Olahraga",
+    "run": "Lari",
+    "walk": "Jalan kaki",
+    "ride": "Bersepeda",
+    "treadmill_run": "Lari treadmill",
+    "indoor_ride": "Bersepeda dalam ruangan",
+    "hike": "Mendaki",
+    "workout": "Latihan",
+    "outdoor_run": "Lari luar ruangan",
+    "unknownType": "Latihan (tipe {{type}})",
+    "withBrand": "{{sport}} ({{brand}})"
+  },
+  "manual": {
+    "title": "Catat latihan",
+    "intro": "Untuk lari, jalan, atau sepeda yang tidak direkam jam. Detak jantung dan rute tidak ada, kalori diperkirakan.",
+    "day": "Hari",
+    "days": {
+      "0": "Hari ini",
+      "1": "Kemarin",
+      "2": "2 hari lalu"
+    },
+    "start": "Mulai (jam:menit)",
+    "minutes": "Lama (menit)",
+    "km": "Jarak (km)",
+    "kcal": "Kalori",
+    "optional": "Opsional",
+    "estimate": "Kalori diperkirakan {{kcal}} kcal dengan berat {{kg}} kg. Isi kolom Kalori untuk memakai angkamu sendiri.",
+    "save": "Simpan latihan",
+    "errors": {
+      "clock": "Isi jam mulai seperti 07:30.",
+      "minutes": "Isi lama latihan antara 1 dan 1440 menit.",
+      "km": "Jarak harus antara 0,01 dan 500 km, atau kosongkan.",
+      "kcal": "Kalori harus berupa angka lebih dari 0, atau kosongkan.",
+      "future": "Waktu mulai belum terjadi."
+    }
+  },
+  "record": {
+    "title": "Rekam latihan",
+    "setup": {
+      "sensors": "Sensor",
+      "noSensors": "Belum ada sensor yang dipasangkan. Strap detak jantung atau sensor sepeda bisa kamu tambah kapan saja, tidak wajib.",
+      "sensorsNote": "Sensor yang diatur tersambung otomatis akan tersambung begitu kamu menekan Mulai.",
+      "stepsOn": "Langkah dan kadens dihitung dari penghitung langkah di HP. Datanya tidak keluar dari HP.",
+      "aboutTitle": "Apa arti indikator ini?",
+      "chip": {
+        "gpsOff": "Tanpa GPS",
+        "gpsPermission": "Izin lokasi",
+        "gpsSearching": "Mencari GPS",
+        "gpsWeak": "GPS lemah",
+        "gpsMeters": "GPS {{meters}} m",
+        "sensors_other": "{{count}} sensor",
+        "sensorsA11y_other": "{{count}} sensor akan tersambung saat mulai. Buka daftar sensor.",
+        "sensorsNoneA11y": "Belum ada sensor yang tersambung otomatis. Buka daftar sensor.",
+        "steps": "Langkah",
+        "stepsOnA11y": "Langkah dan kadens dari HP aktif. Ketuk untuk penjelasan.",
+        "stepsOffA11y": "Langkah dan kadens dari HP belum aktif. Ketuk untuk mengaktifkannya.",
+        "band": "Band",
+        "bandConnectedA11y": "Band terhubung. Buka tab Jam.",
+        "bandConnectingA11y": "Sedang menghubungkan band. Buka tab Jam.",
+        "bandDisconnectedA11y": "Band tidak terhubung. Buka tab Jam untuk menghubungkannya."
+      },
+      "map": {
+        "searching": "Mencari posisimu. Peta muncul begitu GPS menemukan sinyal.",
+        "needsLocation": "Peta menampilkan posisimu setelah izin lokasi diberikan."
+      },
+      "actions": {
+        "routes": "Rute",
+        "loop": "Loop"
+      },
+      "gpsNote": "GPS HP merekam rute dan jarak latihan ini.",
+      "noGpsNote": "Tanpa GPS. Jarak dan kecepatan datang dari sensor, kalau ada.",
+      "gnssHint": "Jam bilang data GNSS kedaluwarsa? Itu wajar. GPS tetap jalan, cuma butuh 30–60 detik di luar ruangan. Tunggu ikon GPS sebelum mulai.",
+      "gnssWhy": "Kenapa?",
+      "gnssWhyBody": "Data bantuan GPS jam Huawei hanya bisa datang dari Huawei Health. CoHealth mengirim lokasi dan waktu HP-mu untuk membantu titik GPS pertama. Jamnya tidak rusak.",
+      "start": "Mulai",
+      "prepareError": "Tidak bisa menyiapkan rekaman: {{error}}",
+      "bluetoothOff": "Bluetooth mati. Nyalakan dulu supaya sensor bisa tersambung."
+    },
+    "permission": {
+      "continue": "Lanjut",
+      "openSettings": "Buka pengaturan",
+      "location": {
+        "title": "Lokasi presisi",
+        "body": "Rute, jarak, dan pace dihitung dari GPS HP. Lokasimu hanya dipakai selama kamu merekam latihan.",
+        "denied": "Izin lokasi presisi belum diberikan, jadi latihan di luar ruangan tidak bisa direkam. Buka pengaturan untuk mengizinkannya, atau pilih olahraga dalam ruangan."
+      },
+      "bluetooth": {
+        "title": "Bluetooth",
+        "body": "Dipakai untuk menyambung strap detak jantung dan sensor lain yang sudah kamu pasangkan.",
+        "denied": "Izin Bluetooth belum diberikan, jadi sensor tidak akan tersambung. Kamu tetap bisa merekam tanpa sensor, atau buka pengaturan untuk mengizinkannya."
+      },
+      "steps": {
+        "title": "Hitung langkah dan kadens dari HP",
+        "body": "Opsional. Penghitung langkah di HP dipakai untuk kadens dan jumlah langkah saat kamu lari, jalan, atau hiking dengan HP di saku, tangan, atau armband. Datanya tidak keluar dari HP. Kamu tetap bisa mulai tanpa izin ini.",
+        "denied": "Izin penghitung langkah belum diberikan, jadi rekaman ini tidak punya kadens dan langkah dari HP. Rekaman tetap jalan. Buka pengaturan kalau kamu ingin mengizinkannya."
+      }
+    },
+    "gps": {
+      "searching": "Mencari sinyal GPS",
+      "ready": "GPS siap, akurasi {{meters}} m",
+      "readyNoAccuracy": "GPS siap",
+      "fair": "Sinyal GPS sudah cukup, akurasi {{meters}} m. Akurasinya terus membaik selama kamu merekam.",
+      "weak": "Sinyal GPS lemah, akurasi {{meters}} m. Cari tempat yang lebih terbuka."
+    },
+    "ready": {
+      "hint": "Kamu bisa mulai tanpa menunggu GPS. Jarak dihitung begitu sinyalnya siap.",
+      "hintNoGps": "Tekan Mulai kalau kamu sudah siap.",
+      "noPhoneSteps": "Penghitung langkah HP tidak aktif, jadi kadens dan langkah hanya terekam kalau ada sensor lari yang tersambung.",
+      "noService": "Layar mati bisa menghentikan rekaman. Izinkan notifikasi dan matikan penghemat baterai untuk CoHealth di pengaturan HP supaya rekaman tetap jalan.",
+      "start": "Mulai",
+      "cancel": "Batal"
+    },
+    "sensor": {
+      "connected": "Terhubung",
+      "connecting": "Menghubungkan",
+      "disconnected": "Belum terhubung",
+      "willConnect": "Tersambung otomatis saat mulai",
+      "a11y": "{{name}}, {{state}}",
+      "role": {
+        "hr": "Detak jantung",
+        "speed": "Kecepatan",
+        "cadence": "Kadens",
+        "power": "Daya",
+        "pod": "Pod lari"
+      }
+    },
+    "sensorError": {
+      "off": "Bluetooth mati, jadi sensor belum tersambung. Nyalakan Bluetooth supaya sensornya terbaca.",
+      "permission": "Izin Bluetooth belum diberikan, jadi sensor belum tersambung.",
+      "unavailable": "HP ini tidak mendukung Bluetooth LE, jadi sensor tidak bisa dipakai.",
+      "other": "Sensor belum bisa tersambung. Rekaman tetap bisa jalan tanpa sensor."
+    },
+    "live": {
+      "status": {
+        "recording": "Merekam",
+        "paused": "Dijeda"
+      },
+      "time": "Waktu",
+      "timeA11y": "Waktu latihan {{value}}",
+      "distance": "Jarak",
+      "pace": "Pace",
+      "speed": "Kecepatan",
+      "hr": "Detak jantung",
+      "cadence": "Kadens",
+      "power": "Daya",
+      "calories": "Kalori",
+      "zone": "Zona {{zone}}: {{label}}",
+      "pausedBanner": "Rekaman dijeda. Waktu dan jarak berhenti sampai kamu lanjutkan.",
+      "sensors": "Sensor",
+      "pause": "Jeda",
+      "resume": "Lanjut",
+      "lap": "Lap",
+      "finish": "Selesai",
+      "lapName": "Lap {{number}}",
+      "lapNow": "Lap sekarang",
+      "lapStats": "{{distance}} · {{time}}",
+      "laps": "Lap sebelumnya",
+      "lapStatsHr": "{{distance}} · {{time}} · {{hr}} bpm",
+      "saving": "Menyimpan latihan",
+      "saveFailed": "Latihan belum tersimpan: {{error}}. Datamu masih aman, coba simpan lagi.",
+      "saveAgain": "Simpan lagi"
+    },
+    "finish": {
+      "title": "Selesai latihan?",
+      "time": "Waktu",
+      "distance": "Jarak",
+      "calories": "Kalori",
+      "strava": "Kirim ke Strava",
+      "stravaHint": "Diunggah setelah latihan tersimpan.",
+      "save": "Simpan latihan",
+      "resume": "Lanjutkan latihan",
+      "discard": "Buang latihan",
+      "nothing": "Belum ada data yang terekam, jadi tidak ada latihan yang disimpan.",
+      "discardTitle": "Buang latihan ini?",
+      "discardMessage": "Rekaman ini dihapus dan tidak bisa dikembalikan.",
+      "discardConfirm": "Buang"
+    },
+    "banner": {
+      "recording": "Sedang merekam",
+      "paused": "Rekaman dijeda",
+      "unsaved": "Latihan belum tersimpan",
+      "ready": "Siap merekam",
+      "progress": "{{sport}} · {{time}} · {{distance}}",
+      "a11y": "{{title}}. {{detail}}. Buka rekaman."
+    },
+    "bandLink": {
+      "starting": "Memulai di band…",
+      "linked": "Band terhubung",
+      "refused": "Band tidak memulai latihan. Hanya ponsel yang merekam.",
+      "connecting": "Band tidak terhubung. Ponsel yang merekam; band ikut mulai begitu terhubung.",
+      "unsupported": "Band ini tidak bisa memulai latihan dari ponsel. Ponsel yang merekam; detak jantung dari band tetap dipakai.",
+      "nobuild": "Versi aplikasi ini belum bisa memulai band. Hanya ponsel yang merekam.",
+      "ended": "Band menghentikan latihannya. Rekaman di ponsel dijeda.",
+      "setting": "Mulai band bersama lari",
+      "settingHint": "Band ikut mulai, jeda, dan berhenti bersama lari, lalu mengirim detak jantung ke ponsel. Jika band menolak, ponsel tetap merekam sendiri."
+    }
+  },
+  "liveEntry": {
+    "ready": "Siap merekam",
+    "recording": "Merekam",
+    "paused": "Dijeda",
+    "unsaved": "Belum tersimpan",
+    "detail": "{{sport}} · {{time}}",
+    "a11y": "{{status}}. {{detail}}. Buka rekaman."
+  },
+  "delete": {
+    "menu": "Menu latihan",
+    "action": "Hapus latihan",
+    "title": "Hapus latihan ini?",
+    "message": "{{sport}}, {{date}}. Latihan ini dihapus dari CoHealth di HP ini, dari cloud, dan dari catatan olahraga di JoyoRogo, dan jam-mu tidak akan membawanya kembali. Aktivitas di Strava tidak ikut terhapus.",
+    "withPost": "{{sport}}, {{date}}. Latihan ini dihapus dari CoHealth di HP ini, dari cloud, dan dari catatan olahraga di JoyoRogo, dan jam-mu tidak akan membawanya kembali. Aktivitas di Strava tidak ikut terhapus.\n\nHapus juga postingan di feed?",
+    "confirm": "Hapus",
+    "withPostYes": "Hapus latihan dan postingan",
+    "withPostNo": "Hapus latihan saja",
+    "done": "Latihan dihapus",
+    "undo": "Urungkan",
+    "undoA11y": "Urungkan penghapusan {{sport}}"
+  },
+  "export": {
+    "title": "Ekspor file",
+    "formats": ".fit · GPX",
+    "save": {
+      "fit": "Simpan file .fit",
+      "gpx": "Simpan file GPX"
+    },
+    "saveFiles": {
+      "fit": "Simpan .fit ke Files",
+      "gpx": "Simpan GPX ke Files"
+    },
+    "share": {
+      "fit": "Bagikan file .fit",
+      "gpx": "Bagikan file GPX"
+    },
+    "saved": "Tersimpan di {{folder}}",
+    "otherFolder": "Simpan di folder lain"
+  },
+  "refetch": {
+    "action": "Ambil ulang dari jam",
+    "hint": "Lari ini disinkronkan sebelum dinamika lari disimpan. Kalau jam masih menyimpan datanya, CoHealth bisa membacanya lagi.",
+    "running": "Mengambil data lari dari jam...",
+    "progress": "Mengambil {{done}} dari {{total}}",
+    "single": {
+      "updated": "Dinamika lari diperbarui dari jam.",
+      "unchanged": "Jam mengirim angka yang sama dengan yang sudah tersimpan. Tidak ada yang berubah.",
+      "no_dynamics": "Jam masih menyimpan latihan ini, tetapi tanpa dinamika lari. Mungkin jam atau mode olahraganya tidak mengukurnya.",
+      "gone": "Latihan ini sudah tidak ada di jam, jadi tidak bisa diambil ulang.",
+      "failed": "Jam tidak menjawab dengan benar. Dekatkan jam ke ponsel lalu coba lagi."
+    },
+    "result": {
+      "updated_other": "{{count}} lari diperbarui",
+      "unchanged_other": "{{count}} sudah lengkap",
+      "noDynamics_other": "{{count}} tanpa dinamika di jam",
+      "gone_other": "{{count}} sudah tidak ada di jam",
+      "failed_other": "{{count}} gagal diambil, coba lagi",
+      "none": "Tidak ada yang diambil.",
+      "stopped": "Berhenti di tengah jalan: {{message}}"
+    },
+    "bulkHint": "Untuk lari yang disinkronkan sebelum dinamika lari disimpan: CoHealth meminta jam mengirim ulang datanya, hanya untuk yang masih ada di jam. Yang ditambahkan hanya angka dinamikanya, data lain tidak berubah.",
+    "bulkAction": "Ambil ulang dinamika lari",
+    "bulkCount_other": "{{count}} lari bisa dicoba",
+    "bulkNone": "Tidak ada lari yang perlu diambil ulang."
+  },
+  "zones": {
+    "hrNote": "Zona mengikuti zona detak jantungmu yang sekarang, juga untuk latihan lama. Bawaannya lima zona di 50-60, 60-70, 70-80, 80-90, dan 90-100 persen dari HR maksimal; dengan metode cadangan HR ada enam zona seperti di jam (pemanasan dari 50 persen cadangan, lalu aerobik dasar dan seterusnya). Persentase menunjukkan porsi waktu yang dihabiskan di tiap zona. Strain tidak memakai zona ini: strain selalu menghitung persentase tetap dari HR maksimal."
+  }
+}

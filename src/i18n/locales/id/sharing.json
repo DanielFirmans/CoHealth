@@ -1,0 +1,289 @@
+{
+  "share": {
+    "caption": "Dicatat dengan CoHealth",
+    "workout": {
+      "heading": "Bagikan latihan"
+    },
+    "targets": {
+      "instagram": "Instagram",
+      "copy": "Salin",
+      "save": "Simpan",
+      "more": "Lainnya",
+      "threads": "Threads"
+    },
+    "toasts": {
+      "copied": "Tersalin",
+      "saved": "Tersimpan di foto kamu"
+    },
+    "errors": {
+      "photoTake": "Tidak bisa mengambil foto: {{error}}",
+      "photoLoad": "Tidak bisa memuat foto: {{error}}",
+      "copy": "Tidak bisa menyalin gambar: {{error}}",
+      "save": "Tidak bisa menyimpan gambar: {{error}}",
+      "share": "Tidak bisa membagikan gambar: {{error}}",
+      "photosDenied": "Akses foto untuk CoHealth sedang mati. Nyalakan di Pengaturan.",
+      "openSettings": "Buka Pengaturan"
+    },
+    "photosDialog": {
+      "title": "Akses foto",
+      "instagram": "Instagram membuka gambar dari galeri foto kamu, jadi CoHealth menyimpan gambar ini di sana dulu. Setelah ini HP kamu akan meminta izin.",
+      "save": "CoHealth menambahkan gambar ini ke foto kamu. Foto yang sudah ada tidak dibaca. Setelah ini HP kamu akan meminta izin.",
+      "confirm": "Lanjut"
+    }
+  },
+  "strava": {
+    "title": "Strava",
+    "recordedWith": "Direkam dengan {{device}}",
+    "viewOn": "View on Strava",
+    "connectHint": "Hubungkan Strava untuk mengirim latihan ini lengkap dengan jarak, kalori, detak jantung, dan rute.",
+    "setUp": "Atur Strava",
+    "status": "Status",
+    "notSent": "Belum terkirim",
+    "statuses": {
+      "processing": "Strava masih memprosesnya",
+      "done": "Terkirim ke Strava",
+      "failed": "Gagal terkirim, coba lagi",
+      "rejected": "Strava menolak filenya"
+    },
+    "downloading": "Masih mengunduh dari jam. Kirim setelah sinkronisasi berikutnya.",
+    "check": "Cek Strava",
+    "send": "Kirim ke Strava",
+    "signIn": "Masuk dengan JoyoRogo (Lainnya, Kesehatan dan cloud) untuk mengirim.",
+    "manual": {
+      "action": "Unggah ke Strava (manual)",
+      "actionHint": "Di halaman unggah Strava sendiri, tanpa sambungan. Kamu masuk ke Strava di sana sendiri.",
+      "title": "Unggah ke Strava",
+      "preparing": "Menyiapkan file .fit…",
+      "loginHint": "Masuk ke Strava pakai email dan kata sandi. Login Google tidak bisa di sini: Google memblokirnya di dalam aplikasi.",
+      "direct": "Ketuk Choose files di Strava: CoHealth langsung memberi file {{file}}. Lalu selesaikan di Strava.",
+      "files": "iPhone ini belum bisa memberi file langsung ke Strava. Simpan dulu {{file}} ke Files, lalu ketuk Choose files di Strava dan pilih file itu dari Files.",
+      "saveToFiles": "Simpan ke Files",
+      "handedOver": "{{file}} sudah masuk ke Strava. Setelah Strava menampilkan aktivitasnya, ketuk Sudah diunggah.",
+      "loadError": "Halaman Strava tidak terbuka: {{error}}",
+      "retry": "Coba lagi",
+      "markDone": "Sudah diunggah",
+      "openBrowser": "Buka di browser (login Google bisa)",
+      "status": "Diunggah manual",
+      "markedOn": "Ditandai {{date}}",
+      "unmark": "Ternyata belum diunggah",
+      "inApp": "Di dalam CoHealth (login email & password)",
+      "chooseTitle": "Unggah latihan ini di halaman Strava. Pilih caranya:",
+      "browserHint": "Pilih file {{file}} dari Unduhan/Files. Kalau halaman minta, nyalakan Situs desktop.",
+      "otherWay": "Cara lain",
+      "remind": {
+        "channel": "Siap ke Strava",
+        "title": "Siap ke Strava",
+        "body": "{{workout}} kamu bisa dikirim ke Strava. Ketuk untuk unggah manual.",
+        "bodyMore": "{{workout}} kamu dan {{more}} latihan lain bisa dikirim ke Strava. Ketuk untuk unggah manual."
+      }
+    }
+  },
+  "coros": {
+    "title": "COROS Training Hub",
+    "viewOn": "Buka COROS Training Hub",
+    "connectHint": "Hubungkan akun COROS Training Hub untuk mengirim latihan ini langsung lengkap dengan jarak, kalori, detak jantung, dan rute.",
+    "setUp": "Atur COROS Training Hub",
+    "status": "Status",
+    "notSent": "Belum terkirim",
+    "statuses": {
+      "processing": "COROS masih memprosesnya",
+      "done": "Terkirim ke COROS Training Hub",
+      "failed": "Gagal terkirim, coba lagi",
+      "manual": "Diunggah manual"
+    },
+    "downloading": "Masih mengunduh dari jam. Kirim setelah sinkronisasi berikutnya.",
+    "check": "Cek status COROS",
+    "send": "Kirim ke COROS Training Hub",
+    "notConnected": "COROS Training Hub belum terhubung. Masuk dulu di pengaturan.",
+    "sessionMissing": "Sesi COROS belum tersimpan di perangkat ini. Masuk ulang di pengaturan COROS Training Hub.",
+    "importRejected": "COROS menolak file latihan ini.",
+    "stsFailed": "COROS menolak permintaan unggahan penyimpanan. Coba unggah manual lewat browser.",
+    "manual": {
+      "action": "Unggah ke COROS Training Hub",
+      "actionHint": "Simpan file .fit dan unggah di t.coros.com/admin/views/activities jika tidak ingin menghubungkan akun.",
+      "title": "Unggah ke COROS Training Hub",
+      "lead": "Kirim file .fit latihan ini langsung ke COROS Training Hub atau simpan dan impor lewat halaman aktivitas.",
+      "preparing": "Menyiapkan file .fit…",
+      "openBrowser": "Simpan .fit & buka COROS Training Hub",
+      "browserHint": "Di t.coros.com/admin/views/activities, ketuk Import Data lalu pilih {{file}} dari Unduhan/Files.",
+      "markDone": "Sudah diunggah",
+      "status": "Diunggah manual",
+      "markedOn": "Ditandai {{date}}",
+      "unmark": "Ternyata belum diunggah"
+    }
+  },
+  "huaweiHealth": {
+    "title": "Huawei Health Kit",
+    "status": "Status",
+    "fromHuawei": "Sudah berasal dari Huawei Health",
+    "connectHint": "Sambungkan HUAWEI ID agar latihan dari jam bisa terkirim ke cloud Huawei Health Kit.",
+    "setUp": "Atur HUAWEI ID",
+    "syncedOn": "Terkirim {{date}}",
+    "failed": "Gagal mengirim ke Huawei Health Kit",
+    "downloading": "Masih mengunduh dari jam. Kirim setelah sinkronisasi berikutnya.",
+    "sendNow": "Kirim ke Huawei Health Kit",
+    "resend": "Kirim ulang ke Huawei"
+  },
+  "fitImport": {
+    "sports": {
+      "RUNNING": "lari",
+      "WALKING": "jalan",
+      "CYCLING": "bersepeda",
+      "INDOOR_RUNNING": "lari treadmill",
+      "INDOOR_CYCLING": "sepeda statis",
+      "TRAIL_RUN": "lari trail",
+      "INDOOR_WALKING": "jalan di dalam ruangan",
+      "HIKING": "hiking",
+      "EXERCISE": "latihan"
+    },
+    "done": "Berhasil mengimpor {{sport}} {{distance}}, {{duration}}",
+    "doneNoDistance": "Berhasil mengimpor {{sport}}, {{duration}}",
+    "duplicate": "Sudah diimpor: {{sport}} pada {{when}} sudah ada di latihan kamu, jadi tidak ada yang ditambahkan.",
+    "overlap": "Jam kamu sudah merekam latihan ini ({{sport}}, {{when}}), jadi file tidak diimpor. Latihan dari jam tetap dipakai.",
+    "unfinished": "Impor belum selesai.",
+    "tooLarge": "File ini terlalu besar untuk jadi aktivitas FIT.",
+    "cannotOpen": "Tidak bisa membuka file: {{error}}",
+    "errors": {
+      "notFit": "Ini bukan file FIT. Pilih file .fit yang direkam bike computer kamu.",
+      "checksum": "File FIT ini rusak atau terpotong (checksum tidak cocok).",
+      "unreadable": "File FIT ini tidak bisa dibaca; sepertinya rusak.",
+      "notActivity": "Ini file FIT {{type}}, bukan file aktivitas. Pilih file dari lari atau gowes yang direkam.",
+      "noSession": "File FIT ini tidak punya sesi aktivitas (tidak ada total untuk gowes atau lari), jadi tidak ada yang bisa diimpor.",
+      "noStart": "File FIT ini tidak punya waktu mulai yang valid (jam perangkat belum diatur), jadi tidak bisa ditaruh di riwayat kamu.",
+      "noDuration": "File FIT ini tidak punya durasi, jadi tidak ada yang bisa diimpor."
+    }
+  },
+  "live": {
+    "title": "Latihan langsung",
+    "emptyTitle": "Tidak ada latihan berjalan",
+    "emptyDescription": "Jalan, lari, dan gowes di luar ruangan yang dimulai dari jam akan terbuka di sini. Di dalam ruangan, mulai dari jam, lalu ketuk Mulai.",
+    "start": "Mulai",
+    "finish": "Selesai",
+    "finishOnWatch": "Selesaikan latihan di jam. Layar ini ikut selesai.",
+    "stopFollowing": "Berhenti memantau di ponsel",
+    "workout": "Latihan",
+    "status": {
+      "searching": "Menunggu mulai di jam…",
+      "preparing": "Menunggu mulai di jam",
+      "running": "Langsung",
+      "paused": "Dijeda",
+      "ended": "Selesai"
+    },
+    "searchingHint": "Latihan belum dimulai. Waktu mulai berjalan setelah jam mendapat GPS dan latihan benar-benar berjalan di jam.",
+    "endPrompt": {
+      "title": "Jam sepertinya sudah berhenti",
+      "body": "Jam tidak melaporkan latihan yang berjalan, tapi belum memastikan sudah selesai. Akhiri latihan langsung ini?",
+      "finish": "Akhiri",
+      "keep": "Lanjutkan"
+    },
+    "timeA11y": "Waktu {{value}}",
+    "zone": "Zona {{zone}} · {{label}}",
+    "tiles": {
+      "distance": "Jarak",
+      "speed": "Kecepatan",
+      "pace": "Pace"
+    },
+    "burned": {
+      "title": "Terbakar sejauh ini",
+      "fat": "Lemak",
+      "carbs": "Karbohidrat",
+      "calories": "Kalori",
+      "figureA11y": "{{label}} {{value}} gram",
+      "fuel": "Saat ini {{fat}}% dari lemak, {{carbs}}% dari karbohidrat"
+    },
+    "calc": {
+      "title": "Bagaimana ini dihitung?",
+      "watch": "Perkiraan dari CoHealth, jam tidak mengukurnya: setiap kalori dibagi berdasarkan detak jantung kamu saat itu, dengan maksimum {{max}} bpm (220 dikurangi usiamu dari profil). Usaha yang lebih ringan membakar porsi lemak lebih besar.",
+      "phone": "Perkiraan dari CoHealth, jam tidak mengukurnya: setiap kalori dibagi berdasarkan detak jantung kamu saat itu, dengan maksimum {{max}} bpm (220 dikurangi usiamu dari profil). Usaha yang lebih ringan membakar porsi lemak lebih besar. Jam tidak mengirim kalori langsung ke CoHealth, jadi kalori juga dihitung dari detak jantung langsung, berat badan, usia, dan jenis kelamin kamu (Keytel 2005); layar jam bisa berbeda."
+    },
+    "more": {
+      "title": "Lainnya",
+      "steps": "Langkah",
+      "cadence": "Kadensi",
+      "stepRate": "{{value}} spm",
+      "speed": "Kecepatan",
+      "altitude": "Ketinggian",
+      "climb": "Tanjakan",
+      "descent": "Turunan",
+      "aerobicEffect": "Efek aerobik",
+      "anaerobicEffect": "Efek anaerobik",
+      "waiting": "Menunggu angka pertama dari jam.",
+      "ended": "Catatan lengkap (rute, split, grafik detak jantung) tiba pada sinkronisasi berikutnya dan muncul di Latihan."
+    },
+    "logStrength": "Catat sebagai latihan beban",
+    "sport": {
+      "run": "Lari",
+      "walk": "Jalan",
+      "ride": "Gowes",
+      "hike": "Hiking",
+      "inferred": "Jam meminta GPS, jadi ini sepertinya latihan di luar ruangan. Yang mana?"
+    },
+    "map": {
+      "waiting": "Menunggu posisi GPS ponsel",
+      "needsLocation": "Izin lokasi diperlukan untuk merekam rute GPS jam.",
+      "allowLocation": "Izinkan lokasi",
+      "openSettings": "Buka pengaturan"
+    },
+    "steps": {
+      "ask": "Kadensi, langkah, dan panjang langkah diambil dari penghitung langkah ponselmu (jam tidak mengirimnya). Untuk menampilkannya di sini, CoHealth meminta akses ke penghitung langkah.",
+      "denied": "Penghitung langkah belum diizinkan untuk CoHealth. Nyalakan Aktivitas fisik (Android) atau Gerakan & Kebugaran (iPhone) di pengaturan ponsel; hitungan mulai saat kamu kembali.",
+      "openSettings": "Buka pengaturan"
+    },
+    "route": {
+      "title": "Rute di peta",
+      "none": "Tanpa rute",
+      "choose": "Tambah rute",
+      "chosen": "Rute {{name}}, ketuk untuk mengganti",
+      "empty": "Belum ada rute tersimpan. Impor file GPX di Rute untuk menampilkannya di sini."
+    },
+    "fields": {
+      "title": "Kolom data",
+      "edit": "Ubah kolom data",
+      "close": "Tutup",
+      "back": "Kembali",
+      "done": "Selesai",
+      "count": "Jumlah kolom",
+      "big": "Kolom pertama besar",
+      "bigHint": "Mudah dibaca sekilas, untuk teman yang memandu ritme dengan ponselmu.",
+      "slotTitle": "Kolom {{number}}",
+      "shownIn": "Sekarang di kolom {{number}}, ditukar dengan itu",
+      "longPress": "Tahan untuk mengganti kolom ini",
+      "phoneLabel": "{{label}} (ponsel)",
+      "page": "Halaman {{current}} dari {{total}}",
+      "pagesHint": "Lebih dari {{count}} kolom masuk ke halaman berikutnya: geser kolom ke samping.",
+      "metric": {
+        "duration": "Waktu",
+        "distance": "Jarak",
+        "pace": "Pace",
+        "avgPace": "Pace rata-rata",
+        "speed": "Kecepatan",
+        "hr": "Detak jantung",
+        "hrZone": "Zona detak jantung",
+        "avgHr": "Detak jantung rata-rata",
+        "maxHr": "Detak jantung maks",
+        "calories": "Kalori",
+        "cadence": "Kadensi",
+        "steps": "Langkah",
+        "stride": "Panjang langkah",
+        "elevationGain": "Tanjakan",
+        "altitude": "Ketinggian"
+      }
+    },
+    "metronome": {
+      "title": "Metronom",
+      "hint": {
+        "vibration": "Getar di setiap ketukan langkah",
+        "sound": "Klik di setiap ketukan langkah, berbarengan dengan musikmu",
+        "both": "Klik dan getar di setiap ketukan langkah"
+      },
+      "mode": {
+        "vibration": "Getar",
+        "sound": "Bunyi",
+        "both": "Keduanya"
+      },
+      "slower": "Lebih lambat",
+      "faster": "Lebih cepat",
+      "value": "{{bpm}} ketukan per menit"
+    }
+  }
+}

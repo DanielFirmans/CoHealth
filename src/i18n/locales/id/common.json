@@ -1,0 +1,238 @@
+{
+  "actions": {
+    "save": "Simpan",
+    "cancel": "Batal",
+    "delete": "Hapus",
+    "close": "Tutup",
+    "ok": "OK",
+    "retry": "Coba lagi",
+    "back": "Kembali",
+    "next": "Lanjut",
+    "done": "Selesai",
+    "edit": "Ubah",
+    "add": "Tambah",
+    "share": "Bagikan",
+    "open": "Buka",
+    "later": "Nanti"
+  },
+  "state": {
+    "loading": "Memuat…",
+    "error": "Terjadi kesalahan",
+    "empty": "Belum ada data",
+    "on": "Nyala",
+    "off": "Mati"
+  },
+  "time": {
+    "justNow": "baru saja",
+    "minutesAgo_other": "{{count}} mnt lalu",
+    "hoursAgo_other": "{{count}} j lalu",
+    "today": "Hari ini",
+    "yesterday": "Kemarin"
+  },
+  "duration": {
+    "hm": "{{h}} j {{m}} mnt",
+    "m": "{{m}} mnt"
+  },
+  "units": {
+    "km": "{{value}} km",
+    "m": "{{value}} m",
+    "bpm": "{{value}} bpm",
+    "kcal": "{{value}} kcal",
+    "steps": "{{value}} langkah",
+    "spm": "{{value}} spm",
+    "w": "{{value}} W",
+    "kb": "{{value}} KB",
+    "mb": "{{value}} MB"
+  },
+  "nav": {
+    "today": "Hari ini",
+    "workouts": "Latihan",
+    "watch": "Jam",
+    "social": "Sosial",
+    "more": "Lainnya",
+    "start": "Mulai latihan"
+  },
+  "dbRecovery": {
+    "inline": "Data di ponsel kamu sedang diperbaiki. Tunggu sebentar lalu coba lagi.",
+    "repairingTitle": "Memperbaiki data",
+    "repairingBody": "Berkas data di ponsel kamu rusak. Kami selamatkan dulu yang masih terbaca.",
+    "repairedTitle": "Data kamu sudah diperbaiki",
+    "repairedBody": "Berkas data di ponsel sempat rusak. Semua yang masih terbaca sudah diselamatkan dan tidak ada yang hilang.",
+    "lostTitle": "Sebagian data sudah diselamatkan",
+    "lostBody": "Berkas data di ponsel sempat rusak. Yang masih terbaca sudah diselamatkan. Sisanya kami ambil lagi dari cloud kalau kamu sudah masuk, dan dari jam saat sinkronisasi berikutnya. Berkas lamanya kami simpan, tidak dihapus.",
+    "recreatedTitle": "Data di ponsel dibuat ulang",
+    "recreatedBody": "Berkas data di ponsel rusak dan tidak bisa dibaca sama sekali, jadi kami buat yang baru. Latihan kembali dari cloud kalau kamu sudah masuk, dan data jam diambil lagi saat sinkronisasi berikutnya. Berkas lamanya kami simpan, tidak dihapus.",
+    "failedTitle": "Data belum bisa diperbaiki",
+    "failedBody": "Berkas data di ponsel rusak dan perbaikan otomatis belum berhasil. Data kamu tidak dihapus. Coba lagi, atau tutup aplikasi lalu buka lagi.",
+    "pendingTitle": "Tutup aplikasi untuk menyelesaikan perbaikan",
+    "pendingBody": "Berkas data di ponsel rusak. Versi barunya sudah disiapkan dan dipasang saat aplikasi dibuka lagi. Tutup aplikasi sepenuhnya lalu buka lagi. Data kamu tidak dihapus.",
+    "retry": "Coba lagi",
+    "continue": "Buka aplikasi saja",
+    "dismiss": "Mengerti"
+  },
+  "language": {
+    "title": "Bahasa",
+    "auto": "Otomatis",
+    "id": "Indonesia",
+    "en": "English",
+    "hint": "Otomatis mengikuti bahasa HP kamu. Pilihan di sini berlaku untuk seluruh aplikasi."
+  },
+  "details": {
+    "title": "Detail",
+    "more": "Selengkapnya",
+    "less": "Ringkas"
+  },
+  "iosNotYet": "Ini belum tersedia di iOS.",
+  "errors": {
+    "notSignedIn": "Kamu belum masuk ke JoyoRogo.",
+    "cloudNotConfigured": "URL server cloud belum diatur. Isi EXPO_PUBLIC_JOYOFIT_CLOUD_URL (atau expo.extra.cloudUrl di app.json) lalu build ulang.",
+    "cloudUrlMissing": "URL server cloud belum diatur di build ini.",
+    "sessionRejected": "Sesi JoyoRogo ditolak. Keluar lalu masuk lagi.",
+    "sessionRejectedRetry": "Sesi JoyoRogo ditolak. Keluar, masuk lagi, lalu coba lagi.",
+    "sessionRejectedShort": "Sesi JoyoRogo ditolak. Masuk lagi.",
+    "serverAnswered": "Server cloud menjawab {{status}}.",
+    "serverAnsweredCode": "Server cloud menjawab {{status}} ({{code}}).",
+    "cloudLocked": "Cadangan cloud adalah bagian dari Joyo Pro.",
+    "rogoAnswered": "JoyoRogo menjawab {{status}}.",
+    "rogoSlow": "JoyoRogo lambat merespons, coba lagi.",
+    "rogoUnreachable": "JoyoRogo tidak terjangkau. Cek koneksi internetmu, lalu coba lagi.",
+    "appleNoData": "Apple tidak mengirim data masuk. Coba lagi.",
+    "appleNoCode": "Apple tidak mengirim kode otorisasi. Coba lagi.",
+    "appleFailed": "Masuk dengan Apple gagal. Coba lagi sebentar lagi.",
+    "signInFailed": "Gagal masuk.",
+    "deleteCloudFailed": "Gagal menghapus data cloud CoHealth ({{status}}). Coba lagi sebentar lagi.",
+    "deleteAccountFailed": "Gagal menghapus akun ({{status}}). Coba lagi sebentar lagi.",
+    "workoutGone": "Latihan ini sudah tidak tersimpan.",
+    "dbNewer": "Skema database v{{current}} lebih baru dari yang didukung aplikasi ini (v{{max}})."
+  },
+  "strava": {
+    "stravaNotConnected": "Strava belum terhubung. Hubungkan lagi di Lainnya, Strava.",
+    "appInactive": "Strava sedang menolak semua unggahan dari CoHealth (masalah di sisi kami, bukan akunmu). Tidak perlu menghubungkan ulang; coba kirim lagi nanti. Sementara bisa pakai Unggah ke Strava (manual).",
+    "refused": "Strava menolak berkasnya ({{status}}).",
+    "rateLimit": "Batas permintaan Strava tercapai; akan dicoba lagi nanti.",
+    "answered": "Strava menjawab {{status}}.",
+    "accessDenied": "Strava tidak terhubung: akses ditolak.",
+    "scopeMissing": "Strava tidak terhubung: CoHealth butuh izin \"unggah aktivitasmu\". Hubungkan lagi dan biarkan izinnya tercentang.",
+    "invalidState": "Penghubungan Strava terlalu lama. Coba lagi.",
+    "failed": "Strava tidak bisa dihubungkan. Coba lagi.",
+    "slotsFull": "Slot Strava penuh. Lihat Lainnya, Strava."
+  },
+  "cloudLine": {
+    "stays": "Cloud: tetap di HP ini (Joyo Pro menyinkronkannya)",
+    "notUploaded": "Cloud: belum diunggah (sekitar {{size}})",
+    "inCloud": "Cloud: sudah di cloud ({{size}})",
+    "inCloudStale": "Cloud: sudah di cloud ({{size}}), pembaruan menunggu (sekitar {{estimate}})"
+  },
+  "gps": {
+    "title": "GPS HP untuk latihan outdoor",
+    "body": "Saat kamu memulai latihan outdoor di jam, jam akan meminta GPS HP ini. CoHealth lalu membaca lokasi presisimu selama latihan berjalan dan mengirimnya ke jam lewat Bluetooth. Lokasi tidak disimpan atau diunggah, dan CoHealth tidak meminta akses lokasi di latar belakang.",
+    "notNow": "Nanti saja",
+    "continue": "Lanjut"
+  },
+  "meals": {
+    "watchMealName": "Dicatat di jam",
+    "watchMealFailed": "makanan dari jam tidak bisa ditulis ke JoyoRogo: {{error}}",
+    "goalsNotRead": "target tidak terbaca: {{error}}",
+    "watchNoAnswer": "Sambungan ke jam belum mengonfirmasi tepat waktu. Coba Kirim sekarang lagi.",
+    "withIssues": "{{note}}; {{issues}}",
+    "noteSent_other": "{{count}} makanan, {{kcal}} kcal, terkirim ke jam",
+    "noteStored_other": "{{count}} makanan, {{kcal}} kcal, disimpan untuk jam",
+    "noteSentGoal_other": "{{count}} makanan, {{kcal}} dari {{goal}} kcal, terkirim ke jam",
+    "noteStoredGoal_other": "{{count}} makanan, {{kcal}} dari {{goal}} kcal, disimpan untuk jam"
+  },
+  "theme": {
+    "classic": {
+      "name": "Classic",
+      "tagline": "Kertas hangat dan tinta teal. Mengikuti HP."
+    },
+    "sport": {
+      "name": "Sport",
+      "tagline": "Hitam dan hijau neon, angka tebal. Selalu gelap."
+    },
+    "ocean": {
+      "name": "Ocean",
+      "tagline": "Biru dan putih yang bersih. Mengikuti HP."
+    },
+    "amoled": {
+      "name": "AMOLED",
+      "tagline": "Hitam pekat dengan aksen putih. Selalu gelap."
+    },
+    "neon": {
+      "name": "Neon",
+      "tagline": "Lari malam: pink dan cyan di atas gelap, angka digital. Selalu gelap."
+    },
+    "sunset": {
+      "name": "Senja",
+      "tagline": "Ungu senja dan oranye bara, panel jam bergradasi. Selalu gelap."
+    },
+    "sogan": {
+      "name": "Sogan",
+      "tagline": "Cokelat sogan batik, indigo, dan emas, motif kawung di header, judul berkait. Mengikuti HP."
+    },
+    "retro": {
+      "name": "Retro",
+      "tagline": "Kertas krem, oranye, dan angka tebal ala nomor lomba. Selalu terang."
+    },
+    "forest": {
+      "name": "Hutan",
+      "tagline": "Hijau lumut dan kulit kayu, angka ala papan jalur. Mengikuti HP."
+    },
+    "soft": {
+      "name": "Lembut",
+      "tagline": "Pastel blush dan bentuk yang sangat membulat. Mengikuti HP."
+    },
+    "mono": {
+      "name": "Mono",
+      "tagline": "Hitam putih, sudut tajam, angka monospasi. Mengikuti HP."
+    },
+    "sakura": {
+      "name": "Sakura",
+      "tagline": "Pink bunga sakura dan mawar tua, judul berkait, kelopak di header. Mengikuti HP."
+    },
+    "lavender": {
+      "name": "Lavender",
+      "tagline": "Lilac muda dan ungu plum dengan judul membulat lembut. Mengikuti HP."
+    },
+    "peach": {
+      "name": "Persik",
+      "tagline": "Persik hangat, aksen koral, dan judul berkait. Selalu terang."
+    },
+    "rosegold": {
+      "name": "Rose Gold",
+      "tagline": "Gelap dengan teks blush, aksen emas rosé, dan panel jam tembaga. Selalu gelap."
+    },
+    "strawberry": {
+      "name": "Susu Stroberi",
+      "tagline": "Pink susu, kartu krem, dan bentuk paling membulat. Selalu terang."
+    },
+    "matcha": {
+      "name": "Matcha Latte",
+      "tagline": "Krem dan hijau matcha dengan teks membulat lembut. Selalu terang."
+    },
+    "titik": {
+      "name": "Titik",
+      "tagline": "Hitam dan putih tulang, garis tipis, angka dot-matrix dan satu warna merah untuk yang sedang aktif. Mengikuti HP."
+    }
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "description": "Tautan ini tidak mengarah ke halaman mana pun di CoHealth. Kalau baru ada pembaruan, tutup aplikasi lalu buka lagi.",
+    "home": "Ke beranda"
+  },
+  "chart": {
+    "hint": "Ketuk batang untuk melihat nilainya",
+    "noValue": "Tidak ada nilai"
+  },
+  "metric": {
+    "range": {
+      "D": "Hari",
+      "W": "Minggu",
+      "M": "Bulan",
+      "3M": "3 bln",
+      "Y": "Tahun"
+    },
+    "previous": "Periode sebelumnya",
+    "next": "Periode berikutnya",
+    "backToToday": "Kembali ke hari ini"
+  }
+}

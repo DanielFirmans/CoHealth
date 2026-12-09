@@ -1,0 +1,94 @@
+{
+  "name": "cohealth",
+  "version": "1.2.1",
+  "main": "expo-router/entry",
+  "dependencies": {
+    "@bacons/apple-targets": "^5.0.0",
+    "@better-auth/expo": "1.7.3",
+    "@expo-google-fonts/ibm-plex-mono": "^0.4.1",
+    "@expo-google-fonts/plus-jakarta-sans": "^0.4.2",
+    "@expo/vector-icons": "^15.0.2",
+    "@garmin/fitsdk": "^21.218.0",
+    "@maplibre/maplibre-react-native": "^11.5.0",
+    "@noble/ciphers": "^2.4.0",
+    "@noble/hashes": "^2.4.0",
+    "@react-native-google-signin/google-signin": "16.1.5",
+    "better-auth": "1.7.3",
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~57.0.2",
+    "expo": "~57.0.28",
+    "expo-apple-authentication": "~57.0.2",
+    "expo-brightness": "~57.0.2",
+    "expo-build-properties": "~57.0.22",
+    "expo-clipboard": "~57.0.2",
+    "expo-constants": "~57.0.21",
+    "expo-crypto": "~57.0.4",
+    "expo-document-picker": "~57.0.3",
+    "expo-file-system": "~57.0.7",
+    "expo-font": "~57.0.4",
+    "expo-iap": "6.0.2",
+    "expo-image-manipulator": "~57.0.21",
+    "expo-image-picker": "~57.0.20",
+    "expo-keep-awake": "~57.0.2",
+    "expo-linking": "~57.0.12",
+    "expo-media-library": "~57.0.5",
+    "expo-network": "~57.0.2",
+    "expo-notifications": "~57.0.23",
+    "expo-router": "~57.0.26",
+    "expo-screen-orientation": "~57.0.3",
+    "expo-secure-store": "~57.0.4",
+    "expo-splash-screen": "~57.0.10",
+    "expo-sqlite": "~57.0.4",
+    "expo-status-bar": "~57.0.1",
+    "expo-system-ui": "~57.0.4",
+    "expo-updates": "~57.0.26",
+    "expo-web-browser": "~57.0.3",
+    "fflate": "^0.8.3",
+    "i18next": "^26.5.2",
+    "intl-pluralrules": "^2.0.1",
+    "react": "19.2.3",
+    "react-i18next": "^17.1.0",
+    "react-native": "0.86.3",
+    "react-native-device-info": "15.0.2",
+    "react-native-safe-area-context": "~5.7.0",
+    "react-native-screens": "~4.26.0",
+    "react-native-share": "^12.3.1",
+    "react-native-svg": "15.15.4",
+    "react-native-view-shot": "5.1.0",
+    "react-native-webview": "13.16.1",
+    "sp-react-native-in-app-updates": "2.0.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "sharp": "^0.35.5",
+    "tsrs": "0.18.0-ts7.1.0-dev.20260929",
+    "typescript": "~6.0.3"
+  },
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "prebuild": "expo prebuild -p android",
+    "typecheck": "tsrs --noEmit",
+    "test": "bun test ./src/",
+    "lint": "expo lint",
+    "test:native": "cd android && ./gradlew :huawei-wear:testDebugUnitTest",
+    "test:ios-protocol": "cd modules/huawei-wear/ios/HuaweiProtocol && swift test",
+    "golden:ios": "modules/huawei-wear/ios/HuaweiProtocol/GoldenGen/run.sh"
+  },
+  "expo": {
+    "autolinking": {
+      "apple": {
+        "exclude": ["expo-iap"]
+      }
+    }
+  },
+  "overrides": {
+    "react-native-device-info": "15.0.2"
+  },
+  "private": true,
+  "license": "AGPL-3.0-or-later",
+  "patchedDependencies": {
+    "expo-document-picker@57.0.3": "patches/expo-document-picker@57.0.3.patch"
+  }
+}
