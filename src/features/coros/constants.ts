@@ -1,10 +1,18 @@
-/** COROS Training Hub API regions (`1 = en`, `2 = cn`, `3 = eu`). */
-export type CorosRegion = 'en' | 'eu' | 'cn';
+/** COROS Training Hub API regions (`1 = en`, `2 = cn`, `3 = eu`, `4 = sg`). */
+export type CorosRegion = 'en' | 'eu' | 'cn' | 'sg';
 
 export const COROS_API_BASE_URL: Record<CorosRegion, string> = {
   en: 'https://teamapi.coros.com',
   eu: 'https://teameuapi.coros.com',
   cn: 'https://teamcnapi.coros.com',
+  sg: 'https://teamsgapi.coros.com',
+};
+
+export const COROS_WEB_BASE_URL: Record<CorosRegion, string> = {
+  en: 'https://training.coros.com',
+  eu: 'https://trainingeu.coros.com',
+  cn: 'https://trainingcn.coros.com',
+  sg: 'https://trainingsg.coros.com',
 };
 
 export const COROS_DEFAULT_ACTIVITIES_URL = 'https://t.coros.com/admin/views/activities';
@@ -13,24 +21,10 @@ export const COROS_ACTIVITIES_URL: Record<CorosRegion, string> = {
   en: 'https://t.coros.com/admin/views/activities',
   eu: 'https://trainingeu.coros.com/admin/views/activities',
   cn: 'https://trainingcn.coros.com/admin/views/activities',
+  sg: 'https://trainingsg.coros.com/admin/views/activities',
 };
 
-export const COROS_FAQ_API_URL = 'https://faq.coros.com';
 export const COROS_STS_SALT = '9y78gpoERW4lBNYL';
-export const COROS_STS_APP_ID = '1660188068672619112';
-
-export interface CorosStsConfig {
-  env: string;
-  bucket: string;
-  service: 'aws' | 'aliyun';
-  sign: string;
-}
-
-export const COROS_STS_CONFIG: Record<CorosRegion, CorosStsConfig> = {
-  en: { env: 'en.prod', bucket: 'coros-s3', service: 'aws', sign: 'E34EF0E34A498A54A9C3EAEFC12B7CAF' },
-  eu: { env: 'eu.prod', bucket: 'eu-coros', service: 'aws', sign: '877571111A1EE5316E4B590103D4B5B3' },
-  cn: { env: 'cn.prod', bucket: 'coros-oss', service: 'aliyun', sign: '9AD4AA35AAFEE6BB1E847A76848D58DF' },
-};
 
 export interface CorosStorageConfig {
   bucket: string;
@@ -55,15 +49,22 @@ export const COROS_STORAGE_CONFIG: Record<CorosRegion, CorosStorageConfig> = {
   cn: {
     bucket: 'coros-oss',
     service: 'aliyun',
+    region: 'oss-cn-beijing',
     endpoint: 'https://oss-cn-beijing.aliyuncs.com',
+  },
+  sg: {
+    bucket: 'sg-coros',
+    service: 'aws',
+    region: 'ap-southeast-1',
+    endpoint: 'https://s3.ap-southeast-1.amazonaws.com',
   },
 };
 
-const REGION_BY_ID: Record<number, CorosRegion> = { 1: 'en', 2: 'cn', 3: 'eu' };
+const REGION_BY_ID: Record<number, CorosRegion> = { 1: 'en', 2: 'cn', 3: 'eu', 4: 'sg' };
 
-export const REGION_ID_BY_REGION: Record<CorosRegion, number> = { en: 1, cn: 2, eu: 3 };
+export const REGION_ID_BY_REGION: Record<CorosRegion, number> = { en: 1, cn: 2, eu: 3, sg: 4 };
 
-/** Maps COROS's numeric region id (`1 = en`, `2 = cn`, `3 = eu`) to {@link CorosRegion}. */
+/** Maps COROS's numeric region id (`1 = en`, `2 = cn`, `3 = eu`, `4 = sg`) to {@link CorosRegion}. */
 export function regionFromId(regionId: number | string): CorosRegion {
   const numericId = typeof regionId === 'string' ? Number(regionId) : regionId;
   const region = REGION_BY_ID[numericId];
@@ -72,7 +73,7 @@ export function regionFromId(regionId: number | string): CorosRegion {
 }
 
 export function isCorosRegion(value: string | null | undefined): value is CorosRegion {
-  return value === 'en' || value === 'eu' || value === 'cn';
+  return value === 'en' || value === 'eu' || value === 'cn' || value === 'sg';
 }
 
 /**

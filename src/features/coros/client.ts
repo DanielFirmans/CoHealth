@@ -1,10 +1,9 @@
 import {
   COROS_API_BASE_URL,
-  COROS_FAQ_API_URL,
   COROS_STORAGE_CONFIG,
-  COROS_STS_APP_ID,
-  COROS_STS_CONFIG,
   COROS_STS_SALT,
+  COROS_WEB_BASE_URL,
+  REGION_ID_BY_REGION,
   regionFromId,
   type CorosRegion,
 } from './constants';
@@ -89,7 +88,7 @@ interface AccountPayload {
 interface StsEnvelope {
   code?: number;
   msg?: string;
-  data?: { credentials?: string };
+  data?: { credentials?: string; service?: string };
 }
 
 interface RawBucketCredentials {
@@ -99,6 +98,7 @@ interface RawBucketCredentials {
   AccessKeySecret?: string;
   SecurityToken?: string;
   Region?: string;
+  Bucket?: string;
 }
 
 export interface CorosSession {
@@ -199,7 +199,7 @@ async function corosApiRequest<T>(
 
 /**
  * Signs in to COROS Training Hub with email and password (`account/login`), sending an MD5-hashed password.
- * Uses the discovery host so accounts from any region (`en`, `eu`, `cn`) resolve their authoritative `regionId`.
+ * Uses the discovery host so accounts from any region (`en`, `eu`, `cn`, `sg`) resolve their authoritative `regionId`.
  */
 export async function corosLogin(
   credentials: { email: string; password: string },
@@ -267,32 +267,45 @@ export async function corosVerifyToken(
   };
 }
 
-/** Fetches temporary S3/OSS upload credentials from `faq.coros.com/openapi/oss/sts`. */
+/** Fetches temporary S3/OSS upload credentials from `<trainingHost>/api/proxy/oss/sts` using the session cookie. */
 export async function fetchCorosSts(
   region: CorosRegion,
+  accessToken: string,
   fetchFn: FetchLike = globalThis.fetch,
 ): Promise<BucketCredentials> {
-  const config = COROS_STS_CONFIG[region];
+  const trimmed = accessToken.trim();
+  if (!trimmed) throw new CorosAuthError('COROS session token is required.');
+
   const storage = COROS_STORAGE_CONFIG[region];
-  const url = buildUrl(COROS_FAQ_API_URL, 'openapi/oss/sts', {
-    bucket: config.bucket,
-    service: config.service,
-    v: '2',
-    app_id: COROS_STS_APP_ID,
-    sign: config.sign,
-  });
-  const res = await fetchWithTimeout(url, { method: 'GET' }, REQUEST_TIMEOUT_MS, fetchFn);
+  const url = buildUrl(COROS_WEB_BASE_URL[region], 'api/proxy/oss/sts');
+  const res = await fetchWithTimeout(
+    url,
+    {
+      method: 'GET',
+      credentials: 'omit',
+      headers: {
+        Accept: 'application/json',
+        Cookie: `CPL-coros-token=${trimmed}; CPL-coros-region=${REGION_ID_BY_REGION[region]}`,
+      },
+    },
+    REQUEST_TIMEOUT_MS,
+    fetchFn,
+  );
   const text = await res.text();
   let body: StsEnvelope;
   try {
     body = JSON.parse(text) as StsEnvelope;
   } catch (cause) {
+    if (res.status === 401 || res.status === 403) throw new CorosAuthError();
     throw new CorosHttpError(`COROS STS returned non-JSON response (HTTP ${res.status})`, { status: res.status, url, cause });
   }
 
   const code = body.code ?? res.status;
+  if (res.status === 401 || res.status === 403 || code === 401 || code === 403) {
+    throw new CorosAuthError(redactToken(body.msg || 'COROS session is invalid or expired.', trimmed));
+  }
   if (code !== 200 || !body.data?.credentials) {
-    throw new CorosStsError(body.msg ?? `STS request failed (${code})`, code);
+    throw new CorosStsError(redactToken(body.msg ?? `STS request failed (${code})`, trimmed), code);
   }
 
   const encoded = body.data.credentials.replace(COROS_STS_SALT, '');
@@ -310,12 +323,18 @@ export async function fetchCorosSts(
     throw new CorosStsError(`COROS STS credentials for ${region} are incomplete`, code);
   }
 
+  const rawService = body.data.service?.trim().toLowerCase();
+  const service: 'aws' | 'aliyun' = rawService === 'aws' || rawService === 'aliyun' ? rawService : storage.service;
+  const bucket = raw.Bucket?.trim() || storage.bucket;
+  const resolvedRegion = raw.Region?.trim() || storage.region;
+
   return {
     accessKeyId,
     secretAccessKey,
     securityToken,
-    region: storage.region ?? raw.Region,
-    bucket: storage.bucket,
+    region: resolvedRegion,
+    bucket,
+    service,
   };
 }
 
@@ -328,18 +347,22 @@ export async function uploadZipToCorosStorage(
   fetchFn: FetchLike = globalThis.fetch,
 ): Promise<void> {
   const storage = COROS_STORAGE_CONFIG[region];
+  const service = creds.service ?? storage.service;
+  const bucket = creds.bucket || storage.bucket;
   const encodedKey = key.split('/').map(encodeURIComponent).join('/');
   let url: string;
   let headers: Record<string, string>;
 
-  if (storage.service === 'aliyun') {
-    const endpoint = new URL(storage.endpoint);
-    url = `${endpoint.protocol}//${storage.bucket}.${endpoint.host}/${encodedKey}`;
-    headers = buildAliyunOssPutHeaders(creds, storage.bucket, key, zipBytes);
+  if (service === 'aliyun') {
+    const endpoint = creds.region
+      ? new URL(`https://${creds.region.startsWith('oss-') ? creds.region : `oss-${creds.region}`}.aliyuncs.com`)
+      : new URL(storage.endpoint);
+    url = `${endpoint.protocol}//${bucket}.${endpoint.host}/${encodedKey}`;
+    headers = buildAliyunOssPutHeaders(creds, bucket, key, zipBytes);
   } else {
     const awsRegion = creds.region ?? storage.region;
     if (!awsRegion) throw new TypeError('AWS S3 upload requires a signing region');
-    const host = `${storage.bucket}.s3.${awsRegion}.amazonaws.com`;
+    const host = `${bucket}.s3.${awsRegion}.amazonaws.com`;
     url = `https://${host}/${encodedKey}`;
     headers = buildAwsS3PutHeaders(creds, awsRegion, host, key, zipBytes);
   }
@@ -433,8 +456,10 @@ export async function uploadFitToCoros(
 ): Promise<CorosUploadResult> {
   const md5 = md5Hex(params.fitBytes);
   const zipBytes = createCorosZip(params.fitBytes, `${md5}/${params.filename}`);
-  const creds = await fetchCorosSts(params.region, fetchFn);
+  const creds = await fetchCorosSts(params.region, params.accessToken, fetchFn);
   const storage = COROS_STORAGE_CONFIG[params.region];
+  const bucket = creds.bucket || storage.bucket;
+  const serviceName = creds.service ?? storage.service;
   const remoteKey = `fit_zip/${params.userId}/${md5}.zip`;
 
   await uploadZipToCorosStorage(creds, params.region, remoteKey, zipBytes, fetchFn);
@@ -445,11 +470,11 @@ export async function uploadFitToCoros(
       body: {
         source: 1,
         timezone: params.timezone,
-        bucket: storage.bucket,
+        bucket,
         md5,
-        size: zipBytes.byteLength,
+        size: params.fitBytes.byteLength,
         object: remoteKey,
-        serviceName: storage.service,
+        serviceName,
         oriFileName: params.filename,
       },
     },

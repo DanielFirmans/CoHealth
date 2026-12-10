@@ -825,7 +825,8 @@
     "regions": {
       "en": "Global (t.coros.com)",
       "eu": "Europe (trainingeu.coros.com)",
-      "cn": "Mainland China (trainingcn.coros.com)"
+      "cn": "Mainland China (trainingcn.coros.com)",
+      "sg": "Singapore (trainingsg.coros.com)"
     },
     "tokenLabel": "Session token (CPL-coros-token)",
     "tokenPlaceholder": "Paste CPL-coros-token cookie value",

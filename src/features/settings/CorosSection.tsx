@@ -107,6 +107,7 @@ export function CorosSection() {
                   { value: 'en', label: t('coros.regions.en') },
                   { value: 'eu', label: t('coros.regions.eu') },
                   { value: 'cn', label: t('coros.regions.cn') },
+                  { value: 'sg', label: t('coros.regions.sg') },
                 ]}
               />
               <Field

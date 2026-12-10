@@ -11,6 +11,7 @@ export interface BucketCredentials {
   securityToken: string;
   region?: string;
   bucket: string;
+  service?: 'aws' | 'aliyun';
 }
 
 export const ZIP_CONTENT_TYPE = 'application/zip';

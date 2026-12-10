@@ -22,10 +22,11 @@ function jsonResponse(body: unknown, status = 200): Response {
 }
 
 describe('COROS constants & helpers', () => {
-  it('maps COROS region ids 1, 2, 3 to en, cn, eu', () => {
+  it('maps COROS region ids 1, 2, 3, 4 to en, cn, eu, sg', () => {
     expect(regionFromId(1)).toBe('en');
     expect(regionFromId('2')).toBe('cn');
     expect(regionFromId(3)).toBe('eu');
+    expect(regionFromId(4)).toBe('sg');
     expect(() => regionFromId(9)).toThrow(RangeError);
   });
 
@@ -93,27 +94,66 @@ describe('COROS API client', () => {
     }
   });
 
-  it('decodes salted STS credentials and surfaces CorosStsError on 401 signature rotation', async () => {
+  it('decodes salted STS credentials via Training Hub proxy and surfaces auth or STS errors', async () => {
     const payload = {
       AccessKeyId: 'STS_KEY',
       SecretAccessKey: 'STS_SECRET',
       SessionToken: 'STS_TOKEN',
+      Bucket: 'coros-s3-custom',
+      Region: 'us-west-2',
     };
     const encoded = bytesToBase64(new TextEncoder().encode(JSON.stringify(payload)));
     const salted = `${encoded.slice(0, 6)}${COROS_STS_SALT}${encoded.slice(6)}`;
 
-    const okFetch: FetchLike = async () => jsonResponse({ code: 200, msg: 'ok', data: { credentials: salted } });
-    const creds = await fetchCorosSts('en', okFetch);
+    let seenUrl = '';
+    let seenCreds: RequestCredentials | undefined;
+    let seenHeaders: Record<string, string> = {};
+    const okFetch: FetchLike = async (input, init) => {
+      seenUrl = String(input);
+      seenCreds = init?.credentials;
+      seenHeaders = (init?.headers ?? {}) as Record<string, string>;
+      return jsonResponse({ code: 200, msg: 'ok', data: { credentials: salted, service: 'aws' } });
+    };
+    const creds = await fetchCorosSts('en', 'tok-sts', okFetch);
+    expect(seenUrl).toBe('https://training.coros.com/api/proxy/oss/sts');
+    expect(seenCreds).toBe('omit');
+    expect(seenHeaders.Cookie).toBe('CPL-coros-token=tok-sts; CPL-coros-region=1');
     expect(creds).toEqual({
       accessKeyId: 'STS_KEY',
       secretAccessKey: 'STS_SECRET',
       securityToken: 'STS_TOKEN',
-      region: 'us-west-1',
-      bucket: 'coros-s3',
+      region: 'us-west-2',
+      bucket: 'coros-s3-custom',
+      service: 'aws',
     });
 
-    const errFetch: FetchLike = async () => jsonResponse({ code: 401, msg: 'signature error' }, 401);
-    await expect(fetchCorosSts('en', errFetch)).rejects.toThrow(CorosStsError);
+    const fallbackEncoded = bytesToBase64(
+      new TextEncoder().encode(JSON.stringify({ AccessKeyId: 'K', SecretAccessKey: 'S', SessionToken: 'T' })),
+    );
+    const fallbackCreds = await fetchCorosSts('en', 'tok-sts', async () =>
+      jsonResponse({ code: 200, data: { credentials: fallbackEncoded } }),
+    );
+    expect(fallbackCreds).toEqual({
+      accessKeyId: 'K',
+      secretAccessKey: 'S',
+      securityToken: 'T',
+      region: 'us-west-1',
+      bucket: 'coros-s3',
+      service: 'aws',
+    });
+
+    const unauthFetch: FetchLike = async () =>
+      jsonResponse({ code: 401, msg: 'unauthorized tok-sts', reason: 'token_invalid' }, 401);
+    await expect(fetchCorosSts('en', 'tok-sts', unauthFetch)).rejects.toThrow(CorosAuthError);
+    try {
+      await fetchCorosSts('en', 'tok-sts', unauthFetch);
+    } catch (e) {
+      expect((e as Error).message).not.toContain('tok-sts');
+      expect((e as Error).message).toContain('[redacted]');
+    }
+
+    const errFetch: FetchLike = async () => jsonResponse({ code: 500, msg: 'upstream sts error' }, 500);
+    await expect(fetchCorosSts('en', 'tok-sts', errFetch)).rejects.toThrow(CorosStsError);
   });
 
   it('uploads FIT archive to AWS S3 (en) and registers activity/fit/import with AccessToken header', async () => {
@@ -130,9 +170,9 @@ describe('COROS API client', () => {
       const url = String(input);
       const method = init?.method ?? 'GET';
       const headers = (init?.headers ?? {}) as Record<string, string>;
-      if (url.startsWith('https://faq.coros.com/')) {
+      if (url.startsWith('https://training.coros.com/api/proxy/oss/sts')) {
         calls.push({ url, method, headers });
-        return jsonResponse({ code: 200, data: { credentials: `${COROS_STS_SALT}${stsRaw}` } });
+        return jsonResponse({ code: 200, data: { credentials: `${COROS_STS_SALT}${stsRaw}`, service: 'aws' } });
       }
       if (url.includes('amazonaws.com')) {
         calls.push({ url, method, headers });
@@ -159,6 +199,8 @@ describe('COROS API client', () => {
 
     expect(res).toEqual({ importId: 'job-99', status: 2, done: true, md5: expectedMd5 });
     expect(calls).toHaveLength(3);
+    expect(calls[0]!.url).toBe('https://training.coros.com/api/proxy/oss/sts');
+    expect(calls[0]!.headers.Cookie).toBe('CPL-coros-token=tok-en; CPL-coros-region=1');
     expect(calls[1]!.url).toBe(`https://coros-s3.s3.us-west-1.amazonaws.com/fit_zip/u123/${expectedMd5}.zip`);
     expect(calls[1]!.method).toBe('PUT');
     expect(calls[2]!.url).toBe('https://teamapi.coros.com/activity/fit/import');
@@ -168,6 +210,7 @@ describe('COROS API client', () => {
       timezone: 28,
       bucket: 'coros-s3',
       md5: expectedMd5,
+      size: fitBytes.byteLength,
       object: `fit_zip/u123/${expectedMd5}.zip`,
       serviceName: 'aws',
       oriFileName: 'joyofit-1760000000.fit',
@@ -189,8 +232,8 @@ describe('COROS API client', () => {
     const mockFetch: FetchLike = async (input, init) => {
       const url = String(input);
       const headers = (init?.headers ?? {}) as Record<string, string>;
-      if (url.startsWith('https://faq.coros.com/')) {
-        return jsonResponse({ code: 200, data: { credentials: stsRaw } });
+      if (url.startsWith('https://trainingcn.coros.com/api/proxy/oss/sts')) {
+        return jsonResponse({ code: 200, data: { credentials: stsRaw, service: 'aliyun' } });
       }
       if (url.includes('aliyuncs.com')) {
         ossUrl = url;
@@ -237,5 +280,64 @@ describe('COROS API client', () => {
         },
       ),
     ).rejects.toThrow(CorosApiError);
+  });
+
+  it('uploads FIT archive for Singapore region (4 / sg) using STS bucket & region override', async () => {
+    const stsRaw = bytesToBase64(
+      new TextEncoder().encode(
+        JSON.stringify({
+          AccessKeyId: 'SGK',
+          SecretAccessKey: 'SGS',
+          SessionToken: 'SGT',
+          Bucket: 'sg-coros-live',
+          Region: 'ap-southeast-1',
+        }),
+      ),
+    );
+    const fitBytes = new Uint8Array([1, 3, 5, 7, 9]);
+    const expectedMd5 = md5Hex(fitBytes);
+    const seenUrls: string[] = [];
+    let importBody: Record<string, unknown> = {};
+
+    const mockFetch: FetchLike = async (input, init) => {
+      const url = String(input);
+      seenUrls.push(url);
+      if (url === 'https://trainingsg.coros.com/api/proxy/oss/sts') {
+        const headers = (init?.headers ?? {}) as Record<string, string>;
+        expect(headers.Cookie).toBe('CPL-coros-token=tok-sg; CPL-coros-region=4');
+        return jsonResponse({ code: 200, data: { credentials: `${COROS_STS_SALT}${stsRaw}`, service: 'aws' } });
+      }
+      if (url.includes('amazonaws.com')) {
+        return new Response('', { status: 200 });
+      }
+      const fd = init?.body as FormData;
+      importBody = JSON.parse(String(fd.get('jsonParameter'))) as Record<string, unknown>;
+      return jsonResponse({ result: '0000', message: 'OK', data: { idString: 'job-sg', status: 2 } });
+    };
+
+    const res = await uploadFitToCoros(
+      {
+        accessToken: 'tok-sg',
+        userId: 'u789',
+        region: 'sg',
+        fitBytes,
+        filename: 'joyofit-1760000002.fit',
+        timezone: 28,
+      },
+      mockFetch,
+    );
+
+    expect(seenUrls).toEqual([
+      'https://trainingsg.coros.com/api/proxy/oss/sts',
+      `https://sg-coros-live.s3.ap-southeast-1.amazonaws.com/fit_zip/u789/${expectedMd5}.zip`,
+      'https://teamsgapi.coros.com/activity/fit/import',
+    ]);
+    expect(importBody).toMatchObject({
+      bucket: 'sg-coros-live',
+      size: fitBytes.byteLength,
+      serviceName: 'aws',
+      object: `fit_zip/u789/${expectedMd5}.zip`,
+    });
+    expect(res).toEqual({ importId: 'job-sg', status: 2, done: true, md5: expectedMd5 });
   });
 });

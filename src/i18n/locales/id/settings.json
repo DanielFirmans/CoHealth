@@ -816,7 +816,8 @@
     "regions": {
       "en": "Global (t.coros.com)",
       "eu": "Eropa (trainingeu.coros.com)",
-      "cn": "Tiongkok (trainingcn.coros.com)"
+      "cn": "Tiongkok (trainingcn.coros.com)",
+      "sg": "Singapura (trainingsg.coros.com)"
     },
     "tokenLabel": "Token sesi (CPL-coros-token)",
     "tokenPlaceholder": "Tempel nilai cookie CPL-coros-token",
