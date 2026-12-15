@@ -114,7 +114,7 @@ export interface CenterAction {
  * (`tabBarStyle.display === 'none'`) and, on Android, while the keyboard is open.
  */
 export function FloatingTabBar({ state, descriptors, navigation, insets, center }: BottomTabBarProps & { center: CenterAction }) {
-  const { theme, scheme, colors, radius } = useTheme();
+  const { theme, scheme, colors, radius, isHuawei } = useTheme();
   const { fontScale } = useWindowDimensions();
   const keyboardOpen = useAndroidKeyboardOpen();
 
@@ -144,6 +144,23 @@ export function FloatingTabBar({ state, descriptors, navigation, insets, center 
     };
     const onLongPress = () => navigation.emit({ type: 'tabLongPress', target: route.key });
     const label = options.tabBarLabel;
+    if (isHuawei) {
+      return (
+        <PressableScale
+          key={route.key}
+          accessibilityRole="tab"
+          accessibilityState={{ selected: focused }}
+          accessibilityLabel={options.tabBarAccessibilityLabel}
+          testID={options.tabBarButtonTestID}
+          onPress={onPress}
+          onLongPress={onLongPress}
+          scaleTo={0.96}
+          style={styles.huaweiItem}>
+          {options.tabBarIcon ? <View style={styles.huaweiIcon}>{options.tabBarIcon({ focused, color, size: 22 })}</View> : null}
+          {typeof label === 'function' ? label({ focused, color, position: 'below-icon', children: title }) : null}
+        </PressableScale>
+      );
+    }
     return (
       <FloatingTabItem
         key={route.key}
@@ -159,6 +176,24 @@ export function FloatingTabBar({ state, descriptors, navigation, insets, center 
       </FloatingTabItem>
     );
   });
+
+  if (isHuawei) {
+    return (
+      <View
+        accessibilityRole="tablist"
+        style={[
+          styles.huaweiBar,
+          {
+            backgroundColor: colors.muted,
+            borderTopColor: colors.hairline,
+            paddingBottom: Math.max(insets.bottom, 8),
+          },
+        ]}>
+        {items}
+      </View>
+    );
+  }
+
   const half = Math.ceil(items.length / 2);
 
   return (
@@ -230,4 +265,23 @@ const styles = StyleSheet.create({
     elevation: 10,
   },
   centerGlyph: { marginLeft: 3 },
+  huaweiBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    borderTopWidth: StyleSheet.hairlineWidth,
+    paddingTop: 8,
+    paddingHorizontal: 8,
+  },
+  huaweiItem: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 3,
+    minHeight: 48,
+  },
+  huaweiIcon: {
+    height: 24,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

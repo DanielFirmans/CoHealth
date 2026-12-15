@@ -58,6 +58,10 @@ export default function SettingsLayout() {
       <Stack.Screen name="log" options={{ title: t('screens.log') }} />
       <Stack.Screen name="about" options={{ title: t('screens.about') }} />
       <Stack.Screen name="appearance" options={{ title: t('screens.appearance') }} />
+      <Stack.Screen name="app-settings" options={{ headerShown: false }} />
+      <Stack.Screen name="privacy" options={{ headerShown: false }} />
+      <Stack.Screen name="health-monitoring" options={{ headerShown: false }} />
+      <Stack.Screen name="connection-protection" options={{ headerShown: false }} />
     </Stack>
   );
 }

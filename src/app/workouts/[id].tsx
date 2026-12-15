@@ -672,6 +672,10 @@ export default function WorkoutDetailScreen() {
         </Section>
       ) : null}
 
+      {(() => {
+        const { HuaweiRecordsShortcut } = require('@/features/huawei-ui/HuaweiExerciseRecordsScreen') as typeof import('@/features/huawei-ui/HuaweiExerciseRecordsScreen');
+        return <HuaweiRecordsShortcut />;
+      })()}
       <GearWorkoutSection workout={workout} />
       <WorkoutExportRow exporter={exporter} onOpen={() => setExportOpen(true)} />
       <StravaWorkoutSection workout={workout} />

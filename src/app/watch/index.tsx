@@ -186,7 +186,15 @@ function WatchHub() {
  * The Watch hub, opened from More (a hidden tab route; the bar keeps More marked). A phone that never had a watch first sees a short intro (what a watch adds, which ones work, how to ask for yours)
  * and only "Lanjut" opens the pairing screen, which is what asks for Bluetooth permission. Everyone else goes straight to it.
  */
+import { HuaweiDevicesScreen } from '@/features/huawei-ui/HuaweiDevicesScreen';
+import { useTheme as useUiTheme } from '@/theme';
+
 export default function WatchScreen() {
+  const { isHuawei } = useUiTheme();
+  return isHuawei ? <HuaweiDevicesScreen /> : <ClassicWatchScreen />;
+}
+
+function ClassicWatchScreen() {
   const { t } = useTranslation('watch');
   const presence = useWatchPresence();
   const [open, setOpen] = useState(false);

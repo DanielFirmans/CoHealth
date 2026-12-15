@@ -96,6 +96,8 @@
     "send": "Kirim ke COROS Training Hub",
     "notConnected": "COROS Training Hub belum terhubung. Masuk dulu di pengaturan.",
     "sessionMissing": "Sesi COROS belum tersimpan di perangkat ini. Masuk ulang di pengaturan COROS Training Hub.",
+    "sessionExpired": "Sesi COROS kamu sudah kedaluwarsa atau keluar dari perangkat lain. Masuk ulang untuk melanjutkan unggah langsung.",
+    "reconnect": "Hubungkan ulang COROS",
     "importRejected": "COROS menolak file latihan ini.",
     "stsFailed": "COROS menolak permintaan unggahan penyimpanan. Coba unggah manual lewat browser.",
     "manual": {

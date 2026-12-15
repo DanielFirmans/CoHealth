@@ -14,6 +14,7 @@ export default function WorkoutsLayout() {
       <Stack.Screen name="record" options={{ title: t('record.title') }} />
       <Stack.Screen name="strava-upload" options={{ title: t('strava.manual.title', { ns: 'sharing' }) }} />
       <Stack.Screen name="coros-upload" options={{ title: t('coros.manual.title', { ns: 'sharing' }) }} />
+      <Stack.Screen name="records" options={{ headerShown: false }} />
       <Stack.Screen name="[id]" options={{ title: t('detail.title') }} />
     </Stack>
   );

@@ -148,6 +148,9 @@ describe('COROS API client', () => {
     try {
       await fetchCorosSts('en', 'tok-sts', unauthFetch);
     } catch (e) {
+      expect(e).toBeInstanceOf(CorosAuthError);
+      expect((e as CorosAuthError).reason).toBe('token_invalid');
+      expect((e as Error).message).toContain('token_invalid');
       expect((e as Error).message).not.toContain('tok-sts');
       expect((e as Error).message).toContain('[redacted]');
     }

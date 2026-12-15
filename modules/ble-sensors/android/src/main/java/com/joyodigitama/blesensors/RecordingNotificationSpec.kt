@@ -65,14 +65,15 @@ internal object RecordingNotificationSpec {
     }
     val elapsedMs = progress.elapsedMs(nowMs)
     val locale = Locale.forLanguageTag(controls?.locale ?: "en")
-    val parts = ArrayList<String>(4)
+    val parts = ArrayList<String>(5)
     if (!progress.running) {
       controls?.paused?.let(parts::add)
       parts.add(formatElapsed(elapsedMs / 1000))
     }
     formatDistance(progress.distanceM, locale)?.let(parts::add)
+    formatPace(elapsedMs, progress.distanceM)?.let(parts::add)
     progress.hr?.let { parts.add("$it bpm") }
-    val text = if (parts.isEmpty()) startText else parts.joinToString(SEPARATOR)
+    val text = if (parts.isEmpty()) String.format(locale, "%.2f km", 0.0) else parts.joinToString(SEPARATOR)
     val actions = when {
       controls == null -> emptyList()
       progress.running -> listOf(Action(Control.PAUSE, controls.pause), Action(Control.LAP, controls.lap))
@@ -96,4 +97,11 @@ internal object RecordingNotificationSpec {
   /** Under 10 m nothing is shown yet, as in the app. */
   fun formatDistance(meters: Double, locale: Locale): String? =
     if (meters >= 10.0) String.format(locale, "%.2f km", meters / 1000.0) else null
+
+  /** Pace in `5'00"/km` form once 50 m and a positive duration have elapsed. */
+  fun formatPace(elapsedMs: Long, distanceM: Double): String? {
+    if (distanceM < 50.0 || elapsedMs <= 0L) return null
+    val secPerKm = Math.round((elapsedMs / 1000.0) / (distanceM / 1000.0)).toInt()
+    return if (secPerKm in 60..3599) String.format(Locale.ROOT, "%d'%02d\"/km", secPerKm / 60, secPerKm % 60) else null
+  }
 }

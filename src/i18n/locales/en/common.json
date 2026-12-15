@@ -226,6 +226,10 @@
     "crystalglass": {
       "name": "Crystal Glass",
       "tagline": "Neutral crystal & smoked obsidian glass with sharp highlights. Supports system, light or dark mode."
+    },
+    "huawei": {
+      "name": "Huawei Health",
+      "tagline": "AMOLED dark surface with energetic orange and clean cards. Always dark."
     }
   },
   "notFound": {

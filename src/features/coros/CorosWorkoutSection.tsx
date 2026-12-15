@@ -15,6 +15,7 @@ import { errorMessage } from '@/format';
 import { fmtDate } from '@/i18n/format';
 import { useCoros } from '@/state/CorosProvider';
 
+import { CorosAuthError } from './client';
 import { COROS_ACTIVITIES_URL, COROS_DEFAULT_ACTIVITIES_URL } from './constants';
 import { clearCorosManualUpload, getCorosUpload, type CorosUploadRow } from './store';
 import { sendWorkoutToCoros } from './upload';
@@ -57,6 +58,7 @@ export function CorosWorkoutSection({ workout }: { workout: WorkoutRow }) {
     try {
       setRow(await sendWorkoutToCoros(db, workout.id));
     } catch (e) {
+      if (e instanceof CorosAuthError) coros.markAuthExpired();
       setError(errorMessage(e));
       await coros.refresh().catch(() => {});
     } finally {
@@ -129,6 +131,12 @@ export function CorosWorkoutSection({ workout }: { workout: WorkoutRow }) {
                 value={t('coros.manual.markedOn', { date: fmtDate(row.updatedAt, 'medium') })}
               />
               <Button label={t('coros.manual.unmark')} variant="ghost" icon="arrow-undo-outline" onPress={unmark} />
+            </>
+          ) : null}
+          {coros.authExpired ? (
+            <>
+              <Notice tone="danger" icon="warning-outline">{t('coros.sessionExpired')}</Notice>
+              <Button label={t('coros.reconnect')} variant="secondary" icon="link" onPress={() => router.push('/settings/coros', OPEN_IN_STACK)} />
             </>
           ) : null}
           {failed && row?.error ? <Notice tone="danger">{row.error}</Notice> : null}

@@ -883,7 +883,14 @@ internal class LiveWorkout(
     }
     val parts = ArrayList<String>()
     m.heartRate?.let { parts += "$it bpm" }
-    m.distanceM?.let { parts += if (it >= 1000) String.format(Locale.US, "%.2f km", it / 1000) else "${it.roundToInt()} m" }
+    m.distanceM?.let {
+      parts += if (it >= 1000) String.format(Locale.US, "%.2f km", it / 1000) else "${it.roundToInt()} m"
+      val dur = m.durationSec
+      if (dur != null && it >= 50.0 && dur > 0) {
+        val secPerKm = Math.round(dur.toDouble() / (it / 1000.0)).toInt()
+        if (secPerKm in 60..3599) parts += String.format(Locale.US, "%d'%02d\"/km", secPerKm / 60, secPerKm % 60)
+      }
+    }
     m.calories?.let { parts += "${it.roundToInt()} kcal" }
     if (s.estimator.fatGrams > 0) parts += "fat ${formatGrams(s.estimator.fatGrams)}"
     if (s.estimator.carbGrams > 0) parts += "carbs ${formatGrams(s.estimator.carbGrams)}"

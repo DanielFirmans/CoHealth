@@ -330,8 +330,33 @@ export function HeartDayScreen() {
             )}
           </>
         ) : null}
+        <HuaweiHeartShortcuts />
       </Screen>
     </AnalysisContext.Provider>
+  );
+}
+
+import { OPEN_IN_STACK as HW_OPEN_IN_STACK } from '@/components/navigation';
+import { useTheme as useHwHeartTheme } from '@/theme';
+import { useRouter as useHwHeartRouter } from 'expo-router';
+
+function HuaweiHeartShortcuts() {
+  const { isHuawei, colors } = useHwHeartTheme();
+  const router = useHwHeartRouter();
+  if (!isHuawei) return null;
+  return (
+    <Card>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => router.push('/settings/health-monitoring', HW_OPEN_IN_STACK)}
+        style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 6 }}>
+        <View style={{ gap: 2 }}>
+          <AppText variant="bodyStrong">Health monitoring settings</AppText>
+          <AppText variant="caption" muted>Continuous HR, TruSleep & automatic SpO2</AppText>
+        </View>
+        <Ionicons name="chevron-forward" size={18} color={colors.mutedForeground} />
+      </Pressable>
+    </Card>
   );
 }
 

@@ -187,7 +187,8 @@ export type ThemeId =
   | 'matcha'
   | 'titik'
   | 'liquidglass'
-  | 'crystalglass';
+  | 'crystalglass'
+  | 'huawei';
 
 export type SchemePreference = 'system' | 'light' | 'dark';
 
@@ -525,6 +526,52 @@ const amoledDark: Colors = {
   heroLink: '#4DE6A3',
   heroWarn: '#FFB454',
   heroAccent: '#FFB454',
+};
+
+/** Pure AMOLED dark palette from the Huawei Health Design System (#000000 canvas, #1F1F1F cards, #F96928 primary). */
+const huaweiDark: Colors = {
+  background: '#000000',
+  card: '#1F1F1F',
+  foreground: '#F5F5F7',
+  muted: '#141414',
+  mutedForeground: '#A1A1A6',
+  hairline: '#2C2C2E',
+  primary: '#F96928',
+  primaryForeground: '#000000',
+  destructive: '#FF5A52',
+  destructiveSoft: '#2E1618',
+  warning: '#FFB800',
+  switchOff: '#3A3A3C',
+  steps: '#F96928',
+  stepsSoft: '#351A0D',
+  stepsText: '#FF874F',
+  heart: '#FF3B6B',
+  heartSoft: '#35141E',
+  heartText: '#FF6D90',
+  sleep: '#8B74FF',
+  sleepSoft: '#201B38',
+  sleepText: '#A493FF',
+  workouts: '#00C49A',
+  workoutsSoft: '#0C2E26',
+  workoutsText: '#2CE0B5',
+  link: '#3E9BFF',
+  linkSoft: '#12263C',
+  linkText: '#66B2FF',
+  stageDeep: '#5B4FE0',
+  stageRem: '#C4A8FF',
+  stageLight: '#8B74FF',
+  stageAwake: '#FFB800',
+  hero: '#141414',
+  heroEnd: '#1F1F1F',
+  heroForeground: '#F5F5F7',
+  heroMuted: '#A1A1A6',
+  heroTrack: '#3A3A3C',
+  heroDivider: 'rgba(255,255,255,0.12)',
+  heroSteps: '#FF874F',
+  heroHeart: '#FF6D90',
+  heroLink: '#2CE0B5',
+  heroWarn: '#FFB800',
+  heroAccent: '#FF874F',
 };
 
 const soganLight: Colors = {
@@ -2146,6 +2193,13 @@ export const THEMES: readonly Theme[] = [
     decoration: 'glass',
     outlined: true,
     glass: true,
+  },
+  {
+    id: 'huawei',
+    appearance: 'dark',
+    palettes: { light: huaweiDark, dark: huaweiDark },
+    radius: { card: 20, tile: 16, input: 12, control: 999, bar: 0 },
+    type: amoledType,
   },
 ];
 

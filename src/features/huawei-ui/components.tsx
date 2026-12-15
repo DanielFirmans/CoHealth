@@ -1,0 +1,557 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useRouter } from 'expo-router';
+import { Fragment, type ReactNode } from 'react';
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  RefreshControl,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Circle } from 'react-native-svg';
+
+import type { IconName } from '@/components/IconChip';
+import { PressableScale } from '@/components/PressableScale';
+import { SportIcon, type SportIconName } from '@/components/SportIcon';
+import { useTheme } from '@/theme';
+
+import { HW, HW_RADIUS, HW_SPACE } from './tokens';
+
+interface HwScreenProps {
+  children: ReactNode;
+  refreshing?: boolean;
+  onRefresh?: () => void;
+  refreshEnabled?: boolean;
+  padBottom?: number;
+  contentStyle?: StyleProp<ViewStyle>;
+}
+
+/** AMOLED black scrollable screen container with safe top inset and bottom clearance for the 4-tab bar. */
+export function HwScreen({
+  children,
+  refreshing = false,
+  onRefresh,
+  refreshEnabled = false,
+  padBottom = 28,
+  contentStyle,
+}: HwScreenProps) {
+  const insets = useSafeAreaInsets();
+  return (
+    <ScrollView
+      style={styles.screen}
+      contentContainerStyle={[
+        styles.screenContent,
+        { paddingTop: Math.max(insets.top, 8), paddingBottom: padBottom },
+        contentStyle,
+      ]}
+      showsVerticalScrollIndicator={false}
+      refreshControl={
+        onRefresh && refreshEnabled ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={HW.primary}
+            colors={[HW.primary]}
+            progressBackgroundColor={HW.surfaceCard}
+          />
+        ) : undefined
+      }>
+      {children}
+    </ScrollView>
+  );
+}
+
+interface HwHeaderProps {
+  title: string;
+  back?: boolean;
+  onBack?: () => void;
+  right?: ReactNode;
+}
+
+/** Stitch-style top bar (`headline-sm` / `headline-lg` + optional circular back button + trailing actions). */
+export function HwHeader({ title, back = false, onBack, right }: HwHeaderProps) {
+  const router = useRouter();
+  const { fonts } = useTheme();
+  const handleBack = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')));
+
+  return (
+    <View style={styles.header}>
+      <View style={styles.headerLeft}>
+        {back ? (
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel="Back"
+            onPress={handleBack}
+            style={styles.backBtn}>
+            <Ionicons name="chevron-back" size={20} color={HW.text} />
+          </PressableScale>
+        ) : null}
+        <Text
+          numberOfLines={1}
+          style={[
+            back ? styles.headerTitleSub : styles.headerTitleMain,
+            { fontFamily: fonts.headline },
+          ]}>
+          {title}
+        </Text>
+      </View>
+      {right ? <View style={styles.headerRight}>{right}</View> : null}
+    </View>
+  );
+}
+
+/** Stitch rounded surface-container card (`#1F1F1F`, radius 20). */
+export function HwCard({
+  children,
+  style,
+  onPress,
+  accessibilityLabel,
+}: {
+  children: ReactNode;
+  style?: StyleProp<ViewStyle>;
+  onPress?: () => void;
+  accessibilityLabel?: string;
+}) {
+  if (onPress) {
+    return (
+      <PressableScale
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
+        onPress={onPress}
+        scaleTo={0.985}
+        style={[styles.card, style]}>
+        {children}
+      </PressableScale>
+    );
+  }
+  return <View style={[styles.card, style]}>{children}</View>;
+}
+
+/** Section heading above a grouped card list. */
+export function HwSectionTitle({ title, right }: { title: string; right?: ReactNode }) {
+  const { fonts } = useTheme();
+  return (
+    <View style={styles.sectionHeader}>
+      <Text style={[styles.sectionTitle, { fontFamily: fonts.bold }]}>{title}</Text>
+      {right}
+    </View>
+  );
+}
+
+interface HwRowProps {
+  icon?: IconName;
+  sportIcon?: SportIconName;
+  iconColor?: string;
+  title: string;
+  subtitle?: string | null;
+  value?: string | null;
+  valueColor?: string;
+  onPress?: () => void;
+  first?: boolean;
+  right?: ReactNode;
+}
+
+/** Clean list row inside a grouped `HwCard` with optional leading icon, subtitle, trailing value, and chevron. */
+export function HwListRow({
+  icon,
+  sportIcon,
+  iconColor = HW.textMuted,
+  title,
+  subtitle,
+  value,
+  valueColor = HW.textMuted,
+  onPress,
+  first = false,
+  right,
+}: HwRowProps) {
+  const { fonts } = useTheme();
+  const content = (
+    <View style={[styles.row, !first && styles.rowDivider]}>
+      {sportIcon ? (
+        <View style={styles.rowIconWrap}>
+          <SportIcon name={sportIcon} size={20} color={iconColor} />
+        </View>
+      ) : icon ? (
+        <Ionicons name={icon} size={20} color={iconColor} style={styles.rowIcon} />
+      ) : null}
+      <View style={styles.rowText}>
+        <Text numberOfLines={1} style={[styles.rowTitle, { fontFamily: fonts.medium }]}>
+          {title}
+        </Text>
+        {subtitle ? (
+          <Text numberOfLines={2} style={[styles.rowSub, { fontFamily: fonts.regular }]}>
+            {subtitle}
+          </Text>
+        ) : null}
+      </View>
+      {value ? (
+        <Text numberOfLines={1} style={[styles.rowValue, { color: valueColor, fontFamily: fonts.medium }]}>
+          {value}
+        </Text>
+      ) : null}
+      {right}
+      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color={HW.textMuted} /> : null}
+    </View>
+  );
+  if (onPress) {
+    return (
+      <PressableScale accessibilityRole="button" accessibilityLabel={title} onPress={onPress} scaleTo={0.99}>
+        {content}
+      </PressableScale>
+    );
+  }
+  return content;
+}
+
+/** Toggle row inside a grouped `HwCard`. */
+export function HwToggleRow({
+  icon,
+  iconColor = HW.textMuted,
+  title,
+  subtitle,
+  value,
+  onValueChange,
+  disabled = false,
+  first = false,
+}: {
+  icon?: IconName;
+  iconColor?: string;
+  title: string;
+  subtitle?: string | null;
+  value: boolean;
+  onValueChange: (next: boolean) => void;
+  disabled?: boolean;
+  first?: boolean;
+}) {
+  return (
+    <HwListRow
+      icon={icon}
+      iconColor={iconColor}
+      title={title}
+      subtitle={subtitle}
+      first={first}
+      right={
+        <Switch
+          accessibilityLabel={title}
+          value={value}
+          onValueChange={onValueChange}
+          disabled={disabled}
+          trackColor={{ false: HW.surfaceHighest, true: HW.primary }}
+          thumbColor={value ? HW.onPrimary : HW.text}
+        />
+      }
+    />
+  );
+}
+
+/** Small rounded status/filter pill. */
+export function HwPill({
+  label,
+  active = false,
+  color = HW.primary,
+  onPress,
+}: {
+  label: string;
+  active?: boolean;
+  color?: string;
+  onPress?: () => void;
+}) {
+  const { fonts } = useTheme();
+  const body = (
+    <View
+      style={[
+        styles.pill,
+        { backgroundColor: active ? color : HW.surfaceHigh },
+      ]}>
+      <Text
+        numberOfLines={1}
+        style={[
+          styles.pillText,
+          { color: active ? HW.onPrimary : HW.text, fontFamily: fonts.bold },
+        ]}>
+        {label}
+      </Text>
+    </View>
+  );
+  if (onPress) {
+    return (
+      <PressableScale accessibilityRole="button" accessibilityLabel={label} onPress={onPress} scaleTo={0.96}>
+        {body}
+      </PressableScale>
+    );
+  }
+  return body;
+}
+
+/** Full-width orange primary action button matching Stitch. */
+export function HwPrimaryButton({
+  label,
+  icon,
+  onPress,
+  disabled = false,
+  loading = false,
+  secondary = false,
+}: {
+  label: string;
+  icon?: IconName;
+  onPress: () => void;
+  disabled?: boolean;
+  loading?: boolean;
+  secondary?: boolean;
+}) {
+  const { fonts } = useTheme();
+  return (
+    <PressableScale
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      disabled={disabled || loading}
+      scaleTo={0.98}
+      style={[
+        styles.btn,
+        secondary ? styles.btnSecondary : styles.btnPrimary,
+        (disabled || loading) && styles.btnDisabled,
+      ]}>
+      {loading ? (
+        <ActivityIndicator size="small" color={secondary ? HW.text : HW.onPrimary} />
+      ) : icon ? (
+        <Ionicons name={icon} size={18} color={secondary ? HW.text : HW.onPrimary} />
+      ) : null}
+      <Text
+        numberOfLines={1}
+        style={[
+          styles.btnText,
+          { color: secondary ? HW.text : HW.onPrimary, fontFamily: fonts.bold },
+        ]}>
+        {label}
+      </Text>
+    </PressableScale>
+  );
+}
+
+/** Concentric triple ring widget (Steps/Move, Exercise, Stand) used on Huawei Today hero. */
+export function HwTripleRing({
+  size = 112,
+  rings,
+}: {
+  size?: number;
+  rings: readonly { progress: number; color: string }[];
+}) {
+  const center = size / 2;
+  const stroke = 9;
+  const gap = 12;
+  return (
+    <Svg width={size} height={size}>
+      {rings.map((ring, idx) => {
+        const r = Math.max(8, center - stroke / 2 - idx * gap);
+        const circ = 2 * Math.PI * r;
+        const pct = Math.min(1, Math.max(0.02, ring.progress));
+        return (
+          <Fragment key={idx}>
+            <Circle
+              cx={center}
+              cy={center}
+              r={r}
+              stroke={HW.surfaceHighest}
+              strokeWidth={stroke}
+              fill="none"
+            />
+            <Circle
+              cx={center}
+              cy={center}
+              r={r}
+              stroke={ring.color}
+              strokeWidth={stroke}
+              strokeDasharray={`${circ * pct} ${circ}`}
+              strokeLinecap="round"
+              transform={`rotate(-90 ${center} ${center})`}
+              fill="none"
+            />
+          </Fragment>
+        );
+      })}
+    </Svg>
+  );
+}
+
+/** Lightweight horizontal bar chart for Weekly / Monthly Reports & SpO2. */
+export function HwBarStrip({
+  bars,
+  color = HW.primary,
+  height = 84,
+}: {
+  bars: readonly { label: string; value: number; highlight?: boolean }[];
+  color?: string;
+  height?: number;
+}) {
+  const { fonts } = useTheme();
+  const max = Math.max(1, ...bars.map((b) => b.value));
+  return (
+    <View style={styles.barWrap}>
+      <View style={[styles.barPlot, { height }]}>
+        {bars.map((b, i) => {
+          const pct = b.value > 0 ? Math.max(0.08, b.value / max) : 0.04;
+          return (
+            <View key={`${b.label}-${i}`} style={styles.barCol}>
+              <View
+                style={[
+                  styles.barFill,
+                  {
+                    height: Math.round(height * pct),
+                    backgroundColor: b.value > 0 ? (b.highlight ? color : `${color}B8`) : HW.surfaceHighest,
+                  },
+                ]}
+              />
+            </View>
+          );
+        })}
+      </View>
+      <View style={styles.barLabels}>
+        {bars.map((b, i) => (
+          <Text key={`${b.label}-${i}`} numberOfLines={1} style={[styles.barLabel, { fontFamily: fonts.regular }]}>
+            {b.label}
+          </Text>
+        ))}
+      </View>
+    </View>
+  );
+}
+
+/** Clean bottom sheet / modal wrapper matching AMOLED surfaces. */
+export function HwModal({
+  visible,
+  title,
+  onClose,
+  children,
+}: {
+  visible: boolean;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const { fonts } = useTheme();
+  return (
+    <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+      <View style={styles.modalBackdrop}>
+        <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
+        <View style={styles.modalSheet}>
+          <View style={styles.modalHead}>
+            <Text style={[styles.modalTitle, { fontFamily: fonts.bold }]}>{title}</Text>
+            <PressableScale accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.backBtn}>
+              <Ionicons name="close" size={20} color={HW.text} />
+            </PressableScale>
+          </View>
+          {children}
+        </View>
+      </View>
+    </Modal>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: HW.surface },
+  screenContent: { paddingHorizontal: HW_SPACE.lg, gap: HW_SPACE.md },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: HW_SPACE.sm,
+    gap: HW_SPACE.md,
+  },
+  headerLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: HW_SPACE.md },
+  backBtn: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: HW.surfaceCard,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  headerTitleMain: { color: HW.text, fontSize: 28, lineHeight: 34, letterSpacing: -0.3 },
+  headerTitleSub: { color: HW.text, fontSize: 19, lineHeight: 24, flex: 1 },
+  headerRight: { flexDirection: 'row', alignItems: 'center', gap: HW_SPACE.sm },
+  card: {
+    backgroundColor: HW.surfaceCard,
+    borderRadius: HW_RADIUS.card,
+    padding: HW_SPACE.lg,
+    gap: HW_SPACE.sm,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: HW_SPACE.xs,
+    marginTop: HW_SPACE.xs,
+  },
+  sectionTitle: { color: HW.text, fontSize: 16, lineHeight: 22 },
+  row: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    paddingVertical: HW_SPACE.md,
+    gap: HW_SPACE.md,
+    minHeight: 48,
+  },
+  rowDivider: {
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: HW.outlineVariant,
+  },
+  rowIcon: { width: 22, textAlign: 'center' },
+  rowIconWrap: { width: 22, alignItems: 'center' },
+  rowText: { flex: 1, gap: 2 },
+  rowTitle: { color: HW.text, fontSize: 15, lineHeight: 20 },
+  rowSub: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
+  rowValue: { fontSize: 13, lineHeight: 18, maxWidth: 130 },
+  pill: {
+    borderRadius: HW_RADIUS.pill,
+    paddingHorizontal: 14,
+    paddingVertical: 7,
+  },
+  pillText: { fontSize: 12, lineHeight: 16 },
+  btn: {
+    minHeight: 48,
+    borderRadius: HW_RADIUS.pill,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: HW_SPACE.sm,
+    paddingHorizontal: HW_SPACE.xl,
+  },
+  btnPrimary: { backgroundColor: HW.primary },
+  btnSecondary: { backgroundColor: HW.surfaceHigh },
+  btnDisabled: { opacity: 0.45 },
+  btnText: { fontSize: 15, lineHeight: 20 },
+  barWrap: { gap: 6 },
+  barPlot: { flexDirection: 'row', alignItems: 'flex-end', gap: 6 },
+  barCol: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
+  barFill: { width: '100%', maxWidth: 16, borderRadius: 4 },
+  barLabels: { flexDirection: 'row', gap: 6 },
+  barLabel: { flex: 1, textAlign: 'center', color: HW.textMuted, fontSize: 10, lineHeight: 13 },
+  modalBackdrop: {
+    flex: 1,
+    backgroundColor: 'rgba(0,0,0,0.72)',
+    justifyContent: 'flex-end',
+  },
+  modalSheet: {
+    backgroundColor: HW.surfaceLow,
+    borderTopLeftRadius: HW_RADIUS.xl,
+    borderTopRightRadius: HW_RADIUS.xl,
+    borderTopWidth: 1,
+    borderColor: HW.outlineVariant,
+    padding: HW_SPACE.xl,
+    gap: HW_SPACE.md,
+    maxHeight: '88%',
+  },
+  modalHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  modalTitle: { color: HW.text, fontSize: 18, lineHeight: 24 },
+});

@@ -18,9 +18,12 @@ const IMPORT_TIMEOUT_MS = 60_000;
 const SUCCESS_RESULT = '0000';
 
 export class CorosAuthError extends Error {
-  constructor(message = 'COROS session is invalid or expired.') { // i18n-ok: protocol fallback error
+  readonly reason?: string;
+
+  constructor(message = 'COROS session is invalid or expired.', reason?: string) { // i18n-ok: protocol fallback error
     super(message);
     this.name = 'CorosAuthError';
+    this.reason = reason;
   }
 }
 
@@ -88,6 +91,7 @@ interface AccountPayload {
 interface StsEnvelope {
   code?: number;
   msg?: string;
+  reason?: string;
   data?: { credentials?: string; service?: string };
 }
 
@@ -302,7 +306,10 @@ export async function fetchCorosSts(
 
   const code = body.code ?? res.status;
   if (res.status === 401 || res.status === 403 || code === 401 || code === 403) {
-    throw new CorosAuthError(redactToken(body.msg || 'COROS session is invalid or expired.', trimmed));
+    const reason = body.reason?.trim() ? redactToken(body.reason.trim(), trimmed) : undefined;
+    const baseMsg = redactToken(body.msg || 'COROS session is invalid or expired.', trimmed);
+    const detail = reason && !baseMsg.includes(reason) ? `${baseMsg} (${reason})` : baseMsg;
+    throw new CorosAuthError(detail, reason);
   }
   if (code !== 200 || !body.data?.credentials) {
     throw new CorosStsError(redactToken(body.msg ?? `STS request failed (${code})`, trimmed), code);

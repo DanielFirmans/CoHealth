@@ -469,7 +469,7 @@ describe('a workout from start to saved', () => {
     expect(controller.getSnapshot().phase).toBe('idle');
   });
 
-  it('reports the clock to the notification on start, pause and resume, and the numbers every 15 s while recording', async () => {
+  it('reports the clock to the notification on start, pause and resume, and the numbers every 5 s while recording', async () => {
     const { controller, hub, session, run } = await setup();
     await controller.prepare('run', 'Lari');
     controller.start();
@@ -479,15 +479,15 @@ describe('a workout from start to saved', () => {
       hub.emitValue(strap.id, '2a37', hr(150), clock);
       hub.emitFix(clock, (meters += 3));
     });
-    expect(session.updates).toHaveLength(3); // start, 15 s, 30 s
-    expect(session.updates[2]).toMatchObject({ movingSec: 30, hr: 150, paused: false });
-    expect(session.updates[2]!.distanceM).toBeGreaterThan(50);
+    expect(session.updates).toHaveLength(7); // start, 5 s, 10 s, 15 s, 20 s, 25 s, 30 s
+    expect(session.updates[6]).toMatchObject({ movingSec: 30, hr: 150, paused: false });
+    expect(session.updates[6]!.distanceM).toBeGreaterThan(50);
     controller.pause();
-    expect(session.updates[3]).toMatchObject({ movingSec: 30, paused: true });
+    expect(session.updates[7]).toMatchObject({ movingSec: 30, paused: true });
     run(30); // paused: nothing is reported, the notification shows the frozen time
-    expect(session.updates).toHaveLength(4);
+    expect(session.updates).toHaveLength(8);
     controller.resume();
-    expect(session.updates[4]).toMatchObject({ movingSec: 30, paused: false });
+    expect(session.updates[8]).toMatchObject({ movingSec: 30, paused: false });
   });
 
   it('the buttons of the notification pause, resume and lap the recording', async () => {

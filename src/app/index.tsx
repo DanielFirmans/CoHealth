@@ -318,7 +318,15 @@ function WatchToday() {
  * gets `TodayNoWatch`, built around the strength logger and Coach, instead of a screen of empty cards. The first moment, before the
  * database says which one applies, shows only the title.
  */
+import { HuaweiTodayScreen } from '@/features/huawei-ui/HuaweiTodayScreen';
+import { useTheme as useUiTheme } from '@/theme';
+
 export default function TodayScreen() {
+  const { isHuawei } = useUiTheme();
+  return isHuawei ? <HuaweiTodayScreen /> : <ClassicTodayScreen />;
+}
+
+function ClassicTodayScreen() {
   const { t } = useTranslation('common');
   const presence = useWatchPresence();
   if (presence === null) {

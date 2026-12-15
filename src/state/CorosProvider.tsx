@@ -23,12 +23,14 @@ export interface CorosContextValue {
   settings: CorosSettings;
   connected: boolean;
   hasToken: boolean;
+  authExpired: boolean;
   busy: boolean;
   error: string | null;
   connectWithCredentials: (email: string, password: string) => Promise<boolean>;
   connectWithToken: (token: string, region: CorosRegion) => Promise<boolean>;
   disconnect: () => Promise<void>;
   setAutoUpload: (on: boolean) => Promise<void>;
+  markAuthExpired: () => void;
   refresh: () => Promise<void>;
 }
 
@@ -55,9 +57,11 @@ export function CorosProvider({ children }: { children: ReactNode }) {
   const { dataVersion } = useWatch();
   const [settings, setSettings] = useState<CorosSettings>(EMPTY);
   const [hasToken, setHasToken] = useState(false);
+  const [authExpired, setAuthExpired] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [foreground, setForeground] = useState(0);
+  const markAuthExpired = useCallback(() => setAuthExpired(true), []);
 
   const reload = useCallback(async () => {
     const [stored, token] = await Promise.all([getCorosSettings(db), getCorosAccessToken()]);
@@ -91,12 +95,12 @@ export function CorosProvider({ children }: { children: ReactNode }) {
     if (!connected || !settings.autoUpload) return;
     const timer = setTimeout(() => {
       if (isIos && AppState.currentState !== 'active') return;
-      void autoUploadNewWorkoutsToCoros(db)
+      void autoUploadNewWorkoutsToCoros(db, { onAuthExpired: markAuthExpired })
         .then(() => reload())
         .catch(() => {});
     }, AUTO_UPLOAD_DEBOUNCE_MS);
     return () => clearTimeout(timer);
-  }, [db, connected, settings.autoUpload, dataVersion, foreground, reload]);
+  }, [db, connected, settings.autoUpload, dataVersion, foreground, reload, markAuthExpired]);
 
   const connectWithCredentials = useCallback(
     async (email: string, password: string): Promise<boolean> => {
@@ -111,6 +115,7 @@ export function CorosProvider({ children }: { children: ReactNode }) {
           email: session.email,
           nickname: session.nickname,
         });
+        setAuthExpired(false);
         await reload();
         return true;
       } catch (e) {
@@ -137,6 +142,7 @@ export function CorosProvider({ children }: { children: ReactNode }) {
           email: session.email,
           nickname: session.nickname,
         });
+        setAuthExpired(false);
         await reload();
         return true;
       } catch (e) {
@@ -155,6 +161,7 @@ export function CorosProvider({ children }: { children: ReactNode }) {
     try {
       await clearCorosAccessToken();
       await clearCorosConnection(db);
+      setAuthExpired(false);
       await reload();
     } catch (e) {
       setError(errorMessage(e));
@@ -176,15 +183,17 @@ export function CorosProvider({ children }: { children: ReactNode }) {
       settings,
       connected,
       hasToken,
+      authExpired,
       busy,
       error,
       connectWithCredentials,
       connectWithToken,
       disconnect,
       setAutoUpload,
+      markAuthExpired,
       refresh: reload,
     }),
-    [settings, connected, hasToken, busy, error, connectWithCredentials, connectWithToken, disconnect, setAutoUpload, reload],
+    [settings, connected, hasToken, authExpired, busy, error, connectWithCredentials, connectWithToken, disconnect, setAutoUpload, markAuthExpired, reload],
   );
 
   return <CorosContext.Provider value={value}>{children}</CorosContext.Provider>;

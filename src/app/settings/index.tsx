@@ -43,7 +43,14 @@ interface HubGroup {
   data: readonly HubRow[];
 }
 
+import { HuaweiMeScreen } from '@/features/huawei-ui/HuaweiMeScreen';
+
 export default function SettingsScreen() {
+  const theme = useTheme();
+  return theme.isHuawei ? <HuaweiMeScreen /> : <ClassicSettingsScreen />;
+}
+
+function ClassicSettingsScreen() {
   const { t } = useTranslation('settings');
   const theme = useTheme();
   const { colors } = theme;

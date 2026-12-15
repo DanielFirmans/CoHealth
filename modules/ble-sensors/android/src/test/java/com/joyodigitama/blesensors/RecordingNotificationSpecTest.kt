@@ -68,11 +68,12 @@ class RecordingNotificationSpecTest {
   }
 
   @Test
-  fun theTextHasDistanceAndHeartRateButNotTheTime() {
+  fun theTextHasDistancePaceAndHeartRateButNotTheTime() {
     assertEquals("1,20 km · 150 bpm", spec(progress(0, 1200.0, 150)).text)
+    assertEquals("1,20 km · 5'00\"/km · 150 bpm", spec(progress(360_000, 1200.0, 150)).text)
     assertEquals("1.20 km", RecordingNotificationSpec.spec("Lari", "Lari", progress(0, 1200.0, null), now, RecordingNotificationSpec.Controls("en", "", "", "", ""), 34).text)
     assertEquals("150 bpm", spec(progress(0, 4.0, 150)).text)
-    assertEquals("Lari", spec(progress(0, 4.0, null)).text)
+    assertEquals("0,00 km", spec(progress(0, 4.0, null)).text)
   }
 
   @Test
@@ -86,7 +87,7 @@ class RecordingNotificationSpecTest {
   fun aPausedWorkoutFreezesTheTimeInTheTextAndOffersResume() {
     val s = spec(progress(3_725_000, 5000.0, 140, paused = true), at = now + 600_000)
     assertNull(s.chronometerBase)
-    assertEquals("Dijeda · 1:02:05 · 5,00 km · 140 bpm", s.text)
+    assertEquals("Dijeda · 1:02:05 · 5,00 km · 12'25\"/km · 140 bpm", s.text)
     assertEquals(listOf(RecordingNotificationSpec.Control.RESUME), s.actions.map { it.control })
     assertEquals("Lanjut", s.actions[0].title)
   }
@@ -117,5 +118,12 @@ class RecordingNotificationSpecTest {
   fun distanceUnderTenMetresIsNotShown() {
     assertNull(RecordingNotificationSpec.formatDistance(9.9, Locale.ROOT))
     assertEquals("0.01 km", RecordingNotificationSpec.formatDistance(10.0, Locale.ROOT))
+  }
+
+  @Test
+  fun paceFormatsMinutesAndSecondsPerKm() {
+    assertNull(RecordingNotificationSpec.formatPace(60_000, 49.9))
+    assertNull(RecordingNotificationSpec.formatPace(0, 1000.0))
+    assertEquals("5'00\"/km", RecordingNotificationSpec.formatPace(300_000, 1000.0))
   }
 }

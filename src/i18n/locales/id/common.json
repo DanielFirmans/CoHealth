@@ -220,6 +220,10 @@
     "crystalglass": {
       "name": "Crystal Glass",
       "tagline": "Kaca kristal netral & obsidian dengan sorotan tajam. Mendukung mode sistem, terang, atau gelap."
+    },
+    "huawei": {
+      "name": "Huawei Health",
+      "tagline": "Tampilan AMOLED gelap dengan aksen oranye dan kartu bersih. Selalu gelap."
     }
   },
   "notFound": {

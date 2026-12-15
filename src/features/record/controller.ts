@@ -128,7 +128,7 @@ interface JournalMeta {
 
 const JOURNAL_EVERY_S = 10;
 /** The notification counts the time itself, so this only corrects its distance and heart rate. */
-const NOTIFICATION_EVERY_S = 15;
+const NOTIFICATION_EVERY_S = 5;
 /** A strap that gave a heart rate this recently is the recording's source; the band's readings wait. */
 const STRAP_PREFERRED_MS = 5000;
 /** A sensor of the recording seen down is connected again after this long, then after twice that, and so on up to the maximum. */

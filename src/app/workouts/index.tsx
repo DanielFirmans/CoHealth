@@ -166,7 +166,15 @@ function WorkoutSkeletons() {
   );
 }
 
+import { HuaweiExerciseScreen } from '@/features/huawei-ui/HuaweiExerciseScreen';
+import { useTheme as useUiTheme } from '@/theme';
+
 export default function WorkoutsScreen() {
+  const { isHuawei } = useUiTheme();
+  return isHuawei ? <HuaweiExerciseScreen /> : <ClassicWorkoutsScreen />;
+}
+
+function ClassicWorkoutsScreen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const colors = useColors();

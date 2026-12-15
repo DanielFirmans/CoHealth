@@ -37,6 +37,8 @@ const CHANGES_PREVIEW = 8;
 const HISTORY_ROWS = 14;
 
 /** One night at a time: stages over the night, minutes per stage per hour, every stage change, and earlier nights. */
+import { HuaweiSleepExtras } from '@/features/huawei-ui/HuaweiSleepModal';
+
 export function SleepScreen() {
   const { t } = useTranslation('health');
   const db = useSQLiteContext();
@@ -112,7 +114,10 @@ export function SleepScreen() {
             <Skeleton width="100%" height={220} radius="card" />
           </>
         ) : (
-          <EmptyState icon="moon" title={t('sleep.emptyTitle')} description={t('sleep.emptyDescription')} />
+          <>
+            <EmptyState icon="moon" title={t('sleep.emptyTitle')} description={t('sleep.emptyDescription')} />
+            <HuaweiSleepExtras night={null} />
+          </>
         )}
       </Screen>
     );
@@ -166,6 +171,7 @@ export function SleepScreen() {
         <StepButton icon="chevron-forward" label={t('sleep.laterNight')} disabled={index === 0} onPress={() => select(nights[index - 1])} />
       </View>
 
+      <HuaweiSleepExtras night={night} />
       <ShareSleepButton night={night} recentAsleepSec={recentAsleepSec} />
       <AskJoyoAction seed={{ seed: 'sleep', ref: night.day, label: dateLabel }} />
 

@@ -72,6 +72,21 @@ class WatchService : Service() {
     return START_STICKY
   }
 
+  override fun onTaskRemoved(rootIntent: Intent?) {
+    val runtime = WearRuntime.get(this)
+    if (runtime.settings.backgroundEnabled && runtime.settings.watchAddress != null) {
+      runtime.sink.log(
+        LogDirection.INFO,
+        null,
+        null,
+        null,
+        "Task removed from recents; keeping watch connection service active",
+      )
+      controller?.nudge(false)
+    }
+    super.onTaskRemoved(rootIntent)
+  }
+
   override fun onDestroy() {
     notificationJob?.cancel()
     controller?.stop()

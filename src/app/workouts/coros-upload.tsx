@@ -11,6 +11,7 @@ import { KeyValue } from '@/components/KeyValue';
 import { Screen } from '@/components/Screen';
 import { Notice } from '@/components/States';
 import { OPEN_IN_STACK } from '@/components/navigation';
+import { CorosAuthError } from '@/features/coros/client';
 import { COROS_ACTIVITIES_URL, COROS_DEFAULT_ACTIVITIES_URL } from '@/features/coros/constants';
 import { getCorosUpload, markCorosManualUpload, type CorosUploadRow } from '@/features/coros/store';
 import { sendWorkoutToCoros, writeCorosManualFile, type WrittenCorosFile } from '@/features/coros/upload';
@@ -70,6 +71,7 @@ export default function CorosUploadScreen() {
       const saved = await sendWorkoutToCoros(db, workoutId);
       setRow(saved);
     } catch (e) {
+      if (e instanceof CorosAuthError) coros.markAuthExpired();
       setActionError(errorMessage(e));
       await coros.refresh().catch(() => {});
     } finally {
@@ -132,6 +134,12 @@ export default function CorosUploadScreen() {
                 : t(`coros.statuses.${row.status}`)
             }
           />
+        ) : null}
+        {coros.authExpired ? (
+          <>
+            <Notice tone="danger" icon="warning-outline">{t('coros.sessionExpired')}</Notice>
+            <Button label={t('coros.reconnect')} variant="secondary" icon="link" onPress={() => router.push('/settings/coros', OPEN_IN_STACK)} disabled={busy !== null} />
+          </>
         ) : null}
         {row?.status === 'failed' && row.error ? <Notice tone="danger">{row.error}</Notice> : null}
 

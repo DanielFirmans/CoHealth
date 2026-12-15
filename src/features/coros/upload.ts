@@ -170,7 +170,10 @@ async function doSendWorkout(db: SQLiteDatabase, workoutId: number): Promise<Cor
 let autoRunning: Promise<number> | null = null;
 
 /** Automatically uploads complete watch workouts finished after connecting when auto-upload is enabled. */
-export function autoUploadNewWorkoutsToCoros(db: SQLiteDatabase): Promise<number> {
+export function autoUploadNewWorkoutsToCoros(
+  db: SQLiteDatabase,
+  options?: { onAuthExpired?: () => void },
+): Promise<number> {
   autoRunning ??= (async () => {
     const [settings, accessToken] = await Promise.all([getCorosSettings(db), getCorosAccessToken()]);
     if (settings.connectedAt === null || !settings.autoUpload || !settings.userId || !accessToken) return 0;
@@ -181,7 +184,11 @@ export function autoUploadNewWorkoutsToCoros(db: SQLiteDatabase): Promise<number
         if (row.status === 'done') settled += 1;
       } catch (error) {
         log(`automatic upload stopped: ${redactToken(errorMessage(error), accessToken)}`, 'error');
-        if (error instanceof CorosAuthError || error instanceof CorosStsError) break;
+        if (error instanceof CorosAuthError) {
+          options?.onAuthExpired?.();
+          break;
+        }
+        if (error instanceof CorosStsError) break;
       }
     }
     return settled;

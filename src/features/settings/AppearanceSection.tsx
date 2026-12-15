@@ -10,7 +10,7 @@ import { PressableScale } from '@/components/PressableScale';
 import { Segmented } from '@/components/Segmented';
 import { DecorationArt } from '@/components/ThemeDecoration';
 import { Section } from '@/components/Screen';
-import { spacing, THEMES, useTheme, type Colors, type Scheme, type SchemePreference, type Theme } from '@/theme';
+import { spacing, THEMES, useTheme, type Colors, type Scheme, type SchemePreference, type Theme, type UiMode } from '@/theme';
 import { loadAllThemeFonts } from '@/theme/fonts';
 
 const DATA_TINTS = ['steps', 'heart', 'sleep', 'workouts', 'link'] as const;
@@ -124,7 +124,7 @@ function ThemePreview({ theme, fontsReady }: { theme: Theme; fontsReady: boolean
  */
 export function AppearanceSection() {
   const { t } = useTranslation(['settings', 'common']);
-  const { theme: active, colors, schemePreference, setSchemePreference, applyThemeAndRestart } = useTheme();
+  const { theme: active, colors, uiMode, setUiMode, schemePreference, setSchemePreference, applyThemeAndRestart } = useTheme();
   const [fontsReady, setFontsReady] = useState(false);
   const [pending, setPending] = useState<Theme | null>(null);
   const [restarting, setRestarting] = useState(false);
@@ -159,8 +159,18 @@ export function AppearanceSection() {
     { value: 'light', label: t('appearance.mode.light') },
     { value: 'dark', label: t('appearance.mode.dark') },
   ];
+  const uiOptions: readonly { value: UiMode; label: string }[] = [
+    { value: 'huawei', label: 'Huawei Health UI' },
+    { value: 'classic', label: 'Classic CoHealth UI' },
+  ];
   return (
     <Section title={t('appearance.title')} icon="color-palette">
+      <View style={styles.modeBox}>
+        <AppText variant="label" muted>
+          Interface Style / Gaya Tampilan
+        </AppText>
+        <Segmented options={uiOptions} value={uiMode} onChange={(m) => void setUiMode(m)} />
+      </View>
       <View style={styles.modeBox}>
         <AppText variant="label" muted>
           {t('appearance.mode.title')}

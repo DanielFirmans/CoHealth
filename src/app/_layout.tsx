@@ -90,18 +90,25 @@ function WeightUnitSync() {
   return null;
 }
 
+const HUAWEI_TAB_LABELS: Record<'today' | 'workouts' | 'watch' | 'more', string> = {
+  today: 'Today',
+  workouts: 'Exercise',
+  watch: 'Devices',
+  more: 'Me',
+};
+
 /** A tab's label. It reads the language itself: the navigator keeps the options it first got, so a label built from `t` in them would stay in the old language after a switch in Settings. */
 function TabLabel({ name, color }: { name: 'today' | 'workouts' | 'watch' | 'more'; color: ColorValue }) {
   const { t } = useTranslation('common');
-  const { fonts } = useTheme();
+  const { fonts, isHuawei } = useTheme();
   return (
     <Text
       numberOfLines={1}
       adjustsFontSizeToFit
       minimumFontScale={TAB_LABEL_MIN_SHRINK}
       maxFontSizeMultiplier={TAB_LABEL_MAX_SCALE}
-      style={{ color, fontFamily: fonts.medium, fontSize: TAB_LABEL_SIZE, lineHeight: TAB_LABEL_LINE }}>
-      {t(`nav.${name}`)}
+      style={{ color, fontFamily: fonts.medium, fontSize: isHuawei ? 11 : TAB_LABEL_SIZE, lineHeight: isHuawei ? 14 : TAB_LABEL_LINE }}>
+      {isHuawei ? HUAWEI_TAB_LABELS[name] : t(`nav.${name}`)}
     </Text>
   );
 }
@@ -133,7 +140,7 @@ function TabBarWithLive(props: BottomTabBarProps) {
 }
 
 function RootNavigator() {
-  const { theme, colors, scheme } = useTheme();
+  const { theme, colors, scheme, isHuawei } = useTheme();
   const { t } = useTranslation('common');
   // Only the active theme's families (4 to 6 files): the theme is fixed for the life of the JS app (a change restarts it), so
   // this map never changes, and the picker registers the others when it opens.
@@ -242,17 +249,17 @@ function RootNavigator() {
                     <Tabs.Screen
                       name="workouts"
                       options={{
-                        title: t('nav.workouts'),
+                        title: isHuawei ? 'Exercise' : t('nav.workouts'),
                         tabBarLabel: ({ color }) => <TabLabel name="workouts" color={color} />,
                         tabBarIcon: ({ focused, color, size }) => (
-                          <TabIcon on="fitness" off="fitness-outline" focused={focused} size={size} color={color} />
+                          <TabIcon on={isHuawei ? 'walk' : 'fitness'} off={isHuawei ? 'walk-outline' : 'fitness-outline'} focused={focused} size={size} color={color} />
                         ),
                       }}
                     />
                     <Tabs.Screen
                       name="watch"
                       options={{
-                        title: t('nav.watch'),
+                        title: isHuawei ? 'Devices' : t('nav.watch'),
                         tabBarLabel: ({ color }) => <TabLabel name="watch" color={color} />,
                         tabBarIcon: ({ focused, color, size }) => (
                           <TabIcon on="watch" off="watch-outline" focused={focused} size={size} color={color} />
@@ -263,10 +270,16 @@ function RootNavigator() {
                     <Tabs.Screen
                       name="settings"
                       options={{
-                        title: t('nav.more'),
+                        title: isHuawei ? 'Me' : t('nav.more'),
                         tabBarLabel: ({ color }) => <TabLabel name="more" color={color} />,
                         tabBarIcon: ({ focused, color, size }) => (
-                          <TabIcon on="ellipsis-horizontal-circle" off="ellipsis-horizontal-circle-outline" focused={focused} size={size} color={color} />
+                          <TabIcon
+                            on={isHuawei ? 'person' : 'ellipsis-horizontal-circle'}
+                            off={isHuawei ? 'person-outline' : 'ellipsis-horizontal-circle-outline'}
+                            focused={focused}
+                            size={size}
+                            color={color}
+                          />
                         ),
                       }}
                     />
@@ -288,6 +301,8 @@ function RootNavigator() {
                     <Tabs.Screen name="sleep" options={{ href: null }} />
                     <Tabs.Screen name="readiness" options={{ href: null }} />
                     <Tabs.Screen name="trends" options={{ href: null }} />
+                    <Tabs.Screen name="reports" options={{ href: null }} />
+                    <Tabs.Screen name="spo2" options={{ href: null }} />
                     <Tabs.Screen name="fitness" options={{ href: null }} />
                     <Tabs.Screen name="lactate-test" options={{ href: null }} />
                     <Tabs.Screen name="steps" options={{ href: null }} />

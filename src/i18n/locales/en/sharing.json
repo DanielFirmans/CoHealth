@@ -96,6 +96,8 @@
     "send": "Send to COROS Training Hub",
     "notConnected": "COROS Training Hub is not connected. Sign in under Settings first.",
     "sessionMissing": "No COROS session token is stored on this phone. Sign in again under COROS Training Hub settings.",
+    "sessionExpired": "Your COROS session has expired or was signed out on another device. Sign in again to resume direct uploads.",
+    "reconnect": "Reconnect COROS",
     "importRejected": "COROS refused this workout file.",
     "stsFailed": "COROS rejected the upload storage request. Try uploading manually in your browser.",
     "manual": {
