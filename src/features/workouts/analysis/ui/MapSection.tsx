@@ -115,6 +115,18 @@ function MapSectionImpl({ analysis, mapTheme, route = null }: Props) {
   const highlight = index !== null && track ? (track[index] ?? null) : null;
   const [flyoverOpen, setFlyoverOpen] = useState(false);
 
+  const flyoverStats = useMemo(
+    () => ({
+      sportName: analysis.sport.name,
+      distanceM: analysis.distanceM ?? undefined,
+      durationS: analysis.movingSec,
+      avgPaceSecPerKm: analysis.distanceM && analysis.distanceM > 0 ? analysis.movingSec / (analysis.distanceM / 1000) : null,
+      ascentM: analysis.elevation?.gainM ?? null,
+      avgHr: analysis.stats.avgHr ?? null,
+    }),
+    [analysis],
+  );
+
   if (segments.length === 0) return null;
   const hasTrack = segments.reduce((n, seg) => n + seg.length, 0) >= 2;
   const unit = metric ? t(metric === 'cad' && kind === 'ride' ? 'unit.rpm' : UNIT[metric]) : '';
@@ -135,7 +147,7 @@ function MapSectionImpl({ analysis, mapTheme, route = null }: Props) {
           </PressableScale>
         ) : null}
       </View>
-      <Flyover3DModal visible={flyoverOpen} segments={segments} onClose={() => setFlyoverOpen(false)} />
+      <Flyover3DModal visible={flyoverOpen} segments={segments} stats={flyoverStats} onClose={() => setFlyoverOpen(false)} />
       {coloring && metric ? (
         <View style={styles.below}>
           {metrics.length > 1 ? <MetricTabs metrics={metrics} selected={metric} onSelect={setChosen} /> : null}

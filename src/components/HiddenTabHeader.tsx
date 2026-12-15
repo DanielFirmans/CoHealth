@@ -1,9 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs, useRouter } from 'expo-router';
+import { Tabs, useNavigation, useRouter, useSegments } from 'expo-router';
+import { StackActions } from 'expo-router/react-navigation';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { consumeReturnOriginFor } from '@/components/returnOrigin';
 import { HIT, spacing, useTheme } from '@/theme';
 
 /**
@@ -13,14 +15,36 @@ import { HIT, spacing, useTheme } from '@/theme';
  */
 export function HeaderBackButton({ onBack }: { onBack?: () => void } = {}) {
   const router = useRouter();
+  const navigation = useNavigation();
+  const segments = useSegments();
   const { t } = useTranslation('common');
   const { colors } = useTheme();
+  const goBack = () => {
+    if (onBack) {
+      onBack();
+      return;
+    }
+    const segs = segments as string[];
+    const group = segs[0];
+    const routeName = segs[1] ?? 'index';
+    const origin = consumeReturnOriginFor(routeName, group);
+    if (origin) {
+      const state = navigation.getState?.();
+      if (state && (state.index ?? 0) > 0) {
+        navigation.dispatch(StackActions.popToTop());
+      }
+      router.navigate(origin);
+      return;
+    }
+    if (router.canGoBack()) router.back();
+    else router.replace('/');
+  };
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={t('actions.back')}
       hitSlop={8}
-      onPress={() => (onBack ? onBack() : router.canGoBack() ? router.back() : router.replace('/'))}
+      onPress={goBack}
       style={Platform.OS === 'ios' ? styles.backIos : styles.back}>
       <Ionicons name={Platform.OS === 'ios' ? 'chevron-back' : 'arrow-back'} size={24} color={colors.foreground} />
     </Pressable>

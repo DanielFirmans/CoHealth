@@ -1,10 +1,14 @@
-import { useMemo, useState } from 'react';
+import type { CameraRef, MapProps } from '@maplibre/maplibre-react-native';
+import { useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
+import { resolveMapStyle } from '@/features/bikecomputer/map/style';
+import { MapFloatingControls } from '@/features/map/MapFloatingControls';
+import { useMapMode } from '@/features/map/mapModeStore';
 import { boundsOf, lineCollection, pointCollection } from '@/features/routes/map/geometry';
-import { FIT_PADDING, MAP_STYLE_URL } from '@/features/routes/map/mapConfig';
+import { FIT_PADDING } from '@/features/routes/map/mapConfig';
 import { MapAttribution } from '@/features/routes/map/MapAttribution';
 import { loadMapLibre } from '@/features/routes/map/maplibre';
 import { RouteLayers } from '@/features/routes/map/RouteLayers';
@@ -16,18 +20,26 @@ interface RouteMapProps {
   points: readonly RoutePoint[];
   /** Height of the map in dp; the width is the parent's. */
   height?: number;
+  /** Optional custom line color override. */
+  color?: string;
 }
 
 /**
- * A saved route on the OpenFreeMap street map: the line with a white casing, a filled dot at the start and a ring at the end,
- * fitted to the screen. Read-only (pan and zoom, no rotation). Where MapLibre is not in the build, or the map cannot load,
- * the plain SVG line takes its place with a short note.
+ * A saved route on an interactive 2D/3D MapLibre basemap with White / Dark / Satellite / Hybrid switcher
+ * and 3D DEM terrain when 3D mode is active.
  */
-export function RouteMap({ points, height = 260 }: RouteMapProps) {
+export function RouteMap({ points, height = 260, color }: RouteMapProps) {
   const { t } = useTranslation('routes');
   const { colors, radius } = useTheme();
   const maplibre = loadMapLibre();
+  const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
   const [loadFailed, setLoadFailed] = useState(false);
+  const cameraRef = useRef<CameraRef>(null);
+
+  const resolved = useMemo(
+    () => resolveMapStyle({ theme: 'dark', mode, terrain: pitch3d, ride: false }),
+    [mode, pitch3d],
+  );
 
   const shape = useMemo(() => {
     const bounds = boundsOf(points);
@@ -60,20 +72,35 @@ export function RouteMap({ points, height = 260 }: RouteMapProps) {
       accessible
       accessibilityLabel={t('map.mapLabel', { distance: formatRouteDistance(shape.distanceM) })}
       style={[styles.frame, { height, borderRadius: radius.tile, backgroundColor: colors.muted }]}>
-      {/* A new route is a new map: the camera only fits the box it starts with. */}
       <MapView
-        key={shape.bounds.join(',')}
-        mapStyle={MAP_STYLE_URL}
+        key={`${shape.bounds.join(',')}:${resolved.key}`}
+        mapStyle={resolved.style as unknown as MapProps['mapStyle']}
         logo={false}
         compass={false}
-        touchRotate={false}
-        touchPitch={false}
-        attribution
-        attributionPosition={{ bottom: 6, right: 6 }}
+        touchRotate
+        touchPitch
+        attribution={false}
         onDidFailLoadingMap={() => setLoadFailed(true)}>
-        <Camera initialViewState={{ bounds: shape.bounds, padding: FIT_PADDING }} />
-        <RouteLayers maplibre={maplibre} color={colors.workouts} line={shape.line} start={shape.start} end={shape.end} />
+        <Camera
+          ref={cameraRef}
+          initialViewState={{ bounds: shape.bounds, padding: FIT_PADDING, pitch: pitch3d ? 50 : 0 }}
+        />
+        <RouteLayers maplibre={maplibre} color={color ?? colors.workouts} line={shape.line} start={shape.start} end={shape.end} />
       </MapView>
+      <MapFloatingControls
+        mode={mode}
+        onMode={setMode}
+        pitch3d={pitch3d}
+        onToggle3d={togglePitch3d}
+        onRecenter={() => {
+          try {
+            cameraRef.current?.fitBounds(shape.bounds, { padding: FIT_PADDING, duration: 500 });
+          } catch {
+            // Camera initializing
+          }
+        }}
+        bottomOffset={12}
+      />
       <MapAttribution />
     </View>
   );

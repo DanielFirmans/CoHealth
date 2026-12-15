@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { PressableScale } from '@/components/PressableScale';
-import { openSettingsFromTab } from '@/components/returnOrigin';
+import { openCrossTab, openSettingsFromTab } from '@/components/returnOrigin';
 import { AvailableWatchesSection } from '@/features/device/AvailableWatchesSection';
 import { BindConfirmDialog } from '@/features/device/BindConfirmDialog';
 import { isLinkUp, linkLabel } from '@/features/device/linkState';
@@ -43,10 +43,24 @@ export function HuaweiDevicesScreen() {
   const [aliasDraft, setAliasDraft] = useState('');
   const [renaming, setRenaming] = useState(false);
 
-  const { device, watches, watchActions, linkState, battery, lastSync, sync, disconnect } = watch;
+  const { device, watches, watchActions, linkState, battery, lastSync, sync, connect, disconnect } = watch;
   const linked = isLinkUp(linkState);
+  const connecting = linkState === 'connecting' || linkState === 'authenticating' || linkState === 'initializing';
   const activeRow = device ? watches.find((w) => w.address.toUpperCase() === device.address.toUpperCase()) : null;
-  const watchTitle = device ? shownName(activeWatchName(device, watches)) : 'No device connected';
+  const rememberedWatch = activeRow ?? watches[0] ?? null;
+  const baseWatchName = device
+    ? shownName(activeWatchName(device, watches))
+    : rememberedWatch
+      ? shownName(rememberedWatch.alias?.trim() || rememberedWatch.name || rememberedWatch.address)
+      : null;
+  const watchTitle = baseWatchName
+    ? linked
+      ? baseWatchName
+      : connecting
+        ? `${baseWatchName} (Connecting)`
+        : `${baseWatchName} (Disconnect)`
+    : 'No device paired';
+  const targetAddress = device?.address ?? rememberedWatch?.address ?? null;
   const protectionOk =
     bgStatus.enabled &&
     (!restrictions || (restrictions.ignoringBatteryOptimizations && !restrictions.backgroundRestricted));
@@ -80,17 +94,17 @@ export function HuaweiDevicesScreen() {
   };
 
   const openRename = () => {
-    if (!device) return;
-    setAliasDraft(activeRow?.alias ?? '');
+    if (!targetAddress) return;
+    setAliasDraft(rememberedWatch?.alias ?? '');
     setRenameOpen(true);
   };
 
   const saveRename = async (next: string) => {
-    if (!device) return;
+    if (!targetAddress) return;
     setRenaming(true);
     const trimmed = next.trim().slice(0, 40);
     try {
-      await watchActions.rename(device.address, trimmed);
+      await watchActions.rename(targetAddress, trimmed);
       if (hasNative('setWatchAlias')) {
         HuaweiWear.setWatchAlias(trimmed || null);
       }
@@ -139,7 +153,7 @@ export function HuaweiDevicesScreen() {
               <Text numberOfLines={1} style={[styles.deviceName, { fontFamily: fonts.bold }]}>
                 {watchTitle}
               </Text>
-              {device ? (
+              {targetAddress ? (
                 <PressableScale
                   accessibilityRole="button"
                   accessibilityLabel="Rename watch"
@@ -168,13 +182,34 @@ export function HuaweiDevicesScreen() {
 
         <View style={styles.heroActions}>
           <View style={styles.actionCol}>
-            <HwPrimaryButton
-              label={linkState === 'syncing' ? 'Syncing…' : 'Sync'}
-              icon="sync"
-              disabled={!linked}
-              loading={linkState === 'syncing'}
-              onPress={() => void sync()}
-            />
+            {linked ? (
+              <HwPrimaryButton
+                label={linkState === 'syncing' ? 'Syncing…' : 'Sync'}
+                icon="sync"
+                loading={linkState === 'syncing'}
+                onPress={() => void sync()}
+              />
+            ) : targetAddress ? (
+              <HwPrimaryButton
+                label={connecting ? 'Connecting…' : 'Connect'}
+                icon="bluetooth"
+                loading={connecting}
+                disabled={connecting}
+                onPress={() => void connect(targetAddress)}
+              />
+            ) : (
+              <HwPrimaryButton
+                label="Scan watches"
+                icon="search"
+                onPress={() => {
+                  if (!granted) void permission.request();
+                  else {
+                    void bonded.reload();
+                    void bonded.startScan();
+                  }
+                }}
+              />
+            )}
           </View>
           {linked ? (
             <View style={styles.actionCol}>
@@ -269,7 +304,7 @@ export function HuaweiDevicesScreen() {
         <HwListRow
           icon="trail-sign-outline"
           title="Routes"
-          onPress={() => router.push('/routes')}
+          onPress={() => openCrossTab(router, '/routes', '/watch')}
         />
         <HwListRow
           icon="medical-outline"
@@ -292,19 +327,19 @@ export function HuaweiDevicesScreen() {
       {/* Custom Watch Name Modal */}
       <HwModal visible={renameOpen} title="Custom watch name" onClose={() => setRenameOpen(false)}>
         <Text style={[styles.muted, { fontFamily: fonts.regular }]}>
-          Shown on Today, Devices, and connection notifications. Leave blank to restore {device ? shownName(device.name) : 'default name'}.
+          Shown on Today, Devices, and connection notifications. Leave blank to restore {baseWatchName ?? 'default name'}.
         </Text>
         <TextInput
           value={aliasDraft}
           onChangeText={setAliasDraft}
-          placeholder={device ? shownName(device.name) : 'Watch name'}
+          placeholder={baseWatchName ?? 'Watch name'}
           placeholderTextColor={HW.textMuted}
           maxLength={40}
           autoFocus
           style={[styles.renameInput, { fontFamily: fonts.medium }]}
         />
         <View style={styles.heroActions}>
-          {activeRow?.alias ? (
+          {rememberedWatch?.alias ? (
             <View style={styles.actionCol}>
               <HwPrimaryButton
                 label="Reset"

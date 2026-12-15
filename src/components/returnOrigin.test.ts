@@ -4,6 +4,7 @@ import {
   clearReturnOrigin,
   consumeReturnOriginFor,
   getReturnOrigin,
+  openCrossTab,
   openSettingsFromTab,
   settingsEntryName,
 } from './returnOrigin';
@@ -19,14 +20,27 @@ describe('returnOrigin', () => {
     let pushed: unknown = null;
     openSettingsFromTab({ push: (h) => { pushed = h; } }, '/settings/notifications', '/watch');
     expect(pushed).toBe('/settings/notifications');
-    expect(getReturnOrigin()).toEqual({ tab: '/watch', entry: 'notifications' });
+    expect(getReturnOrigin()).toEqual({ tab: '/watch', entry: 'notifications', group: 'settings' });
 
     // Deeper screen under notifications should pop normally and keep origin intact.
-    expect(consumeReturnOriginFor('notification-apps')).toBeNull();
-    expect(getReturnOrigin()).toEqual({ tab: '/watch', entry: 'notifications' });
+    expect(consumeReturnOriginFor('notification-apps', 'settings')).toBeNull();
+    expect(getReturnOrigin()).toEqual({ tab: '/watch', entry: 'notifications', group: 'settings' });
 
     // Leaving notifications returns directly to Devices and clears origin.
-    expect(consumeReturnOriginFor('notifications')).toBe('/watch');
+    expect(consumeReturnOriginFor('notifications', 'settings')).toBe('/watch');
     expect(getReturnOrigin()).toBeNull();
+  });
+
+  test('tracks cross-tab jumps across workouts, routes, and watch stacks', () => {
+    clearReturnOrigin();
+    openCrossTab({ push: () => {} }, '/workouts/records', '/settings');
+    expect(consumeReturnOriginFor('records', 'routes')).toBeNull();
+    expect(consumeReturnOriginFor('records', 'workouts')).toBe('/settings');
+
+    openCrossTab({ push: () => {} }, '/routes/loop', '/workouts/record');
+    expect(consumeReturnOriginFor('loop', 'routes')).toBe('/workouts/record');
+
+    openCrossTab({ push: () => {} }, '/watch/sensors', '/workouts/record');
+    expect(consumeReturnOriginFor('sensors', 'watch')).toBe('/workouts/record');
   });
 });

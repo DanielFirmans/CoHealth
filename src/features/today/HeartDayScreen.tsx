@@ -9,6 +9,9 @@ import { HiddenTabHeader } from '@/components/HiddenTabHeader';
 import { Metric } from '@/components/Metric';
 import { Card, Screen } from '@/components/Screen';
 import { Notice, Skeleton } from '@/components/States';
+import { listStepSamplesSince } from '@/db/queries';
+import { PeriodSummaryCard, TimeRangeSwitcher, type TimeRange } from '@/features/huawei-ui/TimeRangeSwitcher';
+import { HW } from '@/features/huawei-ui/tokens';
 import { heartDaySeries, bucketStart, restingNotShared, type HeartDay } from '@/features/today/heartDay';
 import { loadHeartDay, type HeartDayData } from '@/features/today/heartDayQuery';
 import { startOfLocalDay } from '@/features/today/stats';
@@ -234,8 +237,15 @@ export function HeartDayScreen() {
   const { dataVersion } = useWatch();
   const nowSec = Math.floor(useNow(TODAY_TICK_MS) / 1000);
   const todayStart = startOfLocalDay(nowSec);
+  const [range, setRange] = useState<TimeRange>('day');
   const [dayStart, setDayStart] = useState(todayStart);
   const [loaded, setLoaded] = useState<Loaded | null>(null);
+  const [periodStats, setPeriodStats] = useState<{
+    avg: number | null;
+    min: number | null;
+    max: number | null;
+    bars: { label: string; value: number }[];
+  } | null>(null);
   const [scrubbing, setScrubbing] = useState(false);
   const [store] = useState(createScrubStore);
   const zones = useHrZones();
@@ -258,6 +268,60 @@ export function HeartDayScreen() {
     };
   }, [db, dayStart, dataVersion, zones, store]);
 
+  useEffect(() => {
+    if (range === 'day') return;
+    let cancelled = false;
+    const days = range === 'week' ? 7 : range === 'month' ? 30 : 365;
+    const since = addDays(todayStart, -(days - 1));
+    void listStepSamplesSince(db, since)
+      .then((rows) => {
+        if (cancelled) return;
+        const hrRows = rows.filter((r) => r.heartRate !== null && r.heartRate >= 30 && r.heartRate <= 230);
+        const vals = hrRows.map((r) => r.heartRate as number);
+        const avg = vals.length > 0 ? Math.round(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+        const min = vals.length > 0 ? Math.min(...vals) : null;
+        const max = vals.length > 0 ? Math.max(...vals) : null;
+        const bars: { label: string; value: number }[] = [];
+        if (range === 'week') {
+          const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+          for (let i = 0; i < 7; i++) {
+            const from = since + i * 86400;
+            const to = from + 86400;
+            const b = hrRows.filter((r) => r.timestamp >= from && r.timestamp < to).map((r) => r.heartRate as number);
+            const dow = (new Date(from * 1000).getDay() + 6) % 7;
+            bars.push({ label: names[dow]!, value: b.length > 0 ? Math.round(b.reduce((a, c) => a + c, 0) / b.length) : 0 });
+          }
+        } else if (range === 'month') {
+          for (let i = 0; i < 10; i++) {
+            const from = since + i * 3 * 86400;
+            const to = from + 3 * 86400;
+            const b = hrRows.filter((r) => r.timestamp >= from && r.timestamp < to).map((r) => r.heartRate as number);
+            const d = new Date(from * 1000);
+            bars.push({
+              label: i % 3 === 0 ? `${d.getMonth() + 1}/${d.getDate()}` : '',
+              value: b.length > 0 ? Math.round(b.reduce((a, c) => a + c, 0) / b.length) : 0,
+            });
+          }
+        } else {
+          const yr = new Date(todayStart * 1000).getFullYear();
+          for (let m = 0; m < 12; m++) {
+            const b = hrRows
+              .filter((r) => {
+                const d = new Date(r.timestamp * 1000);
+                return d.getFullYear() === yr && d.getMonth() === m;
+              })
+              .map((r) => r.heartRate as number);
+            bars.push({ label: String(m + 1), value: b.length > 0 ? Math.round(b.reduce((a, c) => a + c, 0) / b.length) : 0 });
+          }
+        }
+        setPeriodStats({ avg, min, max, bars });
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [db, range, todayStart, dataVersion]);
+
   const isToday = dayStart >= todayStart;
   const current = loaded?.dayStart === dayStart ? loaded : null;
   const dayTitle = isToday
@@ -272,6 +336,27 @@ export function HeartDayScreen() {
     <AnalysisContext.Provider value={context}>
       <Screen scrollEnabled={!scrubbing}>
         <HiddenTabHeader title={t('heartDay.title')} />
+        <TimeRangeSwitcher value={range} onChange={setRange} />
+
+        {range !== 'day' ? (
+          periodStats ? (
+            <PeriodSummaryCard
+              title={`Heart rate · ${range.charAt(0).toUpperCase() + range.slice(1)}`}
+              subtitle="Average heart rate trend"
+              unit="bpm"
+              color={HW.accentPink}
+              stats={[
+                { label: 'Average', value: periodStats.avg !== null ? String(periodStats.avg) : '--' },
+                { label: 'Lowest', value: periodStats.min !== null ? String(periodStats.min) : '--' },
+                { label: 'Highest', value: periodStats.max !== null ? String(periodStats.max) : '--' },
+              ]}
+              bars={periodStats.bars}
+            />
+          ) : (
+            <Skeleton width="100%" height={200} radius="card" />
+          )
+        ) : (
+          <>
         <View style={styles.dayNav}>
           <Pressable
             accessibilityRole="button"
@@ -330,6 +415,8 @@ export function HeartDayScreen() {
             )}
           </>
         ) : null}
+          </>
+        )}
         <HuaweiHeartShortcuts />
       </Screen>
     </AnalysisContext.Provider>

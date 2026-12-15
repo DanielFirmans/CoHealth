@@ -1,14 +1,15 @@
+import { useEventListener } from 'expo';
 import { useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
-import { StyleSheet, Text } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import { useNativeRefresh } from '@/features/settings/useNativeRefresh';
 import { errorMessage } from '@/format';
 import { useTheme } from '@/theme';
 import { HuaweiWear, type HealthSensorsUpdate } from '@/wear';
 
-import { HwCard, HwHeader, HwListRow, HwScreen, HwSectionTitle, HwToggleRow } from './components';
-import { HW, HW_SPACE } from './tokens';
+import { HwCard, HwHeader, HwListRow, HwPill, HwScreen, HwSectionTitle, HwToggleRow } from './components';
+import { HW } from './tokens';
 
 /**
  * Stitch `Health monitoring` screen wired directly to `HuaweiWear` sensor switches.
@@ -20,6 +21,7 @@ export function HuaweiHealthMonitoringScreen() {
   const [sensors, setSensors] = useState(() => HuaweiWear.getHealthSensors());
   const [stress, setStress] = useState(() => HuaweiWear.getStressStatus());
   const [busy, setBusy] = useState(false);
+  const [calibratingLeft, setCalibratingLeft] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const refresh = useCallback(() => {
@@ -27,6 +29,12 @@ export function HuaweiHealthMonitoringScreen() {
     setStress(HuaweiWear.getStressStatus());
   }, []);
   useNativeRefresh(refresh);
+
+  useEventListener(HuaweiWear, 'onHrvProgress', (ev) => {
+    if (calibratingLeft !== null || busy) {
+      setCalibratingLeft(ev.secondsLeft > 0 ? ev.secondsLeft : null);
+    }
+  });
 
   const updateSensor = async (patch: Partial<HealthSensorsUpdate>) => {
     setBusy(true);
@@ -49,16 +57,26 @@ export function HuaweiHealthMonitoringScreen() {
   };
 
   const toggleStress = async (enabled: boolean) => {
+    if (busy) return;
     setBusy(true);
     setError(null);
+    if (enabled && !stress.lastCalibratedAt) {
+      setCalibratingLeft(60);
+    }
     try {
       setStress(await HuaweiWear.setAutomaticStress(enabled));
     } catch (e) {
       setError(errorMessage(e));
     } finally {
+      setCalibratingLeft(null);
       setBusy(false);
       refresh();
     }
+  };
+
+  const cancelCalibration = () => {
+    void HuaweiWear.cancelHrvMeasurement();
+    setCalibratingLeft(null);
   };
 
   const supported = sensors.supported;
@@ -74,6 +92,22 @@ export function HuaweiHealthMonitoringScreen() {
           <Text style={[styles.notice, { fontFamily: fonts.regular }]}>
             Watch not connected. Changes will be saved and sent the next time your watch connects.
           </Text>
+        </HwCard>
+      ) : null}
+
+      {calibratingLeft !== null ? (
+        <HwCard>
+          <View style={styles.calibRow}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[styles.calibTitle, { fontFamily: fonts.bold }]}>
+                Calibrating stress sensor ({calibratingLeft}s)
+              </Text>
+              <Text style={[styles.notice, { fontFamily: fonts.regular }]}>
+                Keep your watch snug on your wrist and sit still until calibration completes.
+              </Text>
+            </View>
+            <HwPill label="Cancel" color={HW.error} active onPress={cancelCalibration} />
+          </View>
         </HwCard>
       ) : null}
 
@@ -141,4 +175,6 @@ export function HuaweiHealthMonitoringScreen() {
 const styles = StyleSheet.create({
   notice: { color: HW.textMuted, fontSize: 13, lineHeight: 18 },
   errorText: { color: HW.error, fontSize: 13, lineHeight: 18 },
+  calibRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  calibTitle: { color: HW.primary, fontSize: 14 },
 });

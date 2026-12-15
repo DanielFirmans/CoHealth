@@ -5,6 +5,7 @@ package com.joyodigitama.huaweiwear
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import nodomain.freeyourgadget.gadgetbridge.devices.huawei.HuaweiPacket
@@ -52,19 +53,32 @@ internal class StressSwitch(
       throw WearException(ErrorCodes.UNSUPPORTED, "This watch does not list the automatic stress command (20/09)")
     }
     if (enabled) {
-      val collected = hrv.collect()
-      // The same minute is a valid spot reading; keep it when it is clean enough.
-      try {
-        hrv.record(collected)
-      } catch (e: WearException) {
-        events.log(LogDirection.ERROR, null, null, null, "HRV spot reading from the calibration not stored: ${e.message}")
+      val cached = storedCalibration()
+      val data = if (cached != null) {
+        cached
+      } else {
+        if (hrv.isRunning) {
+          hrv.cancel()
+          var waited = 0
+          while (hrv.isRunning && waited < 2_000) {
+            delay(100)
+            waited += 100
+          }
+        }
+        val collected = hrv.collect()
+        // The same minute is a valid spot reading; keep it when it is clean enough.
+        try {
+          hrv.record(collected)
+        } catch (e: WearException) {
+          events.log(LogDirection.ERROR, null, null, null, "HRV spot reading from the calibration not stored: ${e.message}")
+        }
+        HrvSpotCodec.calibrateStress(collected.beats, collected.startMs, collected.endMs)
+          ?: throw WearException(
+            ErrorCodes.STRESS_CALIBRATION,
+            "The calibration minute could not be scored (${collected.beats.count { it.sqi != 0 }} beats with a clean signal). " +
+              "Wear the watch snug on the wrist, sit still for the whole minute and try again.",
+          )
       }
-      val data = HrvSpotCodec.calibrateStress(collected.beats, collected.startMs, collected.endMs)
-        ?: throw WearException(
-          ErrorCodes.STRESS_CALIBRATION,
-          "The calibration minute could not be scored (${collected.beats.count { it.sqi != 0 }} beats with a clean signal). " +
-            "Wear the watch snug on the wrist, sit still for the whole minute and try again.",
-        )
       log("Stress calibration: score ${data.score}, level ${data.level}, factor ${data.scoreFactor}, features ${data.features}")
       val handle = link.handle() ?: throw WearException(ErrorCodes.NOT_CONNECTED, "The watch disconnected before the calibration could be sent")
       transmit(handle.session, 1, data)

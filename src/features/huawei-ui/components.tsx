@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useNavigation, useRouter } from 'expo-router';
+import { useNavigation, useRouter, useSegments } from 'expo-router';
 import { StackActions } from 'expo-router/react-navigation';
 import { Fragment, type ReactNode } from 'react';
 import {
@@ -99,13 +99,16 @@ interface HwHeaderProps {
 export function HwHeader({ title, back = false, onBack, right }: HwHeaderProps) {
   const router = useRouter();
   const navigation = useNavigation();
+  const segments = useSegments();
   const { fonts } = useTheme();
   const handleBack =
     onBack ??
     (() => {
       const state = navigation.getState?.();
-      const currentName = state?.routes?.[state.index ?? 0]?.name;
-      const origin = consumeReturnOriginFor(currentName);
+      const segs = segments as string[];
+      const group = segs[0];
+      const currentName = state?.routes?.[state.index ?? 0]?.name ?? segs[1] ?? 'index';
+      const origin = consumeReturnOriginFor(currentName, group);
       if (origin) {
         if (state && (state.index ?? 0) > 0) {
           navigation.dispatch(StackActions.popToTop());

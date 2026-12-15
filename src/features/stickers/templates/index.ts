@@ -7,6 +7,7 @@ import { RUN_TEMPLATES } from './run';
 import { RUN_CLASSIC_TEMPLATES } from './run-classic';
 import { RUN_EXTRA_TEMPLATES } from './run-extra';
 import { RUN_OVERLAY_TEMPLATES } from './run-overlay';
+import { RUN_HUAWEI_STYLE_TEMPLATES } from './run-huawei-style';
 import { RUN_STRAVA_STYLE_TEMPLATES } from './run-strava-style';
 import { SLEEP_TEMPLATES } from './sleep';
 import { SPORT_TEMPLATES } from './sport';
@@ -21,6 +22,7 @@ export const TEMPLATE_INPUTS: TemplateInput[] = [
   ...RUN_CLASSIC_TEMPLATES,
   ...RUN_EXTRA_TEMPLATES,
   ...RUN_OVERLAY_TEMPLATES,
+  ...RUN_HUAWEI_STYLE_TEMPLATES,
   ...RUN_STRAVA_STYLE_TEMPLATES,
   ...SPORT_TEMPLATES,
   ...STRENGTH_TEMPLATES,

@@ -7,9 +7,11 @@ import { ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native'
 import { AppText } from '@/components/AppText';
 import { OPEN_IN_STACK } from '@/components/navigation';
 import { PressableScale } from '@/components/PressableScale';
+import { openCrossTab } from '@/components/returnOrigin';
 import { SwitchRow } from '@/components/SwitchRow';
 import { Notice } from '@/components/States';
 import { useOverlayRoute } from '@/features/live/overlayRoute';
+import { RoutePicker } from '@/features/live/ui/RouteOverlayButton';
 import { SPORT_ROWS, type ManualSport } from '@/features/workouts/manual';
 import { sportLabel } from '@/features/workouts/sportLabel';
 import { errorMessage } from '@/format';
@@ -55,6 +57,7 @@ export function SetupView({ sport, notice, onBack }: SetupViewProps) {
   const bandStart = useBandStartEnabled();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [routePickerOpen, setRoutePickerOpen] = useState(false);
 
   const autoSensors = saved.filter((s) => s.autoConnect);
   const plan = permissionPlan(sport, autoSensors.length);
@@ -66,9 +69,11 @@ export function SetupView({ sport, notice, onBack }: SetupViewProps) {
   const fix = warming ? snapshot.fix : null;
   const chip = gpsChip(plan, permissions.location, fix);
   const gpsSegment = useGpsSegment(chip, fix);
-  const sensorsSegment = useSensorsSegment(autoSensors.length, () => router.push('/watch/sensors', OPEN_IN_STACK));
+  const sensorsSegment = useSensorsSegment(autoSensors.length, () =>
+    openCrossTab(router, '/watch/sensors', '/workouts/record', OPEN_IN_STACK),
+  );
   const stepsSegment = useStepsSegment(permissions.steps === 'granted', () => {});
-  const bandSegment = useBandSegment(linkState, () => router.push('/watch'));
+  const bandSegment = useBandSegment(linkState, () => openCrossTab(router, '/watch', '/workouts/record'));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const watchKnown = useMemo(() => device !== null || hasWatch(), [device, linkState]);
   const showBand = watchKnown && bandStart && bandSportCode(sport) !== null;
@@ -91,7 +96,14 @@ export function SetupView({ sport, notice, onBack }: SetupViewProps) {
     <RecordStage
       onBack={onBack}
       segments={segments}
-      backdrop={<MapBackdrop position={snapshot.position} location={permissions.location} route={overlay.selected?.line ?? null} />}>
+      backdrop={
+        <MapBackdrop
+          position={snapshot.position}
+          location={permissions.location}
+          route={overlay.selected?.line ?? null}
+          routeColor={overlay.color}
+        />
+      }>
       <ScrollView
         style={[styles.extras, { maxHeight: height * EXTRAS_MAX_SHARE }]}
         contentContainerStyle={styles.extrasContent}
@@ -116,10 +128,28 @@ export function SetupView({ sport, notice, onBack }: SetupViewProps) {
       <StartButton label={t('record.setup.start')} disabled={!allowed} loading={busy} onPress={() => void start()} />
 
       <View style={styles.actions}>
-        <TextAction icon="trail-sign-outline" label={t('record.setup.actions.routes')} onPress={() => router.push('/routes')} />
-        <TextAction icon="repeat" label={t('record.setup.actions.loop')} onPress={() => router.push('/routes/loop', OPEN_IN_STACK)} />
-        <TextAction icon="bluetooth" label={t('record.setup.sensors')} onPress={() => router.push('/watch/sensors', OPEN_IN_STACK)} />
+        <TextAction
+          icon="trail-sign-outline"
+          label={overlay.selected ? overlay.selected.route.name : t('record.setup.actions.routes')}
+          onPress={() => setRoutePickerOpen(true)}
+        />
+        <TextAction
+          icon="repeat"
+          label={t('record.setup.actions.loop')}
+          onPress={() => openCrossTab(router, '/routes/loop', '/workouts/record', OPEN_IN_STACK)}
+        />
+        <TextAction
+          icon="bluetooth"
+          label={t('record.setup.sensors')}
+          onPress={() => openCrossTab(router, '/watch/sensors', '/workouts/record', OPEN_IN_STACK)}
+        />
       </View>
+      <RoutePicker
+        visible={routePickerOpen}
+        overlay={overlay}
+        onClose={() => setRoutePickerOpen(false)}
+        onManageRoutes={() => openCrossTab(router, '/routes', '/workouts/record')}
+      />
     </RecordStage>
   );
 }

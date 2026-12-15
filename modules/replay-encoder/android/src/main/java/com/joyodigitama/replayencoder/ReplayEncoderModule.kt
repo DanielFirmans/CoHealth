@@ -1,5 +1,12 @@
 package com.joyodigitama.replayencoder
 
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
+import android.media.MediaMetadataRetriever
 import android.net.Uri
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.modules.Module
@@ -7,10 +14,14 @@ import expo.modules.kotlin.modules.ModuleDefinition
 import expo.modules.kotlin.records.Field
 import expo.modules.kotlin.records.Record
 import java.io.File
+import java.io.FileOutputStream
 import java.util.UUID
 import java.util.concurrent.ExecutorService
 import java.util.concurrent.Executors
 import java.util.concurrent.RejectedExecutionException
+import kotlin.math.max
+import kotlin.math.min
+import kotlin.math.roundToInt
 
 /** `EncoderConfigInput` in `ReplayEncoder.types.ts`. Numbers stay doubles so the pure config check sees what JS sent. */
 class EncoderConfigRecord : Record {
@@ -76,6 +87,52 @@ class ReplayEncoderModule : Module() {
     AsyncFunction("cancel") { id: String, promise: Promise ->
       val session = synchronized(lock) { active?.takeIf { it.id == id }?.also { active = null } }
       if (session == null) promise.resolve() else stop(session, deleteFile = true, promise = promise)
+    }
+
+    AsyncFunction("extractVideoPoster") { videoUri: String, outPath: String, promise: Promise ->
+      Executors.newSingleThreadExecutor { Thread(it, "video-poster") }.let { exec ->
+        exec.execute {
+          try {
+            promise.resolve(extractPosterSync(videoUri, outPath))
+          } catch (e: Throwable) {
+            promise.fail(e)
+          } finally {
+            exec.shutdown()
+          }
+        }
+      }
+    }
+
+    AsyncFunction("compositeVideoOverlay") {
+      videoUri: String,
+      overlayPngUri: String,
+      outPath: String,
+      width: Double,
+      height: Double,
+      fps: Double,
+      maxDurationMs: Double,
+      promise: Promise ->
+      Executors.newSingleThreadExecutor { Thread(it, "video-composite") }.let { exec ->
+        exec.execute {
+          try {
+            promise.resolve(
+              compositeOverlaySync(
+                videoUri = videoUri,
+                overlayPngUri = overlayPngUri,
+                outPath = outPath,
+                width = width,
+                height = height,
+                fps = fps,
+                maxDurationMs = maxDurationMs,
+              ),
+            )
+          } catch (e: Throwable) {
+            promise.fail(e)
+          } finally {
+            exec.shutdown()
+          }
+        }
+      }
     }
   }
 
@@ -211,6 +268,124 @@ class ReplayEncoderModule : Module() {
       promise?.resolve()
     }
     session.executor.shutdown()
+  }
+
+  private fun extractPosterSync(videoUri: String, outPath: String): Map<String, Any> {
+    val retriever = MediaMetadataRetriever()
+    val outFile = File(FilePaths.fromUri(outPath, ErrorCodes.CONFIG))
+    outFile.parentFile?.mkdirs()
+    try {
+      setRetrieverDataSource(retriever, videoUri)
+      val durationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 5_000L
+      val frame = retriever.getFrameAtTime(0L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+        ?: throw EncoderException(ErrorCodes.FRAME, "Could not read video frame")
+      try {
+        FileOutputStream(outFile).use { fos ->
+          frame.compress(Bitmap.CompressFormat.JPEG, 90, fos)
+        }
+        return mapOf(
+          "uri" to Uri.fromFile(outFile).toString(),
+          "width" to frame.width.toDouble(),
+          "height" to frame.height.toDouble(),
+          "durationMs" to durationMs.toDouble(),
+        )
+      } finally {
+        frame.recycle()
+      }
+    } finally {
+      runCatching { retriever.release() }
+    }
+  }
+
+  private fun compositeOverlaySync(
+    videoUri: String,
+    overlayPngUri: String,
+    outPath: String,
+    width: Double,
+    height: Double,
+    fps: Double,
+    maxDurationMs: Double,
+  ): Map<String, Any> {
+    val config = EncoderConfig.resolve(width, height, fps, null)
+    val outFile = File(FilePaths.fromUri(outPath, ErrorCodes.CONFIG))
+    val overlayFile = File(FilePaths.fromUri(overlayPngUri, ErrorCodes.FRAME))
+    val overlayBmp = BitmapFactory.decodeFile(overlayFile.absolutePath)
+      ?: throw EncoderException(ErrorCodes.FRAME, "Could not decode overlay PNG")
+
+    val retriever = MediaMetadataRetriever()
+    val tmpFrameFile = File(outFile.parentFile ?: appContext.reactContext?.cacheDir ?: File("/tmp"), "comp-frame-${UUID.randomUUID()}.jpg")
+    val canvasBmp = Bitmap.createBitmap(config.width, config.height, Bitmap.Config.ARGB_8888)
+    val canvas = Canvas(canvasBmp)
+    val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+    val dstFull = Rect(0, 0, config.width, config.height)
+    var videoSession: VideoSession? = null
+
+    try {
+      setRetrieverDataSource(retriever, videoUri)
+      val rawDurationMs = retriever.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 5_000L
+      val clipMs = min(rawDurationMs.coerceAtLeast(1_000L), maxDurationMs.toLong().coerceAtLeast(1_000L))
+      val totalFrames = max(1, ((clipMs / 1000.0) * config.fps).roundToInt())
+      val stepUs = (1_000_000L / config.fps).coerceAtLeast(1L)
+
+      videoSession = VideoSession.open(config, outFile)
+      for (i in 0 until totalFrames) {
+        val timeUs = i.toLong() * stepUs
+        val bg = retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST)
+          ?: retriever.getFrameAtTime(timeUs, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)
+        canvas.drawColor(Color.BLACK)
+        if (bg != null) {
+          try {
+            // Center-crop the video frame to fill the canvas cleanly without distortion.
+            val srcRatio = bg.width.toFloat() / max(1, bg.height).toFloat()
+            val dstRatio = config.width.toFloat() / max(1, config.height).toFloat()
+            val srcRect = if (srcRatio > dstRatio) {
+              val cropW = (bg.height * dstRatio).roundToInt().coerceIn(1, bg.width)
+              val left = (bg.width - cropW) / 2
+              Rect(left, 0, left + cropW, bg.height)
+            } else {
+              val cropH = (bg.width / dstRatio).roundToInt().coerceIn(1, bg.height)
+              val top = (bg.height - cropH) / 2
+              Rect(0, top, bg.width, top + cropH)
+            }
+            canvas.drawBitmap(bg, srcRect, dstFull, paint)
+          } finally {
+            bg.recycle()
+          }
+        }
+        canvas.drawBitmap(overlayBmp, null, dstFull, paint)
+        FileOutputStream(tmpFrameFile).use { fos ->
+          canvasBmp.compress(Bitmap.CompressFormat.JPEG, 90, fos)
+        }
+        videoSession.append(tmpFrameFile, i.toLong())
+      }
+      val res = videoSession.finish()
+      videoSession = null
+      return mapOf(
+        "uri" to Uri.fromFile(File(res.path)).toString(),
+        "bytes" to res.bytes.toDouble(),
+        "frames" to res.frames.toDouble(),
+        "durationMs" to res.durationMs.toDouble(),
+      )
+    } catch (e: Throwable) {
+      videoSession?.release(deleteFile = true)
+      throw e
+    } finally {
+      runCatching { retriever.release() }
+      runCatching { tmpFrameFile.delete() }
+      overlayBmp.recycle()
+      canvasBmp.recycle()
+    }
+  }
+
+  private fun setRetrieverDataSource(retriever: MediaMetadataRetriever, videoUri: String) {
+    val parsed = Uri.parse(videoUri)
+    val ctx = appContext.reactContext
+    if (parsed.scheme == "content" && ctx != null) {
+      retriever.setDataSource(ctx, parsed)
+    } else {
+      val path = FilePaths.fromUri(videoUri, ErrorCodes.FRAME)
+      retriever.setDataSource(path)
+    }
   }
 
   private fun Promise.fail(error: Throwable) {

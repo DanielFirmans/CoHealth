@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Directory, File, Paths } from 'expo-file-system';
 import { memo, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ActivityIndicator, FlatList, KeyboardAvoidingView, Linking, Modal, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, FlatList, Image, KeyboardAvoidingView, Linking, Modal, Platform, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, Pattern, Rect } from 'react-native-svg';
 
@@ -27,7 +28,9 @@ import { sceneFor, type Mode } from '../engine';
 import { FIT_FONTS } from '../fonts';
 import { ensureStickerFonts } from '../fontLoader';
 import { hasCanvasChoice, initialGroup, offerGroups, pickVariant, sectionGroups, type OfferSection, type TemplateGroup } from '../offer';
-import { pickStickerPhoto, type PhotoSource } from '../photo';
+import { shareVideoFile } from '@/features/replay/shareVideo';
+import { pickStickerPhoto, pickStickerVideo, type PhotoSource, type PickedVideo } from '../photo';
+import ReplayEncoder from '../../../../modules/replay-encoder';
 import {
   PhotosDeniedError,
   captureToFile,
@@ -247,7 +250,10 @@ export function StickerSheet({
   const [customTitle, setCustomTitle] = useState(() => defaultCustomTitle(subject.data));
   const [accent, setAccent] = useState<string | null>(null);
   const [photo, setPhoto] = useState<ImageRef | null>(null);
-  const [busy, setBusy] = useState<Target | 'photo' | null>(null);
+  const [video, setVideo] = useState<PickedVideo | null>(null);
+  const [overlayBg, setOverlayBg] = useState<'transparent' | 'black' | 'photo' | 'video'>('transparent');
+  const [busy, setBusy] = useState<Target | 'photo' | 'video' | null>(null);
+  const overlayOnlyRef = useRef<View>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [installed, setInstalled] = useState(false);
   const [fontsReady, setFontsReady] = useState(false);
@@ -274,6 +280,8 @@ export function StickerSheet({
     setSeenSubjectId(subject.id);
     setGroupKey(null);
     setPhoto(null);
+    setVideo(null);
+    setOverlayBg('transparent');
     setFeedback(null);
     setMetricsConfig(null);
     setCustomTitle(defaultCustomTitle(subject.data));
@@ -327,9 +335,57 @@ export function StickerSheet({
     setFeedback(null);
     try {
       const picked = await pickStickerPhoto(source);
-      if (picked) setPhoto(picked);
+      if (picked) {
+        setPhoto(picked);
+        setVideo(null);
+        if (scene?.transparent) setOverlayBg('photo');
+      }
     } catch (e) {
       setFeedback({ tone: 'danger', text: t(source === 'camera' ? 'sharing:share.errors.photoTake' : 'sharing:share.errors.photoLoad', { error: errorMessage(e) }) });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const addVideo = async () => {
+    if (busy) return;
+    setBusy('video');
+    setFeedback(null);
+    try {
+      const picked = await pickStickerVideo();
+      if (picked) {
+        setVideo(picked);
+        setOverlayBg('video');
+      }
+    } catch (e) {
+      setFeedback({ tone: 'danger', text: errorMessage(e) });
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const exportVideoOverlay = async () => {
+    const overlayNode = overlayOnlyRef.current;
+    if (!overlayNode || !scene || !video || busy) return;
+    setBusy('video');
+    setFeedback(null);
+    try {
+      const overlayPng = await captureToFile(overlayNode, { width: 720, height: 1280 });
+      const dir = new Directory(Paths.cache, 'video-share');
+      if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
+      const outFile = new File(dir, `cohealth-workout-${Date.now()}.mp4`);
+      const encoded = await ReplayEncoder.compositeVideoOverlay(
+        video.uri,
+        overlayPng,
+        outFile.uri,
+        720,
+        1280,
+        15,
+        15_000,
+      );
+      await shareVideoFile(encoded.uri, subject.caption || 'CoHealth Workout Video');
+    } catch (e) {
+      setFeedback({ tone: 'danger', text: errorMessage(e) });
     } finally {
       setBusy(null);
     }
@@ -430,7 +486,7 @@ export function StickerSheet({
                     borderWidth: StyleSheet.hairlineWidth,
                     borderColor: colors.hairline,
                   }}>
-                  {scene.transparent ? <Checker mode={mode} /> : null}
+                  {scene.transparent && overlayBg === 'transparent' ? <Checker mode={mode} /> : null}
                   <View
                     pointerEvents="none"
                     style={{
@@ -442,8 +498,22 @@ export function StickerSheet({
                       transform: [{ scale }],
                       transformOrigin: 'top left',
                     }}>
-                    <View ref={cardRef} collapsable={false}>
-                      <ScenePainter scene={scene} fonts={FIT_FONTS} onImagesSettled={(failed) => setSettled({ scene, failed: failed.length > 0 })} />
+                    <View
+                      ref={cardRef}
+                      collapsable={false}
+                      style={[
+                        { width: EXPORT_CARD_WIDTH, height: fullHeight },
+                        scene.transparent && overlayBg === 'black' ? { backgroundColor: '#000000' } : null,
+                      ]}>
+                      {scene.transparent && overlayBg === 'photo' && photo ? (
+                        <Image source={{ uri: photo.uri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+                      ) : null}
+                      {scene.transparent && overlayBg === 'video' && video ? (
+                        <Image source={{ uri: video.poster.uri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+                      ) : null}
+                      <View ref={overlayOnlyRef} collapsable={false} style={{ width: EXPORT_CARD_WIDTH, height: fullHeight }}>
+                        <ScenePainter scene={scene} fonts={FIT_FONTS} onImagesSettled={(failed) => setSettled({ scene, failed: failed.length > 0 })} />
+                      </View>
                     </View>
                   </View>
                 </View>
@@ -508,18 +578,67 @@ export function StickerSheet({
               />
             ) : null}
 
-            {needsPhoto ? (
-              <View style={styles.row}>
-                <Button
-                  label={photo ? t('stickers:ui.photo.change') : t('stickers:ui.photo.choose')}
-                  icon="images-outline"
-                  loading={busy === 'photo'}
-                  onPress={() => void addPhoto('library')}
-                  style={styles.flex}
-                />
-                <Button label={t('stickers:ui.photo.take')} icon="camera-outline" disabled={busy !== null} onPress={() => void addPhoto('camera')} style={styles.flex} />
-                {photo !== null ? (
-                  <Button label="Default" icon="refresh-outline" variant="secondary" disabled={busy !== null} onPress={() => setPhoto(null)} />
+            {needsPhoto || scene?.transparent ? (
+              <View style={{ gap: spacing.xs }}>
+                {scene?.transparent ? (
+                  <View style={styles.row}>
+                    <Button
+                      label="Transparent"
+                      variant={overlayBg === 'transparent' ? 'primary' : 'secondary'}
+                      onPress={() => setOverlayBg('transparent')}
+                      style={styles.flex}
+                    />
+                    <Button
+                      label="Black"
+                      variant={overlayBg === 'black' ? 'primary' : 'secondary'}
+                      onPress={() => setOverlayBg('black')}
+                      style={styles.flex}
+                    />
+                  </View>
+                ) : null}
+                <View style={styles.row}>
+                  <Button
+                    label={photo ? 'Photo' : t('stickers:ui.photo.choose')}
+                    icon="images-outline"
+                    loading={busy === 'photo'}
+                    onPress={() => void addPhoto('library')}
+                    style={styles.flex}
+                  />
+                  {scene?.transparent ? (
+                    <Button
+                      label={video ? 'Change video' : 'Video'}
+                      icon="videocam-outline"
+                      loading={busy === 'video'}
+                      disabled={busy !== null && busy !== 'video'}
+                      onPress={() => void addVideo()}
+                      style={styles.flex}
+                    />
+                  ) : (
+                    <Button label={t('stickers:ui.photo.take')} icon="camera-outline" disabled={busy !== null} onPress={() => void addPhoto('camera')} style={styles.flex} />
+                  )}
+                  {photo !== null || video !== null ? (
+                    <Button
+                      label="Default"
+                      icon="refresh-outline"
+                      variant="secondary"
+                      disabled={busy !== null}
+                      onPress={() => {
+                        setPhoto(null);
+                        setVideo(null);
+                        setOverlayBg('transparent');
+                      }}
+                    />
+                  ) : null}
+                </View>
+                {scene?.transparent && video !== null ? (
+                  <Button
+                    label={busy === 'video' ? 'Exporting MP4…' : 'Export Video (MP4)'}
+                    icon="film-outline"
+                    variant="primary"
+                    loading={busy === 'video'}
+                    disabled={busy !== null}
+                    onPress={() => void exportVideoOverlay()}
+                  />
                 ) : null}
               </View>
             ) : null}

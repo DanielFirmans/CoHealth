@@ -1,14 +1,23 @@
+import { Directory, File, Paths } from 'expo-file-system';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { Platform } from 'react-native';
 
 import { t } from '@/i18n';
 
+import ReplayEncoder from '../../../modules/replay-encoder';
 import type { ImageRef } from './core/resolve';
 import { photoTargetSize, PHOTO_MAX_SIDE } from './photoSize';
 
 /** Quality 1 keeps the pick lossless; `prepare` makes the one JPEG the sticker uses, so the original is read once. */
 const PICKER_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], quality: 1, exif: false };
+const VIDEO_PICKER_OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: ['videos'], quality: 1 };
+
+export interface PickedVideo {
+  uri: string;
+  poster: ImageRef;
+  durationMs: number;
+}
 
 /** The source of a sticker photo. */
 export type PhotoSource = 'library' | 'camera';
@@ -32,4 +41,20 @@ export async function pickStickerPhoto(source: PhotoSource): Promise<ImageRef | 
   const rendered = await context.renderAsync();
   const saved = await rendered.saveAsync({ format: SaveFormat.JPEG, compress: 0.9 });
   return { uri: saved.uri, width: saved.width, height: saved.height };
+}
+
+/** Picks a video from the gallery and extracts a JPEG poster frame via native `ReplayEncoder` for live overlay preview. */
+export async function pickStickerVideo(): Promise<PickedVideo | null> {
+  const picked = await ImagePicker.launchImageLibraryAsync(VIDEO_PICKER_OPTIONS);
+  if (picked.canceled || picked.assets.length === 0) return null;
+  const asset = picked.assets[0]!;
+  const dir = new Directory(Paths.cache, 'video-posters');
+  if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
+  const posterFile = new File(dir, `poster-${Date.now()}.jpg`);
+  const extracted = await ReplayEncoder.extractVideoPoster(asset.uri, posterFile.uri);
+  return {
+    uri: asset.uri,
+    poster: { uri: extracted.uri, width: extracted.width, height: extracted.height },
+    durationMs: extracted.durationMs || asset.duration || 5_000,
+  };
 }

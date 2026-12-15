@@ -2,9 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { Fragment, useCallback, useMemo, useState, type ReactNode } from 'react';
-import { StyleSheet, Text, TextInput, View } from 'react-native';
+import { StyleSheet, Text, TextInput, View, type ViewStyle } from 'react-native';
+import Svg, { Circle, Defs, LinearGradient, Polyline, Stop } from 'react-native-svg';
 
 import { PressableScale } from '@/components/PressableScale';
+import { openCrossTab } from '@/components/returnOrigin';
 import { listMetricSince, listWorkouts, type WorkoutRow } from '@/db/queries';
 import { isLinkUp } from '@/features/device/linkState';
 import { shownName } from '@/features/device/shownName';
@@ -25,26 +27,195 @@ import { useNow } from '@/hooks/useNow';
 import { getLocale, INTL_TAG, useLocale } from '@/i18n';
 import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
-import { HuaweiWear } from '@/wear';
+import { HuaweiWear, type CycleOverview } from '@/wear';
 
 import { HwCard, HwHeader, HwModal, HwPrimaryButton, HwScreen, HwTripleRing } from './components';
 import { HuaweiTodayShareModal } from './HuaweiTodayShareModal';
-import { useTodayCards, type TodayCardId } from './todayCardsStore';
+import { getCardSize, useTodayCards, type CardHeight, type TodayCardId } from './todayCardsStore';
 import { formatHoursMins, HW, HW_RADIUS, HW_SPACE } from './tokens';
 
 const HERO_TICK_MS = 5_000;
-const HALF_CARDS = new Set<TodayCardId>(['heart', 'sleep', 'spo2', 'weight', 'stress', 'hrv']);
+
+interface RoutePt {
+  lat: number;
+  lon: number;
+}
+
+type EmotionTone = 'pleasant' | 'neutral' | 'unpleasant';
+
+function classifyEmotion(val: number): EmotionTone {
+  // Band 10 emotionStatus codes: 1 = Pleasant, 2 = Neutral, 3 = Unpleasant; fallback for 0..100 stress scores.
+  if (val === 1) return 'pleasant';
+  if (val === 2) return 'neutral';
+  if (val === 3) return 'unpleasant';
+  if (val > 0 && val < 30) return 'pleasant';
+  if (val >= 60) return 'unpleasant';
+  return 'neutral';
+}
+
+function heightMinPx(h: CardHeight): number | undefined {
+  if (h === 'compact') return 92;
+  if (h === 'standard') return 126;
+  return 184;
+}
+
+/** Mini cyan-to-green GPS route SVG with orange start dot & green end dot (Huawei Health Exercise records style). */
+function MiniRoutePreview({ points }: { points: readonly RoutePt[] }) {
+  if (points.length < 2) {
+    return (
+      <View style={miniStyles.emptyRoute}>
+        <Ionicons name="trail-sign-outline" size={26} color={HW.textMuted} />
+      </View>
+    );
+  }
+  let minLat = Infinity;
+  let maxLat = -Infinity;
+  let minLon = Infinity;
+  let maxLon = -Infinity;
+  for (const p of points) {
+    if (p.lat < minLat) minLat = p.lat;
+    if (p.lat > maxLat) maxLat = p.lat;
+    if (p.lon < minLon) minLon = p.lon;
+    if (p.lon > maxLon) maxLon = p.lon;
+  }
+  const dLat = Math.max(1e-5, maxLat - minLat);
+  const dLon = Math.max(1e-5, maxLon - minLon);
+  const W = 120;
+  const H = 96;
+  const PAD = 14;
+  const scale = Math.min((W - PAD * 2) / dLon, (H - PAD * 2) / dLat);
+  const offsetX = (W - dLon * scale) / 2;
+  const offsetY = (H - dLat * scale) / 2;
+  const project = (p: RoutePt) => ({
+    x: offsetX + (p.lon - minLon) * scale,
+    y: H - (offsetY + (p.lat - minLat) * scale),
+  });
+  const projected = points.map(project);
+  const poly = projected.map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+  const first = projected[0]!;
+  const last = projected[projected.length - 1]!;
+
+  return (
+    <View style={miniStyles.routeWrap}>
+      <Svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <Defs>
+          <LinearGradient id="miniRouteGrad" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0%" stopColor="#38BDF8" />
+            <Stop offset="100%" stopColor="#22C55E" />
+          </LinearGradient>
+        </Defs>
+        <Polyline points={poly} fill="none" stroke="url(#miniRouteGrad)" strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" />
+        <Circle cx={first.x} cy={first.y} r={5.5} fill="#F59E0B" stroke="#FFFFFF" strokeWidth={2} />
+        <Circle cx={last.x} cy={last.y} r={5.5} fill="#22C55E" stroke="#FFFFFF" strokeWidth={2} />
+      </Svg>
+    </View>
+  );
+}
+
+/** 3-row 7-col dot calendar matrix for Cycle Calendar Today card (Huawei Health style). */
+function CycleDotMatrix({ cycle }: { cycle: CycleOverview | null }) {
+  const todayStr = cycle?.today ?? new Date().toISOString().slice(0, 10);
+  const todayDayNum = Number(todayStr.slice(8, 10)) || new Date().getDate();
+  const [y, m, d] = todayStr.split('-').map(Number);
+
+  const periodSet = new Set<string>();
+  const fertileSet = new Set<string>();
+  if (cycle) {
+    for (const p of cycle.periods) {
+      const start = new Date(`${p.start}T00:00:00Z`).getTime();
+      const end = new Date(`${(p.end ?? cycle.today)}T00:00:00Z`).getTime();
+      for (let t = start; t <= end; t += 86_400_000) {
+        periodSet.add(new Date(t).toISOString().slice(0, 10));
+      }
+    }
+    for (const pred of cycle.predictions) {
+      const fs = new Date(`${pred.fertileStart}T00:00:00Z`).getTime();
+      const fe = new Date(`${pred.fertileEnd}T00:00:00Z`).getTime();
+      for (let t = fs; t <= fe; t += 86_400_000) {
+        fertileSet.add(new Date(t).toISOString().slice(0, 10));
+      }
+    }
+  }
+
+  // Build 21-day window (3 rows x 7 cols) starting 2 days before today.
+  const rows: { iso: string; isToday: boolean; isPeriod: boolean; isFertile: boolean }[][] = [];
+  for (let r = 0; r < 3; r++) {
+    const row: { iso: string; isToday: boolean; isPeriod: boolean; isFertile: boolean }[] = [];
+    for (let c = 0; c < 7; c++) {
+      const idx = r * 7 + c - 2;
+      const dt = new Date(Date.UTC(y || 2026, (m || 1) - 1, (d || 1) + idx));
+      const iso = dt.toISOString().slice(0, 10);
+      row.push({
+        iso,
+        isToday: iso === todayStr,
+        isPeriod: periodSet.has(iso),
+        isFertile: fertileSet.has(iso),
+      });
+    }
+    rows.push(row);
+  }
+
+  return (
+    <View style={miniStyles.cycleGrid}>
+      {rows.map((row, ri) => (
+        <View key={ri} style={miniStyles.cycleRow}>
+          {row.map((cell) =>
+            cell.isToday ? (
+              <View key={cell.iso} style={miniStyles.cycleTodayDot}>
+                <Text style={miniStyles.cycleTodayText}>{todayDayNum}</Text>
+              </View>
+            ) : (
+              <View
+                key={cell.iso}
+                style={[
+                  miniStyles.cycleDot,
+                  {
+                    backgroundColor: cell.isPeriod
+                      ? '#F472B6'
+                      : cell.isFertile
+                        ? '#38BDF8'
+                        : 'rgba(255,255,255,0.28)',
+                  },
+                ]}
+              />
+            ),
+          )}
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/** 3-color vertical tick bars visual for Emotional wellbeing Today card. */
+function EmotionMiniBars({ tones }: { tones: readonly EmotionTone[] }) {
+  const sample = tones.length > 0 ? tones.slice(-10) : (['neutral', 'neutral', 'pleasant', 'neutral', 'neutral'] as const);
+  return (
+    <View style={miniStyles.emoWrap}>
+      {sample.map((tone, i) => {
+        const color = tone === 'pleasant' ? '#FB923C' : tone === 'unpleasant' ? '#A855F7' : '#2DD4BF';
+        const alignSelf = tone === 'pleasant' ? 'flex-start' : tone === 'unpleasant' ? 'flex-end' : 'center';
+        return (
+          <View key={i} style={miniStyles.emoSlot}>
+            <View style={[miniStyles.emoTick, { backgroundColor: color, alignSelf }]} />
+          </View>
+        );
+      })}
+    </View>
+  );
+}
 
 /**
  * Huawei Health-style `Today` screen (`src/app/index.tsx`).
- * Displays weekday + full date, customizable cards, manual weight input, and Today share card/sticker.
+ * - Hero: Big Steps + 3 Activity Rings (`Move`, `Exercise`, `Stand`) + 3 bottom columns (`Move`, `Exercise`, `Stand`)
+ * - Customizable cards (`1/2` vs `Full` width, `S`/`M`/`L` height)
+ * - Mini GPS route on `Exercise records`, 3-row dot matrix on `Cycle Calendar`, 3-color bars on `Emotional wellbeing`
  */
 export function HuaweiTodayScreen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { fonts } = useTheme();
   const locale = useLocale();
-  const { linkState, device, battery, totals, watches, dataVersion, dataChanged, sync } = useWatch();
+  const { linkState, device, battery, totals, watches, dataVersion, dataChanged, sync, connect } = useWatch();
   const { data } = useTodayData(dataVersion);
   const nightHrv = useNightHrvAvailability(dataVersion);
   const { goal: stepGoal } = useStepGoal();
@@ -54,8 +225,12 @@ export function HuaweiTodayScreen() {
   const { prefs: todayCards } = useTodayCards();
 
   const [latestWorkout, setLatestWorkout] = useState<WorkoutRow | null>(null);
+  const [latestRoute, setLatestRoute] = useState<RoutePt[]>([]);
   const [latestWeight, setLatestWeight] = useState<WeighIn | null>(null);
   const [latestSpo2, setLatestSpo2] = useState<number | null>(null);
+  const [emotionTones, setEmotionTones] = useState<EmotionTone[]>([]);
+  const [latestEmotionTs, setLatestEmotionTs] = useState<number | null>(null);
+  const [cycle, setCycle] = useState<CycleOverview | null>(null);
   const [goals] = useState(() => HuaweiWear.getActivityGoals());
   const [shareOpen, setShareOpen] = useState(false);
 
@@ -71,10 +246,34 @@ export function HuaweiTodayScreen() {
       listWorkouts(db),
       latestWeighIn(db),
       listMetricSince(db, 'spo2', dayStart - 30 * 86400),
-    ]).then(([workouts, weight, spo2Rows]) => {
-      setLatestWorkout(workouts[0] ?? null);
+      listMetricSince(db, 'emotion', dayStart - 7 * 86400),
+      HuaweiWear.getCycle().catch(() => null),
+    ]).then(async ([workouts, weight, spo2Rows, emoRows, cycleData]) => {
+      const latest = workouts[0] ?? null;
+      setLatestWorkout(latest);
       setLatestWeight(weight);
       setLatestSpo2(spo2Rows[spo2Rows.length - 1]?.value ?? null);
+      setCycle(cycleData);
+      if (emoRows.length > 0) {
+        setEmotionTones(emoRows.slice(-12).map((r) => classifyEmotion(r.value)));
+        setLatestEmotionTs(emoRows[emoRows.length - 1]!.ts);
+      } else {
+        setEmotionTones([]);
+        setLatestEmotionTs(null);
+      }
+      if (latest) {
+        try {
+          const pts = await db.getAllAsync<RoutePt>(
+            'SELECT lat, lon FROM workout_points WHERE workout_id = ? AND lat IS NOT NULL AND lon IS NOT NULL ORDER BY ts LIMIT 240',
+            latest.id,
+          );
+          setLatestRoute(pts);
+        } catch {
+          setLatestRoute([]);
+        }
+      } else {
+        setLatestRoute([]);
+      }
     });
   }, [db]);
 
@@ -131,7 +330,14 @@ export function HuaweiTodayScreen() {
     const sleepScore = sleep ? scoreFor(sleep.start, sleep.end, data.sleepScores) : null;
     const heart = heartRateStats(data.samples);
     const spo2Sample = [...data.samples].reverse().find((s) => s.spo2 !== null && s.spo2 > 0)?.spo2 ?? null;
-    return { dayTotals, sleep, sleepScore, heart, spo2Sample };
+    // Active stand hours: count distinct local clock hours today that recorded movement/steps.
+    const activeHours = new Set<number>();
+    for (const s of data.samples) {
+      if (s.steps > 0) {
+        activeHours.add(new Date(s.timestamp * 1000).getHours());
+      }
+    }
+    return { dayTotals, sleep, sleepScore, heart, spo2Sample, standHours: activeHours.size };
   }, [data, totals, watches]);
 
   const dateLine = useMemo(() => {
@@ -155,16 +361,73 @@ export function HuaweiTodayScreen() {
   const calGoal = Math.max(100, goals.calories);
   const exMin = latestWorkout && latestWorkout.start >= (data?.dayStart ?? 0) ? Math.round(latestWorkout.duration / 60) : 0;
   const exGoal = Math.max(10, goals.exerciseMinutes);
+  const standHours = view?.standHours ?? 0;
+  const standGoal = Math.max(1, goals.standHours || 12);
   const spo2Value = view?.spo2Sample ?? latestSpo2;
+
   const canSync = linkState === 'connected' && device !== null;
   const syncing = linkState === 'syncing';
-  const watchTitle = device ? shownName(activeWatchName(device, watches)) : 'No device connected';
+  const rememberedWatch = watches[0] ?? null;
+  const targetAddress = device?.address ?? rememberedWatch?.address ?? null;
+  const baseWatchName = device
+    ? shownName(activeWatchName(device, watches))
+    : rememberedWatch
+      ? shownName(rememberedWatch.alias?.trim() || rememberedWatch.name || rememberedWatch.address)
+      : null;
+  const watchTitle = baseWatchName
+    ? isLinkUp(linkState)
+      ? baseWatchName
+      : `${baseWatchName} (Disconnect)`
+    : 'No device paired';
 
-  const renderCard = (id: TodayCardId, half: boolean): ReactNode => {
+  // Dominant emotion label for Today card
+  const dominantEmotion = useMemo(() => {
+    if (emotionTones.length === 0) return 'Neutral';
+    const counts: Record<EmotionTone, number> = { pleasant: 0, neutral: 0, unpleasant: 0 };
+    for (const t of emotionTones) counts[t]++;
+    if (counts.pleasant >= counts.neutral && counts.pleasant >= counts.unpleasant) return 'Pleasant';
+    if (counts.unpleasant > counts.neutral && counts.unpleasant > counts.pleasant) return 'Unpleasant';
+    return 'Neutral';
+  }, [emotionTones]);
+
+  // Cycle status label
+  const cycleSubtitle = useMemo(() => {
+    if (!cycle) return 'Tap to log cycle';
+    const ongoing = cycle.periods.find((p) => p.end === null || p.end >= cycle.today);
+    if (ongoing) {
+      const startMs = new Date(`${ongoing.start}T00:00:00Z`).getTime();
+      const todayMs = new Date(`${cycle.today}T00:00:00Z`).getTime();
+      const dayNum = Math.max(1, Math.round((todayMs - startMs) / 86_400_000) + 1);
+      return `Period day ${dayNum}`;
+    }
+    const next = cycle.predictions[0];
+    if (next) {
+      const diff = Math.round((new Date(`${next.start}T00:00:00Z`).getTime() - new Date(`${cycle.today}T00:00:00Z`).getTime()) / 86_400_000);
+      if (diff > 0) return `Next in ${diff} d`;
+      if (diff === 0) return 'Period due today';
+      return `${Math.abs(diff)} d late`;
+    }
+    return 'Log period dates';
+  }, [cycle]);
+
+  const shortDateTag = (tsSec: number) => {
+    const dt = new Date(tsSec * 1000);
+    return `${dt.getMonth() + 1}/${dt.getDate()}`;
+  };
+
+  const renderCard = (id: TodayCardId, half: boolean, height: CardHeight): ReactNode => {
+    const minHeight = heightMinPx(height);
+    const cardStyle: ViewStyle[] = [
+      ...(half ? [styles.gridCard] : []),
+      ...(minHeight ? [{ minHeight, justifyContent: 'space-between' as const }] : []),
+    ];
+
     switch (id) {
       case 'reports':
         return (
-          <HwCard onPress={() => router.push('/reports')} style={styles.reportBanner}>
+          <HwCard
+            onPress={() => openCrossTab(router, '/reports', '/')}
+            style={[styles.reportBanner, ...cardStyle]}>
             <View style={styles.bannerIcon}>
               <Ionicons name="bar-chart" size={20} color={HW.primary} />
             </View>
@@ -179,7 +442,7 @@ export function HuaweiTodayScreen() {
         );
       case 'heart':
         return (
-          <HwCard onPress={() => router.push('/heart')} style={half ? styles.gridCard : undefined}>
+          <HwCard onPress={() => router.push('/heart')} style={cardStyle}>
             <View style={styles.cardHeadRow}>
               <View style={styles.cardTitleGroup}>
                 <Ionicons name="heart" size={16} color={HW.accentPink} />
@@ -204,7 +467,7 @@ export function HuaweiTodayScreen() {
         );
       case 'sleep':
         return (
-          <HwCard onPress={() => router.push('/sleep')} style={half ? styles.gridCard : undefined}>
+          <HwCard onPress={() => router.push('/sleep')} style={cardStyle}>
             <View style={styles.cardHeadRow}>
               <View style={styles.cardTitleGroup}>
                 <Ionicons name="moon" size={16} color={HW.secondary} />
@@ -228,7 +491,7 @@ export function HuaweiTodayScreen() {
         );
       case 'spo2':
         return (
-          <HwCard onPress={() => router.push('/spo2')} style={half ? styles.gridCard : undefined}>
+          <HwCard onPress={() => router.push('/spo2')} style={cardStyle}>
             <View style={styles.cardHeadRow}>
               <View style={styles.cardTitleGroup}>
                 <Ionicons name="water" size={16} color={HW.accentSky} />
@@ -249,7 +512,7 @@ export function HuaweiTodayScreen() {
         );
       case 'weight':
         return (
-          <HwCard onPress={openWeightModal} style={half ? styles.gridCard : undefined}>
+          <HwCard onPress={openWeightModal} style={cardStyle}>
             <View style={styles.cardHeadRow}>
               <View style={styles.cardTitleGroup}>
                 <Ionicons name="scale-outline" size={16} color={HW.tertiary} />
@@ -273,64 +536,85 @@ export function HuaweiTodayScreen() {
           <HwCard
             onPress={() =>
               latestWorkout
-                ? router.push({ pathname: '/workouts/[id]', params: { id: String(latestWorkout.id) } })
-                : router.push('/workouts/records')
-            }>
+                ? openCrossTab(router, { pathname: '/workouts/[id]', params: { id: String(latestWorkout.id) } }, '/')
+                : openCrossTab(router, '/workouts/records', '/')
+            }
+            style={cardStyle}>
             <View style={styles.cardHeadRow}>
-              <View style={styles.cardTitleGroup}>
-                <Ionicons name="fitness" size={18} color={HW.primary} />
-                <Text style={[styles.cardTitle, { fontFamily: fonts.bold }]}>Exercise records</Text>
-              </View>
-              <PressableScale onPress={() => router.push('/workouts/records')} style={styles.allLink}>
-                <Text style={[styles.allLinkText, { fontFamily: fonts.medium }]}>All</Text>
-                <Ionicons name="chevron-forward" size={15} color={HW.primary} />
+              <Text numberOfLines={1} style={[styles.cardLabel, { fontFamily: fonts.bold }]}>
+                Exercise records
+              </Text>
+              <PressableScale onPress={() => openCrossTab(router, '/workouts/records', '/')} style={styles.allLink}>
+                <Ionicons name="chevron-forward" size={15} color={HW.textMuted} />
               </PressableScale>
             </View>
             {latestWorkout ? (
-              <View style={styles.workoutSnippet}>
-                <View style={styles.workoutLeft}>
-                  <Text style={[styles.workoutTitle, { fontFamily: fonts.bold }]}>
-                    {sportLabel(latestWorkout.sportName)}
-                  </Text>
-                  <Text style={[styles.subStat, { fontFamily: fonts.regular }]}>
-                    {formatDateTime(latestWorkout.start)}
-                  </Text>
-                </View>
-                <View style={styles.workoutRight}>
-                  <Text style={[styles.workoutDist, { fontFamily: fonts.numeral }]}>
+              <>
+                <View style={styles.bigMetricRow}>
+                  <Text style={[styles.bigNum, { fontFamily: fonts.numeral }]}>
                     {latestWorkout.distance > 0
-                      ? formatDistance(latestWorkout.distance)
+                      ? (latestWorkout.distance / 1000).toFixed(2)
                       : formatElapsed(latestWorkout.duration)}
                   </Text>
-                  <Text style={[styles.subStat, { fontFamily: fonts.regular }]}>
-                    {formatElapsed(latestWorkout.duration)}
-                    {latestWorkout.calories > 0 ? ` · ${latestWorkout.calories} kcal` : ''}
-                  </Text>
+                  {latestWorkout.distance > 0 ? (
+                    <Text style={[styles.unitSmall, { fontFamily: fonts.medium }]}>km</Text>
+                  ) : null}
                 </View>
-              </View>
+                {height !== 'compact' ? <MiniRoutePreview points={latestRoute} /> : null}
+                <Text numberOfLines={1} style={[styles.subStat, { fontFamily: fonts.regular }]}>
+                  {shortDateTag(latestWorkout.start)} · {sportLabel(latestWorkout.sportName)}
+                </Text>
+              </>
             ) : (
               <Text style={[styles.subStat, { fontFamily: fonts.regular }]}>
-                No workouts recorded yet. Start from your watch or the Exercise tab.
+                No workouts recorded yet.
               </Text>
             )}
           </HwCard>
         );
-      case 'stress':
+      case 'emotion':
         return (
-          <HwCard onPress={() => router.push('/stress')} style={half ? styles.gridCard : undefined}>
+          <HwCard onPress={() => router.push('/stress')} style={cardStyle}>
             <View style={styles.cardHeadRow}>
               <View style={styles.cardTitleGroup}>
-                <Ionicons name="happy-outline" size={16} color={HW.accentYellow} />
-                <Text style={[styles.cardLabel, { fontFamily: fonts.bold }]}>Stress</Text>
+                <Ionicons name="happy-outline" size={16} color="#2DD4BF" />
+                <Text numberOfLines={1} style={[styles.cardLabel, { fontFamily: fonts.bold }]}>
+                  Emotional wellbeing
+                </Text>
               </View>
               <Ionicons name="chevron-forward" size={15} color={HW.textMuted} />
             </View>
-            <Text style={[styles.subStat, { fontFamily: fonts.regular }]}>View levels</Text>
+            <Text style={[styles.bigNum, { fontFamily: fonts.bold, fontSize: 22 }]}>{dominantEmotion}</Text>
+            {height !== 'compact' ? <EmotionMiniBars tones={emotionTones} /> : null}
+            <Text numberOfLines={1} style={[styles.subStat, { fontFamily: fonts.regular }]}>
+              {latestEmotionTs ? shortDateTag(latestEmotionTs) : 'Tap to view emotion & stress'}
+            </Text>
+          </HwCard>
+        );
+      case 'cycle':
+        return (
+          <HwCard onPress={() => openCrossTab(router, '/settings/cycle', '/')} style={cardStyle}>
+            <View style={styles.cardHeadRow}>
+              <View style={styles.cardTitleGroup}>
+                <Ionicons name="flower-outline" size={16} color="#F472B6" />
+                <Text numberOfLines={1} style={[styles.cardLabel, { fontFamily: fonts.bold }]}>
+                  Cycle Calendar
+                </Text>
+              </View>
+              <Ionicons name="chevron-forward" size={15} color={HW.textMuted} />
+            </View>
+            <Text numberOfLines={1} style={[styles.cycleSub, { fontFamily: fonts.bold }]}>
+              {cycleSubtitle}
+            </Text>
+            {height !== 'compact' ? <CycleDotMatrix cycle={cycle} /> : null}
+            <Text numberOfLines={1} style={[styles.subStat, { fontFamily: fonts.regular }]}>
+              {shortDateTag(Math.floor(nowMs / 1000))}
+            </Text>
           </HwCard>
         );
       case 'hrv':
         return (
-          <HwCard onPress={() => router.push(nightHrv ? '/hrv' : '/readiness')} style={half ? styles.gridCard : undefined}>
+          <HwCard onPress={() => router.push(nightHrv ? '/hrv' : '/readiness')} style={cardStyle}>
             <View style={styles.cardHeadRow}>
               <View style={styles.cardTitleGroup}>
                 <Ionicons name="pulse-outline" size={16} color={HW.tertiary} />
@@ -346,7 +630,7 @@ export function HuaweiTodayScreen() {
     }
   };
 
-  // Group consecutive half-width cards into a responsive 2-column grid while preserving exact user order.
+  // Group consecutive half-width cards into a responsive 2-column grid while respecting custom per-card widths.
   const visibleOrdered = useMemo(() => {
     const hiddenSet = new Set(todayCards.hidden);
     return todayCards.order.filter((id) => !hiddenSet.has(id));
@@ -355,7 +639,8 @@ export function HuaweiTodayScreen() {
   const cardBlocks = useMemo(() => {
     const blocks: { kind: 'full' | 'grid'; ids: TodayCardId[] }[] = [];
     for (const id of visibleOrdered) {
-      if (HALF_CARDS.has(id)) {
+      const sz = getCardSize(todayCards, id);
+      if (sz.span === 'half') {
         const last = blocks[blocks.length - 1];
         if (last && last.kind === 'grid') last.ids.push(id);
         else blocks.push({ kind: 'grid', ids: [id] });
@@ -364,7 +649,7 @@ export function HuaweiTodayScreen() {
       }
     }
     return blocks;
-  }, [visibleOrdered]);
+  }, [visibleOrdered, todayCards]);
 
   return (
     <HwScreen
@@ -397,7 +682,7 @@ export function HuaweiTodayScreen() {
               <PressableScale
                 accessibilityRole="button"
                 accessibilityLabel="Settings"
-                onPress={() => router.push('/settings/app-settings')}
+                onPress={() => openCrossTab(router, '/settings/app-settings', '/')}
                 style={styles.iconBtn}>
                 <Ionicons name="settings-outline" size={20} color={HW.text} />
               </PressableScale>
@@ -410,19 +695,23 @@ export function HuaweiTodayScreen() {
       {/* Device strip */}
       <PressableScale
         accessibilityRole="button"
-        onPress={() => (canSync ? void sync() : router.push('/watch'))}
+        onPress={() => {
+          if (canSync) void sync();
+          else if (targetAddress) void connect(targetAddress);
+          else router.push('/watch');
+        }}
         style={styles.deviceStrip}>
         <Ionicons name="watch-outline" size={16} color={isLinkUp(linkState) ? HW.tertiary : HW.textMuted} />
         <Text numberOfLines={1} style={[styles.deviceStripText, { fontFamily: fonts.medium }]}>
-          {watchTitle} {syncing ? '· Syncing…' : canSync ? '· Tap to sync' : '· Tap to connect'}
+          {watchTitle} {syncing ? '· Syncing…' : canSync ? '· Tap to sync' : targetAddress ? '· Tap to connect' : ''}
         </Text>
         <Ionicons name={canSync ? 'sync' : 'chevron-forward'} size={15} color={HW.textMuted} />
       </PressableScale>
 
-      {/* Hero Activity Rings Card (Steps / Move / Exercise) */}
+      {/* Hero Activity Rings Card: Big Steps (left) + 3 Rings strictly for Move / Exercise / Stand */}
       <HwCard style={styles.heroCard}>
         <View style={styles.heroTop}>
-          <View style={styles.heroStepsCol}>
+          <PressableScale style={styles.heroStepsCol} onPress={() => router.push('/steps')}>
             <View style={styles.stepsLabelRow}>
               <Ionicons name="footsteps" size={16} color={HW.primary} />
               <Text style={[styles.cardLabel, { fontFamily: fonts.medium }]}>Steps</Text>
@@ -436,26 +725,19 @@ export function HuaweiTodayScreen() {
             <Text style={[styles.subStat, { fontFamily: fonts.regular }]}>
               {formatDistance(view?.dayTotals.distance ?? 0)}
             </Text>
-          </View>
+          </PressableScale>
 
           <HwTripleRing
             size={108}
             rings={[
-              { progress: steps / Math.max(1, stepGoal), color: HW.primary },
               { progress: activeKcal / calGoal, color: HW.accentPink },
-              { progress: exMin / exGoal, color: HW.tertiary },
+              { progress: exMin / exGoal, color: HW.accentYellow },
+              { progress: standHours / standGoal, color: HW.accentSky },
             ]}
           />
         </View>
 
         <View style={styles.ringLegend}>
-          <PressableScale style={styles.legendCell} onPress={() => router.push('/steps')}>
-            <View style={styles.legendHead}>
-              <View style={[styles.legendDot, { backgroundColor: HW.primary }]} />
-              <Text style={[styles.legendLabel, { fontFamily: fonts.regular }]}>Steps</Text>
-            </View>
-            <Text style={[styles.legendVal, { fontFamily: fonts.bold }]}>{formatCount(steps)}</Text>
-          </PressableScale>
           <View style={styles.legendCell}>
             <View style={styles.legendHead}>
               <View style={[styles.legendDot, { backgroundColor: HW.accentPink }]} />
@@ -467,26 +749,37 @@ export function HuaweiTodayScreen() {
           </View>
           <View style={styles.legendCell}>
             <View style={styles.legendHead}>
-              <View style={[styles.legendDot, { backgroundColor: HW.tertiary }]} />
+              <View style={[styles.legendDot, { backgroundColor: HW.accentYellow }]} />
               <Text style={[styles.legendLabel, { fontFamily: fonts.regular }]}>Exercise</Text>
             </View>
             <Text style={[styles.legendVal, { fontFamily: fonts.bold }]}>
-              {exMin} <Text style={styles.unitSmall}>min</Text>
+              {exMin} <Text style={styles.unitSmall}>/{exGoal} min</Text>
+            </Text>
+          </View>
+          <View style={styles.legendCell}>
+            <View style={styles.legendHead}>
+              <View style={[styles.legendDot, { backgroundColor: HW.accentSky }]} />
+              <Text style={[styles.legendLabel, { fontFamily: fonts.regular }]}>Stand</Text>
+            </View>
+            <Text style={[styles.legendVal, { fontFamily: fonts.bold }]}>
+              {standHours} <Text style={styles.unitSmall}>/{standGoal} h</Text>
             </Text>
           </View>
         </View>
       </HwCard>
 
-      {/* Customizable ordered cards */}
+      {/* Customizable ordered & sized cards */}
       {cardBlocks.map((block, idx) =>
         block.kind === 'grid' ? (
           <View key={`grid-${idx}`} style={styles.grid}>
             {block.ids.map((id) => (
-              <Fragment key={id}>{renderCard(id, true)}</Fragment>
+              <Fragment key={id}>{renderCard(id, true, getCardSize(todayCards, id).height)}</Fragment>
             ))}
           </View>
         ) : (
-          <Fragment key={block.ids[0]}>{renderCard(block.ids[0], false)}</Fragment>
+          <Fragment key={block.ids[0]}>
+            {renderCard(block.ids[0], false, getCardSize(todayCards, block.ids[0]).height)}
+          </Fragment>
         ),
       )}
 
@@ -534,6 +827,8 @@ export function HuaweiTodayScreen() {
           calGoal,
           exerciseMin: exMin,
           exerciseGoal: exGoal,
+          standHours,
+          standGoal,
           heartBpm: heartReading?.bpm ?? null,
           sleepSec: view?.sleep?.dayAsleepSeconds ?? null,
           spo2: spo2Value,
@@ -543,6 +838,33 @@ export function HuaweiTodayScreen() {
     </HwScreen>
   );
 }
+
+const miniStyles = StyleSheet.create({
+  routeWrap: { alignItems: 'center', justifyContent: 'center', paddingVertical: 4 },
+  emptyRoute: { height: 74, alignItems: 'center', justifyContent: 'center', opacity: 0.5 },
+  cycleGrid: { gap: 7, paddingVertical: 8, alignItems: 'center' },
+  cycleRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  cycleDot: { width: 9, height: 9, borderRadius: 5 },
+  cycleTodayDot: {
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: '#FDE2E4',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cycleTodayText: { color: '#BE185D', fontSize: 9, fontWeight: '700' },
+  emoWrap: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    height: 76,
+    paddingHorizontal: 6,
+    paddingVertical: 6,
+  },
+  emoSlot: { flex: 1, height: '100%', alignItems: 'center', justifyContent: 'center' },
+  emoTick: { width: 4, height: 22, borderRadius: 2 },
+});
 
 const styles = StyleSheet.create({
   titleWrap: { gap: 0 },
@@ -609,26 +931,15 @@ const styles = StyleSheet.create({
   bannerText: { flex: 1, gap: 2 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: HW_SPACE.md },
   gridCard: { width: '47%', flexGrow: 1, minWidth: 148, gap: 6 },
-  cardHeadRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  cardTitleGroup: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  cardLabel: { color: HW.text, fontSize: 14, lineHeight: 18 },
+  cardHeadRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4 },
+  cardTitleGroup: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 },
+  cardLabel: { color: HW.text, fontSize: 14, lineHeight: 18, flexShrink: 1 },
   cardTitle: { color: HW.text, fontSize: 15, lineHeight: 20 },
   bigMetricRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4, marginTop: 2 },
   bigNum: { color: HW.text, fontSize: 26, lineHeight: 30, fontVariant: ['tabular-nums'] },
+  cycleSub: { color: HW.text, fontSize: 15, lineHeight: 20 },
   subStat: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
   allLink: { flexDirection: 'row', alignItems: 'center', gap: 2 },
-  allLinkText: { color: HW.primary, fontSize: 13, lineHeight: 18 },
-  workoutSnippet: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: 4,
-    gap: HW_SPACE.md,
-  },
-  workoutLeft: { flex: 1, gap: 2 },
-  workoutTitle: { color: HW.text, fontSize: 15, lineHeight: 20 },
-  workoutRight: { alignItems: 'flex-end', gap: 2 },
-  workoutDist: { color: HW.primary, fontSize: 17, lineHeight: 22, fontVariant: ['tabular-nums'] },
   weightInput: {
     backgroundColor: HW.surfaceCard,
     color: HW.text,

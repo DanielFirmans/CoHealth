@@ -233,11 +233,13 @@ function LiveBody({ session, title }: { session: LiveSession; title: string }) {
             {t('live.searchingHint')}
           </AppText>
         ) : null}
-        {session.sportKindInferred && active ? (
+        {active ? (
           <View style={styles.kinds}>
-            <AppText variant="caption" muted>
-              {t('live.sport.inferred')}
-            </AppText>
+            {session.sportKindInferred ? (
+              <AppText variant="caption" muted>
+                {t('live.sport.inferred')}
+              </AppText>
+            ) : null}
             <View style={styles.kindRow}>
               {CHOOSABLE_KINDS.map((option) => (
                 <Chip

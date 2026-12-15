@@ -6,6 +6,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { OPEN_IN_STACK } from '@/components/navigation';
 import { PressableScale } from '@/components/PressableScale';
+import { openCrossTab } from '@/components/returnOrigin';
 import { isLinkUp } from '@/features/device/linkState';
 import { shownName } from '@/features/device/shownName';
 import { activeWatchName } from '@/features/device/watchName';
@@ -107,7 +108,7 @@ export function HuaweiMeScreen() {
       </HwCard>
 
       {/* Weekly / Monthly Report Card */}
-      <HwCard onPress={() => router.push('/reports')} style={styles.reportCard}>
+      <HwCard onPress={() => openCrossTab(router, '/reports', '/settings')} style={styles.reportCard}>
         <View style={styles.reportLeft}>
           <View style={styles.reportIcon}>
             <Ionicons name="document-text-outline" size={20} color={HW.primary} />
@@ -136,14 +137,14 @@ export function HuaweiMeScreen() {
           iconColor={HW.accentYellow}
           title="My activities"
           subtitle="Workout history & splits"
-          onPress={() => router.push('/workouts/records')}
+          onPress={() => openCrossTab(router, '/workouts/records', '/settings')}
         />
         <HwListRow
           icon="trail-sign-outline"
           iconColor={HW.accentSky}
           title="My routes"
           subtitle="Saved GPX/TCX routes & loop planner"
-          onPress={() => router.push('/routes')}
+          onPress={() => openCrossTab(router, '/routes', '/settings')}
         />
         <HwListRow
           icon="person-outline"

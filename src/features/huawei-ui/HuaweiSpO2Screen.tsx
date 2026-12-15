@@ -11,23 +11,22 @@ import { fmtDate } from '@/i18n';
 import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
 
-import { HwBarStrip, HwCard, HwHeader, HwListRow, HwPill, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
+import { HwBarStrip, HwCard, HwHeader, HwListRow, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
+import { TimeRangeSwitcher, type TimeRange } from './TimeRangeSwitcher';
 import { HW, HW_SPACE } from './tokens';
-
-type Range = 'D' | 'W' | 'M';
 
 interface Spo2Point {
   ts: number;
   value: number;
 }
 
-/** Stitch-aligned SpO₂ screen reading real `step_samples.spo2` & `health_metrics` (`spo2`) rows. */
+/** Stitch-aligned SpO₂ screen reading real `step_samples.spo2` & `health_metrics` (`spo2`) rows with Day | Week | Month | Year. */
 export function HuaweiSpO2Screen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { fonts } = useTheme();
   const { linkState, device, dataVersion, sync } = useWatch();
-  const [range, setRange] = useState<Range>('D');
+  const [range, setRange] = useState<TimeRange>('day');
   const [points, setPoints] = useState<Spo2Point[]>([]);
 
   useFocusEffect(
@@ -35,7 +34,14 @@ export function HuaweiSpO2Screen() {
       let alive = true;
       const nowSec = Math.floor(Date.now() / 1000);
       const dayStart = startOfLocalDay(nowSec);
-      const since = range === 'D' ? dayStart : range === 'W' ? dayStart - 6 * 86400 : dayStart - 29 * 86400;
+      const since =
+        range === 'day'
+          ? dayStart
+          : range === 'week'
+            ? dayStart - 6 * 86400
+            : range === 'month'
+              ? dayStart - 29 * 86400
+              : dayStart - 364 * 86400;
       Promise.all([listStepSamplesSince(db, since), listMetricSince(db, 'spo2', since)])
         .then(([samples, metrics]) => {
           if (!alive) return;
@@ -76,7 +82,7 @@ export function HuaweiSpO2Screen() {
     if (points.length === 0) return [];
     const slice = points.slice(-14);
     return slice.map((p, idx) => ({
-      label: idx === 0 || idx === slice.length - 1 ? (range === 'D' ? formatClock(p.ts) : fmtDate(p.ts, 'short')) : '',
+      label: idx === 0 || idx === slice.length - 1 ? (range === 'day' ? formatClock(p.ts) : fmtDate(p.ts, 'short')) : '',
       value: p.value,
       highlight: p.value >= 95,
     }));
@@ -91,11 +97,7 @@ export function HuaweiSpO2Screen() {
       refreshEnabled={canSync}>
       <HwHeader title="SpO₂" back />
 
-      <View style={styles.rangeRow}>
-        <HwPill label="Day" active={range === 'D'} onPress={() => setRange('D')} />
-        <HwPill label="Week" active={range === 'W'} onPress={() => setRange('W')} />
-        <HwPill label="Month" active={range === 'M'} onPress={() => setRange('M')} />
-      </View>
+      <TimeRangeSwitcher value={range} onChange={setRange} />
 
       <HwCard style={styles.hero}>
         <View style={styles.heroHead}>

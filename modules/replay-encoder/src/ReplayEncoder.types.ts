@@ -39,6 +39,13 @@ export interface EncoderSupport {
   maxHeight: number;
 }
 
+export interface VideoPosterResult {
+  uri: string;
+  width: number;
+  height: number;
+  durationMs: number;
+}
+
 /** `code` of every rejection of the module functions. */
 export type EncoderErrorCode =
   | 'ERR_ENCODER_UNSUPPORTED'

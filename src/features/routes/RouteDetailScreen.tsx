@@ -1,14 +1,19 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
 import { ConfirmDialog } from '@/components/ConfirmDialog';
 import { Field } from '@/components/Input';
 import { KeyValue } from '@/components/KeyValue';
+import { OPEN_IN_STACK } from '@/components/navigation';
+import { PressableScale } from '@/components/PressableScale';
 import { Screen, Section } from '@/components/Screen';
 import { LoadingState, Notice } from '@/components/States';
+import { OVERLAY_ROUTE_COLORS, useOverlayRoute } from '@/features/live/overlayRoute';
 import { errorMessage } from '@/format';
 import { fmtInt } from '@/i18n';
 import { WatchNavSection } from '@/features/watchnav/WatchNavSection';
@@ -74,6 +79,7 @@ export function RouteDetailScreen() {
   const { t } = useTranslation('routes');
   const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
+  const overlay = useOverlayRoute();
   const [loaded, setLoaded] = useState<LoadedRoute | null>(null);
   const [phase, setPhase] = useState<Phase>('loading');
   const [error, setError] = useState<string | null>(null);
@@ -141,12 +147,66 @@ export function RouteDetailScreen() {
   }
 
   const { route, points } = loaded;
+  const isOverlaid = overlay.selected?.route.id === route.id;
   return (
     <Screen>
       <AppText variant="title" numberOfLines={2}>
         {route.name}
       </AppText>
-      <RouteMap points={points} height={280} />
+      <RouteMap points={points} height={280} color={isOverlaid ? overlay.color : undefined} />
+
+      <Section title="Phone map overlay" icon="map" tint="workouts">
+        <AppText variant="caption" muted>
+          Draw this route directly on your phone workout map as a guide line — works with any watch, even if your band does not support watch routes.
+        </AppText>
+        <View style={overlayStyles.swatchRow}>
+          {OVERLAY_ROUTE_COLORS.map((swatch) => {
+            const active = overlay.color.toLowerCase() === swatch.hex.toLowerCase();
+            return (
+              <PressableScale
+                key={swatch.id}
+                accessibilityRole="radio"
+                accessibilityLabel={swatch.label}
+                accessibilityState={{ selected: active }}
+                onPress={() => overlay.setColor(swatch.hex)}
+                style={[
+                  overlayStyles.swatch,
+                  { backgroundColor: swatch.hex, borderColor: active ? '#FFFFFF' : 'rgba(255,255,255,0.22)' },
+                  active && overlayStyles.swatchActive,
+                ]}>
+                {active ? (
+                  <Ionicons
+                    name="checkmark"
+                    size={15}
+                    color={swatch.hex === '#FFFFFF' || swatch.hex === '#FACC15' || swatch.hex === '#00E5FF' ? '#000000' : '#FFFFFF'}
+                  />
+                ) : null}
+              </PressableScale>
+            );
+          })}
+        </View>
+        <View style={overlayStyles.btnRow}>
+          <View style={{ flex: 1 }}>
+            <Button
+              label={isOverlaid ? 'Hide from phone map' : 'Show on phone map'}
+              icon={isOverlaid ? 'eye-off-outline' : 'trail-sign-outline'}
+              variant={isOverlaid ? 'secondary' : 'primary'}
+              onPress={() => overlay.select(isOverlaid ? null : route.id)}
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Button
+              label="Open map"
+              icon="navigate-outline"
+              variant="secondary"
+              onPress={() => {
+                if (!isOverlaid) overlay.select(route.id);
+                router.push({ pathname: '/workouts/record', params: { sport: 'run' } }, OPEN_IN_STACK);
+              }}
+            />
+          </View>
+        </View>
+      </Section>
 
       <Section title={t('detail.statsTitle')} icon="stats-chart" tint="workouts">
         <KeyValue icon="navigate" label={t('detail.distance')} value={formatRouteDistance(route.distanceM)} />
@@ -184,3 +244,17 @@ export function RouteDetailScreen() {
     </Screen>
   );
 }
+
+const overlayStyles = StyleSheet.create({
+  swatchRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
+  swatch: {
+    width: 32,
+    height: 32,
+    borderRadius: 16,
+    borderWidth: 2,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  swatchActive: { transform: [{ scale: 1.08 }], borderWidth: 3 },
+  btnRow: { flexDirection: 'row', gap: 10 },
+});

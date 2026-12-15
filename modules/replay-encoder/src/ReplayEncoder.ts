@@ -1,5 +1,5 @@
 import { NativeModule, requireNativeModule } from 'expo';
-import type { EncoderConfigInput, EncoderResult, EncoderSession, EncoderSupport } from './ReplayEncoder.types';
+import type { EncoderConfigInput, EncoderResult, EncoderSession, EncoderSupport, VideoPosterResult } from './ReplayEncoder.types';
 
 /**
  * Streams rendered frames into an H.264 MP4. Every function rejects with an error whose `code` is one of `EncoderErrorCode`
@@ -30,6 +30,20 @@ declare class ReplayEncoderModule extends NativeModule {
 
   /** Stops everything and deletes the partial file. Idempotent; an `appendFrame` in flight rejects with ERR_ENCODER_STATE. */
   cancel(id: string): Promise<void>;
+
+  /** Extracts the first frame of a video as a JPEG poster + reports its dimensions and duration (ms). */
+  extractVideoPoster(videoUri: string, outPath: string): Promise<VideoPosterResult>;
+
+  /** Composites a transparent PNG overlay onto a user-selected video and exports an H.264 MP4. */
+  compositeVideoOverlay(
+    videoUri: string,
+    overlayPngUri: string,
+    outPath: string,
+    width: number,
+    height: number,
+    fps: number,
+    maxDurationMs: number,
+  ): Promise<EncoderResult>;
 }
 
 export default requireNativeModule<ReplayEncoderModule>('ReplayEncoder');

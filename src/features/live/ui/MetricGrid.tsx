@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { PressableScale } from '@/components/PressableScale';
 import { heartZone } from '@/features/live/liveWorkout';
 import { useHrZones } from '@/features/hrzones/settings';
 import { useAnalysisPalette } from '@/features/workouts/analysis/palette';
 import { hrZoneColor } from '@/features/workouts/analysis/ui';
 import { fmtInt } from '@/i18n';
-import { spacing, useColors } from '@/theme';
+import { spacing } from '@/theme';
 
 import { FIELD_DASH, formatMetric } from '../fieldFormat';
 import { FOOT_ONLY_METRICS, footKind, gridPages, type FieldSportKind, type GridPage, type RunMetricId, type RunMetricValues } from '../runFields';
@@ -52,34 +51,16 @@ const NONE: readonly RunMetricId[] = [];
  */
 export function MetricGrid({ kind, values, editor, exclude = NONE, phoneMeasured = NONE }: MetricGridProps) {
   const { t } = useTranslation('sharing');
-  const colors = useColors();
   const zones = useHrZones();
   const palette = useAnalysisPalette();
   const [layout, setLayout] = useRunLayout(kind);
   const foot = footKind(kind);
   const pickerExclude = foot ? exclude : [...exclude, ...FOOT_ONLY_METRICS];
   const pages = gridPages(layout);
-  const [width, setWidth] = useState(0);
-  const [page, setPage] = useState(0);
-  const scroller = useRef<ScrollView>(null);
-  const current = Math.min(page, pages.length - 1);
   const hr = values.hr ?? null;
   const zone = hr !== null ? heartZone(hr, zones) : null;
   const zoneColor = zone ? hrZoneColor(palette, zone.zone) : null;
   const zoneShown = layout.ids.includes('hrZone');
-
-  // Fewer pages after an edit: the pager stays on the last one there is.
-  useEffect(() => {
-    if (width > 0) scroller.current?.scrollTo({ x: width * current, animated: false });
-  }, [width, current]);
-
-  const onLayout = (event: LayoutChangeEvent) => {
-    const next = event.nativeEvent.layout.width;
-    setWidth((old) => (old === next ? old : next));
-  };
-  const onEnd = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
-    if (width > 0) setPage(Math.round(event.nativeEvent.contentOffset.x / width));
-  };
 
   const tile = (id: RunMetricId, slot: number, size: number) => {
     const label = t(`live.fields.metric.${id}`);
@@ -108,7 +89,7 @@ export function MetricGrid({ kind, values, editor, exclude = NONE, phoneMeasured
   const renderPage = (p: GridPage) => {
     let index = p.start;
     return (
-      <View key={p.start} style={[styles.grid, pages.length > 1 ? { width } : null]}>
+      <View key={p.start} style={styles.grid}>
         {p.rows.map((size, rowIndex) => {
           const start = index;
           index += size;
@@ -122,44 +103,10 @@ export function MetricGrid({ kind, values, editor, exclude = NONE, phoneMeasured
     );
   };
 
+  // All live metrics displayed on one single scrollable page (no horizontal swipe pager).
   return (
     <>
-      {pages.length === 1 ? (
-        pages.map(renderPage)
-      ) : (
-        <View style={styles.pager}>
-          <View onLayout={onLayout}>
-            {width > 0 ? (
-              <ScrollView
-                ref={scroller}
-                horizontal
-                pagingEnabled
-                bounces={false}
-                showsHorizontalScrollIndicator={false}
-                onMomentumScrollEnd={onEnd}
-                contentContainerStyle={styles.pages}>
-                {pages.map(renderPage)}
-              </ScrollView>
-            ) : null}
-          </View>
-          <View style={styles.dots}>
-            {pages.map((p, index) => (
-              <PressableScale
-                key={p.start}
-                accessibilityRole="button"
-                accessibilityState={{ selected: index === current }}
-                accessibilityLabel={t('live.fields.page', { current: index + 1, total: pages.length })}
-                hitSlop={12}
-                onPress={() => {
-                  setPage(index);
-                  scroller.current?.scrollTo({ x: width * index, animated: true });
-                }}>
-                <View style={[styles.dot, index === current ? [styles.dotOn, { backgroundColor: colors.foreground }] : { backgroundColor: colors.hairline }]} />
-              </PressableScale>
-            ))}
-          </View>
-        </View>
-      )}
+      <View style={styles.grid}>{pages.map(renderPage)}</View>
       <MetricPicker
         visible={editor.state.open}
         initialSlot={editor.state.slot}
@@ -175,9 +122,4 @@ export function MetricGrid({ kind, values, editor, exclude = NONE, phoneMeasured
 const styles = StyleSheet.create({
   grid: { gap: spacing.sm },
   row: { flexDirection: 'row', gap: spacing.sm },
-  pager: { gap: spacing.sm },
-  pages: { alignItems: 'flex-start' },
-  dots: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: spacing.md },
-  dot: { width: 8, height: 8, borderRadius: 4 },
-  dotOn: { width: 22 },
 });

@@ -2,27 +2,39 @@ import Storage from 'expo-sqlite/kv-store';
 import { useCallback, useEffect, useState } from 'react';
 
 import {
+  DEFAULT_CARD_SIZES,
   DEFAULT_TODAY_CARDS,
+  getCardSize,
   isDefaultTodayCards,
   moveTodayCard,
   parseTodayCards,
   setTodayCardHidden,
+  setTodayCardSize,
   TODAY_CARD_IDS,
   TODAY_CARD_LABELS,
+  type CardHeight,
+  type CardSpan,
   type TodayCardId,
   type TodayCardPrefs,
+  type TodayCardSize,
 } from './todayCards';
 
 export {
+  DEFAULT_CARD_SIZES,
   DEFAULT_TODAY_CARDS,
+  getCardSize,
   isDefaultTodayCards,
   moveTodayCard,
   parseTodayCards,
   setTodayCardHidden,
+  setTodayCardSize,
   TODAY_CARD_IDS,
   TODAY_CARD_LABELS,
+  type CardHeight,
+  type CardSpan,
   type TodayCardId,
   type TodayCardPrefs,
+  type TodayCardSize,
 };
 
 const STORAGE_KEY = 'cohealth.today.cards.v1';
@@ -69,9 +81,13 @@ export function useTodayCards() {
     writeStore(moveTodayCard(readStore(), id, delta));
   }, []);
 
+  const setSize = useCallback((id: TodayCardId, patch: Partial<TodayCardSize>) => {
+    writeStore(setTodayCardSize(readStore(), id, patch));
+  }, []);
+
   const reset = useCallback(() => {
     writeStore(DEFAULT_TODAY_CARDS);
   }, []);
 
-  return { prefs, setHidden, move, reset };
+  return { prefs, setHidden, move, setSize, reset };
 }

@@ -65,11 +65,28 @@ internal class WearRuntime private constructor(context: Context) {
   /** What the support report quotes; fed from [events] whether or not a screen listens. */
   val supportLog = SupportLog()
 
+  @Volatile
+  private var lastAlertStable: LinkState? = null
+
   private val events: WearEvents = object : WearEvents {
     override fun state(state: LinkState, error: String?) {
       if (state == LinkState.CONNECTING) supportLog.connectStarted()
       supportLog.add("STATE ${state.wire}" + if (error != null) ": $error" else "")
       status.update { it.copy(state = state, note = if (state == LinkState.DISCONNECTED) it.note else null) }
+      val stable = when (state) {
+        LinkState.CONNECTED, LinkState.SYNCING -> LinkState.CONNECTED
+        LinkState.DISCONNECTED -> LinkState.DISCONNECTED
+        else -> null
+      }
+      if (stable != null) {
+        val prev = lastAlertStable
+        if (stable == LinkState.CONNECTED && prev != LinkState.CONNECTED) {
+          WatchService.postConnectionAlert(appContext, true, settings.displayWatchName)
+        } else if (stable == LinkState.DISCONNECTED && prev == LinkState.CONNECTED) {
+          WatchService.postConnectionAlert(appContext, false, settings.displayWatchName)
+        }
+        lastAlertStable = stable
+      }
       listeners.forEach { it.state(state, error) }
       if (state == LinkState.DISCONNECTED || state == LinkState.CONNECTED) controller?.onLinkChanged()
       forwarder.onLinkState(state)
@@ -343,7 +360,17 @@ internal class WearRuntime private constructor(context: Context) {
     paused = false
     // A background visit to another watch gives the link back to the user.
     controller?.abortVisit()
-    return link.connect(address, allowFirstBind = bindConsent.take(address), allowPairing = pairingConsent.take(address))
+    val result = link.connect(address, allowFirstBind = bindConsent.take(address), allowPairing = pairingConsent.take(address))
+    // Keep the active watch remembered and auto-reconnecting in background once connected.
+    val normalized = address.trim().uppercase(Locale.ROOT)
+    if (settings.watchAddress == null || settings.watchAddress.equals(normalized, ignoreCase = true)) {
+      settings.watchAddress = normalized
+      (result["name"] as? String)?.takeIf { it.isNotBlank() }?.let { settings.watchName = it }
+      if (!settings.backgroundEnabled) {
+        runCatching { setBackground(normalized) }
+      }
+    }
+    return result
   }
 
   fun disconnectFromApp() {

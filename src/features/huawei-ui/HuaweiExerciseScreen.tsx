@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { OPEN_IN_STACK } from '@/components/navigation';
 import { PressableScale } from '@/components/PressableScale';
-import { openSettingsFromTab } from '@/components/returnOrigin';
+import { openCrossTab, openSettingsFromTab } from '@/components/returnOrigin';
 import { listWorkouts, type WorkoutRow } from '@/db/queries';
 import { hasLive } from '@/features/record/liveRoute';
 import { RecordingBanner } from '@/features/record/ui/RecordingBanner';
@@ -123,7 +123,7 @@ export function HuaweiExerciseScreen() {
             <Text style={[styles.launchBadgeText, { fontFamily: fonts.bold }]}>{activeTab.label}</Text>
           </View>
           <View style={styles.quickActions}>
-            <HwPill label="Route" onPress={() => router.push('/routes')} />
+            <HwPill label="Route" onPress={() => openCrossTab(router, '/routes', '/workouts')} />
             <HwPill label="Goals" onPress={() => openSettingsFromTab(router, '/settings/goals', '/workouts')} />
           </View>
         </View>

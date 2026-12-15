@@ -11,6 +11,7 @@ export interface BikeMapStyleOptions {
   variant: 'day' | 'night';
   position: { lat: number; lon: number } | null;
   mode?: MapMode;
+  terrain?: boolean;
 }
 
 export interface BikeMapStyleResult {
@@ -25,7 +26,7 @@ export interface BikeMapStyleResult {
  * The installed list is read once per mount (regions are installed from Settings, not while riding). The chosen region sticks
  * until the rider is clearly outside it, so the map does not remount along a region edge.
  */
-export function useBikeMapStyle({ variant, position, mode }: BikeMapStyleOptions): BikeMapStyleResult {
+export function useBikeMapStyle({ variant, position, mode, terrain }: BikeMapStyleOptions): BikeMapStyleResult {
   const [installed] = useState(() => installedRegionStore.read());
   const [current, setCurrent] = useState<InstalledRegion | null>(null);
   const region = pickInstalledRegion(installed, position, current);
@@ -33,10 +34,10 @@ export function useBikeMapStyle({ variant, position, mode }: BikeMapStyleOptions
 
   const regionKey = region ? `${region.id}:${region.version}` : null;
   const style = useMemo(
-    () => resolveMapStyle({ theme: variant === 'night' ? 'dark' : 'light', mode, ride: true, region }),
+    () => resolveMapStyle({ theme: variant === 'night' ? 'dark' : 'light', mode, terrain, ride: true, region }),
     // `region` is identified by id and version: a new object with the same file is the same style.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [variant, mode, regionKey],
+    [variant, mode, terrain, regionKey],
   );
   return { style, covered: region !== null, region };
 }

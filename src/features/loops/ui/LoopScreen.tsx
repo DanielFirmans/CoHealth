@@ -1,5 +1,6 @@
-import type { CameraRef } from '@maplibre/maplibre-react-native';
-import { useRouter } from 'expo-router';
+import type { CameraRef, MapProps } from '@maplibre/maplibre-react-native';
+import { useNavigation, useRouter } from 'expo-router';
+import { StackActions } from 'expo-router/react-navigation';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Linking, PanResponder, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -11,12 +12,16 @@ import { Details } from '@/components/Details';
 import { Segmented } from '@/components/Segmented';
 import { useHideTabBar, OPEN_IN_STACK } from '@/components/navigation';
 import { PressableScale } from '@/components/PressableScale';
+import { consumeReturnOriginFor } from '@/components/returnOrigin';
 import { LoadingState, Notice } from '@/components/States';
+import { resolveMapStyle } from '@/features/bikecomputer/map/style';
+import { MapFloatingControls } from '@/features/map/MapFloatingControls';
+import { useMapMode } from '@/features/map/mapModeStore';
 import { LIVE_ROUTE, OPEN_LIVE } from '@/features/record/liveRoute';
 import { SearchSheet, SheetCard } from '@/features/routes/map/DrawSheets';
 import type { Place } from '@/features/routes/map/geocodeClient';
 import { boundsOf, lineCollection, pointCollection, type LatLon } from '@/features/routes/map/geometry';
-import { MAP_INK, MAP_STYLE_URL, PLACE_ZOOM } from '@/features/routes/map/mapConfig';
+import { MAP_INK, PLACE_ZOOM } from '@/features/routes/map/mapConfig';
 import { MapAttribution } from '@/features/routes/map/MapAttribution';
 import { MapButton } from '@/features/routes/map/MapButton';
 import { loadMapLibre, type MapLibre } from '@/features/routes/map/maplibre';
@@ -47,7 +52,19 @@ export function LoopScreen() {
   const { t } = useTranslation('loops');
   const { t: tCommon } = useTranslation('common');
   const router = useRouter();
+  const navigation = useNavigation();
   const insets = useSafeAreaInsets();
+  const goBack = () => {
+    const origin = consumeReturnOriginFor('loop', 'routes');
+    if (origin) {
+      const state = navigation.getState?.();
+      if (state && (state.index ?? 0) > 0) navigation.dispatch(StackActions.popToTop());
+      router.navigate(origin);
+      return;
+    }
+    if (router.canGoBack()) router.back();
+    else router.replace('/routes');
+  };
   const maplibre = loadMapLibre();
   if (!maplibre) {
     return (
@@ -57,7 +74,7 @@ export function LoopScreen() {
             icon="arrow-back"
             label={tCommon('actions.back')}
             surface="floating"
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/routes'))}
+            onPress={goBack}
           />
         </View>
         <Notice icon="map-outline">{t('unavailable')}</Notice>
@@ -207,19 +224,36 @@ function LoopMap({ maplibre }: { maplibre: MapLibre }) {
 
   const credits = loop ? [t('credit')] : [];
   const showChip = loop !== null && loop.newShare !== null;
+  const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
+  const resolved = useMemo(
+    () => resolveMapStyle({ theme: 'dark', mode, terrain: pitch3d, ride: false }),
+    [mode, pitch3d],
+  );
+  const loopNav = useNavigation();
+  const goBackFromLoop = () => {
+    const origin = consumeReturnOriginFor('loop', 'routes');
+    if (origin) {
+      const state = loopNav.getState?.();
+      if (state && (state.index ?? 0) > 0) loopNav.dispatch(StackActions.popToTop());
+      router.navigate(origin);
+      return;
+    }
+    if (router.canGoBack()) router.back();
+    else router.replace('/routes');
+  };
 
   return (
     <View ref={rootRef} style={styles.root} onLayout={() => rootRef.current?.measureInWindow((_x, y) => setRootTop(y))}>
       {startView ? (
         <MapView
+          key={resolved.key}
           style={styles.fill}
-          mapStyle={MAP_STYLE_URL}
+          mapStyle={resolved.style as unknown as MapProps['mapStyle']}
           logo={false}
           compass={false}
-          touchRotate={false}
-          touchPitch={false}
-          attribution
-          attributionPosition={{ top: insets.top + spacing.sm + HIT + spacing.xs, right: 8 }}
+          touchRotate
+          touchPitch
+          attribution={false}
           onDidFailLoadingMap={() => setMapFailed(true)}
           onDidFinishLoadingMap={() => setMapFailed(false)}
           onPress={(event) => {
@@ -231,10 +265,11 @@ function LoopMap({ maplibre }: { maplibre: MapLibre }) {
             // Read once, when the map opens: the start point if it is known by then, else where the phone or the weather city is.
             initialViewState={
               start
-                ? { center: [start.lon, start.lat], zoom: PLACE_ZOOM }
+                ? { center: [start.lon, start.lat], zoom: PLACE_ZOOM, pitch: pitch3d ? 50 : 0 }
                 : {
                     center: [startView.lon, startView.lat],
                     zoom: startView.zoom,
+                    pitch: pitch3d ? 50 : 0,
                   }
             }
           />
@@ -259,23 +294,27 @@ function LoopMap({ maplibre }: { maplibre: MapLibre }) {
             icon="arrow-back"
             label={tCommon('actions.back')}
             surface="floating"
-            onPress={() => (router.canGoBack() ? router.back() : router.replace('/routes'))}
+            onPress={goBackFromLoop}
           />
-          {start && sheet !== 'search' ? (
-            <MapButton
-              icon="locate"
-              label={t('start.center')}
-              surface="floating"
-              onPress={() =>
-                cameraRef.current?.flyTo({
-                  center: [start.lon, start.lat],
-                  zoom: PLACE_ZOOM,
-                  duration: 600,
-                })
-              }
-            />
-          ) : null}
         </View>
+        {sheet !== 'search' ? (
+          <MapFloatingControls
+            mode={mode}
+            onMode={setMode}
+            pitch3d={pitch3d}
+            onToggle3d={togglePitch3d}
+            onRecenter={() => {
+              if (!start) return;
+              cameraRef.current?.flyTo({
+                center: [start.lon, start.lat],
+                zoom: PLACE_ZOOM,
+                pitch: pitch3d ? 50 : 0,
+                duration: 600,
+              });
+            }}
+            bottomOffset={Math.max(sheetHeightRef.current + 16, insets.bottom + 180)}
+          />
+        ) : null}
         <View pointerEvents="box-none" style={[styles.top, { top: insets.top + spacing.sm + HIT + spacing.sm }]}>
           {showChip ? (
             <View

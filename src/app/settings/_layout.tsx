@@ -32,7 +32,7 @@ export default function SettingsLayout() {
       if (segs[0] !== 'settings') return false;
       const currentRoute = segs[1];
       if (!currentRoute || currentRoute === 'index') return false;
-      const origin = consumeReturnOriginFor(currentRoute);
+      const origin = consumeReturnOriginFor(currentRoute, 'settings');
       if (!origin) return false;
       const state = navigation.getState?.();
       if (state && (state.index ?? 0) > 0) {
@@ -56,7 +56,7 @@ export default function SettingsLayout() {
               hitSlop={10}
               style={styles.backBtn}
               onPress={() => {
-                const origin = consumeReturnOriginFor(route.name);
+                const origin = consumeReturnOriginFor(route.name, 'settings');
                 if (origin) {
                   screenNav.dispatch(StackActions.popToTop());
                   router.navigate(origin);

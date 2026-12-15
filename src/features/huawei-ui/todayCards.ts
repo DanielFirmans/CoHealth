@@ -1,67 +1,119 @@
 export const TODAY_CARD_IDS = [
   'reports',
+  'workouts',
   'heart',
   'sleep',
   'spo2',
   'weight',
-  'workouts',
-  'stress',
+  'emotion',
+  'cycle',
   'hrv',
 ] as const;
 
 export type TodayCardId = (typeof TODAY_CARD_IDS)[number];
 
+export type CardSpan = 'half' | 'full';
+export type CardHeight = 'compact' | 'standard' | 'tall';
+
+export interface TodayCardSize {
+  span: CardSpan;
+  height: CardHeight;
+}
+
 export interface TodayCardPrefs {
   order: readonly TodayCardId[];
   hidden: readonly TodayCardId[];
+  sizes: Partial<Record<TodayCardId, TodayCardSize>>;
 }
 
 export const TODAY_CARD_LABELS: Record<TodayCardId, string> = {
   reports: 'Weekly & Monthly Reports',
+  workouts: 'Exercise records',
   heart: 'Heart rate',
   sleep: 'Sleep',
   spo2: 'SpO₂ (Blood oxygen)',
   weight: 'Weight',
-  workouts: 'Exercise records',
-  stress: 'Stress',
+  emotion: 'Emotional wellbeing',
+  cycle: 'Cycle Calendar',
   hrv: 'HRV & Recovery',
+};
+
+export const DEFAULT_CARD_SIZES: Record<TodayCardId, TodayCardSize> = {
+  reports: { span: 'full', height: 'compact' },
+  workouts: { span: 'half', height: 'tall' },
+  heart: { span: 'half', height: 'standard' },
+  sleep: { span: 'half', height: 'standard' },
+  spo2: { span: 'half', height: 'standard' },
+  weight: { span: 'half', height: 'standard' },
+  emotion: { span: 'half', height: 'tall' },
+  cycle: { span: 'half', height: 'tall' },
+  hrv: { span: 'half', height: 'compact' },
 };
 
 export const DEFAULT_TODAY_CARDS: TodayCardPrefs = {
   order: TODAY_CARD_IDS,
   hidden: [],
+  sizes: {},
 };
 
 const KNOWN = new Set<string>(TODAY_CARD_IDS);
+
+function migrateCardId(raw: string): string {
+  return raw === 'stress' ? 'emotion' : raw;
+}
 
 function uniqueKnown(raw: unknown): TodayCardId[] {
   if (!Array.isArray(raw)) return [];
   const seen = new Set<string>();
   const out: TodayCardId[] = [];
   for (const item of raw) {
-    if (typeof item === 'string' && KNOWN.has(item) && !seen.has(item)) {
-      seen.add(item);
-      out.push(item as TodayCardId);
+    if (typeof item !== 'string') continue;
+    const mapped = migrateCardId(item);
+    if (KNOWN.has(mapped) && !seen.has(mapped)) {
+      seen.add(mapped);
+      out.push(mapped as TodayCardId);
     }
   }
   return out;
 }
 
-export function normalizeTodayCards(order: unknown, hidden: unknown): TodayCardPrefs {
+function sanitizeSizes(raw: unknown): Partial<Record<TodayCardId, TodayCardSize>> {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+  const out: Partial<Record<TodayCardId, TodayCardSize>> = {};
+  for (const [key, val] of Object.entries(raw as Record<string, unknown>)) {
+    const mapped = migrateCardId(key);
+    if (!KNOWN.has(mapped) || !val || typeof val !== 'object') continue;
+    const rec = val as { span?: unknown; height?: unknown };
+    const span: CardSpan = rec.span === 'full' || rec.span === 'half' ? rec.span : DEFAULT_CARD_SIZES[mapped as TodayCardId].span;
+    const height: CardHeight =
+      rec.height === 'compact' || rec.height === 'standard' || rec.height === 'tall'
+        ? rec.height
+        : DEFAULT_CARD_SIZES[mapped as TodayCardId].height;
+    out[mapped as TodayCardId] = { span, height };
+  }
+  return out;
+}
+
+export function getCardSize(prefs: TodayCardPrefs, id: TodayCardId): TodayCardSize {
+  return prefs.sizes[id] ?? DEFAULT_CARD_SIZES[id];
+}
+
+export function normalizeTodayCards(order: unknown, hidden: unknown, sizes?: unknown): TodayCardPrefs {
   const chosen = uniqueKnown(order);
   const have = new Set<string>(chosen);
   return {
     order: [...chosen, ...TODAY_CARD_IDS.filter((id) => !have.has(id))],
     hidden: uniqueKnown(hidden),
+    sizes: sanitizeSizes(sizes),
   };
 }
 
 export function parseTodayCards(raw: string | null): TodayCardPrefs {
   if (!raw) return DEFAULT_TODAY_CARDS;
   try {
-    const parsed = JSON.parse(raw) as { order?: unknown; hidden?: unknown } | null;
+    const parsed = JSON.parse(raw) as { order?: unknown; hidden?: unknown; sizes?: unknown } | null;
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return DEFAULT_TODAY_CARDS;
-    return normalizeTodayCards(parsed.order, parsed.hidden);
+    return normalizeTodayCards(parsed.order, parsed.hidden, parsed.sizes);
   } catch {
     return DEFAULT_TODAY_CARDS;
   }
@@ -75,18 +127,31 @@ export function moveTodayCard(prefs: TodayCardPrefs, id: TodayCardId, delta: num
   const next = [...prefs.order];
   next.splice(from, 1);
   next.splice(to, 0, id);
-  return { order: next, hidden: prefs.hidden };
+  return { ...prefs, order: next };
 }
 
 export function setTodayCardHidden(prefs: TodayCardPrefs, id: TodayCardId, hide: boolean): TodayCardPrefs {
   const isHidden = prefs.hidden.includes(id);
   if (isHidden === hide) return prefs;
   return {
-    order: prefs.order,
+    ...prefs,
     hidden: hide ? [...prefs.hidden, id] : prefs.hidden.filter((h) => h !== id),
   };
 }
 
+export function setTodayCardSize(prefs: TodayCardPrefs, id: TodayCardId, patch: Partial<TodayCardSize>): TodayCardPrefs {
+  const cur = getCardSize(prefs, id);
+  const next: TodayCardSize = { ...cur, ...patch };
+  return {
+    ...prefs,
+    sizes: { ...prefs.sizes, [id]: next },
+  };
+}
+
 export function isDefaultTodayCards(prefs: TodayCardPrefs): boolean {
-  return prefs.hidden.length === 0 && prefs.order.every((id, i) => id === TODAY_CARD_IDS[i]);
+  const hasCustomSize = Object.entries(prefs.sizes).some(([k, v]) => {
+    const def = DEFAULT_CARD_SIZES[k as TodayCardId];
+    return v && def && (v.span !== def.span || v.height !== def.height);
+  });
+  return !hasCustomSize && prefs.hidden.length === 0 && prefs.order.every((id, i) => id === TODAY_CARD_IDS[i]);
 }

@@ -4,6 +4,8 @@ import { Linking, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/AppText';
 import { Button } from '@/components/Button';
+import { Chip } from '@/components/Chip';
+import { IconChip } from '@/components/IconChip';
 import { KeyValue } from '@/components/KeyValue';
 import { StatusDot } from '@/components/StatusDot';
 import { Card, Divider, Section } from '@/components/Screen';
@@ -18,6 +20,7 @@ import { MetronomeRow } from '@/features/metronome/ui/MetronomeRow';
 import { kindChannels } from '@/features/sensors/store';
 import { SensorLinkRow } from '@/features/sensors/ui/SensorLinkRow';
 import { SPORT_ROWS, type ManualSport } from '@/features/workouts/manual';
+import { sportIcon } from '@/features/workouts/sportIcon';
 import { sportLabel } from '@/features/workouts/sportLabel';
 import { formatElapsed } from '@/features/workouts/summary';
 import { fmtDistance, fmtInt } from '@/i18n';
@@ -27,6 +30,8 @@ import { spacing, useColors } from '@/theme';
 
 import { bandLinkLine, useBandLink } from '../bandLink';
 import { lapRows, liveTiles, paceSecPerKm, sensorErrorKind, type SensorChannel } from './format';
+
+const QUICK_SPORTS: readonly ManualSport[] = ['run', 'walk', 'ride', 'hike'];
 
 const DASH = '--';
 
@@ -57,13 +62,18 @@ interface LiveViewProps {
   saving: boolean;
   /** Why the last save failed; the recording is still held and can be saved again. */
   saveError: string | null;
+  /** Active sport choice (can be changed on the fly). */
+  selectedSport?: ManualSport;
+  onSelectSport?: (sport: ManualSport) => void;
+  /** Return to Strava-style full-map live mode. */
+  onShowMap?: () => void;
   onFinish: () => void;
   onSaveAgain: () => void;
   onDiscard: () => void;
 }
 
 /** Phases `active` and `saving`: the map when the GPS is on, the configurable data fields, the controls, the metronome and the laps. */
-export function LiveView({ saving, saveError, onFinish, onSaveAgain, onDiscard }: LiveViewProps) {
+export function LiveView({ saving, saveError, selectedSport, onSelectSport, onShowMap, onFinish, onSaveAgain, onDiscard }: LiveViewProps) {
   const { t } = useTranslation(['workouts', 'common']);
   const { t: tLive } = useTranslation('sharing');
   const colors = useColors();
@@ -85,7 +95,8 @@ export function LiveView({ saving, saveError, onFinish, onSaveAgain, onDiscard }
     snapshot.sensorIds.flatMap((id) => kindChannels(saved.find((s) => s.id === id)?.kinds ?? [])),
   );
   const tiles = liveTiles(live, channels);
-  const sportName = sportLabel(SPORT_ROWS[sport].name);
+  const activeSport = selectedSport ?? sport;
+  const sportName = sportLabel(SPORT_ROWS[activeSport].name);
   const statusColor = paused ? colors.warning : colors.link;
   const laps = lapRows(snapshot.laps);
   const sensorRows = snapshot.sensorIds.flatMap((id) => saved.find((s) => s.id === id) ?? []);
@@ -115,17 +126,39 @@ export function LiveView({ saving, saveError, onFinish, onSaveAgain, onDiscard }
     <>
       {paused && !busy ? <Notice icon="pause-circle">{t('record.live.pausedBanner')}</Notice> : null}
 
+      {onShowMap ? (
+        <Button label="Back to Full Map" icon="map-outline" variant="secondary" onPress={onShowMap} />
+      ) : null}
+
       <Card>
         <View style={styles.heroHead}>
-          <AppText variant="label" muted numberOfLines={1} style={styles.sport}>
-            {sportName}
-          </AppText>
-          <StatusDot color={statusColor} live={!paused} />
-          <AppText variant="label" color={statusColor}>
-            {paused ? t('record.live.status.paused') : t('record.live.status.recording')}
-          </AppText>
+          <IconChip sport={sportIcon(SPORT_ROWS[activeSport].name)} tint="workouts" size="lg" />
+          <View style={styles.sport}>
+            <AppText variant="heading" numberOfLines={1}>
+              {sportName}
+            </AppText>
+            <View style={styles.statusLine}>
+              <StatusDot color={statusColor} live={!paused} />
+              <AppText variant="label" color={statusColor}>
+                {paused ? t('record.live.status.paused') : t('record.live.status.recording')}
+              </AppText>
+            </View>
+          </View>
           <Button label={tLive('live.fields.edit')} icon="options" variant="ghost" iconOnly onPress={() => editor.open()} />
         </View>
+        {onSelectSport ? (
+          <View style={styles.kindRow}>
+            {QUICK_SPORTS.map((option) => (
+              <Chip
+                key={option}
+                label={sportLabel(SPORT_ROWS[option].name)}
+                selected={activeSport === option}
+                role="radio"
+                onPress={() => onSelectSport(option)}
+              />
+            ))}
+          </View>
+        ) : null}
         {bandKey !== null ? (
           <AppText variant="caption" muted accessibilityLiveRegion="polite">
             {t(bandKey)}
@@ -233,8 +266,10 @@ export function LiveView({ saving, saveError, onFinish, onSaveAgain, onDiscard }
 }
 
 const styles = StyleSheet.create({
-  heroHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
-  sport: { flex: 1 },
+  heroHead: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  sport: { flex: 1, gap: 2 },
+  statusLine: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs },
+  kindRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.xs },
   controls: { gap: spacing.sm },
   controlRow: { flexDirection: 'row', gap: spacing.sm },
   big: { minHeight: 64 },

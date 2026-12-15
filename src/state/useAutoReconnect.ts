@@ -21,8 +21,9 @@ async function androidPairedRows(): Promise<BondedDevice[]> {
 }
 
 /** The facts the control does not keep itself, read when an attempt is due. */
-async function observe(): Promise<ObservedFacts> {
-  const { address, enabled } = HuaweiWear.getBackgroundStatus();
+async function observe(fallbackAddress: string | null): Promise<ObservedFacts> {
+  const { address: bgAddress, enabled } = HuaweiWear.getBackgroundStatus();
+  const address = bgAddress ?? fallbackAddress;
   const [userDisconnected, permitted, listed] = await Promise.all([
     isDisconnectedByUser(),
     bluetoothConnectGranted(),
@@ -53,15 +54,17 @@ export function useAutoReconnect(
   control: AutoReconnectControl,
   options: {
     linkState: LinkState;
+    /** Remembered primary watch address from the DB when background status has none yet. */
+    fallbackAddress?: string | null;
     /** A connect or a sync is running, or the first-bind question is open. Read when an attempt is due, not when it was scheduled. */
     isBusy: () => boolean;
     attempt: (address: string) => Promise<AutoOutcome>;
   },
 ): void {
-  const { linkState, isBusy, attempt } = options;
+  const { linkState, fallbackAddress = null, isBusy, attempt } = options;
   useEffect(() => {
-    control.bind({ observe, isBusy, attempt });
-  }, [control, isBusy, attempt]);
+    control.bind({ observe: () => observe(fallbackAddress), isBusy, attempt });
+  }, [control, fallbackAddress, isBusy, attempt]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener('change', (next) => {

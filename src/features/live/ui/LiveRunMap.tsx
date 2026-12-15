@@ -69,7 +69,7 @@ export function LiveRunMap({ position, trail, fix }: LiveRunMapProps) {
     position ??
     lastFix ??
     (trail.length > 0 ? { lat: trail[trail.length - 1].lat, lon: trail[trail.length - 1].lon, headingDeg: null } : null);
-  const { style } = useBikeMapStyle({ variant, position: activePosition, mode });
+  const { style } = useBikeMapStyle({ variant, position: activePosition, mode, terrain: pitch3d });
   const ground = ridePalette(mode === 'white' ? 'light' : 'dark').background;
   const guide = overlay.selected?.line ?? null;
 
@@ -87,7 +87,7 @@ export function LiveRunMap({ position, trail, fix }: LiveRunMapProps) {
             height={MAP_HEIGHT}
             pitch={pitch3d ? 52 : 0}
             hideBuiltinRecenter
-            colors={{ route: colors.link, routeCasing: ground, puck: colors.primary, offCourse: colors.destructive, track: colors.primary }}
+            colors={{ route: overlay.color, routeCasing: ground, puck: colors.primary, offCourse: colors.destructive, track: colors.primary }}
             onFollowChange={setFollow}
           />
           <MapFloatingControls

@@ -63,27 +63,9 @@ class WatchService : Service() {
         it.start()
       }
       notificationJob = runtime.scope.launch {
-        var lastStable: LinkState? = null
         runtime.status.collect { status ->
           val mgr = getSystemService(NotificationManager::class.java)
           mgr.notify(NOTIFICATION_ID, buildNotification(status, runtime.settings))
-          val stable = when (status.state) {
-            LinkState.CONNECTED, LinkState.SYNCING -> LinkState.CONNECTED
-            LinkState.DISCONNECTED -> LinkState.DISCONNECTED
-            else -> null
-          }
-          if (stable != null) {
-            if (lastStable != null && lastStable != stable) {
-              mgr.notify(
-                ALERT_NOTIFICATION_ID,
-                buildAlertNotification(
-                  connected = stable == LinkState.CONNECTED,
-                  settings = runtime.settings,
-                ),
-              )
-            }
-            lastStable = stable
-          }
         }
       }
     }
@@ -122,27 +104,8 @@ class WatchService : Service() {
       description = "Shows that CoHealth keeps your watch connected"
       setShowBadge(false)
     }
-    val alertChannel = NotificationChannel(ALERT_CHANNEL_ID, "Watch connection alerts", NotificationManager.IMPORTANCE_DEFAULT).apply {
-      description = "Notifies when your watch connects or disconnects"
-    }
     mgr.createNotificationChannel(channel)
-    mgr.createNotificationChannel(alertChannel)
-  }
-
-  private fun buildAlertNotification(connected: Boolean, settings: WearSettings): Notification {
-    val open = packageManager.getLaunchIntentForPackage(packageName)?.let {
-      PendingIntent.getActivity(this, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
-    }
-    return Notification.Builder(this, ALERT_CHANNEL_ID)
-      .setSmallIcon(R.drawable.ic_stat_joyofit)
-      .setColor(getColor(R.color.joyofit_notification_accent))
-      .setContentTitle(settings.displayWatchName)
-      .setContentText(if (connected) "Connected" else "Disconnected")
-      .setCategory(Notification.CATEGORY_STATUS)
-      .setAutoCancel(true)
-      .setShowWhen(true)
-      .setContentIntent(open)
-      .build()
+    ensureAlertChannel(this)
   }
 
   private fun buildNotification(status: ServiceStatus, settings: WearSettings): Notification {
@@ -177,9 +140,47 @@ class WatchService : Service() {
 
   companion object {
     const val CHANNEL_ID = "watch_link"
-    const val ALERT_CHANNEL_ID = "watch_link_alert"
+    const val ALERT_CHANNEL_ID = "watch_link_alert_v2"
     const val NOTIFICATION_ID = 4101
     const val ALERT_NOTIFICATION_ID = 4102
+
+    fun ensureAlertChannel(context: Context) {
+      val mgr = context.getSystemService(NotificationManager::class.java) ?: return
+      val alertChannel = NotificationChannel(
+        ALERT_CHANNEL_ID,
+        "Watch connection alerts",
+        NotificationManager.IMPORTANCE_HIGH,
+      ).apply {
+        description = "Notifies when your watch connects or disconnects"
+      }
+      mgr.createNotificationChannel(alertChannel)
+    }
+
+    fun postConnectionAlert(context: Context, connected: Boolean, watchName: String) {
+      if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU &&
+        context.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) !=
+          android.content.pm.PackageManager.PERMISSION_GRANTED
+      ) {
+        return
+      }
+      val mgr = context.getSystemService(NotificationManager::class.java) ?: return
+      ensureAlertChannel(context)
+      val open = context.packageManager.getLaunchIntentForPackage(context.packageName)?.let {
+        PendingIntent.getActivity(context, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+      }
+      val title = watchName.ifBlank { "CoHealth Watch" }
+      val notif = Notification.Builder(context, ALERT_CHANNEL_ID)
+        .setSmallIcon(R.drawable.ic_stat_joyofit)
+        .setColor(context.getColor(R.color.joyofit_notification_accent))
+        .setContentTitle(title)
+        .setContentText(if (connected) "Connected to CoHealth" else "Disconnected from CoHealth")
+        .setCategory(Notification.CATEGORY_STATUS)
+        .setAutoCancel(true)
+        .setShowWhen(true)
+        .setContentIntent(open)
+        .build()
+      runCatching { mgr.notify(ALERT_NOTIFICATION_ID, notif) }
+    }
 
     @Volatile
     private var running = false

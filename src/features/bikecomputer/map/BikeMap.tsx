@@ -162,6 +162,8 @@ function LiveMap({
   const puckData = useMemo(() => puckCollection(here), [here]);
   const wedgeData = useMemo(() => headingWedge(here), [here]);
 
+  const prevPitchRef = useRef(pitch);
+
   useEffect(() => {
     if (!follow || !here) return;
     try {
@@ -171,14 +173,24 @@ function LiveMap({
     }
   }, [follow, here, headingUp, pitch]);
 
+  // Only adjust pitch when user toggles 2D/3D while NOT following — never snap center back to GPS!
   useEffect(() => {
-    if (!here) return;
+    if (prevPitchRef.current === pitch) return;
+    prevPitchRef.current = pitch;
+    if (follow) return;
     try {
-      cameraRef.current?.easeTo({ center: [here.lon, here.lat], pitch, duration: 350 });
+      (cameraRef.current as unknown as { easeTo?: (o: Record<string, unknown>) => void } | null)?.easeTo?.({
+        pitch,
+        duration: 350,
+      });
     } catch {
       // Camera not ready yet.
     }
-  }, [pitch, here]);
+  }, [pitch, follow]);
+
+  const onRegionWillChange = (event: NativeSyntheticEvent<ViewStateChangeEvent>) => {
+    if (follow && event.nativeEvent.userInteraction) onFollowChange(false);
+  };
 
   const onRegionDidChange = (event: NativeSyntheticEvent<ViewStateChangeEvent>) => {
     if (follow && !followAfterRegionChange(follow, event.nativeEvent.userInteraction)) onFollowChange(false);
@@ -216,8 +228,9 @@ function LiveMap({
         logo={false}
         compass={false}
         attribution={false}
-        touchRotate={pitch > 0}
-        touchPitch={pitch > 0}
+        touchRotate
+        touchPitch
+        onRegionWillChange={onRegionWillChange}
         onRegionDidChange={onRegionDidChange}
         onDidFailLoadingMap={onFail}>
         <Camera ref={cameraRef} initialViewState={initialViewState} />

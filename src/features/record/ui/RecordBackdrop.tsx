@@ -23,6 +23,10 @@ interface MapBackdropProps {
   location: PermissionAnswer;
   /** A saved route drawn as a guide line under the position (the one chosen for the run); null for none. */
   route?: readonly { lat: number; lon: number }[] | null;
+  /** Custom hex color for the route overlay guide line. */
+  routeColor?: string;
+  /** Live recorded GPS track drawn on top of the guide route while running. */
+  track?: readonly { lat: number; lon: number }[] | null;
 }
 
 /**
@@ -31,7 +35,7 @@ interface MapBackdropProps {
  * to show, so the space says what it waits for instead of drawing a map of the whole country. The last place stays on the map while the
  * GPS looks again (the warm-up restarts when the person comes back from the sensors page).
  */
-export function MapBackdrop({ position, location, route = null }: MapBackdropProps) {
+export function MapBackdrop({ position, location, route = null, routeColor, track = null }: MapBackdropProps) {
   const { t } = useTranslation('workouts');
   const { colors, scheme } = useTheme();
   const inset = useStageInset();
@@ -39,20 +43,27 @@ export function MapBackdrop({ position, location, route = null }: MapBackdropPro
   const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
   const [shown, setShown] = useState(position);
   if (position && position !== shown) setShown(position);
-  const { style } = useBikeMapStyle({ variant, position: shown, mode });
+  const { style } = useBikeMapStyle({ variant, position: shown, mode, terrain: pitch3d });
   const [follow, setFollow] = useState(true);
 
-  if (shown) {
+  if (shown || (route && route.length >= 2)) {
     const ground = ridePalette(mode === 'white' ? 'light' : 'dark').background;
     return (
       <View style={styles.fill}>
         <BikeMap
           style={style}
           route={route}
+          track={track}
           position={shown}
           follow={follow}
           offCourse={false}
-          colors={{ route: colors.primary, routeCasing: ground, puck: colors.primary, offCourse: colors.destructive }}
+          colors={{
+            route: routeColor ?? colors.primary,
+            routeCasing: ground,
+            puck: colors.primary,
+            offCourse: colors.destructive,
+            track: colors.primary,
+          }}
           onFollowChange={setFollow}
           flat
           pitch={pitch3d ? 52 : 0}

@@ -204,6 +204,16 @@ export function WatchProvider({ children }: { children: ReactNode }) {
         setLastSync(await getLastSync(db, info.address));
         setRetryAddress(null);
         setSilentWatch(false);
+        // Automatically sync once connected & authenticated so data stays fresh without manual tapping.
+        if (!syncing.current) {
+          syncing.current = true;
+          void HuaweiWear.syncActivity()
+            .then((summary) => applySummary(summary, info.address))
+            .catch(() => {})
+            .finally(() => {
+              syncing.current = false;
+            });
+        }
         return 'connected';
       } catch (e) {
         connectFailedAt.current = Date.now();
@@ -237,6 +247,7 @@ export function WatchProvider({ children }: { children: ReactNode }) {
 
   useAutoReconnect(autoReconnect, {
     linkState,
+    fallbackAddress: watches[0]?.address ?? null,
     isBusy: () => connectInFlight.current || bindRequest !== null || syncing.current,
     attempt: (address) => connectTo(address, true),
   });
