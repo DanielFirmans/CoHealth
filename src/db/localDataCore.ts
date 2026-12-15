@@ -56,7 +56,6 @@ export const USER_DATA_TABLES = [
   'workout_gear',
   'strava_gear_sent',
   'workout_deleted',
-  'coach_doc',
   'sync_item',
   'rogo_import_queue',
 ] as const;
@@ -75,7 +74,6 @@ const DATA_PROBES: readonly { table: string; where?: string }[] = [
   { table: 'hrv_readings' },
   { table: 'strength_record', where: 'deleted_at IS NULL' },
   { table: 'gear', where: 'deleted_at IS NULL' },
-  { table: 'coach_doc' },
   { table: 'sync_item', where: 'deleted_at IS NULL' },
 ];
 

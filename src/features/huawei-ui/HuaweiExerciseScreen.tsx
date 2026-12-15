@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useCallback, useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { PressableScale } from '@/components/PressableScale';
-import { listWorkouts, type WorkoutRow } from '@/db/queries';
 import { OPEN_IN_STACK } from '@/components/navigation';
+import { PressableScale } from '@/components/PressableScale';
+import { openSettingsFromTab } from '@/components/returnOrigin';
+import { listWorkouts, type WorkoutRow } from '@/db/queries';
 import { hasLive } from '@/features/record/liveRoute';
 import { RecordingBanner } from '@/features/record/ui/RecordingBanner';
 import { sportIcon } from '@/features/workouts/sportIcon';
@@ -20,33 +21,26 @@ import { useTheme } from '@/theme';
 import { HwCard, HwListRow, HwPill, HwScreen, HwSectionTitle } from './components';
 import { formatPacePrime, HW, HW_RADIUS, HW_SPACE } from './tokens';
 
-type ExerciseKind = 'run' | 'ride' | 'walk' | 'treadmill' | 'strength';
+type ExerciseKind = 'exercise' | 'strength';
 
 const EXERCISE_TABS: readonly { key: ExerciseKind; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
-  { key: 'run', label: 'Outdoor run', icon: 'walk' },
-  { key: 'ride', label: 'Outdoor cycle', icon: 'bicycle' },
-  { key: 'walk', label: 'Outdoor walk', icon: 'footsteps' },
-  { key: 'treadmill', label: 'Indoor run', icon: 'fitness' },
+  { key: 'exercise', label: 'Exercising', icon: 'walk' },
   { key: 'strength', label: 'Workout', icon: 'barbell' },
 ];
 
-function matchesTab(sportName: string, tab: ExerciseKind): boolean {
+function isStrength(sportName: string): boolean {
   const s = sportName.toLowerCase();
-  if (tab === 'run') return s.includes('run') && !s.includes('indoor') && !s.includes('treadmill');
-  if (tab === 'treadmill') return s.includes('indoor') || s.includes('treadmill');
-  if (tab === 'ride') return s.includes('cycl') || s.includes('ride') || s.includes('bike');
-  if (tab === 'walk') return s.includes('walk') || s.includes('hik');
   return s.includes('strength') || s.includes('workout') || s.includes('gym');
 }
 
-/** Huawei Health-style `Exercise` tab launcher (Tab 2 when `uiMode === 'huawei'`). */
+/** `Exercise` tab launcher (`Exercising` & `Workout`). */
 export function HuaweiExerciseScreen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { fonts } = useTheme();
   const { dataVersion } = useWatch();
   const { snapshot } = useRecorder();
-  const [selected, setSelected] = useState<ExerciseKind>('run');
+  const [selected, setSelected] = useState<ExerciseKind>('exercise');
   const [workouts, setWorkouts] = useState<WorkoutRow[]>([]);
 
   useFocusEffect(
@@ -63,7 +57,10 @@ export function HuaweiExerciseScreen() {
     }, [db, dataVersion]),
   );
 
-  const filtered = useMemo(() => workouts.filter((w) => matchesTab(w.sportName, selected)), [workouts, selected]);
+  const filtered = useMemo(
+    () => workouts.filter((w) => (selected === 'strength' ? isStrength(w.sportName) : !isStrength(w.sportName))),
+    [workouts, selected],
+  );
   const totalKm = useMemo(
     () => (filtered.reduce((sum, w) => sum + w.distance, 0) / 1000).toFixed(2),
     [filtered],
@@ -75,16 +72,15 @@ export function HuaweiExerciseScreen() {
       router.push('/strength', OPEN_IN_STACK);
       return;
     }
-    const sportParam = selected === 'walk' ? 'walk' : selected === 'ride' ? 'ride' : 'run';
-    router.push({ pathname: '/workouts/record', params: { sport: sportParam } }, OPEN_IN_STACK);
+    router.push({ pathname: '/workouts/record', params: { sport: 'run' } }, OPEN_IN_STACK);
   };
 
   return (
     <HwScreen padBottom={24}>
       {hasLive(snapshot.phase, snapshot.sport) ? <RecordingBanner /> : null}
 
-      {/* Top Sport Tabs */}
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabRow}>
+      {/* Top 2 Tabs: Exercising & Workout */}
+      <View style={styles.tabRow}>
         {EXERCISE_TABS.map((tab) => {
           const active = tab.key === selected;
           return (
@@ -101,7 +97,7 @@ export function HuaweiExerciseScreen() {
             </PressableScale>
           );
         })}
-      </ScrollView>
+      </View>
 
       {/* Cumulative Distance Card */}
       <HwCard onPress={() => router.push('/workouts/records')} style={styles.distCard}>
@@ -110,7 +106,7 @@ export function HuaweiExerciseScreen() {
             {selected === 'strength' ? String(filtered.length) : totalKm}
           </Text>
           <Text style={[styles.distLabel, { fontFamily: fonts.regular }]}>
-            {selected === 'strength' ? 'Total strength sessions' : `Total ${activeTab.label.toLowerCase()} (km)`}
+            {selected === 'strength' ? 'Total strength sessions' : 'Total Exercise (km)'}
           </Text>
         </View>
         <View style={styles.distRight}>
@@ -119,7 +115,7 @@ export function HuaweiExerciseScreen() {
         </View>
       </HwCard>
 
-      {/* Outdoor Map / Launch Hero */}
+      {/* Launch Hero */}
       <HwCard style={styles.launchCard}>
         <View style={styles.launchHead}>
           <View style={styles.launchBadge}>
@@ -128,7 +124,7 @@ export function HuaweiExerciseScreen() {
           </View>
           <View style={styles.quickActions}>
             <HwPill label="Route" onPress={() => router.push('/routes')} />
-            <HwPill label="Goals" onPress={() => router.push('/settings/goals')} />
+            <HwPill label="Goals" onPress={() => openSettingsFromTab(router, '/settings/goals', '/workouts')} />
           </View>
         </View>
 
@@ -157,7 +153,9 @@ export function HuaweiExerciseScreen() {
             <Ionicons name="list-outline" size={18} color={HW.textMuted} />
             <Text style={[styles.subActionText, { fontFamily: fonts.medium }]}>All records</Text>
           </PressableScale>
-          <PressableScale style={styles.subAction} onPress={() => router.push('/settings/hr-zones')}>
+          <PressableScale
+            style={styles.subAction}
+            onPress={() => openSettingsFromTab(router, '/settings/hr-zones', '/workouts')}>
             <Ionicons name="heart-outline" size={18} color={HW.textMuted} />
             <Text style={[styles.subActionText, { fontFamily: fonts.medium }]}>HR Zones</Text>
           </PressableScale>
@@ -206,10 +204,10 @@ export function HuaweiExerciseScreen() {
 }
 
 const styles = StyleSheet.create({
-  tabRow: { gap: HW_SPACE.xl, paddingVertical: HW_SPACE.sm, paddingHorizontal: 4 },
+  tabRow: { flexDirection: 'row', gap: HW_SPACE.xl, paddingVertical: HW_SPACE.sm, paddingHorizontal: 4 },
   tabItem: { alignItems: 'center', gap: 6, paddingBottom: 4 },
-  tabText: { fontSize: 16, lineHeight: 22 },
-  tabUnderline: { width: 22, height: 3, borderRadius: 2, backgroundColor: HW.primary },
+  tabText: { fontSize: 17, lineHeight: 22 },
+  tabUnderline: { width: 24, height: 3, borderRadius: 2, backgroundColor: HW.primary },
   distCard: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   distLeft: { gap: 2 },
   distVal: { color: HW.text, fontSize: 32, lineHeight: 36, fontVariant: ['tabular-nums'] },

@@ -2198,7 +2198,7 @@ export const THEMES: readonly Theme[] = [
     id: 'huawei',
     appearance: 'dark',
     palettes: { light: huaweiDark, dark: huaweiDark },
-    radius: { card: 20, tile: 16, input: 12, control: 999, bar: 0 },
+    radius: { card: 20, tile: 16, input: 12, control: 999, bar: 24 },
     type: amoledType,
   },
 ];

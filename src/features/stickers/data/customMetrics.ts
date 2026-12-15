@@ -47,12 +47,14 @@ export function getDefaultHeroId(run: JsonObject, category: SportCategory): stri
   }
 }
 
-/** Every number the workout recorded; a word (the swim style) is never the hero. */
-export function getAvailableHeroMetrics(run: JsonObject): MetricDef[] {
+/** Every number the workout recorded (or every numeric catalog metric when `includeEmpty` is true). */
+export function getAvailableHeroMetrics(run: JsonObject, options?: { includeEmpty?: boolean }): MetricDef[] {
+  if (options?.includeEmpty) return METRIC_CATALOG.filter((m) => !m.text);
   return METRIC_CATALOG.filter((m) => !m.text && m.isAvailable(run));
 }
 
-export function getAvailableSecondaryMetrics(run: JsonObject, heroId: string): MetricDef[] {
+export function getAvailableSecondaryMetrics(run: JsonObject, heroId: string, options?: { includeEmpty?: boolean }): MetricDef[] {
+  if (options?.includeEmpty) return METRIC_CATALOG.filter((m) => m.id !== heroId);
   return METRIC_CATALOG.filter((m) => m.id !== heroId && m.isAvailable(run));
 }
 
@@ -74,16 +76,17 @@ const SLOT_FIELDS = [1, 2, 3, 4].flatMap((i) => [`slot${i}Val`, `slot${i}Unit`, 
 export function applyCustomMetrics(
   data: JsonObject,
   config: CustomMetricsConfig,
-  options: { locale?: Locale; t?: (key: string) => string } = {},
+  options: { locale?: Locale; t?: (key: string) => string; allowZero?: boolean } = {},
 ): JsonObject {
   const original = data.run as JsonObject | undefined;
   if (!original) return data;
   const locale = options.locale ?? 'id';
+  const fmtOpts = options.allowZero ? { allowZero: true } : undefined;
 
   const run: JsonObject = { ...original, _custom: true };
   for (const field of ['heroVal', 'heroUnit', 'heroLabel', ...SLOT_FIELDS]) delete run[field];
 
-  const hero = formatMetric(original, config.heroId, locale, options.t);
+  const hero = formatMetric(original, config.heroId, locale, options.t, fmtOpts);
   if (hero) {
     run.heroVal = hero.value;
     if (hero.unit) run.heroUnit = hero.unit;
@@ -92,7 +95,7 @@ export function applyCustomMetrics(
 
   const slots = config.secondaryIds
     .filter((id) => id !== config.heroId)
-    .map((id) => formatMetric(original, id, locale, options.t))
+    .map((id) => formatMetric(original, id, locale, options.t, fmtOpts))
     .filter((res) => res !== null)
     .slice(0, MAX_SECONDARY_METRICS);
   slots.forEach((res, i) => {

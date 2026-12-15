@@ -1,6 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
+import Storage from 'expo-sqlite/kv-store';
+import { useState } from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { OPEN_IN_STACK } from '@/components/navigation';
 import { PressableScale } from '@/components/PressableScale';
@@ -12,13 +14,22 @@ import { useStrava } from '@/state/StravaProvider';
 import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
 
-import { HwCard, HwHeader, HwListRow, HwScreen, HwSectionTitle } from './components';
+import { HwCard, HwHeader, HwListRow, HwModal, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
 import { HW, HW_RADIUS, HW_SPACE } from './tokens';
 
+const DISPLAY_NAME_KEY = 'cohealth.profile.displayName';
+
+function readCustomDisplayName(): string {
+  try {
+    return Storage.getItemSync(DISPLAY_NAME_KEY)?.trim() ?? '';
+  } catch {
+    return '';
+  }
+}
+
 /**
- * Huawei Health-style `Me` screen (Tab 4 when `uiMode === 'huawei'`).
- * Matches the clean 4-tab Stitch revision (no VIP, no My orders, no My assets),
- * with Settings, Privacy management, About, and live Connected Services status.
+ * `Me` tab screen (`src/app/settings/index.tsx`).
+ * Custom display name falls back to COROS nickname/email when left empty.
  */
 export function HuaweiMeScreen() {
   const router = useRouter();
@@ -27,12 +38,34 @@ export function HuaweiMeScreen() {
   const strava = useStrava();
   const coros = useCoros();
 
+  const [customName, setCustomName] = useState<string>(() => readCustomDisplayName());
+  const [nameModalOpen, setNameModalOpen] = useState(false);
+  const [nameDraft, setNameDraft] = useState('');
+
   const stravaConnected = strava.settings.connectedAt !== null || strava.webConnectedAt !== null;
   const corosConnected = coros.connected;
-  const displayName =
+  const corosDefaultName =
     coros.settings.nickname?.trim() ||
     coros.settings.email?.split('@')[0] ||
     (device ? shownName(activeWatchName(device, watches)) : 'CoHealth User');
+  const displayName = customName || corosDefaultName;
+
+  const openNameEditor = () => {
+    setNameDraft(customName);
+    setNameModalOpen(true);
+  };
+
+  const saveDisplayName = (value: string) => {
+    const clean = value.trim().slice(0, 40);
+    setCustomName(clean);
+    try {
+      if (clean) Storage.setItemSync(DISPLAY_NAME_KEY, clean);
+      else Storage.removeItemSync(DISPLAY_NAME_KEY);
+    } catch {
+      // Non-fatal
+    }
+    setNameModalOpen(false);
+  };
 
   return (
     <HwScreen padBottom={24}>
@@ -64,7 +97,13 @@ export function HuaweiMeScreen() {
               : 'Tap to edit body profile & stats'}
           </Text>
         </View>
-        <Ionicons name="chevron-forward" size={18} color={HW.textMuted} />
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Edit display name"
+          onPress={openNameEditor}
+          style={styles.editNameBtn}>
+          <Ionicons name="pencil" size={16} color={HW.primary} />
+        </PressableScale>
       </HwCard>
 
       {/* Weekly / Monthly Report Card */}
@@ -91,13 +130,6 @@ export function HuaweiMeScreen() {
           title="My data"
           subtitle="Import FIT, Apple Health, or Huawei backup"
           onPress={() => router.push('/settings/import', OPEN_IN_STACK)}
-        />
-        <HwListRow
-          icon="calendar-outline"
-          iconColor={HW.tertiary}
-          title="My plans"
-          subtitle="Training plans & coach"
-          onPress={() => router.push('/coach', OPEN_IN_STACK)}
         />
         <HwListRow
           icon="podium-outline"
@@ -162,14 +194,14 @@ export function HuaweiMeScreen() {
           first
           icon="settings-outline"
           title="Settings"
-          subtitle="Interface style, goals, units & sync"
+          subtitle="Goals, HR zones, language & sync"
           onPress={() => router.push('/settings/app-settings', OPEN_IN_STACK)}
         />
         <HwListRow
           icon="shield-checkmark-outline"
           iconColor={HW.tertiary}
           title="Privacy management"
-          subtitle="Permissions, AI consent & local data"
+          subtitle="Permissions, connected services & local data"
           onPress={() => router.push('/settings/privacy', OPEN_IN_STACK)}
         />
         <HwListRow
@@ -178,6 +210,32 @@ export function HuaweiMeScreen() {
           onPress={() => router.push('/settings/about', OPEN_IN_STACK)}
         />
       </HwCard>
+
+      {/* Custom Display Name Modal */}
+      <HwModal visible={nameModalOpen} title="Display name" onClose={() => setNameModalOpen(false)}>
+        <Text style={[styles.profileSub, { fontFamily: fonts.regular }]}>
+          Leave blank to use your COROS name ({corosDefaultName}).
+        </Text>
+        <TextInput
+          value={nameDraft}
+          onChangeText={setNameDraft}
+          placeholder={corosDefaultName}
+          placeholderTextColor={HW.textMuted}
+          maxLength={40}
+          autoFocus
+          style={[styles.nameInput, { fontFamily: fonts.medium }]}
+        />
+        <View style={styles.modalBtnRow}>
+          {customName ? (
+            <View style={styles.modalBtnCol}>
+              <HwPrimaryButton label="Reset to default" secondary onPress={() => saveDisplayName('')} />
+            </View>
+          ) : null}
+          <View style={styles.modalBtnCol}>
+            <HwPrimaryButton label="Save" icon="checkmark" onPress={() => saveDisplayName(nameDraft)} />
+          </View>
+        </View>
+      </HwModal>
     </HwScreen>
   );
 }
@@ -188,6 +246,14 @@ const styles = StyleSheet.create({
     height: 36,
     borderRadius: 18,
     backgroundColor: HW.surfaceCard,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  editNameBtn: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    backgroundColor: 'rgba(249,105,40,0.14)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -215,4 +281,16 @@ const styles = StyleSheet.create({
   },
   reportText: { flex: 1, gap: 2 },
   reportTitle: { color: HW.text, fontSize: 15, lineHeight: 20 },
+  nameInput: {
+    backgroundColor: HW.surfaceCard,
+    color: HW.text,
+    borderRadius: HW_RADIUS.md,
+    borderWidth: 1,
+    borderColor: HW.outlineVariant,
+    paddingHorizontal: HW_SPACE.md,
+    paddingVertical: 12,
+    fontSize: 16,
+  },
+  modalBtnRow: { flexDirection: 'row', gap: HW_SPACE.sm },
+  modalBtnCol: { flex: 1 },
 });

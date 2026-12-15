@@ -4,8 +4,6 @@ import Storage from 'expo-sqlite/kv-store';
 
 import { resetSyncedPrefs } from '@/cloud/prefsSync';
 import { baselineRecordSync } from '@/cloud/recordSync';
-import { loadCoachDoc } from '@/features/coach/store';
-import { aiDeleteEverything } from '@/features/ai/stores';
 
 import { deleteLocalRows, detachLocalData as detachRows, keepApart as keepApartRows } from './localDataCore';
 
@@ -37,7 +35,6 @@ const TEMPLATE_PREFIX = 'joyofit.stickers.user.';
 export async function deleteAllLocalData(db: SQLiteDatabase): Promise<void> {
   // Preferences first: if clearing one leaves a sync record behind, the table delete below removes it.
   await resetSyncedPrefs();
-  await aiDeleteEverything();
   for (const name of DATA_FOLDERS) {
     const folder = new Directory(Paths.document, name);
     if (folder.exists) folder.delete();
@@ -46,6 +43,4 @@ export async function deleteAllLocalData(db: SQLiteDatabase): Promise<void> {
     if (key.startsWith(TEMPLATE_PREFIX) || (DATA_KEYS as readonly string[]).includes(key)) Storage.removeItemSync(key);
   }
   await deleteLocalRows(db);
-  // The Coach screens hold the document in memory; hand them the empty one.
-  await loadCoachDoc(db);
 }

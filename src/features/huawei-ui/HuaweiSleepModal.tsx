@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useRef, useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { captureToFile, saveCardImage, shareCardImage } from '@/features/stickers/share/shareImage';
 import type { Night } from '@/features/sleep/nights';
@@ -10,7 +10,7 @@ import { fmtDate } from '@/i18n';
 import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
 
-import { HwCard, HwModal, HwPrimaryButton } from './components';
+import { CoHealthRingLogo, HwCard, HwModal, HwPrimaryButton } from './components';
 import { buildManualSleepSpan, insertManualSleep } from './manualSleep';
 import { formatHoursMins, HW, HW_RADIUS, HW_SPACE } from './tokens';
 
@@ -118,6 +118,8 @@ export function HuaweiManualSleepModal({
   );
 }
 
+const SLEEP_ACCENTS = ['#8B74FF', '#3E9BFF', '#F96928', '#00C49A', '#FF3B6B', '#FFB800', '#FFFFFF'] as const;
+
 /** Stitch-aligned Sleep Preview share card rendered from real SQLite `Night` data. */
 export function HuaweiSleepPreviewModal({
   visible,
@@ -131,6 +133,7 @@ export function HuaweiSleepPreviewModal({
   const { fonts } = useTheme();
   const cardRef = useRef<View>(null);
   const [busy, setBusy] = useState<'share' | 'save' | null>(null);
+  const [accent, setAccent] = useState<string>(SLEEP_ACCENTS[0]);
 
   if (!night) return null;
 
@@ -169,10 +172,27 @@ export function HuaweiSleepPreviewModal({
 
   return (
     <HwModal visible={visible} title="Sleep Preview" onClose={onClose}>
+      <View style={styles.swatchRow}>
+        {SLEEP_ACCENTS.map((hex) => {
+          const active = accent === hex;
+          return (
+            <Pressable
+              key={hex}
+              accessibilityRole="button"
+              accessibilityLabel={`Accent ${hex}`}
+              onPress={() => setAccent(hex)}
+              style={[
+                styles.swatch,
+                { backgroundColor: hex, borderColor: active ? '#FFFFFF' : 'rgba(255,255,255,0.2)', borderWidth: active ? 2.5 : 1 },
+              ]}
+            />
+          );
+        })}
+      </View>
       <View ref={cardRef} collapsable={false} style={styles.shareCanvas}>
         <View style={styles.shareHead}>
           <View style={styles.brandRow}>
-            <Ionicons name="moon" size={20} color={HW.secondary} />
+            <CoHealthRingLogo size={22} />
             <Text style={[styles.shareBrand, { fontFamily: fonts.bold }]}>CoHealth · Sleep</Text>
           </View>
           <Text style={[styles.muted, { fontFamily: fonts.medium }]}>{fmtDate(night.end, 'short')}</Text>
@@ -180,7 +200,7 @@ export function HuaweiSleepPreviewModal({
 
         <View style={styles.shareMain}>
           <Text style={[styles.muted, { fontFamily: fonts.regular }]}>Sleep duration</Text>
-          <Text style={[styles.shareBig, { fontFamily: fonts.numeral }]}>
+          <Text style={[styles.shareBig, { fontFamily: fonts.numeral, color: accent }]}>
             {formatHoursMins(night.asleepSeconds).label}
           </Text>
           <Text style={[styles.muted, { fontFamily: fonts.medium }]}>
@@ -191,7 +211,7 @@ export function HuaweiSleepPreviewModal({
         <View style={styles.shareGrid}>
           <View style={styles.shareCell}>
             <Text style={[styles.muted, { fontFamily: fonts.regular }]}>Score</Text>
-            <Text style={[styles.shareCellVal, { fontFamily: fonts.numeral }]}>
+            <Text style={[styles.shareCellVal, { fontFamily: fonts.numeral, color: accent }]}>
               {night.score ? `${night.score.score}` : '--'}
             </Text>
           </View>
@@ -323,4 +343,6 @@ const styles = StyleSheet.create({
   shareActions: { flexDirection: 'row', gap: HW_SPACE.md },
   extrasRow: { flexDirection: 'row', gap: HW_SPACE.md },
   actionBtn: { flex: 1 },
+  swatchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  swatch: { width: 26, height: 26, borderRadius: 13 },
 });

@@ -20,10 +20,11 @@ export interface ThumbKeyParts {
   mode: string;
   options: unknown;
   brandName?: string;
+  accent?: string | null;
 }
 
 export function thumbKey(p: ThumbKeyParts): string {
-  return [p.templateId, p.dataHash, p.date ?? '', p.photoUri ?? '', p.locale, p.mode, JSON.stringify(p.options), p.brandName ?? ''].join('|');
+  return [p.templateId, p.dataHash, p.date ?? '', p.photoUri ?? '', p.locale, p.mode, JSON.stringify(p.options), p.brandName ?? '', p.accent ?? ''].join('|');
 }
 
 /** Least-recently-used map with a size cap. */

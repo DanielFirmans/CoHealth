@@ -1,24 +1,20 @@
 import { useRouter } from 'expo-router';
-import { StyleSheet, Text, View } from 'react-native';
 
 import { OPEN_IN_STACK } from '@/components/navigation';
 import { formatSyncTime } from '@/format';
 import { useCoros } from '@/state/CorosProvider';
 import { useStrava } from '@/state/StravaProvider';
 import { useWatch } from '@/state/WatchProvider';
-import { useTheme } from '@/theme';
 
-import { HwCard, HwHeader, HwListRow, HwPill, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
-import { HW, HW_SPACE } from './tokens';
+import { HwCard, HwHeader, HwListRow, HwPill, HwScreen, HwSectionTitle } from './components';
+import { HW } from './tokens';
 
 /**
- * Stitch `Settings` screen (`src/app/settings/app-settings.tsx`):
- * includes the 1-tap UI Switcher (`Huawei Health UI` <-> `Classic CoHealth UI`),
- * manual sync, goals, workout/HR zone settings, connected services, and sensors.
+ * `Settings` screen (`src/app/settings/app-settings.tsx`):
+ * goals, manual sync, workout/HR zone settings, connected services, and app settings.
  */
 export function HuaweiSettingsScreen() {
   const router = useRouter();
-  const { fonts, uiMode, setUiMode, classicTheme } = useTheme();
   const { linkState, device, lastSync, sync } = useWatch();
   const strava = useStrava();
   const coros = useCoros();
@@ -30,26 +26,6 @@ export function HuaweiSettingsScreen() {
   return (
     <HwScreen>
       <HwHeader title="Settings" back />
-
-      {/* UI Version Switcher */}
-      <HwSectionTitle title="Interface style" />
-      <HwCard style={styles.switchCard}>
-        <Text style={[styles.switchDesc, { fontFamily: fonts.regular }]}>
-          Switch anytime between the Huawei Health AMOLED layout and the Classic CoHealth layout. Your data, watch link, and Strava/COROS logins stay intact.
-        </Text>
-        <View style={styles.pillRow}>
-          <HwPill
-            label="Huawei Health UI"
-            active={uiMode === 'huawei'}
-            onPress={() => void setUiMode('huawei')}
-          />
-          <HwPill
-            label={`Classic UI (${classicTheme.id})`}
-            active={uiMode === 'classic'}
-            onPress={() => void setUiMode('classic')}
-          />
-        </View>
-      </HwCard>
 
       {/* Goals & Manual Sync */}
       <HwCard>
@@ -130,7 +106,7 @@ export function HuaweiSettingsScreen() {
       </HwCard>
 
       {/* App & Sensors */}
-      <HwSectionTitle title="App & external sensors" />
+      <HwSectionTitle title="App & sensors" />
       <HwCard>
         <HwListRow
           first
@@ -140,18 +116,8 @@ export function HuaweiSettingsScreen() {
         />
         <HwListRow
           icon="language-outline"
-          title="Language & classic themes"
+          title="Language"
           onPress={() => router.push('/settings/appearance', OPEN_IN_STACK)}
-        />
-        <HwListRow
-          icon="scale-outline"
-          title="Smart scale"
-          onPress={() => router.push('/settings/scale', OPEN_IN_STACK)}
-        />
-        <HwListRow
-          icon="thermometer-outline"
-          title="Bedroom thermometer"
-          onPress={() => router.push('/settings/thermometer', OPEN_IN_STACK)}
         />
         <HwListRow
           icon="speedometer-outline"
@@ -164,19 +130,6 @@ export function HuaweiSettingsScreen() {
           onPress={() => router.push('/settings/advanced', OPEN_IN_STACK)}
         />
       </HwCard>
-
-      <HwPrimaryButton
-        label="Switch to Classic CoHealth UI"
-        icon="swap-horizontal"
-        secondary
-        onPress={() => void setUiMode('classic')}
-      />
     </HwScreen>
   );
 }
-
-const styles = StyleSheet.create({
-  switchCard: { gap: HW_SPACE.md },
-  switchDesc: { color: HW.textMuted, fontSize: 13, lineHeight: 18 },
-  pillRow: { flexDirection: 'row', flexWrap: 'wrap', gap: HW_SPACE.sm },
-});

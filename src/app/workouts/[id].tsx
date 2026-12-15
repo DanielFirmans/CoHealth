@@ -13,7 +13,6 @@ import { isIos } from '@/components/IosUnavailable';
 import { KeyValue } from '@/components/KeyValue';
 import { Metric } from '@/components/Metric';
 import { HeaderIconButton } from '@/components/HeaderIconButton';
-import { AskJoyoAction } from '@/features/ai/ui/AskJoyoButton';
 import { PressableScale } from '@/components/PressableScale';
 import { Card, Screen, Section } from '@/components/Screen';
 import { useToast } from '@/components/Toast';
@@ -32,7 +31,6 @@ import { useWorkoutSource } from '@/features/device/useWorkoutSource';
 import type { Gear } from '@/features/gear/model';
 import { gearOfWorkout } from '@/features/gear/store';
 import { GearWorkoutSection } from '@/features/gear/ui/GearWorkoutSection';
-import { CoachFeedbackSection } from '@/features/coach/ui/CoachFeedbackSection';
 import { useWorkoutExport } from '@/features/export/useWorkoutExport';
 import { useExportItems, WorkoutExportRow } from '@/features/export/WorkoutExportSection';
 import { StravaWorkoutSection } from '@/features/strava/StravaWorkoutSection';
@@ -58,6 +56,7 @@ import { EditWorkoutMetaSheet } from '@/features/workouts/ui/EditWorkoutMetaShee
 import { RefetchDynamicsAction } from '@/features/workouts/ui/RefetchDynamics';
 import { RunningDynamicsSection } from '@/features/workouts/ui/RunningDynamicsSection';
 import { MenuSheet, type MenuItem } from '@/features/strength/ui/Sheet';
+import { SPORT_ROWS } from '@/features/workouts/manual';
 import { sportIcon } from '@/features/workouts/sportIcon';
 import { sportLabel } from '@/features/workouts/sportLabel';
 import { splitWorkout } from '@/features/workouts/substrate';
@@ -467,10 +466,19 @@ export default function WorkoutDetailScreen() {
         defaultTitle={sport}
         initialTitle={loaded.meta?.title ?? null}
         initialTag={loaded.meta?.tag ?? null}
+        initialSportName={workout.sportName}
         onClose={() => setEditMetaOpen(false)}
         onSave={async (next) => {
-          const saved = await saveWorkoutMeta(db, workout.start, next);
-          setLoaded((prev) => (prev ? { ...prev, meta: saved } : prev));
+          const saved = await saveWorkoutMeta(db, workout.start, { title: next.title, tag: next.tag });
+          let nextWorkout = workout;
+          if (next.sport) {
+            const row = SPORT_ROWS[next.sport];
+            if (row.name !== workout.sportName) {
+              await db.runAsync('UPDATE workouts SET sport_type = ?, sport_name = ? WHERE id = ?', row.type, row.name, workout.id);
+              nextWorkout = { ...workout, sportType: row.type, sportName: row.name };
+            }
+          }
+          setLoaded((prev) => (prev ? { ...prev, workout: nextWorkout, meta: saved } : prev));
           show(t('meta.saved'));
         }}
       />
@@ -527,7 +535,6 @@ export default function WorkoutDetailScreen() {
             </View>
           ) : null}
         </View>
-        <AskJoyoAction seed={{ seed: 'workout', ref: `w:${workout.start}`, label: `${displayTitle}, ${formatDateTime(workout.start)}` }} />
         {fallbackFigures}
         {rideInput !== null ? <EbikeRow workoutStart={workout.start} /> : null}
         {bare ? null : (
@@ -611,7 +618,7 @@ export default function WorkoutDetailScreen() {
           <RunningDynamicsSection summary={summary} />
         </>
       ) : null}
-      <CoachFeedbackSection workoutStart={workout.start} analysis={sharedAnalysis} />
+      {loaded.strength ? null : null}
 
       {effectShown ? (
         <Section title={t('detail.effect.title')} icon="fitness" tint="workouts">

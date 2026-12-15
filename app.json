@@ -2,7 +2,7 @@
   "expo": {
     "name": "CoHealth",
     "slug": "cohealth",
-    "version": "1.3.0",
+    "version": "1.4.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "scheme": "joyofit",
@@ -117,7 +117,7 @@
       "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "adaptiveIcon": {
-        "backgroundColor": "#FFFFFF",
+        "backgroundColor": "#000000",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -464,7 +464,7 @@
         "expo-notifications",
         {
           "icon": "./assets/android-icon-monochrome.png",
-          "color": "#0A6580",
+          "color": "#FF6E3B",
           "defaultChannel": "family"
         }
       ],
@@ -510,10 +510,10 @@
         {
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
-          "backgroundColor": "#FFFFFF",
+          "backgroundColor": "#000000",
           "dark": {
             "image": "./assets/splash-icon-dark.png",
-            "backgroundColor": "#0D1112"
+            "backgroundColor": "#000000"
           }
         }
       ],

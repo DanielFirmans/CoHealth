@@ -1,26 +1,14 @@
 import { maplibreStyle, TILEJSON_URL, type MapTheme, type MaplibreStyle } from '@/features/map/palette';
+import type { MapMode } from '@/features/map/mapModeStore';
 
 import { ridePalette } from './ridePalette';
 import { pmtilesStreamUrl, pmtilesUrl, type InstalledRegion } from './storage';
 
-/**
- * Basemap style for the bike computer and for anything that wants the same offline-capable map (the replay basemap builds on
- * this). Pure and generic: no ride-specific imports. The layers are `maplibreStyle()`'s, unchanged; only the vector source's
- * `url` is swapped:
- *
- * - `offline`: an installed region, `pmtiles://file:///.../<id>-<version>.pmtiles`
- * - `stream`: a catalog file read with range requests, `pmtiles://https://...` (when the rider has not downloaded the region)
- * - `online`: OpenFreeMap's TileJSON, as the route map uses it. `maplibreStyle()` with that source is chosen over the Liberty
- *   style URL (`MAP_STYLE_URL`) so the three sources look the same, share the palette and need no glyphs or sprites.
- */
-
 export type MapSourceKind = 'offline' | 'stream' | 'online';
 
-export interface StyleSource {
-  type: 'vector';
-  url: string;
-  attribution: string;
-}
+export type StyleSource =
+  | { type: 'vector'; url: string; attribution: string }
+  | { type: 'raster'; tiles: string[]; tileSize: number; maxzoom?: number; attribution: string };
 
 export interface ResolvableStyle extends Omit<MaplibreStyle, 'sources'> {
   sources: Record<string, StyleSource>;
@@ -29,14 +17,16 @@ export interface ResolvableStyle extends Omit<MaplibreStyle, 'sources'> {
 export interface ResolvedMapStyle {
   style: ResolvableStyle;
   source: MapSourceKind;
-  /** Changes whenever the source, its file version or the look changes: use it as the map's React `key` (MapLibre does not re-read a source URL in place). */
+  /** Changes whenever the source, its file version or the look changes: use it as the map's React `key`. */
   key: string;
-  /** Credit to show on the map; the ODbL and OpenMapTiles licences require it. */
+  /** Credit to show on the map. */
   attribution: string;
 }
 
 export interface ResolveMapStyleOptions {
   theme: MapTheme;
+  /** Optional 4-mode basemap override (`white`, `dark`, `satellite`, `hybrid`). */
+  mode?: MapMode;
   /** High-contrast ride palette instead of the app's map palette. */
   ride?: boolean;
   /** The installed region that covers the rider, if any. */
@@ -45,17 +35,92 @@ export interface ResolveMapStyleOptions {
   streamUrl?: string | null;
 }
 
-// i18n-ok: legal credit lines (ODbL / CC-BY), shown as written
+// i18n-ok: legal credit lines (ODbL / CC-BY / Esri), shown as written
 const CREDIT_PMTILES = '© OpenStreetMap contributors © OpenMapTiles';
 // i18n-ok: legal credit line, same as the route map's
 const CREDIT_ONLINE = '© OpenFreeMap © OpenMapTiles © OpenStreetMap contributors';
+// i18n-ok: Esri World Imagery credit
+const CREDIT_SATELLITE = '© Esri, Maxar, Earthstar Geographics';
+// i18n-ok: Hybrid credit
+const CREDIT_HYBRID = '© Esri · © OpenFreeMap © OpenStreetMap contributors';
+
+const ESRI_SATELLITE_TILES = [
+  'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+];
 
 /** The vector source id inside `maplibreStyle()`: its layers refer to it by this name. */
 export const MAP_SOURCE_ID = 'openmaptiles';
 
 export function resolveMapStyle(opts: ResolveMapStyleOptions): ResolvedMapStyle {
-  const base = opts.ride ? maplibreStyle(opts.theme, ridePalette(opts.theme)) : maplibreStyle(opts.theme);
-  const look = `${opts.theme}${opts.ride ? '-ride' : ''}`;
+  const mode = opts.mode;
+
+  if (mode === 'satellite' || mode === 'hybrid') {
+    const rasterSource: StyleSource = {
+      type: 'raster',
+      tiles: ESRI_SATELLITE_TILES,
+      tileSize: 256,
+      maxzoom: 19,
+      attribution: CREDIT_SATELLITE,
+    };
+
+    if (mode === 'satellite') {
+      return {
+        style: {
+          version: 8,
+          name: 'cohealth-satellite',
+          sources: { satellite: rasterSource },
+          layers: [
+            { id: 'background', type: 'background', paint: { 'background-color': '#0B0F14' } },
+            { id: 'satellite-tiles', type: 'raster', source: 'satellite', paint: { 'raster-opacity': 1 } },
+          ],
+        },
+        source: 'online',
+        key: 'online:satellite',
+        attribution: CREDIT_SATELLITE,
+      };
+    }
+
+    // Hybrid: satellite imagery + vector roads/boundaries/waterways overlay
+    const vecBase = maplibreStyle('dark');
+    const roadOverlayLayers = vecBase.layers
+      .filter((l) => l.id.startsWith('road-') || l.id === 'boundary' || l.id === 'waterway')
+      .map((l) => ({
+        ...l,
+        paint: {
+          ...l.paint,
+          ...(l.id.endsWith('-casing')
+            ? { 'line-color': 'rgba(0,0,0,0.65)', 'line-opacity': 0.85 }
+            : l.id.startsWith('road-')
+              ? { 'line-color': 'rgba(255,255,255,0.88)', 'line-opacity': 0.9 }
+              : { 'line-opacity': 0.7 }),
+        },
+      }));
+    const vectorUrl: string =
+      (opts.region ? pmtilesUrl(opts.region.path) : opts.streamUrl ? pmtilesStreamUrl(opts.streamUrl) : null) ?? TILEJSON_URL;
+
+    return {
+      style: {
+        version: 8,
+        name: 'cohealth-hybrid',
+        sources: {
+          satellite: rasterSource,
+          [MAP_SOURCE_ID]: { type: 'vector', url: vectorUrl, attribution: CREDIT_ONLINE },
+        },
+        layers: [
+          { id: 'background', type: 'background', paint: { 'background-color': '#0B0F14' } },
+          { id: 'satellite-tiles', type: 'raster', source: 'satellite', paint: { 'raster-opacity': 1 } },
+          ...roadOverlayLayers,
+        ],
+      },
+      source: 'online',
+      key: `online:hybrid:${opts.region ? `${opts.region.id}:${opts.region.version}` : 'vec'}`,
+      attribution: CREDIT_HYBRID,
+    };
+  }
+
+  const effectiveTheme: MapTheme = mode === 'white' ? 'light' : mode === 'dark' ? 'dark' : opts.theme;
+  const base = opts.ride ? maplibreStyle(effectiveTheme, ridePalette(effectiveTheme)) : maplibreStyle(effectiveTheme);
+  const look = `${effectiveTheme}${opts.ride ? '-ride' : ''}`;
 
   const withSource = (url: string, attribution: string): ResolvableStyle => ({
     ...base,

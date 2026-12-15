@@ -42,6 +42,17 @@ internal class WearSettings(context: Context) {
     get() = prefs.getString(KEY_NAME, null)
     set(value) = prefs.edit().apply { if (value == null) remove(KEY_NAME) else putString(KEY_NAME, value) }.apply()
 
+  /** Optional user-chosen display name for the active watch (used in notifications; leaves BLE `watchName` intact). */
+  var watchAlias: String?
+    get() = prefs.getString(KEY_WATCH_ALIAS, null)?.takeIf { it.isNotBlank() }
+    set(value) = prefs.edit().apply {
+      val clean = value?.trim()?.take(40)
+      if (clean.isNullOrEmpty()) remove(KEY_WATCH_ALIAS) else putString(KEY_WATCH_ALIAS, clean)
+    }.apply()
+
+  val displayWatchName: String
+    get() = watchAlias ?: watchName ?: "CoHealth"
+
   var backgroundEnabled: Boolean
     get() = prefs.getBoolean(KEY_BACKGROUND, false)
     set(value) = prefs.edit().putBoolean(KEY_BACKGROUND, value).apply()
@@ -231,6 +242,7 @@ internal class WearSettings(context: Context) {
     private const val PREFS_NAME = "joyofit_settings"
     private const val KEY_ADDRESS = "watch_address"
     private const val KEY_NAME = "watch_name"
+    private const val KEY_WATCH_ALIAS = "watch_alias"
     private const val KEY_BACKGROUND = "background_enabled"
     private const val KEY_FORCE_BLE = "force_ble"
     private const val KEY_INTERVAL = "sync_interval_min"

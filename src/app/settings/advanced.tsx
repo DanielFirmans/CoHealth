@@ -15,7 +15,6 @@ import { useNativeRefresh } from '@/features/settings/useNativeRefresh';
 import { dbHealth, useDbHealth } from '@/db/recovery';
 import { errorMessage } from '@/format';
 import { useTheme } from '@/theme';
-import { setAiEnabled, setCoachEnabled, useFeatureToggles } from '@/features/settings/featureToggles';
 import { watchNavSession } from '@/features/watchnav/instance';
 import { HuaweiWear, hasNative } from '@/wear';
 
@@ -91,7 +90,6 @@ export default function AdvancedScreen() {
   const [navLabError, setNavLabError] = useState<string | null>(null);
   const [musicLab, setMusicLab] = useState(readWatchMusicLab);
   const [musicLabError, setMusicLabError] = useState<string | null>(null);
-  const { coachEnabled, aiEnabled } = useFeatureToggles();
 
   useNativeRefresh(
     useCallback(() => {
@@ -230,10 +228,6 @@ export default function AdvancedScreen() {
         />
       </View>
       {repairHealthy ? <Notice>{t('advanced.repairHealthy')}</Notice> : null}
-      <Section title={t('advanced.optionalTitle')} icon="options" tint="workouts">
-        <SwitchRow label={t('advanced.coachToggle')} hint={t('advanced.coachToggleHint')} value={coachEnabled} onValueChange={setCoachEnabled} />
-        <SwitchRow label={t('advanced.aiToggle')} hint={t('advanced.aiToggleHint')} value={aiEnabled} onValueChange={setAiEnabled} />
-      </Section>
       {withWatch ? (
         <Section title={t('advanced.experimental')} icon="flask" tint="workouts">
             <SwitchRow

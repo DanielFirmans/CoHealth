@@ -32,7 +32,7 @@ export function SwitchRow({ label, hint, icon, value, onValueChange, disabled }:
         onValueChange={onValueChange}
         disabled={disabled}
         trackColor={{ false: colors.switchOff, true: colors.primary }}
-        thumbColor={value ? colors.primaryForeground : colors.card}
+        thumbColor={value ? '#FFFFFF' : '#D0D0D0'}
       />
     </View>
   );

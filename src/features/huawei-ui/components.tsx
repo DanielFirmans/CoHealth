@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useRouter } from 'expo-router';
+import { useNavigation, useRouter } from 'expo-router';
+import { StackActions } from 'expo-router/react-navigation';
 import { Fragment, type ReactNode } from 'react';
 import {
   ActivityIndicator,
@@ -15,10 +16,11 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle } from 'react-native-svg';
+import Svg, { Circle, Defs, LinearGradient, Stop } from 'react-native-svg';
 
 import type { IconName } from '@/components/IconChip';
 import { PressableScale } from '@/components/PressableScale';
+import { consumeReturnOriginFor } from '@/components/returnOrigin';
 import { SportIcon, type SportIconName } from '@/components/SportIcon';
 import { useTheme } from '@/theme';
 
@@ -33,6 +35,22 @@ interface HwScreenProps {
   contentStyle?: StyleProp<ViewStyle>;
 }
 
+/** HD CoHealth Ring Logo sourced verbatim from Stitch `HD Ring Logo (Code)` SVG. */
+export function CoHealthRingLogo({ size = 48 }: { size?: number }) {
+  return (
+    <Svg width={size} height={size} viewBox="0 0 512 512" fill="none">
+      <Defs>
+        <LinearGradient id="cohealthRingGrad" x1="15%" y1="85%" x2="85%" y2="15%">
+          <Stop offset="0%" stopColor="#FFB238" />
+          <Stop offset="45%" stopColor="#FF6E3B" />
+          <Stop offset="100%" stopColor="#FF3A52" />
+        </LinearGradient>
+      </Defs>
+      <Circle cx="256" cy="256" r="136" stroke="url(#cohealthRingGrad)" strokeWidth="66" />
+    </Svg>
+  );
+}
+
 /** AMOLED black scrollable screen container with safe top inset and bottom clearance for the 4-tab bar. */
 export function HwScreen({
   children,
@@ -44,27 +62,29 @@ export function HwScreen({
 }: HwScreenProps) {
   const insets = useSafeAreaInsets();
   return (
-    <ScrollView
-      style={styles.screen}
-      contentContainerStyle={[
-        styles.screenContent,
-        { paddingTop: Math.max(insets.top, 8), paddingBottom: padBottom },
-        contentStyle,
-      ]}
-      showsVerticalScrollIndicator={false}
-      refreshControl={
-        onRefresh && refreshEnabled ? (
-          <RefreshControl
-            refreshing={refreshing}
-            onRefresh={onRefresh}
-            tintColor={HW.primary}
-            colors={[HW.primary]}
-            progressBackgroundColor={HW.surfaceCard}
-          />
-        ) : undefined
-      }>
-      {children}
-    </ScrollView>
+    <View style={[styles.screen, { paddingTop: Math.max(insets.top, 8) }]}>
+      <ScrollView
+        style={styles.screenScroll}
+        contentContainerStyle={[
+          styles.screenContent,
+          { paddingTop: 4, paddingBottom: Math.max(insets.bottom, 16) + padBottom + 68 },
+          contentStyle,
+        ]}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          onRefresh && refreshEnabled ? (
+            <RefreshControl
+              refreshing={refreshing}
+              onRefresh={onRefresh}
+              tintColor={HW.primary}
+              colors={[HW.primary]}
+              progressBackgroundColor={HW.surfaceCard}
+            />
+          ) : undefined
+        }>
+        {children}
+      </ScrollView>
+    </View>
   );
 }
 
@@ -78,8 +98,24 @@ interface HwHeaderProps {
 /** Stitch-style top bar (`headline-sm` / `headline-lg` + optional circular back button + trailing actions). */
 export function HwHeader({ title, back = false, onBack, right }: HwHeaderProps) {
   const router = useRouter();
+  const navigation = useNavigation();
   const { fonts } = useTheme();
-  const handleBack = onBack ?? (() => (router.canGoBack() ? router.back() : router.replace('/')));
+  const handleBack =
+    onBack ??
+    (() => {
+      const state = navigation.getState?.();
+      const currentName = state?.routes?.[state.index ?? 0]?.name;
+      const origin = consumeReturnOriginFor(currentName);
+      if (origin) {
+        if (state && (state.index ?? 0) > 0) {
+          navigation.dispatch(StackActions.popToTop());
+        }
+        router.navigate(origin);
+        return;
+      }
+      if (router.canGoBack()) router.back();
+      else router.replace('/');
+    });
 
   return (
     <View style={styles.header}>
@@ -244,7 +280,7 @@ export function HwToggleRow({
           onValueChange={onValueChange}
           disabled={disabled}
           trackColor={{ false: HW.surfaceHighest, true: HW.primary }}
-          thumbColor={value ? HW.onPrimary : HW.text}
+          thumbColor={value ? '#FFFFFF' : '#D0D0D0'}
         />
       }
     />
@@ -457,6 +493,7 @@ export function HwModal({
 
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: HW.surface },
+  screenScroll: { flex: 1 },
   screenContent: { paddingHorizontal: HW_SPACE.lg, gap: HW_SPACE.md },
   header: {
     flexDirection: 'row',

@@ -171,11 +171,11 @@ internal object WatchModels {
       model == null && (lower.isEmpty() || lower.contains("huawei") || lower.contains("honor") || lower.startsWith("band ")) ->
         ModelMatch(null, ModelSupport.UNKNOWN, "Not in the list of known watches; it may not work")
       model == null -> ModelMatch(null, ModelSupport.UNSUPPORTED, "Not a Huawei or Honor watch")
-      model.pake -> ModelMatch(model, ModelSupport.UNSUPPORTED, "Uses Honor's newer pairing, which JoyoFit does not support yet")
+      model.pake -> ModelMatch(model, ModelSupport.UNSUPPORTED, "Uses Honor's newer pairing, which CoHealth does not support yet")
       model.tested -> ModelMatch(model, ModelSupport.TESTED, null)
       // GB's coordinators for these three carry isExperimental() (its issue #6027).
-      model.newHonorProtocol -> ModelMatch(model, ModelSupport.EXPERIMENTAL, "Not tested with JoyoFit yet; Gadgetbridge calls it experimental too")
-      else -> ModelMatch(model, ModelSupport.EXPERIMENTAL, "Not tested with JoyoFit yet")
+      model.newHonorProtocol -> ModelMatch(model, ModelSupport.EXPERIMENTAL, "Not tested with CoHealth yet; Gadgetbridge calls it experimental too")
+      else -> ModelMatch(model, ModelSupport.EXPERIMENTAL, "Not tested with CoHealth yet")
     }
   }
 }

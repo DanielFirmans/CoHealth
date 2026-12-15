@@ -8,6 +8,8 @@ import { Button } from '@/components/Button';
 import { BikeMap } from '@/features/bikecomputer/map/BikeMap';
 import { ridePalette } from '@/features/bikecomputer/map/ridePalette';
 import { useBikeMapStyle } from '@/features/bikecomputer/map/useBikeMapStyle';
+import { MapFloatingControls } from '@/features/map/MapFloatingControls';
+import { useMapMode } from '@/features/map/mapModeStore';
 import { ensureLocation, locationState } from '@/features/sensors/permissions';
 import { GpsLine } from '@/features/record/ui/GpsLine';
 import type { FixInfo } from '@/features/record/ui/format';
@@ -57,6 +59,7 @@ export function LiveRunMap({ position, trail, fix }: LiveRunMapProps) {
   }, []);
 
   const variant = scheme === 'dark' ? 'night' : 'day';
+  const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
   // The last place stays on the map while the GPS looks again.
   const [lastFix, setLastFix] = useState(position);
   if (position && (lastFix?.lat !== position.lat || lastFix?.lon !== position.lon || lastFix?.headingDeg !== position.headingDeg)) {
@@ -66,24 +69,36 @@ export function LiveRunMap({ position, trail, fix }: LiveRunMapProps) {
     position ??
     lastFix ??
     (trail.length > 0 ? { lat: trail[trail.length - 1].lat, lon: trail[trail.length - 1].lon, headingDeg: null } : null);
-  const { style } = useBikeMapStyle({ variant, position: activePosition });
-  const ground = ridePalette(variant === 'night' ? 'dark' : 'light').background;
+  const { style } = useBikeMapStyle({ variant, position: activePosition, mode });
+  const ground = ridePalette(mode === 'white' ? 'light' : 'dark').background;
   const guide = overlay.selected?.line ?? null;
 
   return (
     <View style={styles.wrap}>
       {activePosition || guide ? (
-        <BikeMap
-          style={style}
-          route={guide}
-          track={trail}
-          position={activePosition}
-          follow={follow}
-          offCourse={false}
-          height={MAP_HEIGHT}
-          colors={{ route: colors.link, routeCasing: ground, puck: colors.primary, offCourse: colors.destructive, track: colors.primary }}
-          onFollowChange={setFollow}
-        />
+        <View style={styles.mapBox}>
+          <BikeMap
+            style={style}
+            route={guide}
+            track={trail}
+            position={activePosition}
+            follow={follow}
+            offCourse={false}
+            height={MAP_HEIGHT}
+            pitch={pitch3d ? 52 : 0}
+            hideBuiltinRecenter
+            colors={{ route: colors.link, routeCasing: ground, puck: colors.primary, offCourse: colors.destructive, track: colors.primary }}
+            onFollowChange={setFollow}
+          />
+          <MapFloatingControls
+            mode={mode}
+            onMode={setMode}
+            pitch3d={pitch3d}
+            onToggle3d={togglePitch3d}
+            onRecenter={() => setFollow(true)}
+            bottomOffset={12}
+          />
+        </View>
       ) : locState !== 'granted' ? (
         <View
           accessible
@@ -131,6 +146,7 @@ export function LiveRunMap({ position, trail, fix }: LiveRunMapProps) {
 
 const styles = StyleSheet.create({
   wrap: { gap: spacing.sm },
+  mapBox: { position: 'relative' },
   waiting: { height: MAP_HEIGHT, alignItems: 'center', justifyContent: 'center', gap: spacing.sm, padding: spacing.lg },
   waitingText: { textAlign: 'center' },
   foot: { flexDirection: 'row', alignItems: 'center', gap: spacing.md },

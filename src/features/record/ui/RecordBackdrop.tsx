@@ -8,6 +8,8 @@ import { HeroGradient } from '@/components/HeroGradient';
 import { BikeMap } from '@/features/bikecomputer/map/BikeMap';
 import { ridePalette } from '@/features/bikecomputer/map/ridePalette';
 import { useBikeMapStyle } from '@/features/bikecomputer/map/useBikeMapStyle';
+import { MapFloatingControls } from '@/features/map/MapFloatingControls';
+import { useMapMode } from '@/features/map/mapModeStore';
 import type { ManualSport } from '@/features/workouts/manual';
 import { spacing, useTheme } from '@/theme';
 
@@ -34,13 +36,14 @@ export function MapBackdrop({ position, location, route = null }: MapBackdropPro
   const { colors, scheme } = useTheme();
   const inset = useStageInset();
   const variant = scheme === 'dark' ? 'night' : 'day';
+  const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
   const [shown, setShown] = useState(position);
   if (position && position !== shown) setShown(position);
-  const { style } = useBikeMapStyle({ variant, position: shown });
+  const { style } = useBikeMapStyle({ variant, position: shown, mode });
   const [follow, setFollow] = useState(true);
 
   if (shown) {
-    const ground = ridePalette(variant === 'night' ? 'dark' : 'light').background;
+    const ground = ridePalette(mode === 'white' ? 'light' : 'dark').background;
     return (
       <View style={styles.fill}>
         <BikeMap
@@ -52,7 +55,17 @@ export function MapBackdrop({ position, location, route = null }: MapBackdropPro
           colors={{ route: colors.primary, routeCasing: ground, puck: colors.primary, offCourse: colors.destructive }}
           onFollowChange={setFollow}
           flat
+          pitch={pitch3d ? 52 : 0}
+          hideBuiltinRecenter
           inset={inset}
+        />
+        <MapFloatingControls
+          mode={mode}
+          onMode={setMode}
+          pitch3d={pitch3d}
+          onToggle3d={togglePitch3d}
+          onRecenter={() => setFollow(true)}
+          bottomOffset={(inset.bottom ?? 0) + 14}
         />
       </View>
     );
@@ -64,7 +77,7 @@ export function MapBackdrop({ position, location, route = null }: MapBackdropPro
     <View
       accessible
       accessibilityLabel={text}
-      style={[styles.fill, styles.waiting, { backgroundColor: colors.muted, paddingTop: inset.top, paddingBottom: inset.bottom }]}>
+      style={[styles.fill, styles.waiting, { backgroundColor: colors.background, paddingTop: inset.top, paddingBottom: inset.bottom }]}>
       <Ionicons name={waiting === 'searching' ? 'navigate-outline' : 'map-outline'} size={32} color={colors.mutedForeground} />
       <AppText variant="caption" muted style={styles.waitingText}>
         {text}

@@ -76,4 +76,11 @@ describe('formatMetric', () => {
     expect(formatMetric({ speedKmh: null }, 'speed')).toBeNull();
     expect(formatMetric({}, 'unknownMetric')).toBeNull();
   });
+
+  it('formats zero fallback when allowZero is true', () => {
+    expect(formatMetric({}, 'elevation', 'en', undefined, { allowZero: true })).toMatchObject({ value: '0', unit: 'm' });
+    expect(formatMetric({}, 'distance', 'en', undefined, { allowZero: true })).toMatchObject({ value: '0.00', unit: 'km' });
+    expect(formatMetric({}, 'pace', 'en', undefined, { allowZero: true })).toMatchObject({ value: '0:00', unit: '/km' });
+    expect(formatMetric({}, 'hr', 'en', undefined, { allowZero: true })).toMatchObject({ value: '0', unit: 'bpm' });
+  });
 });

@@ -136,6 +136,8 @@ function TargetButton({ label, icon, loading, done = false, disabled, onPress }:
   );
 }
 
+const ACCENT_SWATCHES: readonly (string | null)[] = [null, '#F96928', '#3E9BFF', '#8B74FF', '#00C49A', '#FF3B6B', '#FFB800', '#FFFFFF'];
+
 interface ThumbProps {
   group: TemplateGroup;
   canvas: CanvasPref;
@@ -145,6 +147,7 @@ interface ThumbProps {
   mode: Mode;
   options: StickerData['options'];
   brand: BrandMarks;
+  accent: string | null;
   photo: ImageRef | null;
   width: number;
   selected: boolean;
@@ -156,17 +159,17 @@ interface ThumbProps {
  * A grid cell: the real Scene of the style, with the person's workout data and chosen photo, painted once at thumbnail size.
  * The list only mounts cells near the screen and the Scene comes from `sceneCache`, so scrolling never rebuilds them.
  */
-const Thumb = memo(function Thumb({ group, canvas, data, date, dataHash, mode, options, brand, photo, width, selected, label, onPress }: ThumbProps) {
+const Thumb = memo(function Thumb({ group, canvas, data, date, dataHash, mode, options, brand, accent, photo, width, selected, label, onPress }: ThumbProps) {
   const { colors, radius } = useTheme();
   const locale = useLocale();
   const template = pickVariant(group, canvas);
   const scene = useMemo(
     () =>
       sceneCache.getOrCreate(
-        thumbKey({ templateId: template.id, dataHash, date, photoUri: photo?.uri ?? null, locale, mode, options, brandName: brand.name }),
-        () => sceneFor(template, data, { locale, mode, options, date, brand, assets: photo ? { photo } : undefined }),
+        thumbKey({ templateId: template.id, dataHash, date, photoUri: photo?.uri ?? null, locale, mode, options, brandName: brand.name, accent }),
+        () => sceneFor(template, data, { locale, mode, options, date, brand, accent, assets: photo ? { photo } : undefined }),
       ),
-    [template, data, date, dataHash, photo, locale, mode, options, brand],
+    [template, data, date, dataHash, photo, locale, mode, options, brand, accent],
   );
   const frameHeight = width * CELL_ASPECT;
   const paintWidth = Math.min(width, (frameHeight * scene.width) / scene.height);
@@ -242,6 +245,7 @@ export function StickerSheet({
   const [watermark, setWatermark] = useState(true);
   const [brandName, setBrandName] = useState(() => getStickerBrandName());
   const [customTitle, setCustomTitle] = useState(() => defaultCustomTitle(subject.data));
+  const [accent, setAccent] = useState<string | null>(null);
   const [photo, setPhoto] = useState<ImageRef | null>(null);
   const [busy, setBusy] = useState<Target | 'photo' | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -277,7 +281,7 @@ export function StickerSheet({
 
   const brand = useMemo(() => brandWithName(brandName), [brandName]);
   const activeData = useMemo(() => {
-    const withMetrics = metricsConfig ? applyCustomMetrics(subject.data, metricsConfig, { locale }) : subject.data;
+    const withMetrics = metricsConfig ? applyCustomMetrics(subject.data, metricsConfig, { locale, allowZero: true }) : subject.data;
     return applyCustomTitle(withMetrics, customTitle);
   }, [subject.data, metricsConfig, customTitle, locale]);
 
@@ -293,8 +297,8 @@ export function StickerSheet({
     [pro, watermark, routePrivacy],
   );
   const scene = useMemo(
-    () => (template ? sceneFor(template, activeData, { locale, mode, options, date: subject.date, brand, assets: photo ? { photo } : undefined }) : null),
-    [template, activeData, subject.date, locale, mode, options, brand, photo],
+    () => (template ? sceneFor(template, activeData, { locale, mode, options, date: subject.date, brand, accent, assets: photo ? { photo } : undefined }) : null),
+    [template, activeData, subject.date, locale, mode, options, brand, accent, photo],
   );
 
   const needsPhoto = group?.needsPhoto === true;
@@ -412,7 +416,7 @@ export function StickerSheet({
           maxToRenderPerBatch={4}
           windowSize={5}
           removeClippedSubviews
-          extraData={`${mode}${locale}${canvas}${group?.key ?? ''}${photo?.uri ?? ''}${dataHash}${brand.name}${options.watermark}`}
+          extraData={`${mode}${locale}${canvas}${group?.key ?? ''}${photo?.uri ?? ''}${dataHash}${brand.name}${accent ?? ''}${options.watermark}`}
           ListHeaderComponent={
             <View style={styles.headerBlock}>
             <View style={[styles.stage, { backgroundColor: colors.muted, borderRadius: radius.card }]}>
@@ -469,6 +473,29 @@ export function StickerSheet({
                 value={mode}
                 onChange={setModePick}
               />
+              <View style={styles.swatchRow}>
+                {ACCENT_SWATCHES.map((hex) => {
+                  const active = accent === hex;
+                  return (
+                    <PressableScale
+                      key={hex ?? 'default'}
+                      accessibilityRole="button"
+                      accessibilityLabel={hex ? `Accent ${hex}` : 'Default accent'}
+                      accessibilityState={{ selected: active }}
+                      onPress={() => setAccent(hex)}
+                      style={[
+                        styles.swatch,
+                        {
+                          backgroundColor: hex ?? colors.card,
+                          borderColor: active ? colors.primary : colors.hairline,
+                          borderWidth: active ? 2.5 : 1,
+                        },
+                      ]}>
+                      {hex === null ? <Ionicons name="color-wand-outline" size={14} color={colors.foreground} /> : null}
+                    </PressableScale>
+                  );
+                })}
+              </View>
             </View>
 
             {runData && template && customSlotCount(template) > 0 ? (
@@ -491,6 +518,9 @@ export function StickerSheet({
                   style={styles.flex}
                 />
                 <Button label={t('stickers:ui.photo.take')} icon="camera-outline" disabled={busy !== null} onPress={() => void addPhoto('camera')} style={styles.flex} />
+                {photo !== null ? (
+                  <Button label="Default" icon="refresh-outline" variant="secondary" disabled={busy !== null} onPress={() => setPhoto(null)} />
+                ) : null}
               </View>
             ) : null}
             {needsPhoto && photo === null ? (
@@ -520,6 +550,7 @@ export function StickerSheet({
                     mode={mode}
                     options={options}
                     brand={brand}
+                    accent={accent}
                     photo={photo}
                     width={cellWidth}
                     selected={g.key === group?.key}
@@ -614,6 +645,8 @@ const styles = StyleSheet.create({
   stage: { padding: spacing.md, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   centered: { textAlign: 'center' },
   controls: { gap: spacing.sm },
+  swatchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, paddingVertical: 2 },
+  swatch: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', gap: spacing.sm },
   flex: { flex: 1 },
   footer: { flexDirection: 'row', gap: spacing.sm, paddingHorizontal: spacing.lg, paddingTop: spacing.md, borderTopWidth: StyleSheet.hairlineWidth },

@@ -1,7 +1,6 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { migrate } from '@/db/migrations';
-import { ensureCoachSchema } from '@/features/coach/store';
 import { ensureCyclingSchema } from '@/features/cycling/store';
 import { ensureGearSchema } from '@/features/gear/store';
 import { ensureRogoImportQueueSchema } from '@/features/huaweiimport/rogoQueue';
@@ -25,7 +24,6 @@ export async function buildAppSchema(db: SQLiteDatabase): Promise<void> {
   await migrate(db);
   await ensureGearSchema(db);
   await ensureStrengthSchema(db);
-  await ensureCoachSchema(db);
   await ensureSensorSchema(db);
   await ensureEnvSchema(db);
   await ensureScaleSchema(db);

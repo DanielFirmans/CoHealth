@@ -8,8 +8,8 @@ import { HwCard, HwHeader, HwListRow, HwScreen, HwSectionTitle } from './compone
 import { HW } from './tokens';
 
 /**
- * Stitch-aligned `Privacy management` sub-screen (`src/app/settings/privacy.tsx`),
- * organizing CoHealth's AI consent/data controls, OS permissions, import/export, and diagnostics.
+ * `Privacy management` sub-screen (`src/app/settings/privacy.tsx`),
+ * organizing OS permissions, connected cloud services, import/export, and local diagnostics.
  */
 export function HuaweiPrivacyScreen() {
   const router = useRouter();
@@ -21,29 +21,16 @@ export function HuaweiPrivacyScreen() {
 
       <HwCard>
         <Text style={[styles.lead, { fontFamily: fonts.regular }]}>
-          CoHealth stores your workouts, heart rate, sleep, and body metrics locally on your phone. Nothing leaves your device unless you connect Strava, COROS, Health Connect, or an AI provider.
+          CoHealth stores your workouts, heart rate, sleep, and body metrics locally on your phone. Nothing leaves your device unless you explicitly connect Strava, COROS, or Health Connect.
         </Text>
       </HwCard>
 
-      <HwSectionTitle title="AI & cloud consent" />
+      <HwSectionTitle title="Connected services" />
       <HwCard>
         <HwListRow
           first
-          icon="shield-checkmark-outline"
-          iconColor={HW.tertiary}
-          title="AI privacy & consent"
-          subtitle="Manage what data can be shared with AI assistants"
-          onPress={() => router.push('/settings/ai-consent', OPEN_IN_STACK)}
-        />
-        <HwListRow
-          icon="server-outline"
-          iconColor={HW.accentSky}
-          title="AI data & notes"
-          subtitle="Review stored AI summaries and notes"
-          onPress={() => router.push('/settings/ai-data', OPEN_IN_STACK)}
-        />
-        <HwListRow
           icon="cloud-outline"
+          iconColor={HW.accentSky}
           title="Connected cloud & sources"
           subtitle="Strava, COROS Training Hub & Health Connect"
           onPress={() => router.push('/settings/sources', OPEN_IN_STACK)}

@@ -1,4 +1,8 @@
-import { ageFromBirthYear } from '@/features/ai/person';
+/** Age from a birth year (this year minus birth year); null for a missing or implausible year. */
+function ageFromBirthYear(birthYear: number | null | undefined, nowYear: number): number | null {
+  if (typeof birthYear !== 'number' || !Number.isFinite(birthYear) || birthYear < 1900 || birthYear > nowYear) return null;
+  return nowYear - birthYear;
+}
 
 /**
  * Resting energy (BMR) for the Today calories tile, which shows active + resting so far. Everything else in JoyoFit

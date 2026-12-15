@@ -1,10 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { PressableScale } from '@/components/PressableScale';
-import { OPEN_IN_STACK } from '@/components/navigation';
+import { openSettingsFromTab } from '@/components/returnOrigin';
 import { AvailableWatchesSection } from '@/features/device/AvailableWatchesSection';
 import { BindConfirmDialog } from '@/features/device/BindConfirmDialog';
 import { isLinkUp, linkLabel } from '@/features/device/linkState';
@@ -17,15 +17,14 @@ import { useBackgroundRestrictions } from '@/features/device/useBackgroundRestri
 import { formatSyncTime } from '@/format';
 import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
-import { HuaweiWear } from '@/wear';
+import { hasNative, HuaweiWear } from '@/wear';
 
-import { HwCard, HwHeader, HwListRow, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
+import { HwCard, HwHeader, HwListRow, HwModal, HwPill, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
 import { HW, HW_RADIUS, HW_SPACE } from './tokens';
 
 /**
- * Huawei Health-style `Devices` screen (Tab 3 when `uiMode === 'huawei'`).
- * Shows real connected watch/band details, live actions (`Find Device`, `Sync`),
- * and only supported CoHealth device features.
+ * `Devices` tab screen (`src/app/watch/index.tsx`).
+ * Supports live watch sync, custom watch rename, Find Device Start/Stop, and clean cross-tab navigation.
  */
 export function HuaweiDevicesScreen() {
   const router = useRouter();
@@ -37,15 +36,22 @@ export function HuaweiDevicesScreen() {
   const { status: bgStatus } = useBackgroundStatus();
   const restrictions = useBackgroundRestrictions();
   const [finding, setFinding] = useState(false);
+  const [ringing, setRinging] = useState(false);
 
-  const { device, watches, linkState, battery, lastSync, sync, disconnect } = watch;
+  // Watch rename modal
+  const [renameOpen, setRenameOpen] = useState(false);
+  const [aliasDraft, setAliasDraft] = useState('');
+  const [renaming, setRenaming] = useState(false);
+
+  const { device, watches, watchActions, linkState, battery, lastSync, sync, disconnect } = watch;
   const linked = isLinkUp(linkState);
+  const activeRow = device ? watches.find((w) => w.address.toUpperCase() === device.address.toUpperCase()) : null;
   const watchTitle = device ? shownName(activeWatchName(device, watches)) : 'No device connected';
   const protectionOk =
     bgStatus.enabled &&
     (!restrictions || (restrictions.ignoringBatteryOptimizations && !restrictions.backgroundRestricted));
 
-  const triggerFindWatch = async () => {
+  const startFindWatch = async () => {
     if (!linked) {
       Alert.alert('Watch disconnected', 'Connect your watch first to ring or vibrate it.');
       return;
@@ -53,13 +59,50 @@ export function HuaweiDevicesScreen() {
     setFinding(true);
     try {
       await HuaweiWear.findWatch(true);
-      Alert.alert('Find device', 'Signal sent to your watch.');
+      setRinging(true);
     } catch (e) {
       Alert.alert('Find device failed', e instanceof Error ? e.message : String(e));
     } finally {
       setFinding(false);
     }
   };
+
+  const stopFindWatch = async () => {
+    setFinding(true);
+    try {
+      await HuaweiWear.findWatch(false);
+    } catch (e) {
+      Alert.alert('Stop failed', e instanceof Error ? e.message : String(e));
+    } finally {
+      setRinging(false);
+      setFinding(false);
+    }
+  };
+
+  const openRename = () => {
+    if (!device) return;
+    setAliasDraft(activeRow?.alias ?? '');
+    setRenameOpen(true);
+  };
+
+  const saveRename = async (next: string) => {
+    if (!device) return;
+    setRenaming(true);
+    const trimmed = next.trim().slice(0, 40);
+    try {
+      await watchActions.rename(device.address, trimmed);
+      if (hasNative('setWatchAlias')) {
+        HuaweiWear.setWatchAlias(trimmed || null);
+      }
+      setRenameOpen(false);
+    } catch (e) {
+      Alert.alert('Rename failed', e instanceof Error ? e.message : String(e));
+    } finally {
+      setRenaming(false);
+    }
+  };
+
+  const openSetting = (href: `/settings/${string}`) => openSettingsFromTab(router, href, '/watch');
 
   return (
     <HwScreen
@@ -92,9 +135,20 @@ export function HuaweiDevicesScreen() {
             <Ionicons name="watch" size={32} color={linked ? HW.primary : HW.textMuted} />
           </View>
           <View style={styles.heroInfo}>
-            <Text numberOfLines={1} style={[styles.deviceName, { fontFamily: fonts.bold }]}>
-              {watchTitle}
-            </Text>
+            <View style={styles.nameRow}>
+              <Text numberOfLines={1} style={[styles.deviceName, { fontFamily: fonts.bold }]}>
+                {watchTitle}
+              </Text>
+              {device ? (
+                <PressableScale
+                  accessibilityRole="button"
+                  accessibilityLabel="Rename watch"
+                  onPress={openRename}
+                  style={styles.renameBtn}>
+                  <Ionicons name="pencil" size={14} color={HW.primary} />
+                </PressableScale>
+              ) : null}
+            </View>
             <View style={styles.statusRow}>
               <View style={[styles.dot, { backgroundColor: linked ? HW.accentGreen : HW.textMuted }]} />
               <Text style={[styles.statusText, { color: linked ? HW.accentGreen : HW.textMuted, fontFamily: fonts.medium }]}>
@@ -150,21 +204,21 @@ export function HuaweiDevicesScreen() {
           iconColor={HW.accentPink}
           title="Health monitoring"
           subtitle="TruSleep, continuous HR, SpO₂ & stress"
-          onPress={() => router.push('/settings/health-monitoring', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/health-monitoring')}
         />
         <HwListRow
           icon="notifications-outline"
           iconColor={HW.accentSky}
           title="Notifications"
           subtitle="Choose apps to forward to your watch"
-          onPress={() => router.push('/settings/notifications', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/notifications')}
         />
         <HwListRow
           icon="chatbubble-ellipses-outline"
           iconColor={HW.tertiary}
           title="Quick replies"
           subtitle="Customize short replies on supported watches"
-          onPress={() => router.push('/settings/quick-replies', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/quick-replies')}
         />
         <HwListRow
           icon="alarm-outline"
@@ -178,14 +232,19 @@ export function HuaweiDevicesScreen() {
           iconColor={HW.accentSky}
           title="Weather reports"
           subtitle="Sync local forecast to your watch"
-          onPress={() => router.push('/settings/weather', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/weather')}
         />
         <HwListRow
           icon="search-outline"
-          iconColor={HW.primary}
-          title={finding ? 'Ringing watch…' : 'Find device'}
-          subtitle="Make your watch ring or vibrate"
-          onPress={() => void triggerFindWatch()}
+          iconColor={ringing ? HW.error : HW.primary}
+          title={ringing ? 'Ringing watch…' : finding ? 'Sending signal…' : 'Find device'}
+          subtitle={ringing ? 'Tap Stop to silence your watch' : 'Make your watch ring or vibrate'}
+          onPress={ringing ? () => void stopFindWatch() : () => void startFindWatch()}
+          right={
+            ringing ? (
+              <HwPill label="Stop" active color={HW.error} onPress={() => void stopFindWatch()} />
+            ) : undefined
+          }
         />
         <HwListRow
           icon="shield-checkmark-outline"
@@ -194,7 +253,7 @@ export function HuaweiDevicesScreen() {
           subtitle="Keep watch connected in background"
           value={protectionOk ? 'Protected' : 'Check setup'}
           valueColor={protectionOk ? HW.accentGreen : HW.accentYellow}
-          onPress={() => router.push('/settings/connection-protection', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/connection-protection')}
         />
       </HwCard>
 
@@ -216,12 +275,12 @@ export function HuaweiDevicesScreen() {
           icon="medical-outline"
           iconColor={HW.error}
           title="Safety & SOS relay"
-          onPress={() => router.push('/settings/safety', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/safety')}
         />
         <HwListRow
           icon="musical-notes-outline"
           title="Music playback control"
-          onPress={() => router.push('/settings/watch-music', OPEN_IN_STACK)}
+          onPress={() => openSetting('/settings/watch-music')}
         />
       </HwCard>
 
@@ -229,6 +288,42 @@ export function HuaweiDevicesScreen() {
       <HwSectionTitle title="Pair or switch device" />
       <AvailableWatchesSection permission={permission} bonded={bonded} />
       <BindConfirmDialog />
+
+      {/* Custom Watch Name Modal */}
+      <HwModal visible={renameOpen} title="Custom watch name" onClose={() => setRenameOpen(false)}>
+        <Text style={[styles.muted, { fontFamily: fonts.regular }]}>
+          Shown on Today, Devices, and connection notifications. Leave blank to restore {device ? shownName(device.name) : 'default name'}.
+        </Text>
+        <TextInput
+          value={aliasDraft}
+          onChangeText={setAliasDraft}
+          placeholder={device ? shownName(device.name) : 'Watch name'}
+          placeholderTextColor={HW.textMuted}
+          maxLength={40}
+          autoFocus
+          style={[styles.renameInput, { fontFamily: fonts.medium }]}
+        />
+        <View style={styles.heroActions}>
+          {activeRow?.alias ? (
+            <View style={styles.actionCol}>
+              <HwPrimaryButton
+                label="Reset"
+                secondary
+                loading={renaming}
+                onPress={() => void saveRename('')}
+              />
+            </View>
+          ) : null}
+          <View style={styles.actionCol}>
+            <HwPrimaryButton
+              label="Save"
+              icon="checkmark"
+              loading={renaming}
+              onPress={() => void saveRename(aliasDraft)}
+            />
+          </View>
+        </View>
+      </HwModal>
     </HwScreen>
   );
 }
@@ -253,7 +348,16 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   heroInfo: { flex: 1, gap: 4 },
-  deviceName: { color: HW.text, fontSize: 19, lineHeight: 24 },
+  nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  deviceName: { color: HW.text, fontSize: 19, lineHeight: 24, flexShrink: 1 },
+  renameBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: 'rgba(249,105,40,0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   statusText: { fontSize: 13, lineHeight: 18 },
@@ -261,4 +365,14 @@ const styles = StyleSheet.create({
   muted: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
   heroActions: { flexDirection: 'row', gap: HW_SPACE.md },
   actionCol: { flex: 1 },
+  renameInput: {
+    backgroundColor: HW.surfaceCard,
+    color: HW.text,
+    borderRadius: HW_RADIUS.md,
+    borderWidth: 1,
+    borderColor: HW.outlineVariant,
+    paddingHorizontal: HW_SPACE.md,
+    paddingVertical: 12,
+    fontSize: 16,
+  },
 });

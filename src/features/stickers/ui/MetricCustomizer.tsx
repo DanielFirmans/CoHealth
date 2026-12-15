@@ -36,8 +36,8 @@ export function MetricCustomizer({ run, category, config, onChange, slots }: Pro
 
   // Edits start from the sport's defaults (all four picks, whatever this template shows), so a later, roomier template keeps them.
   const base = useMemo(() => config ?? getDefaultConfig(run, category), [config, run, category]);
-  const heroMetrics = useMemo(() => getAvailableHeroMetrics(run), [run]);
-  const secondaryAvailable = useMemo(() => getAvailableSecondaryMetrics(run, base.heroId), [run, base.heroId]);
+  const heroMetrics = useMemo(() => getAvailableHeroMetrics(run, { includeEmpty: true }), [run]);
+  const secondaryAvailable = useMemo(() => getAvailableSecondaryMetrics(run, base.heroId, { includeEmpty: true }), [run, base.heroId]);
   const metricLabels = useMemo(() => {
     const map: Record<string, string> = Object.create(null);
     for (const m of METRIC_CATALOG) map[m.id] = t(`label.${m.labelKey}` as 'label.time');

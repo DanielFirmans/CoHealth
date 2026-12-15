@@ -27,6 +27,8 @@ export interface RenderOptions {
   fonts?: FontMap;
   /** Custom brand watermark override (defaults to `FIT_BRAND`). */
   brand?: BrandMarks;
+  /** Optional user-picked accent hex color overriding the template's `$accent` and `$accent2` tokens. */
+  accent?: string | null;
 }
 
 /** Defaults a sticker starts with; the sheet only changes them on the person's say-so. */
@@ -37,11 +39,22 @@ export const DEFAULT_STICKER_OPTIONS: StickerOptions = {
   privacy: { routeTrimMeters: 200 },
 };
 
+function withAccent(template: Template, accent: string | null | undefined): Template {
+  if (!accent) return template;
+  return {
+    ...template,
+    themes: {
+      dark: { ...template.themes.dark, colors: { ...template.themes.dark.colors, accent, accent2: accent } },
+      light: { ...template.themes.light, colors: { ...template.themes.light.colors, accent, accent2: accent } },
+    },
+  };
+}
+
 /** Template + subject data -> Scene. Total: it never throws; problems come back as `scene.issues`. */
 export function sceneFor(template: Template, data: JsonObject, opts: RenderOptions): Scene {
   const t = i18n.getFixedT(opts.locale);
   const input: StickerData = { data, date: opts.date, assets: opts.assets, options: opts.options };
-  return resolve(template, input, {
+  return resolve(withAccent(template, opts.accent), input, {
     locale: opts.locale,
     mode: opts.mode,
     t: (key, args) => String(t(key as never, args as never)),

@@ -57,6 +57,10 @@ export interface BikeMapProps {
   flat?: boolean;
   /** dp the overlays move in from the top and the bottom edge, where a bar or a sheet covers the map: the source label, the follow button and the credit. Default 0. */
   inset?: { top?: number; bottom?: number };
+  /** Camera pitch in degrees (`0` for 2D, `50` for 3D perspective). */
+  pitch?: number;
+  /** Hide the built-in floating recenter button when external `MapFloatingControls` provides one. */
+  hideBuiltinRecenter?: boolean;
 }
 
 /**
@@ -124,6 +128,8 @@ function LiveMap({
   onFollowChange,
   headingUp = false,
   inset,
+  pitch = 0,
+  hideBuiltinRecenter = false,
   onFail,
 }: LiveMapProps) {
   const { t } = useTranslation('bikemap');
@@ -159,11 +165,20 @@ function LiveMap({
   useEffect(() => {
     if (!follow || !here) return;
     try {
-      cameraRef.current?.easeTo(followStop(here, headingUp));
+      cameraRef.current?.easeTo({ ...followStop(here, headingUp), pitch });
     } catch {
       // The native camera is not ready yet (first frame); initialViewState has already put it on the rider.
     }
-  }, [follow, here, headingUp]);
+  }, [follow, here, headingUp, pitch]);
+
+  useEffect(() => {
+    if (!here) return;
+    try {
+      cameraRef.current?.easeTo({ center: [here.lon, here.lat], pitch, duration: 350 });
+    } catch {
+      // Camera not ready yet.
+    }
+  }, [pitch, here]);
 
   const onRegionDidChange = (event: NativeSyntheticEvent<ViewStateChangeEvent>) => {
     if (follow && !followAfterRegionChange(follow, event.nativeEvent.userInteraction)) onFollowChange(false);
@@ -191,7 +206,7 @@ function LiveMap({
   );
 
   const initialViewState: NonNullable<React.ComponentProps<typeof Camera>['initialViewState']> =
-    'bounds' in start ? { bounds: start.bounds, padding: start.padding } : { center: start.center, zoom: start.zoom };
+    'bounds' in start ? { bounds: start.bounds, padding: start.padding, pitch } : { center: start.center, zoom: start.zoom, pitch };
 
   return (
     <>
@@ -201,8 +216,8 @@ function LiveMap({
         logo={false}
         compass={false}
         attribution={false}
-        touchRotate={false}
-        touchPitch={false}
+        touchRotate={pitch > 0}
+        touchPitch={pitch > 0}
         onRegionDidChange={onRegionDidChange}
         onDidFailLoadingMap={onFail}>
         <Camera ref={cameraRef} initialViewState={initialViewState} />
@@ -223,7 +238,7 @@ function LiveMap({
         </GeoJSONSource>
       </MapView>
 
-      {!follow ? (
+      {!follow && !hideBuiltinRecenter ? (
         <PressableScale
           accessibilityRole="button"
           accessibilityLabel={t('map.recenter')}

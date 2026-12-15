@@ -446,6 +446,11 @@ class HuaweiWearModule : Module() {
     // Songs on the watch (service 25 + FileUpload type 2; experimental switch): info, list, upload, cancel, delete (WatchMusicModuleApi.kt, WatchMusic.kt).
     watchMusicApi { runtime() }
 
+    Function("setWatchAlias") { alias: String? ->
+      val rt = runtime()
+      rt.settings.watchAlias = alias
+    }
+
     OnDestroy {
       destroyed = true
       runtimeRef?.let {

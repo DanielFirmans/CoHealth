@@ -43,7 +43,7 @@ jobs:
       - name: Typecheck & JS unit tests
         run: |
           bun run typecheck
-          bun test src/theme/ src/features/coros/ src/features/huawei-ui/ src/components/tabBarRoutes.test.ts src/features/record/
+          bun test src/theme/ src/features/coros/ src/features/huawei-ui/ src/features/map/ src/features/bikecomputer/ src/components/tabBarRoutes.test.ts src/components/returnOrigin.test.ts src/features/record/ src/features/stickers/templates/templates.test.ts src/features/stickers/data/customMetrics.test.ts src/features/stickers/data/metricFormatter.test.ts src/db/localData.test.ts
 
       - name: Configure release keystore (optional)
         env:
@@ -126,12 +126,12 @@ jobs:
           notes = f"""\
           CoHealth {tag} Android Release APK (com.cowei.app)
 
-          ### Pembaruan Terbaru
-          - **Huawei Health AMOLED UI Mode & UI Switcher 1-Tap:** tema AMOLED `#000000` + aksen `#F96928` dengan 4 tab utama (**Today**, **Exercise**, **Devices**, **Me**), tanpa menu VIP/berbayar maupun fitur yang tidak didukung jam, serta pengalih **Huawei Health UI ↔ Classic CoHealth UI** di pengaturan.
-          - **Halaman Huawei UI Lengkap & Terhubung Data Asli:** **Weekly & Monthly Reports**, grafik **SpO₂**, **Exercise Records**, **Manual Sleep Log** + **Sleep Share Preview**, **Health Monitoring Settings**, **Connection Protection**, dan **Privacy Management** (Strava, COROS, Health Connect, & Quick Replies tetap aktif).
-          - **Perbaikan COROS Training Hub (`unauthorized` / Sesi Kedaluwarsa):** menampilkan alasan error dari STS (`token_invalid`, dll.), melacak status sesi kedaluwarsa (`authExpired`), dan menyediakan tombol **Reconnect COROS** 1-tap.
-          - **Notifikasi Workout Lebih Informatif (Update tiap 5 Detik):** interval pembaruan notifikasi dipercepat menjadi 5 detik dengan **jarak**, **pace** (`min/km`), dan **detak jantung**, serta fallback `0.00 km` agar tidak mengulang nama olahraga.
-          - **Koneksi Background Lebih Tangguh (`WatchService.onTaskRemoved`):** menjaga layanan koneksi jam tetap aktif dan memicu re-nudge otomatis saat aplikasi dihapus dari *recents*.
+          ### Pembaruan v1.4.0
+          - **Full Huawei Health AMOLED UI & HD Ring Logo:** UI lama & switcher dihapus total; ikon aplikasi & logo diperbarui dengan HD Ring Logo (latar hitam AMOLED `#000000`).
+          - **Perbaikan Navigasi & Safe Area:** perbaiki overlap status bar (`Me`, `Devices`, `Recording`/`Paused`), padding bawah tab bar, halaman `About` terbaca jelas, `SwitchRow` & `StatusPill` rapi, navigasi Back lintas tab (`HR Zones`, `Devices` → langsung kembali ke tab asal), serta tab `Me` selalu membuka beranda profil.
+          - **Today, Me, Exercise, Reports & Devices:** hari + tanggal di bawah `Today`, **Edit cards** lengkap, input **Weight** manual (Smart Scale & Thermometer dihapus), custom **Display Name** (default COROS jika kosong), **Custom Report** rentang tanggal, tab `Exercise` ringkas (**Exercising** & **Workout** + **Total Exercise (km)**), tombol **Stop** di **Find device**, custom **Nama Jam**, serta notifikasi **Connected / Disconnected** otomatis.
+          - **Peta 4 Mode + 2D/3D + 3D Flyover Replay:** tombol mengambang **White / Dark / Satellite / Hybrid**, toggle **2D / 3D**, **GPS Recenter**, halaman rekam bersih tanpa teks panjang (pilih jenis olahraga setelah selesai & bisa diedit kapan saja), dan tombol **▶ 3D Flyover Replay** di peta rute workout.
+          - **Share & Stiker ala Strava (CoHealth):** 8 template stiker transparan baru ala Strava, semua metrik bisa dipilih walau `0`, warna aksen custom, tombol **Default** untuk reset foto, **Share Today** (AMOLED Card & Transparent Sticker), serta penghapusan total fitur **Coach** & **CoHealth AI**.
 
           ### Info APK
           - File: `{apk_name}`

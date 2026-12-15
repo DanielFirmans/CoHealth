@@ -99,16 +99,15 @@ const HUAWEI_TAB_LABELS: Record<'today' | 'workouts' | 'watch' | 'more', string>
 
 /** A tab's label. It reads the language itself: the navigator keeps the options it first got, so a label built from `t` in them would stay in the old language after a switch in Settings. */
 function TabLabel({ name, color }: { name: 'today' | 'workouts' | 'watch' | 'more'; color: ColorValue }) {
-  const { t } = useTranslation('common');
-  const { fonts, isHuawei } = useTheme();
+  const { fonts } = useTheme();
   return (
     <Text
       numberOfLines={1}
       adjustsFontSizeToFit
       minimumFontScale={TAB_LABEL_MIN_SHRINK}
       maxFontSizeMultiplier={TAB_LABEL_MAX_SCALE}
-      style={{ color, fontFamily: fonts.medium, fontSize: isHuawei ? 11 : TAB_LABEL_SIZE, lineHeight: isHuawei ? 14 : TAB_LABEL_LINE }}>
-      {isHuawei ? HUAWEI_TAB_LABELS[name] : t(`nav.${name}`)}
+      style={{ color, fontFamily: fonts.medium, fontSize: 11, lineHeight: 14 }}>
+      {HUAWEI_TAB_LABELS[name]}
     </Text>
   );
 }
@@ -249,33 +248,32 @@ function RootNavigator() {
                     <Tabs.Screen
                       name="workouts"
                       options={{
-                        title: isHuawei ? 'Exercise' : t('nav.workouts'),
+                        title: 'Exercise',
                         tabBarLabel: ({ color }) => <TabLabel name="workouts" color={color} />,
                         tabBarIcon: ({ focused, color, size }) => (
-                          <TabIcon on={isHuawei ? 'walk' : 'fitness'} off={isHuawei ? 'walk-outline' : 'fitness-outline'} focused={focused} size={size} color={color} />
+                          <TabIcon on="walk" off="walk-outline" focused={focused} size={size} color={color} />
                         ),
                       }}
                     />
                     <Tabs.Screen
                       name="watch"
                       options={{
-                        title: isHuawei ? 'Devices' : t('nav.watch'),
+                        title: 'Devices',
                         tabBarLabel: ({ color }) => <TabLabel name="watch" color={color} />,
                         tabBarIcon: ({ focused, color, size }) => (
                           <TabIcon on="watch" off="watch-outline" focused={focused} size={size} color={color} />
                         ),
                       }}
                     />
-                    {/* More: the Settings stack (its index lists the Watch section first, then the settings), so /settings and every /settings/* link keep working. */}
                     <Tabs.Screen
                       name="settings"
                       options={{
-                        title: isHuawei ? 'Me' : t('nav.more'),
+                        title: 'Me',
                         tabBarLabel: ({ color }) => <TabLabel name="more" color={color} />,
                         tabBarIcon: ({ focused, color, size }) => (
                           <TabIcon
-                            on={isHuawei ? 'person' : 'ellipsis-horizontal-circle'}
-                            off={isHuawei ? 'person-outline' : 'ellipsis-horizontal-circle-outline'}
+                            on="person"
+                            off="person-outline"
                             focused={focused}
                             size={size}
                             color={color}
@@ -312,10 +310,6 @@ function RootNavigator() {
                     <Tabs.Screen name="family" options={{ href: null }} />
                     {/* Watch routes: opened from More (Watch section) and by shared GPX/TCX files; its stack draws its own headers. */}
                     <Tabs.Screen name="routes" options={{ href: null }} />
-                    {/* Coach (Pro): plan, session details and setup; its stack draws its own headers. */}
-                    <Tabs.Screen name="coach" options={{ href: null }} />
-                    {/* Joyo AI: the history of chats with the chat on top of it, so Back from a chat shows the history first; its own stack so the Coach screen is never underneath. */}
-                    <Tabs.Screen name="joyo" options={{ href: null }} />
                     {/* "Main di web": the phone as the sensor bridge of the browser game; its stack draws its own headers. */}
                     <Tabs.Screen name="ride" options={{ href: null }} />
                     {/* Strength logger (workout, routines, history); its stack draws its own headers. */}

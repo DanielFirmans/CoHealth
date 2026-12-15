@@ -7,7 +7,7 @@
  * muscles, equipment and measure. That is what lets a phone that does not know the id (a custom exercise made on the sender's phone,
  * or a library entry this build lacks) create a custom exercise of the same name instead of a broken row.
  */
-import { isRecord } from '@/features/ai/json';
+const isRecord = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 import type { Catalog } from './catalog';
 import { normalize } from './catalog';

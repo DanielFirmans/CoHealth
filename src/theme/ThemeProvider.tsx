@@ -101,101 +101,41 @@ function activeThemeFor(uiMode: UiMode, classicId: ThemeId): Theme {
  */
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [schemePreference, setSchemePrefState] = useState<SchemePreference>(() => readStoredSchemePreference());
-  const [uiMode, setUiModeState] = useState<UiMode>(() => readStoredUiMode());
-  const [themeId, setId] = useState<ThemeId>(() => {
-    const mode = readStoredUiMode();
-    const id = readStoredThemeId();
-    const pref = readStoredSchemePreference();
-    applyNativeScheme(activeThemeFor(mode, id), pref);
-    return id;
-  });
-  // While a pinned theme is active React Native reports the pinned value, so remember what the
-  // phone last said while a system theme was showing.
   const reported = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const [system, setSystem] = useState<Scheme>(reported);
-  const classicTheme = getTheme(themeId);
-  const theme = activeThemeFor(uiMode, themeId);
-  if (theme.appearance === 'system' && schemePreference === 'system' && system !== reported) setSystem(reported);
+  const [system] = useState<Scheme>(reported);
+  const theme = getTheme('huawei');
+  const classicTheme = theme;
+  const uiMode: UiMode = 'huawei';
+  const scheme: Scheme = 'dark';
+  const colors = theme.palettes.dark;
 
-  const scheme = resolveScheme(theme, system, schemePreference);
-  const colors = theme.palettes[scheme];
+  useEffect(() => {
+    applyNativeScheme(theme, 'dark');
+  }, [theme]);
 
-  const setSchemePreference = useCallback(
-    (pref: SchemePreference) => {
-      setSchemePrefState(pref);
-      applyNativeScheme(theme, pref);
-      try {
-        Storage.setItemSync(SCHEME_PREF_KEY, pref);
-      } catch {
-        // Non-fatal if storage write fails.
-      }
-    },
-    [theme],
-  );
+  const setSchemePreference = useCallback((_pref: SchemePreference) => {
+    setSchemePrefState('dark');
+  }, []);
 
-  const setUiMode = useCallback(
-    async (nextMode: UiMode) => {
-      const targetTheme = activeThemeFor(nextMode, themeId);
-      await loadThemeFonts(targetTheme).catch(() => undefined);
-      applyNativeScheme(targetTheme, schemePreference);
-      try {
-        Storage.setItemSync(UI_MODE_KEY, nextMode);
-      } catch {
-        // Non-fatal if storage write fails.
-      }
-      setUiModeState(nextMode);
-    },
-    [themeId, schemePreference],
-  );
+  const setUiMode = useCallback(async (_nextMode: UiMode) => {
+    // Huawei AMOLED UI is the sole interface.
+  }, []);
 
   useEffect(() => {
     // Root view color: shows behind the navigation bar and during overscroll and screen transitions.
     SystemUI.setBackgroundColorAsync(colors.background).catch(() => undefined);
   }, [colors.background]);
 
-  const applyThemeAndRestart = useCallback(
-    async (id: ThemeId) => {
-      if (id === 'huawei') {
-        await setUiMode('huawei');
-        return;
-      }
-      const next = getTheme(id);
-      applyNativeScheme(next, schemePreference);
-      try {
-        Storage.setItemSync(THEME_KEY, next.id);
-        Storage.setItemSync(UI_MODE_KEY, 'classic');
-      } catch {
-        // Not saved: the restart comes back in the old theme and the picker shows it.
-      }
-      await notePrefChanged('theme');
-      await restartApp();
-    },
-    [schemePreference, setUiMode],
-  );
-
-  // A theme pulled from the account was just written to the kv store. Not an interruption to restart for: it is shown live,
-  // once its fonts are registered, and the next launch starts clean in it.
-  useEffect(
-    () =>
-      subscribePrefApplied('theme', () => {
-        const nextClassic = getTheme(readStoredThemeId());
-        const nextActive = activeThemeFor(uiMode, nextClassic.id);
-        void loadThemeFonts(nextActive)
-          .catch(() => undefined)
-          .then(() => {
-            applyNativeScheme(nextActive, readStoredSchemePreference());
-            setId(nextClassic.id);
-          });
-      }),
-    [uiMode],
-  );
+  const applyThemeAndRestart = useCallback(async (_id: ThemeId) => {
+    // Huawei AMOLED UI is the sole interface.
+  }, []);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
       classicTheme,
       uiMode,
-      isHuawei: uiMode === 'huawei',
+      isHuawei: true,
       setUiMode,
       scheme,
       schemePreference,
@@ -208,18 +148,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setSchemePreference,
       applyThemeAndRestart,
     }),
-    [
-      theme,
-      classicTheme,
-      uiMode,
-      setUiMode,
-      scheme,
-      schemePreference,
-      system,
-      colors,
-      setSchemePreference,
-      applyThemeAndRestart,
-    ],
+    [theme, classicTheme, setUiMode, schemePreference, system, colors, setSchemePreference, applyThemeAndRestart],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

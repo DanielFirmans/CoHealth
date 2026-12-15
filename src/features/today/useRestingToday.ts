@@ -1,9 +1,23 @@
 import Storage from 'expo-sqlite/kv-store';
 import { useMemo } from 'react';
 
-import { readCachedBmr } from '@/features/ai/data/personData';
 import { bmrPerDay, restingSoFar, type RestingSource } from '@/features/today/restingEnergy';
 import { HuaweiWear } from '@/wear';
+
+const PERSON_CACHE_KEY = 'joyofit.ai.person';
+const BMR_MAX_AGE_SEC = 14 * 86400;
+
+function readCachedBmr(nowSec: number): number | null {
+  try {
+    const raw = Storage.getItemSync(PERSON_CACHE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at?: unknown; bmrKcal?: unknown } | null;
+    if (!parsed || typeof parsed.at !== 'number' || parsed.at > nowSec || nowSec - parsed.at > BMR_MAX_AGE_SEC) return null;
+    return typeof parsed.bmrKcal === 'number' ? parsed.bmrKcal : null;
+  } catch {
+    return null;
+  }
+}
 
 /**
  * The resting energy burned so far today for the Today calories tile; null when there is no BMR (no cached JoyoRogo value and
@@ -15,7 +29,7 @@ export function useRestingToday(dayStart: number | null, nowSec: number): { kcal
   const bmr = useMemo(
     () =>
       bmrPerDay({
-        rogoBmr: readCachedBmr({ getItem: (k) => Storage.getItemSync(k), setItem: () => {}, removeItem: () => {} }, nowSec),
+        rogoBmr: readCachedBmr(nowSec),
         profile: HuaweiWear.getUserProfile(),
         nowYear: new Date(nowSec * 1000).getFullYear(),
       }),

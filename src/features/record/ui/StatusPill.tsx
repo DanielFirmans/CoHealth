@@ -33,9 +33,9 @@ interface StatusPillProps {
  * connect, the phone's step counter. Each segment is 48 dp tall; the ones with an action open the screen or question behind them.
  */
 export function StatusPill({ segments }: StatusPillProps) {
-  const { colors, radius } = useTheme();
+  const { colors } = useTheme();
   return (
-    <View style={[styles.pill, { backgroundColor: colors.card, borderColor: colors.hairline, borderRadius: Math.min(radius.bar, HIT / 2) }]}>
+    <View style={[styles.pill, { backgroundColor: colors.card, borderColor: colors.hairline, borderRadius: HIT / 2 }]}>
       {segments.map((segment, index) => (
         <Fragment key={segment.key}>
           {index > 0 ? <View style={[styles.divider, { backgroundColor: colors.hairline }]} /> : null}

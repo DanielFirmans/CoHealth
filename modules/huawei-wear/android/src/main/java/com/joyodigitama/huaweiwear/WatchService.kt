@@ -63,9 +63,27 @@ class WatchService : Service() {
         it.start()
       }
       notificationJob = runtime.scope.launch {
+        var lastStable: LinkState? = null
         runtime.status.collect { status ->
-          getSystemService(NotificationManager::class.java)
-            .notify(NOTIFICATION_ID, buildNotification(status, runtime.settings))
+          val mgr = getSystemService(NotificationManager::class.java)
+          mgr.notify(NOTIFICATION_ID, buildNotification(status, runtime.settings))
+          val stable = when (status.state) {
+            LinkState.CONNECTED, LinkState.SYNCING -> LinkState.CONNECTED
+            LinkState.DISCONNECTED -> LinkState.DISCONNECTED
+            else -> null
+          }
+          if (stable != null) {
+            if (lastStable != null && lastStable != stable) {
+              mgr.notify(
+                ALERT_NOTIFICATION_ID,
+                buildAlertNotification(
+                  connected = stable == LinkState.CONNECTED,
+                  settings = runtime.settings,
+                ),
+              )
+            }
+            lastStable = stable
+          }
         }
       }
     }
@@ -99,11 +117,32 @@ class WatchService : Service() {
   }
 
   private fun createChannel() {
+    val mgr = getSystemService(NotificationManager::class.java)
     val channel = NotificationChannel(CHANNEL_ID, "Watch connection", NotificationManager.IMPORTANCE_LOW).apply {
       description = "Shows that CoHealth keeps your watch connected"
       setShowBadge(false)
     }
-    getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
+    val alertChannel = NotificationChannel(ALERT_CHANNEL_ID, "Watch connection alerts", NotificationManager.IMPORTANCE_DEFAULT).apply {
+      description = "Notifies when your watch connects or disconnects"
+    }
+    mgr.createNotificationChannel(channel)
+    mgr.createNotificationChannel(alertChannel)
+  }
+
+  private fun buildAlertNotification(connected: Boolean, settings: WearSettings): Notification {
+    val open = packageManager.getLaunchIntentForPackage(packageName)?.let {
+      PendingIntent.getActivity(this, 1, it, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+    }
+    return Notification.Builder(this, ALERT_CHANNEL_ID)
+      .setSmallIcon(R.drawable.ic_stat_joyofit)
+      .setColor(getColor(R.color.joyofit_notification_accent))
+      .setContentTitle(settings.displayWatchName)
+      .setContentText(if (connected) "Connected" else "Disconnected")
+      .setCategory(Notification.CATEGORY_STATUS)
+      .setAutoCancel(true)
+      .setShowWhen(true)
+      .setContentIntent(open)
+      .build()
   }
 
   private fun buildNotification(status: ServiceStatus, settings: WearSettings): Notification {
@@ -113,7 +152,7 @@ class WatchService : Service() {
     return Notification.Builder(this, CHANNEL_ID)
       .setSmallIcon(R.drawable.ic_stat_joyofit)
       .setColor(getColor(R.color.joyofit_notification_accent))
-      .setContentTitle(settings.watchName ?: "CoHealth")
+      .setContentTitle(settings.displayWatchName)
       .setContentText(statusText(status))
       .setCategory(Notification.CATEGORY_SERVICE)
       .setOngoing(true)
@@ -138,7 +177,9 @@ class WatchService : Service() {
 
   companion object {
     const val CHANNEL_ID = "watch_link"
+    const val ALERT_CHANNEL_ID = "watch_link_alert"
     const val NOTIFICATION_ID = 4101
+    const val ALERT_NOTIFICATION_ID = 4102
 
     @Volatile
     private var running = false

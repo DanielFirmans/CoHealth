@@ -9,7 +9,6 @@ import { isQuietCloudError, strengthCall } from '@/cloud/strengthHttp';
 import { isSyncPaused } from '@/cloud/syncGate';
 import { externalIdForWatch } from '@/cloud/watchKcalPlan';
 import { getCloudState } from '@/db/cloud';
-import { ensureCoachSchema, updateCoachDoc } from '@/features/coach/store';
 import { afterStrengthSaved } from '@/features/strength/afterSave';
 import { setEbike } from '@/features/cycling/settings';
 import { deleteStrengthWorkout, ensureStrengthSchema, getStrengthWorkoutByStart } from '@/features/strength/store';
@@ -107,18 +106,6 @@ export function flushWorkoutDeletes(db: SQLiteDatabase): Promise<void> {
   });
 }
 
-/** The Coach plan sessions that this workout finished are open again. */
-async function releaseCoachSessions(db: SQLiteDatabase, start: number, nowMs: number): Promise<void> {
-  await ensureCoachSchema(db);
-  await updateCoachDoc(db, (doc) => {
-    const linked = Object.entries(doc.done).filter(([, entry]) => entry.workoutStart === start && !entry.cleared);
-    if (linked.length === 0) return null;
-    const done = { ...doc.done };
-    for (const [key, entry] of linked) done[key] = { ...entry, at: nowMs, cleared: true };
-    return { ...doc, done };
-  });
-}
-
 /**
  * Deletes the workout now. `postIds` are the feed posts to take down with it (empty keeps them). Returns false when the phone has no such
  * workout. The account's side is sent right away when it can be and retried at the next sync when it cannot.
@@ -138,7 +125,6 @@ export async function deleteWorkout(db: SQLiteDatabase, start: number, postIds: 
   // The record goes first: once its row is gone nothing else would find it.
   if (strength) await deleteStrengthWorkout(db, strength, nowMs);
   const removed = await removeWorkoutRows(db, start, ops, nowMs);
-  await releaseCoachSessions(db, start, nowMs).catch((error) => cloudLog(`coach link of workout ${start} not released: ${errorMessage(error)}`, 'error'));
   setEbike(start, false);
   clearReplayVideos();
   if (strength) void afterStrengthSaved(db, strength, 'deleted');

@@ -1,8 +1,11 @@
+import { Ionicons } from '@expo/vector-icons';
 import { memo, useId, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { PressableScale } from '@/components/PressableScale';
 import { TileMap, type MapMarker, type RouteRun } from '@/features/map';
+import { Flyover3DModal } from '@/features/replay/ui/Flyover3DModal';
 
 import type { RouteDetail } from '../route';
 import { kmMarkers, trackSegments, type LatLon, type WorkoutAnalysis } from '../types';
@@ -110,14 +113,29 @@ function MapSectionImpl({ analysis, mapTheme, route = null }: Props) {
 
   const index = useScrubFrame(store);
   const highlight = index !== null && track ? (track[index] ?? null) : null;
+  const [flyoverOpen, setFlyoverOpen] = useState(false);
 
   if (segments.length === 0) return null;
+  const hasTrack = segments.reduce((n, seg) => n + seg.length, 0) >= 2;
   const unit = metric ? t(metric === 'cad' && kind === 'ride' ? 'unit.rpm' : UNIT[metric]) : '';
   const low = coloring && metric ? formatYTick(metric, coloring.low) : '';
   const high = coloring && metric ? formatYTick(metric, coloring.high) : '';
   return (
     <Card flush>
-      <RouteMap segments={segments} routeRuns={coloring?.runs} markers={markers} highlight={highlight} mapTheme={mapTheme} />
+      <View style={styles.mapWrap}>
+        <RouteMap segments={segments} routeRuns={coloring?.runs} markers={markers} highlight={highlight} mapTheme={mapTheme} />
+        {hasTrack ? (
+          <PressableScale
+            accessibilityRole="button"
+            accessibilityLabel="Play 3D Flyover Replay"
+            onPress={() => setFlyoverOpen(true)}
+            scaleTo={0.93}
+            style={styles.flyoverBtn}>
+            <Ionicons name="play" size={20} color="#FFFFFF" style={styles.flyoverIcon} />
+          </PressableScale>
+        ) : null}
+      </View>
+      <Flyover3DModal visible={flyoverOpen} segments={segments} onClose={() => setFlyoverOpen(false)} />
       {coloring && metric ? (
         <View style={styles.below}>
           {metrics.length > 1 ? <MetricTabs metrics={metrics} selected={metric} onSelect={setChosen} /> : null}
@@ -157,6 +175,26 @@ export const MapSection = memo(MapSectionImpl);
 const RAMP_HEIGHT = 8;
 
 const styles = StyleSheet.create({
+  mapWrap: { position: 'relative' },
+  flyoverBtn: {
+    position: 'absolute',
+    right: 12,
+    bottom: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: 'rgba(18,18,22,0.88)',
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: 'rgba(255,255,255,0.22)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.35,
+    shadowRadius: 6,
+    elevation: 6,
+  },
+  flyoverIcon: { marginLeft: 2 },
   below: { padding: 14, gap: 12 },
   legend: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   ramp: { flex: 1 },

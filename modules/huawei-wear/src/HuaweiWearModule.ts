@@ -206,6 +206,8 @@ declare class HuaweiWearModule extends NativeModule<HuaweiWearModuleEvents> {
   /** 5 to 1440 minutes. */
   setSyncIntervalMinutes(minutes: number): Promise<void>;
 
+  /** Optional user-chosen display name for the active watch, shown in Android connection notifications. */
+  setWatchAlias(alias: string | null): void;
   /** Opens Android's notification access screen for this app. */
   openNotificationAccess(): Promise<void>;
   getNotificationAccess(): NotificationAccessStatus;

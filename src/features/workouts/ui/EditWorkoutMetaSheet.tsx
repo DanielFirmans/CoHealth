@@ -10,21 +10,37 @@ import { Input } from '@/components/Input';
 import { PressableScale } from '@/components/PressableScale';
 import { spacing, useTheme } from '@/theme';
 
+import { MANUAL_SPORTS, SPORT_ROWS, type ManualSport } from '../manual';
 import { WORKOUT_TAG_PRESETS } from '../metaStore';
+import { sportLabel } from '../sportLabel';
+
+function guessManualSport(sportName: string | undefined): ManualSport | null {
+  if (!sportName) return null;
+  const lower = sportName.toLowerCase();
+  if (lower.includes('treadmill') || lower.includes('indoor run')) return 'treadmill';
+  if (lower.includes('indoor') && (lower.includes('ride') || lower.includes('cycl'))) return 'indoorRide';
+  if (lower.includes('run')) return 'run';
+  if (lower.includes('hike')) return 'hike';
+  if (lower.includes('walk')) return 'walk';
+  if (lower.includes('ride') || lower.includes('cycl') || lower.includes('bike')) return 'ride';
+  return 'other';
+}
 
 interface Props {
   visible: boolean;
   defaultTitle: string;
   initialTitle: string | null;
   initialTag: string | null;
+  initialSportName?: string;
   onClose: () => void;
-  onSave: (meta: { title: string | null; tag: string | null }) => Promise<void> | void;
+  onSave: (meta: { title: string | null; tag: string | null; sport?: ManualSport | null }) => Promise<void> | void;
 }
 
 function EditWorkoutMetaForm({
   defaultTitle,
   initialTitle,
   initialTag,
+  initialSportName,
   onClose,
   onSave,
 }: Omit<Props, 'visible'>) {
@@ -33,12 +49,13 @@ function EditWorkoutMetaForm({
   const insets = useSafeAreaInsets();
   const [title, setTitle] = useState(initialTitle ?? '');
   const [tag, setTag] = useState(initialTag ?? '');
+  const [sport, setSport] = useState<ManualSport | null>(() => guessManualSport(initialSportName));
   const [saving, setSaving] = useState(false);
 
   const handleSave = async () => {
     setSaving(true);
     try {
-      await onSave({ title: title.trim() || null, tag: tag.trim() || null });
+      await onSave({ title: title.trim() || null, tag: tag.trim() || null, sport });
       onClose();
     } finally {
       setSaving(false);
@@ -90,6 +107,37 @@ function EditWorkoutMetaForm({
               returnKeyType="done"
             />
           </View>
+
+          {initialSportName ? (
+            <View style={styles.field}>
+              <AppText variant="label" muted>
+                Workout type
+              </AppText>
+              <View style={styles.chips}>
+                {MANUAL_SPORTS.map((id) => {
+                  const active = sport === id;
+                  return (
+                    <PressableScale
+                      key={id}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: active }}
+                      onPress={() => setSport(id)}
+                      style={[
+                        styles.chip,
+                        {
+                          backgroundColor: active ? colors.primary : colors.muted,
+                          borderColor: active ? colors.primary : colors.hairline,
+                        },
+                      ]}>
+                      <AppText variant="caption" color={active ? colors.primaryForeground : colors.foreground} style={styles.chipText}>
+                        {sportLabel(SPORT_ROWS[id].name)}
+                      </AppText>
+                    </PressableScale>
+                  );
+                })}
+              </View>
+            </View>
+          ) : null}
 
           <View style={styles.field}>
             <AppText variant="label" muted>

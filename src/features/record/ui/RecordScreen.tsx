@@ -1,5 +1,6 @@
 import { Stack, useLocalSearchParams, useNavigation, useRouter } from 'expo-router';
 import { CommonActions } from 'expo-router/react-navigation';
+import { useSQLiteContext } from 'expo-sqlite';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
@@ -9,7 +10,7 @@ import { Screen } from '@/components/Screen';
 import { BikeRideView } from '@/features/bikecomputer/ui/BikeRideView';
 import { useBikeSettings } from '@/features/bikecomputer/ui/useBikeSettings';
 import { holdScreenOn, releaseScreen } from '@/features/strength/keepAwake';
-import type { ManualSport } from '@/features/workouts/manual';
+import { SPORT_ROWS, type ManualSport } from '@/features/workouts/manual';
 import { errorMessage } from '@/format';
 import { useRecorder } from '@/state/RecorderProvider';
 import { useStrava } from '@/state/StravaProvider';
@@ -32,6 +33,7 @@ type Dialog = 'finish' | 'discard' | null;
  */
 export function RecordScreen() {
   const { t } = useTranslation('workouts');
+  const db = useSQLiteContext();
   const router = useRouter();
   const navigation = useNavigation();
   const { snapshot, pause, resume, finish, discard } = useRecorder();
@@ -41,6 +43,7 @@ export function RecordScreen() {
   const { sport: sportParam } = useLocalSearchParams<{ sport?: string }>();
   // The loop planner opens the recorder with the activity of the loop; anything else starts on a run.
   const [sport, setSport] = useState<ManualSport>(sportParam === 'walk' ? 'walk' : 'run');
+  const [finishSport, setFinishSport] = useState<ManualSport>(sportParam === 'walk' ? 'walk' : 'run');
   const [dialog, setDialog] = useState<Dialog>(null);
   const [strava, setStrava] = useState(true);
   const [saveError, setSaveError] = useState<string | null>(null);
@@ -78,6 +81,7 @@ export function RecordScreen() {
   /** The clock stops while the person decides, so the minutes in the dialog are not part of the workout. */
   const askFinish = () => {
     if (status === 'recording') pause();
+    setFinishSport(snapshot.sport ?? sport);
     setDialog('finish');
   };
 
@@ -93,6 +97,13 @@ export function RecordScreen() {
       const result = await finish({ strava: stravaAvailable && strava });
       setDialog(null);
       if (result) {
+        const chosen = SPORT_ROWS[finishSport];
+        await db.runAsync(
+          'UPDATE workouts SET sport_type = ?, sport_name = ? WHERE id = ?',
+          chosen.type,
+          chosen.name,
+          result.workoutId,
+        );
         setLeaving(true);
         router.replace({ pathname: '/workouts/[id]', params: { id: String(result.workoutId) } });
       } else {
@@ -122,7 +133,7 @@ export function RecordScreen() {
 
   return (
     <>
-      {bikeLive || stage ? <Stack.Screen options={{ headerShown: false }} /> : null}
+      <Stack.Screen options={{ headerShown: !(bikeLive || stage) }} />
       {bikeLive && !leaving ? (
         <BikeRideView
           saving={phase === 'saving'}
@@ -151,6 +162,8 @@ export function RecordScreen() {
       <FinishDialog
         visible={dialog === 'finish'}
         live={snapshot.live}
+        sport={finishSport}
+        onSport={setFinishSport}
         stravaAvailable={stravaAvailable}
         strava={strava}
         onStrava={setStrava}

@@ -16,7 +16,6 @@ import {
   listPendingWorkouts,
   setCloudState,
 } from '@/db/cloud';
-import { ensureCoachSchema } from '@/features/coach/store';
 import { ensureGearSchema, saveGear } from '@/features/gear/store';
 import { ensureStravaManualSchema } from '@/features/strava/manualStore';
 import { ensureCorosSchema } from '@/features/coros/store';
@@ -40,7 +39,6 @@ async function phone(): Promise<Phone> {
   await ensureCorosSchema(db);
   await ensureWorkoutMetaSchema(db);
   await ensureStrengthSchema(db);
-  await ensureCoachSchema(db);
   await ensureSyncItemSchema(db);
   await ensureDeletedSchema(db);
   await ensureRogoImportQueueSchema(db);
