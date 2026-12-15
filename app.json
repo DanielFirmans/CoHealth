@@ -2,7 +2,7 @@
   "expo": {
     "name": "CoHealth",
     "slug": "cohealth",
-    "version": "1.2.1",
+    "version": "1.3.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "scheme": "joyofit",
