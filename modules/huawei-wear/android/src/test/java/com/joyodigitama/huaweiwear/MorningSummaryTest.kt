@@ -23,20 +23,20 @@ class MorningSummaryTest {
       NightHrvRow(day - 1 * h, day + 7 * h, 52.0),
     )
     val plan = MorningSummary.plan(listOf(sleep(-1.0, 7.2)), hrv, null, day + 8 * h, zone)!!
-    assertEquals("Slept 8 h 12 min. HRV 52 ms, usual 44. Open JoyoFit for today's recovery.", plan.text)
+    assertEquals("Slept 8 h 12 min. HRV 52 ms, usual 44. Open CoHealth for today's recovery.", plan.text)
   }
 
   @Test
   fun omitsUsualWithoutEnoughEarlierNights() {
     val hrv = listOf(NightHrvRow(day - 1 * h, day + 7 * h, 52.0))
     val plan = MorningSummary.plan(listOf(sleep(0.0, 7.0)), hrv, null, day + 8 * h, zone)!!
-    assertEquals("Slept 7 h 0 min. HRV 52 ms. Open JoyoFit for today's recovery.", plan.text)
+    assertEquals("Slept 7 h 0 min. HRV 52 ms. Open CoHealth for today's recovery.", plan.text)
   }
 
   @Test
   fun sleepOnlyWhenNoNightHrv() {
     val plan = MorningSummary.plan(listOf(sleep(0.0, 7.0)), emptyList(), null, day + 8 * h, zone)!!
-    assertEquals("Slept 7 h 0 min. Open JoyoFit for today's recovery.", plan.text)
+    assertEquals("Slept 7 h 0 min. Open CoHealth for today's recovery.", plan.text)
   }
 
   @Test
