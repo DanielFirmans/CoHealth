@@ -34,6 +34,8 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: false
 
       - name: Install JS dependencies
         run: bun install --frozen-lockfile
@@ -73,6 +75,17 @@ jobs:
         run: |
           bunx expo prebuild -p android --no-install
           chmod +x android/gradlew
+          if grep -q '^org\.gradle\.jvmargs=' android/gradle.properties; then
+            sed -i 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx6144m -XX:MaxMetaspaceSize=2048m/' android/gradle.properties
+          else
+            printf '\norg.gradle.jvmargs=-Xmx6144m -XX:MaxMetaspaceSize=2048m\n' >> android/gradle.properties
+          fi
+          if grep -q '^org\.gradle\.workers\.max=' android/gradle.properties; then
+            sed -i 's/^org\.gradle\.workers\.max=.*/org.gradle.workers.max=2/' android/gradle.properties
+          else
+            printf 'org.gradle.workers.max=2\n' >> android/gradle.properties
+          fi
+          grep -E '^org\.gradle\.(jvmargs|workers\.max)=' android/gradle.properties
 
       - name: Run Kotlin unit tests
         run: |
@@ -83,6 +96,7 @@ jobs:
         run: |
           mkdir -p dist
           cd android
+          ./gradlew --stop
           ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a -PjoyofitVersionCode="$JOYOFIT_VERSION_CODE"
           cp app/build/outputs/apk/release/app-release.apk "../dist/cohealth-${JOYOFIT_VERSION_CODE}.apk"
 
