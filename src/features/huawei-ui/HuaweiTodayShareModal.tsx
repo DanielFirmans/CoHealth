@@ -595,7 +595,7 @@ const styles = StyleSheet.create({
   canvasSolid: { backgroundColor: '#000000', borderWidth: 1, borderColor: HW.outlineVariant },
   canvasTransparent: { backgroundColor: 'transparent' },
   mediaScrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(0,0,0,0.34)' },
-  overlayWrap: { padding: HW_SPACE.lg, flex: 1, justifyContent: 'space-between' },
+  overlayWrap: { padding: HW_SPACE.lg, justifyContent: 'space-between', minHeight: 240 },
   videoTag: {
     position: 'absolute',
     top: 10,
@@ -669,7 +669,7 @@ const styles = StyleSheet.create({
   },
   pillVal: { color: '#FFFFFF', fontSize: 13 },
   pillLbl: { color: 'rgba(255,255,255,0.68)', fontSize: 11 },
-  hudWrap: { flex: 1, justifyContent: 'flex-end' },
+  hudWrap: { justifyContent: 'flex-end', minHeight: 160 },
   hudBottomSpace: { minHeight: 260 },
   hudGlassBar: {
     backgroundColor: 'rgba(12,12,16,0.78)',
@@ -679,7 +679,7 @@ const styles = StyleSheet.create({
     padding: 14,
     gap: 10,
   },
-  posterWrap: { flex: 1, justifyContent: 'space-between', minHeight: 320, gap: 16 },
+  posterWrap: { justifyContent: 'space-between', minHeight: 320, gap: 16 },
   chipGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
   statToggle: {
     paddingHorizontal: 11,

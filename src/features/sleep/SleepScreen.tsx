@@ -101,6 +101,54 @@ export function SleepScreen() {
     setShowAllChanges(false);
   };
 
+  const sleepPeriod = useMemo(() => {
+    const all = nights ?? [];
+    const nowSec = Math.floor(Date.now() / 1000);
+    const todayStart = startOfLocalDay(nowSec);
+    const bars: { label: string; value: number }[] = [];
+    const durationsMin: number[] = [];
+    if (range === 'week') {
+      const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const start = todayStart - 6 * 86400;
+      for (let i = 0; i < 7; i++) {
+        const from = start + i * 86400;
+        const to = from + 86400;
+        const totalMin = Math.round(
+          all.filter((n) => n.end >= from && n.end < to).reduce((acc, n) => acc + n.asleepSeconds, 0) / 60,
+        );
+        if (totalMin > 0) durationsMin.push(totalMin);
+        const dow = (new Date(from * 1000).getDay() + 6) % 7;
+        bars.push({ label: names[dow]!, value: totalMin });
+      }
+    } else if (range === 'month') {
+      const start = todayStart - 29 * 86400;
+      for (let i = 0; i < 10; i++) {
+        const from = start + i * 3 * 86400;
+        const to = from + 3 * 86400;
+        const bucket = all.filter((n) => n.end >= from && n.end < to);
+        const avgMin = bucket.length > 0 ? Math.round(bucket.reduce((a, n) => a + n.asleepSeconds, 0) / bucket.length / 60) : 0;
+        if (avgMin > 0) durationsMin.push(avgMin);
+        const d = new Date(from * 1000);
+        bars.push({ label: i % 3 === 0 ? `${d.getMonth() + 1}/${d.getDate()}` : '', value: avgMin });
+      }
+    } else {
+      const yr = new Date(todayStart * 1000).getFullYear();
+      for (let m = 0; m < 12; m++) {
+        const bucket = all.filter((n) => {
+          const d = new Date(n.end * 1000);
+          return d.getFullYear() === yr && d.getMonth() === m;
+        });
+        const avgMin = bucket.length > 0 ? Math.round(bucket.reduce((a, n) => a + n.asleepSeconds, 0) / bucket.length / 60) : 0;
+        if (avgMin > 0) durationsMin.push(avgMin);
+        bars.push({ label: String(m + 1), value: avgMin });
+      }
+    }
+    const avgMin = durationsMin.length > 0 ? Math.round(durationsMin.reduce((a, b) => a + b, 0) / durationsMin.length) : 0;
+    const maxMin = durationsMin.length > 0 ? Math.max(...durationsMin) : 0;
+    const fmtHM = (mins: number) => (mins > 0 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : '--');
+    return { bars, avg: fmtHM(avgMin), max: fmtHM(maxMin), nightsCount: durationsMin.length };
+  }, [nights, range]);
+
   const canSync = linkState === 'connected' && device !== null;
   const refresh = { refreshing: linkState === 'syncing', onRefresh: () => void sync(), enabled: canSync };
 
@@ -150,54 +198,6 @@ export function SleepScreen() {
         rhMax: fmtDecimal(room.rhPctMax, 1),
       }
     : null;
-
-  const sleepPeriod = useMemo(() => {
-    const all = nights ?? [];
-    const nowSec = Math.floor(Date.now() / 1000);
-    const todayStart = startOfLocalDay(nowSec);
-    const bars: { label: string; value: number }[] = [];
-    const durationsMin: number[] = [];
-    if (range === 'week') {
-      const names = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const start = todayStart - 6 * 86400;
-      for (let i = 0; i < 7; i++) {
-        const from = start + i * 86400;
-        const to = from + 86400;
-        const totalMin = Math.round(
-          all.filter((n) => n.end >= from && n.end < to).reduce((acc, n) => acc + n.asleepSeconds, 0) / 60,
-        );
-        if (totalMin > 0) durationsMin.push(totalMin);
-        const dow = (new Date(from * 1000).getDay() + 6) % 7;
-        bars.push({ label: names[dow]!, value: totalMin });
-      }
-    } else if (range === 'month') {
-      const start = todayStart - 29 * 86400;
-      for (let i = 0; i < 10; i++) {
-        const from = start + i * 3 * 86400;
-        const to = from + 3 * 86400;
-        const bucket = all.filter((n) => n.end >= from && n.end < to);
-        const avgMin = bucket.length > 0 ? Math.round(bucket.reduce((a, n) => a + n.asleepSeconds, 0) / bucket.length / 60) : 0;
-        if (avgMin > 0) durationsMin.push(avgMin);
-        const d = new Date(from * 1000);
-        bars.push({ label: i % 3 === 0 ? `${d.getMonth() + 1}/${d.getDate()}` : '', value: avgMin });
-      }
-    } else {
-      const yr = new Date(todayStart * 1000).getFullYear();
-      for (let m = 0; m < 12; m++) {
-        const bucket = all.filter((n) => {
-          const d = new Date(n.end * 1000);
-          return d.getFullYear() === yr && d.getMonth() === m;
-        });
-        const avgMin = bucket.length > 0 ? Math.round(bucket.reduce((a, n) => a + n.asleepSeconds, 0) / bucket.length / 60) : 0;
-        if (avgMin > 0) durationsMin.push(avgMin);
-        bars.push({ label: String(m + 1), value: avgMin });
-      }
-    }
-    const avgMin = durationsMin.length > 0 ? Math.round(durationsMin.reduce((a, b) => a + b, 0) / durationsMin.length) : 0;
-    const maxMin = durationsMin.length > 0 ? Math.max(...durationsMin) : 0;
-    const fmtHM = (mins: number) => (mins > 0 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : '--');
-    return { bars, avg: fmtHM(avgMin), max: fmtHM(maxMin), nightsCount: durationsMin.length };
-  }, [nights, range]);
 
   return (
     <Screen refresh={refresh}>

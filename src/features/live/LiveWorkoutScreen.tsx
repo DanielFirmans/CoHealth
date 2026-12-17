@@ -35,8 +35,18 @@ import { useRunLayout } from './runLayoutStore';
 import { useTrail } from './trail';
 import { LiveRunMap } from './ui/LiveRunMap';
 import { MetricGrid, useFieldEditor } from './ui/MetricGrid';
+import { useOverlayRoute } from './overlayRoute';
 import type { LiveSession } from './liveSession';
 import { setSportKind, useLiveSession } from './useLiveSession';
+import { MapBackdrop } from '@/features/record/ui/RecordBackdrop';
+import { RecordStage } from '@/features/record/ui/RecordStage';
+import { formatElapsed } from '@/features/workouts/summary';
+import { formatPace } from '@/features/workouts/analysis/types';
+import { fmtDistance } from '@/i18n';
+import { Ionicons } from '@expo/vector-icons';
+import { PressableScale } from '@/components/PressableScale';
+import { useHideTabBar } from '@/components/navigation';
+import { PanResponder } from 'react-native';
 
 const TICK_MS = 1_000;
 const DASH = '--';
@@ -55,6 +65,7 @@ export function LiveWorkoutScreen() {
   const { linkState } = useWatch();
   // "Keep going" holds while the suspicion lasts; when the watch proves itself running again, a later one asks again.
   const [kept, setKept] = useState(false);
+  const [detailOpen, setDetailOpen] = useState(false);
   const live = session?.raw ?? null;
   const suspected = live?.endSuspected === true;
   // Adjusting state while rendering (not in an effect): the answer is forgotten as soon as the suspicion is gone.
@@ -108,10 +119,26 @@ export function LiveWorkoutScreen() {
   // Only a workout whose sport nobody knows can be a strength one; a GPS sport never is.
   const offerStrength = active && live.sportType === null && kind === null && !session.gpsSport;
   const endPrompt = live.status !== 'ended' && suspected && !kept;
+  const showMap = session.gpsSport || session.location !== null || live.trail.length > 0 || (session.sportKind !== null && session.sportKind !== 'other');
+  const mapLive = active && showMap && !detailOpen;
+  useHideTabBar(mapLive);
+
+  if (mapLive) {
+    return (
+      <FullMapLiveWatch
+        session={session}
+        onBack={handleBack}
+        onOpenDetail={() => setDetailOpen(true)}
+      />
+    );
+  }
 
   return (
     <Screen>
       <HiddenTabHeader title={title} onBack={handleBack} />
+      {active && showMap ? (
+        <Button label="Back to Full Map" icon="map-outline" variant="secondary" onPress={() => setDetailOpen(false)} />
+      ) : null}
       {offerStrength ? (
         <Button label={t('live.logStrength')} icon="barbell" onPress={() => router.push('/strength/watch-pick', OPEN_IN_STACK)} />
       ) : null}
@@ -354,4 +381,109 @@ const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.sm, columnGap: spacing.md },
   pair: { width: '47%' },
   pairValue: { fontVariant: ['tabular-nums'] },
+});
+
+function FullMapLiveWatch({
+  session,
+  onBack,
+  onOpenDetail,
+}: {
+  session: LiveSession;
+  onBack: () => void;
+  onOpenDetail: () => void;
+}) {
+  const { t } = useTranslation('sharing');
+  const colors = useColors();
+  const nowMs = useNow(TICK_MS);
+  const overlay = useOverlayRoute();
+  const live = session.raw;
+  const metrics = session.metrics;
+  const location = session.location;
+  const trail = useTrail(location, live.trail);
+  const elapsed = showsClock(live) ? elapsedSec(live, nowMs) : 0;
+
+  const slideUpResponder = useState(() =>
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (_e, g) => Math.abs(g.dy) > 12 && Math.abs(g.dy) > Math.abs(g.dx),
+      onPanResponderRelease: (_e, g) => {
+        if (g.dy < -24) onOpenDetail();
+      },
+    }),
+  )[0];
+
+  return (
+    <RecordStage
+      onBack={onBack}
+      segments={[]}
+      backdrop={
+        <MapBackdrop
+          position={location ? { lat: location.lat, lon: location.lon, headingDeg: location.bearing } : null}
+          location="granted"
+          route={overlay.selected?.line ?? null}
+          routeColor={overlay.color}
+          track={trail}
+        />
+      }>
+      <View {...slideUpResponder.panHandlers} style={fullMapStyles.handleZone}>
+        <PressableScale
+          accessibilityRole="button"
+          accessibilityLabel="Open full workout stats"
+          onPress={onOpenDetail}
+          style={fullMapStyles.handleBtn}>
+          <View style={[fullMapStyles.handleBar, { backgroundColor: colors.hairline }]} />
+          <View style={fullMapStyles.handleLabelRow}>
+            <Ionicons name="chevron-up" size={14} color={colors.mutedForeground} />
+            <AppText variant="caption" muted>
+              Slide up for full stats
+            </AppText>
+          </View>
+        </PressableScale>
+      </View>
+
+      <View style={fullMapStyles.statRow}>
+        <View style={fullMapStyles.statCell}>
+          <AppText variant="caption" muted>
+            Time
+          </AppText>
+          <AppText variant="heading" style={fullMapStyles.num}>
+            {formatElapsed(elapsed)}
+          </AppText>
+        </View>
+        <View style={[fullMapStyles.statCell, fullMapStyles.statDivider, { borderColor: colors.hairline }]}>
+          <AppText variant="caption" muted>
+            Distance
+          </AppText>
+          <AppText variant="heading" style={fullMapStyles.num}>
+            {metrics.distanceM !== null ? fmtDistance(metrics.distanceM) : '0 m'}
+          </AppText>
+        </View>
+        <View style={fullMapStyles.statCell}>
+          <AppText variant="caption" muted>
+            Pace
+          </AppText>
+          <AppText variant="heading" style={fullMapStyles.num}>
+            {metrics.paceSPerKm ? `${formatPace(metrics.paceSPerKm)} /km` : '-- /km'}
+          </AppText>
+        </View>
+      </View>
+
+      <Button
+        label={t('live.stopFollowing')}
+        icon="stop-circle"
+        variant="secondary"
+        onPress={() => HuaweiWear.finishLiveWorkout()}
+      />
+    </RecordStage>
+  );
+}
+
+const fullMapStyles = StyleSheet.create({
+  handleZone: { alignItems: 'center', paddingTop: 2, paddingBottom: 4 },
+  handleBtn: { alignItems: 'center', gap: 4, paddingHorizontal: 16, paddingVertical: 4 },
+  handleBar: { width: 38, height: 4, borderRadius: 2 },
+  handleLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  statRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 4 },
+  statCell: { flex: 1, alignItems: 'center', gap: 2 },
+  statDivider: { borderLeftWidth: StyleSheet.hairlineWidth, borderRightWidth: StyleSheet.hairlineWidth },
+  num: { fontVariant: ['tabular-nums'] },
 });

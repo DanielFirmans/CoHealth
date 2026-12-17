@@ -446,9 +446,11 @@ export function StressDayScreen() {
                         width: `${Math.min(100, Math.max(12, yearInsights.thisAvg ?? 15))}%`,
                         backgroundColor: COLOR_NEUTRAL,
                       },
-                    ]}>
-                    <Text style={[styles.insightBarTxt, { fontFamily: fonts.bold }]}>This year</Text>
-                  </View>
+                    ]}
+                  />
+                  <Text numberOfLines={1} style={[styles.insightBarTxt, { fontFamily: fonts.bold }]}>
+                    This year
+                  </Text>
                 </View>
               </View>
               <View style={styles.barBlock}>
@@ -461,9 +463,11 @@ export function StressDayScreen() {
                         width: `${Math.min(100, Math.max(12, yearInsights.lastAvg ?? 12))}%`,
                         backgroundColor: '#3F3F46',
                       },
-                    ]}>
-                    <Text style={[styles.insightBarTxt, { fontFamily: fonts.medium }]}>Last year</Text>
-                  </View>
+                    ]}
+                  />
+                  <Text numberOfLines={1} style={[styles.insightBarTxt, { fontFamily: fonts.medium }]}>
+                    Last year
+                  </Text>
                 </View>
               </View>
               <Text style={[styles.emoSub, { fontFamily: fonts.regular }]}>Reference value: &lt; 60</Text>
@@ -581,18 +585,21 @@ const styles = StyleSheet.create({
   barBlock: { gap: 4 },
   barNum: { color: HW.text, fontSize: 18, fontVariant: ['tabular-nums'] },
   insightBarBg: {
-    height: 24,
-    borderRadius: 12,
+    minHeight: 26,
+    borderRadius: 13,
     backgroundColor: 'rgba(255,255,255,0.06)',
     overflow: 'hidden',
+    justifyContent: 'center',
+    position: 'relative',
   },
   insightBarFill: {
-    height: '100%',
-    borderRadius: 12,
-    paddingHorizontal: 10,
-    justifyContent: 'center',
+    position: 'absolute',
+    top: 0,
+    bottom: 0,
+    left: 0,
+    borderRadius: 13,
   },
-  insightBarTxt: { color: '#FFFFFF', fontSize: 11 },
+  insightBarTxt: { color: '#FFFFFF', fontSize: 12, paddingHorizontal: 12, paddingVertical: 4 },
   bands: { gap: spacing.sm },
   band: { gap: 6 },
   bandHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
