@@ -119,7 +119,7 @@ export function LiveWorkoutScreen() {
   // Only a workout whose sport nobody knows can be a strength one; a GPS sport never is.
   const offerStrength = active && live.sportType === null && kind === null && !session.gpsSport;
   const endPrompt = live.status !== 'ended' && suspected && !kept;
-  const showMap = session.gpsSport || session.location !== null || live.trail.length > 0 || (session.sportKind !== null && session.sportKind !== 'other');
+  const showMap = session.gpsSport || session.location !== null || (live.trail?.length ?? 0) > 0 || (session.sportKind !== null && session.sportKind !== 'other');
   const mapLive = active && showMap && !detailOpen;
   useHideTabBar(mapLive);
 
