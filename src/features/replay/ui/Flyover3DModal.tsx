@@ -588,7 +588,7 @@ const styles = StyleSheet.create({
   fallbackText: { color: HW.textMuted, fontSize: 14, textAlign: 'center' },
   retryBtn: { backgroundColor: HW.primary, paddingHorizontal: 18, paddingVertical: 9, borderRadius: 999, marginTop: 4 },
   loadingOverlay: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     backgroundColor: 'rgba(0,0,0,0.68)',
     alignItems: 'center',
     justifyContent: 'center',

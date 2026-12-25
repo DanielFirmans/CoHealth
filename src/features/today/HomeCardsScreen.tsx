@@ -333,7 +333,7 @@ export function HomeCardsScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: HW.bg },
+  screen: { flex: 1, backgroundColor: HW.surface },
   content: { paddingHorizontal: HW_SPACE.md, gap: HW_SPACE.md },
   lead: { color: HW.textMuted, fontSize: 13, lineHeight: 19, paddingHorizontal: 4 },
   previewCard: { gap: 8, paddingVertical: 12 },
