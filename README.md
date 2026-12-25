@@ -4,7 +4,7 @@
 
 # CoHealth
 
-Open-source companion app for Huawei and Honor watches, and a standalone workout & strength logger for Android (and iOS), supporting Indonesian and English. **Offline-first** — data stays on your phone, with optional direct sync to Strava, COROS Training Hub, HUAWEI ID / Health Kit, and Health Connect.
+Open-source companion app for Huawei and Honor watches, and a standalone workout & strength logger for Android, supporting Indonesian and English. **Offline-first** — data stays on your phone, with optional direct sync to Strava, COROS Training Hub, HUAWEI ID / Health Kit, and Health Connect.
 
 > **Fork notice:** CoHealth is a modified fork of [JoyoFit (`dzulfikar08/joyofit`)](https://github.com/dzulfikar08/joyofit), derived from [Gadgetbridge](https://codeberg.org/Freeyourgadget/Gadgetbridge) and [openScale](https://github.com/oliexdev/openScale). Licensed under **AGPL-3.0-or-later**.
 
