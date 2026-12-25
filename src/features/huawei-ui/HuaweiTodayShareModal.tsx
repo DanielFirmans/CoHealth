@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Directory, File, Paths } from 'expo-file-system';
 import { useRef, useState } from 'react';
-import { Alert, Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { appAlert } from '@/components/AppAlert';
 
 import { PressableScale } from '@/components/PressableScale';
 import { shareVideoFile } from '@/features/replay/shareVideo';
@@ -12,7 +14,7 @@ import { useTheme } from '@/theme';
 
 import ReplayEncoder from '../../../modules/replay-encoder';
 import { CoHealthRingLogo, HwModal, HwPill, HwPrimaryButton, HwTripleRing } from './components';
-import { formatHoursMins, HW, HW_RADIUS, HW_SPACE } from './tokens';
+import { formatHoursMins, HW, HW_RADIUS, HW_SPACE, useHwColors } from './tokens';
 
 const ACCENT_SWATCHES = ['#F96928', '#3E9BFF', '#8B74FF', '#00C49A', '#FF3B6B', '#FFB800', '#FFFFFF'] as const;
 
@@ -86,6 +88,7 @@ export function HuaweiTodayShareModal({
   onClose: () => void;
 }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const cardRef = useRef<View>(null);
   const overlayOnlyRef = useRef<View>(null);
 
@@ -141,7 +144,7 @@ export function HuaweiTodayShareModal({
         setBgMode('photo');
       }
     } catch (e) {
-      Alert.alert('Photo error', e instanceof Error ? e.message : String(e));
+      appAlert('Photo error', e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
@@ -157,7 +160,7 @@ export function HuaweiTodayShareModal({
         setBgMode('video');
       }
     } catch (e) {
-      Alert.alert('Video error', e instanceof Error ? e.message : String(e));
+      appAlert('Video error', e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
@@ -182,7 +185,7 @@ export function HuaweiTodayShareModal({
         );
         await shareVideoFile(encoded.uri, `CoHealth · ${stats.dateLabel}`);
       } catch (e) {
-        Alert.alert('Video export failed', e instanceof Error ? e.message : String(e));
+        appAlert('Video export failed', e instanceof Error ? e.message : String(e));
       } finally {
         setBusy(null);
       }
@@ -198,10 +201,10 @@ export function HuaweiTodayShareModal({
         await shareCardImage(uri, `CoHealth · ${stats.dateLabel}`);
       } else {
         await saveCardImage(uri, async () => {});
-        Alert.alert('Saved', transparent ? 'Transparent sticker saved to gallery.' : 'Today card saved to gallery.');
+        appAlert('Saved', transparent ? 'Transparent sticker saved to gallery.' : 'Today card saved to gallery.');
       }
     } catch (e) {
-      Alert.alert(action === 'share' ? 'Share failed' : 'Save failed', e instanceof Error ? e.message : String(e));
+      appAlert(action === 'share' ? 'Share failed' : 'Save failed', e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
@@ -341,7 +344,7 @@ export function HuaweiTodayShareModal({
             </View>
             <Text style={[styles.dateText, { fontFamily: fonts.medium }]}>{stats.dateLabel}</Text>
           </View>
-          <View style={{ flex: 1, justifyContent: 'center', gap: 6 }}>
+          <View style={styles.posterHeroBlock}>
             <Text style={[styles.label, { fontFamily: fonts.bold, color: accent }]}>DAILY SUMMARY</Text>
             <Text style={[styles.posterHero, { fontFamily: fonts.numeral }]}>{formatCount(stats.steps)}</Text>
             <Text style={[styles.muted, { fontFamily: fonts.medium }]}>
@@ -485,8 +488,9 @@ export function HuaweiTodayShareModal({
           })}
         </View>
 
-        {/* Live Preview Canvas */}
-        <View style={[styles.previewFrame, transparent && styles.previewTransparentBackdrop]}>
+        {/* Live Preview Canvas: backdrop stays outside `cardRef` so Android never clips transparent children or captures the backdrop */}
+        <View style={styles.previewFrame}>
+          {transparent ? <View pointerEvents="none" style={styles.previewTransparentBackdrop} /> : null}
           <View
             ref={cardRef}
             collapsable={false}
@@ -502,7 +506,7 @@ export function HuaweiTodayShareModal({
               <Image source={{ uri: video.poster.uri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
             ) : null}
             {hasMediaBg ? <View style={styles.mediaScrim} /> : null}
-            <View ref={overlayOnlyRef} collapsable={false} style={styles.overlayWrap}>
+            <View key={`${tpl}-${bgMode}`} ref={overlayOnlyRef} collapsable={false} style={styles.overlayWrap}>
               {renderOverlayContent()}
             </View>
           </View>
@@ -525,11 +529,11 @@ export function HuaweiTodayShareModal({
               <PressableScale
                 key={opt.key}
                 onPress={() => toggleStat(opt.key)}
-                style={[styles.statToggle, on && styles.statToggleOn]}>
+                style={[styles.statToggle, { backgroundColor: on ? hw.primary : hw.surfaceHigh }]}>
                 <Text
                   style={[
                     styles.statToggleText,
-                    { color: on ? HW.onPrimary : HW.text, fontFamily: on ? fonts.bold : fonts.medium },
+                    { color: on ? hw.onPrimary : hw.text, fontFamily: on ? fonts.bold : fonts.medium },
                   ]}>
                   {opt.label}
                 </Text>
@@ -583,17 +587,19 @@ const styles = StyleSheet.create({
   bgRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   swatchRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   swatch: { width: 26, height: 26, borderRadius: 13 },
-  previewFrame: { borderRadius: HW_RADIUS.card, overflow: 'hidden', position: 'relative' },
+  previewFrame: { borderRadius: HW_RADIUS.card, position: 'relative' },
   previewTransparentBackdrop: {
+    ...StyleSheet.absoluteFill,
+    borderRadius: HW_RADIUS.card,
     backgroundColor: '#1B222C',
     borderWidth: 1,
-    borderStyle: 'dashed',
     borderColor: 'rgba(255,255,255,0.22)',
   },
-  canvas: { borderRadius: HW_RADIUS.card, overflow: 'hidden', minHeight: 240 },
+  canvas: { borderRadius: HW_RADIUS.card, minHeight: 240, position: 'relative', zIndex: 1 },
   canvasTall: { minHeight: 360 },
-  canvasSolid: { backgroundColor: '#000000', borderWidth: 1, borderColor: HW.outlineVariant },
+  canvasSolid: { backgroundColor: '#000000', borderWidth: 1, borderColor: HW.outlineVariant, overflow: 'hidden' },
   canvasTransparent: { backgroundColor: 'transparent' },
+  posterHeroBlock: { justifyContent: 'center', gap: 6, paddingVertical: 20 },
   mediaScrim: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(0,0,0,0.34)' },
   overlayWrap: { padding: HW_SPACE.lg, justifyContent: 'space-between', minHeight: 240 },
   videoTag: {

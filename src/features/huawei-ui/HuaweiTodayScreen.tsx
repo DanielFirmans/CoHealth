@@ -32,7 +32,7 @@ import { HuaweiWear, type CycleOverview } from '@/wear';
 import { HwCard, HwHeader, HwModal, HwPrimaryButton, HwScreen, HwTripleRing } from './components';
 import { HuaweiTodayShareModal } from './HuaweiTodayShareModal';
 import { getCardSize, resolveCardHeightPx, useTodayCards, type CardHeight, type TodayCardId } from './todayCardsStore';
-import { formatHoursMins, HW, HW_RADIUS, HW_SPACE } from './tokens';
+import { formatHoursMins, HW, HW_RADIUS, HW_SPACE, useHwColors, type HwPalette } from './tokens';
 
 const HERO_TICK_MS = 5_000;
 
@@ -216,6 +216,8 @@ export function HuaweiTodayScreen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { fonts } = useTheme();
+  const hw = useHwColors();
+  const styles = useMemo(() => makeStyles(hw), [hw]);
   const locale = useLocale();
   const { linkState, device, battery, totals, watches, dataVersion, dataChanged, sync, connect } = useWatch();
   const { data } = useTodayData(dataVersion);
@@ -875,26 +877,27 @@ const miniStyles = StyleSheet.create({
   emoTick: { width: 4, height: 22, borderRadius: 2 },
 });
 
-const styles = StyleSheet.create({
+function makeStyles(hw: HwPalette) {
+  return StyleSheet.create({
   titleWrap: { gap: 0 },
-  dateSub: { color: HW.textMuted, fontSize: 13, lineHeight: 18, marginTop: -4, marginBottom: 4 },
+  dateSub: { color: hw.textMuted, fontSize: 13, lineHeight: 18, marginTop: -4, marginBottom: 4 },
   headerRight: { flexDirection: 'row', alignItems: 'center', gap: HW_SPACE.sm },
   watchBadge: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: HW.surfaceCard,
+    backgroundColor: hw.surfaceCard,
     borderRadius: HW_RADIUS.pill,
     paddingHorizontal: 11,
     paddingVertical: 6,
   },
   dot: { width: 7, height: 7, borderRadius: 4 },
-  watchBadgeText: { color: HW.text, fontSize: 12, lineHeight: 16 },
+  watchBadgeText: { color: hw.text, fontSize: 12, lineHeight: 16 },
   iconBtn: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: HW.surfaceCard,
+    backgroundColor: hw.surfaceCard,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -902,32 +905,32 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: HW_SPACE.sm,
-    backgroundColor: HW.surfaceLow,
+    backgroundColor: hw.surfaceLow,
     borderRadius: HW_RADIUS.pill,
     paddingHorizontal: 14,
     paddingVertical: 9,
   },
-  deviceStripText: { flex: 1, color: HW.textMuted, fontSize: 12, lineHeight: 16 },
+  deviceStripText: { flex: 1, color: hw.textMuted, fontSize: 12, lineHeight: 16 },
   heroCard: { padding: HW_SPACE.xl, gap: HW_SPACE.lg },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   heroStepsCol: { flex: 1, gap: 4 },
   stepsLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   stepsNumRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4 },
-  heroStepsVal: { color: HW.text, fontSize: 38, lineHeight: 42, fontVariant: ['tabular-nums'] },
-  heroStepsGoal: { color: HW.textMuted, fontSize: 14, lineHeight: 18 },
+  heroStepsVal: { color: hw.text, fontSize: 38, lineHeight: 42, fontVariant: ['tabular-nums'] },
+  heroStepsGoal: { color: hw.textMuted, fontSize: 14, lineHeight: 18 },
   ringLegend: {
     flexDirection: 'row',
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: HW.outlineVariant,
+    borderTopColor: hw.outlineVariant,
     paddingTop: HW_SPACE.md,
     gap: HW_SPACE.sm,
   },
   legendCell: { flex: 1, gap: 3 },
   legendHead: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   legendDot: { width: 7, height: 7, borderRadius: 4 },
-  legendLabel: { color: HW.textMuted, fontSize: 11, lineHeight: 14 },
-  legendVal: { color: HW.text, fontSize: 15, lineHeight: 20, fontVariant: ['tabular-nums'] },
-  unitSmall: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
+  legendLabel: { color: hw.textMuted, fontSize: 11, lineHeight: 14 },
+  legendVal: { color: hw.text, fontSize: 15, lineHeight: 20, fontVariant: ['tabular-nums'] },
+  unitSmall: { color: hw.textMuted, fontSize: 12, lineHeight: 16 },
   reportBanner: { flexDirection: 'row', alignItems: 'center', gap: HW_SPACE.md },
   bannerIcon: {
     width: 40,
@@ -942,23 +945,24 @@ const styles = StyleSheet.create({
   gridCard: { width: '47%', flexGrow: 1, minWidth: 148, gap: 6 },
   cardHeadRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4 },
   cardTitleGroup: { flexDirection: 'row', alignItems: 'center', gap: 6, flex: 1 },
-  cardLabel: { color: HW.text, fontSize: 14, lineHeight: 18, flexShrink: 1 },
-  cardTitle: { color: HW.text, fontSize: 15, lineHeight: 20 },
+  cardLabel: { color: hw.text, fontSize: 14, lineHeight: 18, flexShrink: 1 },
+  cardTitle: { color: hw.text, fontSize: 15, lineHeight: 20 },
   bigMetricRow: { flexDirection: 'row', alignItems: 'baseline', gap: 4, marginTop: 2 },
-  bigNum: { color: HW.text, fontSize: 26, lineHeight: 30, fontVariant: ['tabular-nums'] },
-  cycleSub: { color: HW.text, fontSize: 15, lineHeight: 20 },
-  subStat: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
+  bigNum: { color: hw.text, fontSize: 26, lineHeight: 30, fontVariant: ['tabular-nums'] },
+  cycleSub: { color: hw.text, fontSize: 15, lineHeight: 20 },
+  subStat: { color: hw.textMuted, fontSize: 12, lineHeight: 16 },
   allLink: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   weightInput: {
-    backgroundColor: HW.surfaceCard,
-    color: HW.text,
+    backgroundColor: hw.surfaceCard,
+    color: hw.text,
     borderRadius: HW_RADIUS.md,
     borderWidth: 1,
-    borderColor: HW.outlineVariant,
+    borderColor: hw.outlineVariant,
     paddingHorizontal: HW_SPACE.lg,
     paddingVertical: 14,
     fontSize: 24,
     textAlign: 'center',
   },
-  errorText: { color: HW.error, fontSize: 13, lineHeight: 18 },
+  errorText: { color: hw.error, fontSize: 13, lineHeight: 18 },
 });
+}

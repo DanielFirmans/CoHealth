@@ -8,6 +8,7 @@ import { HeroGradient } from '@/components/HeroGradient';
 import { BikeMap } from '@/features/bikecomputer/map/BikeMap';
 import { ridePalette } from '@/features/bikecomputer/map/ridePalette';
 import { useBikeMapStyle } from '@/features/bikecomputer/map/useBikeMapStyle';
+import { LiveTerrain3DMap } from '@/features/map/LiveTerrain3DMap';
 import { MapFloatingControls } from '@/features/map/MapFloatingControls';
 import { useMapMode } from '@/features/map/mapModeStore';
 import type { ManualSport } from '@/features/workouts/manual';
@@ -50,26 +51,40 @@ export function MapBackdrop({ position, location, route = null, routeColor, trac
     const ground = ridePalette(mode === 'white' ? 'light' : 'dark').background;
     return (
       <View style={styles.fill}>
-        <BikeMap
-          style={style}
-          route={route}
-          track={track}
-          position={shown}
-          follow={follow}
-          offCourse={false}
-          colors={{
-            route: routeColor ?? colors.primary,
-            routeCasing: ground,
-            puck: colors.primary,
-            offCourse: colors.destructive,
-            track: colors.primary,
-          }}
-          onFollowChange={setFollow}
-          flat
-          pitch={pitch3d ? 52 : 0}
-          hideBuiltinRecenter
-          inset={inset}
-        />
+        {pitch3d ? (
+          <LiveTerrain3DMap
+            mode={mode}
+            position={shown}
+            route={route}
+            track={track}
+            routeColor={routeColor ?? colors.primary}
+            trackColor={colors.primary}
+            puckColor={colors.primary}
+            follow={follow}
+            onFollowChange={setFollow}
+          />
+        ) : (
+          <BikeMap
+            style={style}
+            route={route}
+            track={track}
+            position={shown}
+            follow={follow}
+            offCourse={false}
+            colors={{
+              route: routeColor ?? colors.primary,
+              routeCasing: ground,
+              puck: colors.primary,
+              offCourse: colors.destructive,
+              track: colors.primary,
+            }}
+            onFollowChange={setFollow}
+            flat
+            pitch={0}
+            hideBuiltinRecenter
+            inset={inset}
+          />
+        )}
         <MapFloatingControls
           mode={mode}
           onMode={setMode}

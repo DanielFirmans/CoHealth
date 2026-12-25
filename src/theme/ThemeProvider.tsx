@@ -102,19 +102,23 @@ function activeThemeFor(uiMode: UiMode, classicId: ThemeId): Theme {
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [schemePreference, setSchemePrefState] = useState<SchemePreference>(() => readStoredSchemePreference());
   const reported = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const [system] = useState<Scheme>(reported);
   const theme = getTheme('huawei');
   const classicTheme = theme;
   const uiMode: UiMode = 'huawei';
-  const scheme: Scheme = 'dark';
-  const colors = theme.palettes.dark;
+  const scheme: Scheme = resolveScheme(theme, reported, schemePreference);
+  const colors = theme.palettes[scheme];
 
   useEffect(() => {
-    applyNativeScheme(theme, 'dark');
-  }, [theme]);
+    applyNativeScheme(theme, scheme);
+  }, [theme, scheme]);
 
-  const setSchemePreference = useCallback((_pref: SchemePreference) => {
-    setSchemePrefState('dark');
+  const setSchemePreference = useCallback((pref: SchemePreference) => {
+    setSchemePrefState(pref);
+    try {
+      Storage.setItemSync(SCHEME_PREF_KEY, pref);
+    } catch {
+      // Non-fatal
+    }
   }, []);
 
   const setUiMode = useCallback(async (_nextMode: UiMode) => {
@@ -139,7 +143,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setUiMode,
       scheme,
       schemePreference,
-      systemScheme: system,
+      systemScheme: reported,
       colors,
       radius: theme.radius,
       fonts: theme.type.fonts,
@@ -148,7 +152,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       setSchemePreference,
       applyThemeAndRestart,
     }),
-    [theme, classicTheme, setUiMode, schemePreference, system, colors, setSchemePreference, applyThemeAndRestart],
+    [theme, classicTheme, setUiMode, scheme, schemePreference, reported, colors, setSchemePreference, applyThemeAndRestart],
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

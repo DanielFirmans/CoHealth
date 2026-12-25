@@ -16,7 +16,7 @@ import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
 
 import { HwCard, HwHeader, HwListRow, HwModal, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
-import { HW, HW_RADIUS, HW_SPACE } from './tokens';
+import { HW, HW_RADIUS, HW_SPACE, useHwColors } from './tokens';
 
 const DISPLAY_NAME_KEY = 'cohealth.profile.displayName';
 
@@ -35,6 +35,7 @@ function readCustomDisplayName(): string {
 export function HuaweiMeScreen() {
   const router = useRouter();
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const { device, watches, linkState } = useWatch();
   const strava = useStrava();
   const coros = useCoros();
@@ -77,8 +78,8 @@ export function HuaweiMeScreen() {
             accessibilityRole="button"
             accessibilityLabel="App settings"
             onPress={() => router.push('/settings/app-settings', OPEN_IN_STACK)}
-            style={styles.iconBtn}>
-            <Ionicons name="settings-outline" size={20} color={HW.text} />
+            style={[styles.iconBtn, { backgroundColor: hw.surfaceCard }]}>
+            <Ionicons name="settings-outline" size={20} color={hw.text} />
           </PressableScale>
         }
       />
@@ -89,10 +90,10 @@ export function HuaweiMeScreen() {
           <Ionicons name="person" size={26} color={HW.primary} />
         </View>
         <View style={styles.profileInfo}>
-          <Text numberOfLines={1} style={[styles.profileName, { fontFamily: fonts.bold }]}>
+          <Text numberOfLines={1} style={[styles.profileName, { color: hw.text, fontFamily: fonts.bold }]}>
             {displayName}
           </Text>
-          <Text numberOfLines={1} style={[styles.profileSub, { fontFamily: fonts.regular }]}>
+          <Text numberOfLines={1} style={[styles.profileSub, { color: hw.textMuted, fontFamily: fonts.regular }]}>
             {isLinkUp(linkState) && device
               ? `${shownName(activeWatchName(device, watches))} connected`
               : 'Tap to edit body profile & stats'}
@@ -114,11 +115,11 @@ export function HuaweiMeScreen() {
             <Ionicons name="document-text-outline" size={20} color={HW.primary} />
           </View>
           <View style={styles.reportText}>
-            <Text style={[styles.reportTitle, { fontFamily: fonts.bold }]}>Weekly/Monthly report</Text>
-            <Text style={[styles.profileSub, { fontFamily: fonts.regular }]}>View your activity summary</Text>
+            <Text style={[styles.reportTitle, { color: hw.text, fontFamily: fonts.bold }]}>Weekly/Monthly report</Text>
+            <Text style={[styles.profileSub, { color: hw.textMuted, fontFamily: fonts.regular }]}>View your activity summary</Text>
           </View>
         </View>
-        <Ionicons name="chevron-forward" size={18} color={HW.textMuted} />
+        <Ionicons name="chevron-forward" size={18} color={hw.textMuted} />
       </HwCard>
 
       {/* Health Data */}
@@ -214,17 +215,17 @@ export function HuaweiMeScreen() {
 
       {/* Custom Display Name Modal */}
       <HwModal visible={nameModalOpen} title="Display name" onClose={() => setNameModalOpen(false)}>
-        <Text style={[styles.profileSub, { fontFamily: fonts.regular }]}>
+        <Text style={[styles.profileSub, { color: hw.textMuted, fontFamily: fonts.regular }]}>
           Leave blank to use your COROS name ({corosDefaultName}).
         </Text>
         <TextInput
           value={nameDraft}
           onChangeText={setNameDraft}
           placeholder={corosDefaultName}
-          placeholderTextColor={HW.textMuted}
+          placeholderTextColor={hw.textMuted}
           maxLength={40}
           autoFocus
-          style={[styles.nameInput, { fontFamily: fonts.medium }]}
+          style={[styles.nameInput, { backgroundColor: hw.surfaceCard, color: hw.text, borderColor: hw.outlineVariant, fontFamily: fonts.medium }]}
         />
         <View style={styles.modalBtnRow}>
           {customName ? (

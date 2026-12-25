@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useSQLiteContext } from 'expo-sqlite';
 import { useRef, useState } from 'react';
-import { Alert, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { appAlert } from '@/components/AppAlert';
 
 import { captureToFile, saveCardImage, shareCardImage } from '@/features/stickers/share/shareImage';
 import type { Night } from '@/features/sleep/nights';
@@ -150,7 +152,7 @@ export function HuaweiSleepPreviewModal({
       const uri = await captureToFile(cardRef.current, { width: 1080, height: 1350 });
       await shareCardImage(uri, `Sleep ${formatDuration(night.asleepSeconds)}`);
     } catch (e) {
-      Alert.alert('Share failed', e instanceof Error ? e.message : String(e));
+      appAlert('Share failed', e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }
@@ -162,9 +164,9 @@ export function HuaweiSleepPreviewModal({
     try {
       const uri = await captureToFile(cardRef.current, { width: 1080, height: 1350 });
       await saveCardImage(uri, async () => {});
-      Alert.alert('Saved', 'Sleep card saved to gallery.');
+      appAlert('Saved', 'Sleep card saved to gallery.');
     } catch (e) {
-      Alert.alert('Save failed', e instanceof Error ? e.message : String(e));
+      appAlert('Save failed', e instanceof Error ? e.message : String(e));
     } finally {
       setBusy(null);
     }

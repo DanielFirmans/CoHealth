@@ -19,7 +19,7 @@ import { useWatch } from '@/state/WatchProvider';
 import { useTheme } from '@/theme';
 
 import { HwCard, HwListRow, HwPill, HwScreen, HwSectionTitle } from './components';
-import { formatPacePrime, HW, HW_RADIUS, HW_SPACE } from './tokens';
+import { formatPacePrime, HW, HW_RADIUS, HW_SPACE, useHwColors } from './tokens';
 
 type ExerciseKind = 'exercise' | 'strength';
 
@@ -38,6 +38,7 @@ export function HuaweiExerciseScreen() {
   const db = useSQLiteContext();
   const router = useRouter();
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const { dataVersion } = useWatch();
   const { snapshot } = useRecorder();
   const [selected, setSelected] = useState<ExerciseKind>('exercise');
@@ -90,7 +91,7 @@ export function HuaweiExerciseScreen() {
               accessibilityState={{ selected: active }}
               onPress={() => setSelected(tab.key)}
               style={styles.tabItem}>
-              <Text style={[styles.tabText, { color: active ? HW.text : HW.textMuted, fontFamily: active ? fonts.bold : fonts.medium }]}>
+              <Text style={[styles.tabText, { color: active ? hw.text : hw.textMuted, fontFamily: active ? fonts.bold : fonts.medium }]}>
                 {tab.label}
               </Text>
               {active ? <View style={styles.tabUnderline} /> : null}
@@ -102,16 +103,16 @@ export function HuaweiExerciseScreen() {
       {/* Cumulative Distance Card */}
       <HwCard onPress={() => router.push('/workouts/records')} style={styles.distCard}>
         <View style={styles.distLeft}>
-          <Text style={[styles.distVal, { fontFamily: fonts.numeral }]}>
+          <Text style={[styles.distVal, { color: hw.text, fontFamily: fonts.numeral }]}>
             {selected === 'strength' ? String(filtered.length) : totalKm}
           </Text>
-          <Text style={[styles.distLabel, { fontFamily: fonts.regular }]}>
+          <Text style={[styles.distLabel, { color: hw.textMuted, fontFamily: fonts.regular }]}>
             {selected === 'strength' ? 'Total strength sessions' : 'Total Exercise (km)'}
           </Text>
         </View>
         <View style={styles.distRight}>
           <Text style={[styles.recordsLink, { fontFamily: fonts.medium }]}>Records</Text>
-          <Ionicons name="chevron-forward" size={18} color={HW.textMuted} />
+          <Ionicons name="chevron-forward" size={18} color={hw.textMuted} />
         </View>
       </HwCard>
 
@@ -193,7 +194,7 @@ export function HuaweiExerciseScreen() {
                   ? `${formatDistance(w.distance)} · ${formatPacePrime(w.distance, w.duration)}`
                   : `${w.calories} kcal`
               }
-              valueColor={HW.text}
+              valueColor={hw.text}
               onPress={() => router.push({ pathname: '/workouts/[id]', params: { id: String(w.id) } })}
             />
           ))

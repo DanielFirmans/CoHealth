@@ -1,20 +1,24 @@
 import { useRouter } from 'expo-router';
 
+import { View } from 'react-native';
+
 import { OPEN_IN_STACK } from '@/components/navigation';
 import { formatSyncTime } from '@/format';
 import { useCoros } from '@/state/CorosProvider';
 import { useStrava } from '@/state/StravaProvider';
 import { useWatch } from '@/state/WatchProvider';
+import { useTheme } from '@/theme';
 
 import { HwCard, HwHeader, HwListRow, HwPill, HwScreen, HwSectionTitle } from './components';
 import { HW } from './tokens';
 
 /**
  * `Settings` screen (`src/app/settings/app-settings.tsx`):
- * goals, manual sync, workout/HR zone settings, connected services, and app settings.
+ * appearance toggle (System/Light/Dark), goals, manual sync, workout/HR zone settings, connected services, and app settings.
  */
 export function HuaweiSettingsScreen() {
   const router = useRouter();
+  const { schemePreference, setSchemePreference } = useTheme();
   const { linkState, device, lastSync, sync } = useWatch();
   const strava = useStrava();
   const coros = useCoros();
@@ -26,6 +30,29 @@ export function HuaweiSettingsScreen() {
   return (
     <HwScreen>
       <HwHeader title="Settings" back />
+
+      {/* Appearance (Light / Dark / System) */}
+      <HwCard>
+        <HwListRow
+          first
+          icon="contrast-outline"
+          iconColor={HW.primary}
+          title="Appearance"
+          subtitle="Theme mode"
+          right={
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {(['system', 'light', 'dark'] as const).map((pref) => (
+                <HwPill
+                  key={pref}
+                  label={pref === 'system' ? 'Auto' : pref === 'light' ? 'Light' : 'Dark'}
+                  active={schemePreference === pref}
+                  onPress={() => setSchemePreference(pref)}
+                />
+              ))}
+            </View>
+          }
+        />
+      </HwCard>
 
       {/* Goals & Manual Sync */}
       <HwCard>

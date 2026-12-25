@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { advanceClock, isEnded, type Clock } from '../scheduler';
 import type { ReplaySpeed } from '../timing';
 
-/** The screen is redrawn at most this often: the SVG scene is heavier than a typical view. */
-const MIN_STEP_MS = 1000 / 30;
+/** Target 60 fps playback on devices that can keep up. */
+const MIN_STEP_MS = 1000 / 60;
 
 export interface Player {
   t: number;

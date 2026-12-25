@@ -1,6 +1,6 @@
 {
   "name": "cohealth",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "main": "expo-router/entry",
   "dependencies": {
     "@bacons/apple-targets": "^5.0.0",

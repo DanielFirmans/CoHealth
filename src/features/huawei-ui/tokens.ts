@@ -1,8 +1,9 @@
+import { useTheme } from '@/theme';
+
 /**
- * Huawei Health–inspired AMOLED dark design tokens matching the Google Stitch
- * "Exact UI UX Clone" Design System.
+ * CoHealth design tokens (AMOLED dark & crisp light palettes).
  */
-export const HW = {
+export const HW_DARK = {
   surface: '#000000',
   surfaceLow: '#141414',
   surfaceCard: '#1F1F1F',
@@ -24,6 +25,39 @@ export const HW = {
   accentGreen: '#30B85A',
   error: '#FF453A',
 } as const;
+
+export const HW_LIGHT = {
+  surface: '#F2F2F7',
+  surfaceLow: '#F7F7FA',
+  surfaceCard: '#FFFFFF',
+  surfaceHigh: '#E5E5EA',
+  surfaceHighest: '#D8D8DF',
+  outline: '#C7C7CC',
+  outlineVariant: '#E2E2E8',
+  text: '#111114',
+  textMuted: '#63636A',
+  primary: '#F96928',
+  onPrimary: '#FFFFFF',
+  secondary: '#6D55E8',
+  tertiary: '#008F72',
+  accentRed: '#DC2626',
+  accentPink: '#E11D5A',
+  accentBlue: '#1D64E0',
+  accentSky: '#0284C7',
+  accentYellow: '#D97706',
+  accentGreen: '#16A34A',
+  error: '#DC2626',
+} as const;
+
+export type HwPalette = { readonly [K in keyof typeof HW_DARK]: string };
+
+export const HW: HwPalette = HW_DARK;
+
+/** Returns the reactive dark/light CoHealth palette matching the current `ThemeProvider` scheme. */
+export function useHwColors(): HwPalette {
+  const { scheme } = useTheme();
+  return scheme === 'light' ? HW_LIGHT : HW_DARK;
+}
 
 export const HW_RADIUS = {
   sm: 8,

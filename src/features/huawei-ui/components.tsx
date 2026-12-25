@@ -24,7 +24,7 @@ import { consumeReturnOriginFor } from '@/components/returnOrigin';
 import { SportIcon, type SportIconName } from '@/components/SportIcon';
 import { useTheme } from '@/theme';
 
-import { HW, HW_RADIUS, HW_SPACE } from './tokens';
+import { HW, HW_RADIUS, HW_SPACE, useHwColors } from './tokens';
 
 interface HwScreenProps {
   children: ReactNode;
@@ -61,8 +61,9 @@ export function HwScreen({
   contentStyle,
 }: HwScreenProps) {
   const insets = useSafeAreaInsets();
+  const hw = useHwColors();
   return (
-    <View style={[styles.screen, { paddingTop: Math.max(insets.top, 8) }]}>
+    <View style={[styles.screen, { backgroundColor: hw.surface, paddingTop: Math.max(insets.top, 8) }]}>
       <ScrollView
         style={styles.screenScroll}
         contentContainerStyle={[
@@ -76,9 +77,9 @@ export function HwScreen({
             <RefreshControl
               refreshing={refreshing}
               onRefresh={onRefresh}
-              tintColor={HW.primary}
-              colors={[HW.primary]}
-              progressBackgroundColor={HW.surfaceCard}
+              tintColor={hw.primary}
+              colors={[hw.primary]}
+              progressBackgroundColor={hw.surfaceCard}
             />
           ) : undefined
         }>
@@ -101,6 +102,7 @@ export function HwHeader({ title, back = false, onBack, right }: HwHeaderProps) 
   const navigation = useNavigation();
   const segments = useSegments();
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const handleBack =
     onBack ??
     (() => {
@@ -128,15 +130,15 @@ export function HwHeader({ title, back = false, onBack, right }: HwHeaderProps) 
             accessibilityRole="button"
             accessibilityLabel="Back"
             onPress={handleBack}
-            style={styles.backBtn}>
-            <Ionicons name="chevron-back" size={20} color={HW.text} />
+            style={[styles.backBtn, { backgroundColor: hw.surfaceCard }]}>
+            <Ionicons name="chevron-back" size={20} color={hw.text} />
           </PressableScale>
         ) : null}
         <Text
           numberOfLines={1}
           style={[
             back ? styles.headerTitleSub : styles.headerTitleMain,
-            { fontFamily: fonts.headline },
+            { color: hw.text, fontFamily: fonts.headline },
           ]}>
           {title}
         </Text>
@@ -158,6 +160,7 @@ export function HwCard({
   onPress?: () => void;
   accessibilityLabel?: string;
 }) {
+  const hw = useHwColors();
   if (onPress) {
     return (
       <PressableScale
@@ -165,20 +168,21 @@ export function HwCard({
         accessibilityLabel={accessibilityLabel}
         onPress={onPress}
         scaleTo={0.985}
-        style={[styles.card, style]}>
+        style={[styles.card, { backgroundColor: hw.surfaceCard }, style]}>
         {children}
       </PressableScale>
     );
   }
-  return <View style={[styles.card, style]}>{children}</View>;
+  return <View style={[styles.card, { backgroundColor: hw.surfaceCard }, style]}>{children}</View>;
 }
 
 /** Section heading above a grouped card list. */
 export function HwSectionTitle({ title, right }: { title: string; right?: ReactNode }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   return (
     <View style={styles.sectionHeader}>
-      <Text style={[styles.sectionTitle, { fontFamily: fonts.bold }]}>{title}</Text>
+      <Text style={[styles.sectionTitle, { color: hw.textMuted, fontFamily: fonts.bold }]}>{title}</Text>
       {right}
     </View>
   );
@@ -211,32 +215,35 @@ export function HwListRow({
   right,
 }: HwRowProps) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
+  const resolvedIconColor = iconColor === HW.textMuted ? hw.textMuted : iconColor;
+  const resolvedValueColor = valueColor === HW.textMuted ? hw.textMuted : valueColor;
   const content = (
-    <View style={[styles.row, !first && styles.rowDivider]}>
+    <View style={[styles.row, !first && [styles.rowDivider, { borderTopColor: hw.outlineVariant }]]}>
       {sportIcon ? (
         <View style={styles.rowIconWrap}>
-          <SportIcon name={sportIcon} size={20} color={iconColor} />
+          <SportIcon name={sportIcon} size={20} color={resolvedIconColor} />
         </View>
       ) : icon ? (
-        <Ionicons name={icon} size={20} color={iconColor} style={styles.rowIcon} />
+        <Ionicons name={icon} size={20} color={resolvedIconColor} style={styles.rowIcon} />
       ) : null}
       <View style={styles.rowText}>
-        <Text numberOfLines={1} style={[styles.rowTitle, { fontFamily: fonts.medium }]}>
+        <Text numberOfLines={1} style={[styles.rowTitle, { color: hw.text, fontFamily: fonts.medium }]}>
           {title}
         </Text>
         {subtitle ? (
-          <Text numberOfLines={2} style={[styles.rowSub, { fontFamily: fonts.regular }]}>
+          <Text numberOfLines={2} style={[styles.rowSub, { color: hw.textMuted, fontFamily: fonts.regular }]}>
             {subtitle}
           </Text>
         ) : null}
       </View>
       {value ? (
-        <Text numberOfLines={1} style={[styles.rowValue, { color: valueColor, fontFamily: fonts.medium }]}>
+        <Text numberOfLines={1} style={[styles.rowValue, { color: resolvedValueColor, fontFamily: fonts.medium }]}>
           {value}
         </Text>
       ) : null}
       {right}
-      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color={HW.textMuted} /> : null}
+      {onPress && !right ? <Ionicons name="chevron-forward" size={18} color={hw.textMuted} /> : null}
     </View>
   );
   if (onPress) {
@@ -303,17 +310,18 @@ export function HwPill({
   onPress?: () => void;
 }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const body = (
     <View
       style={[
         styles.pill,
-        { backgroundColor: active ? color : HW.surfaceHigh },
+        { backgroundColor: active ? color : hw.surfaceHigh },
       ]}>
       <Text
         numberOfLines={1}
         style={[
           styles.pillText,
-          { color: active ? HW.onPrimary : HW.text, fontFamily: fonts.bold },
+          { color: active ? hw.onPrimary : hw.text, fontFamily: fonts.bold },
         ]}>
         {label}
       </Text>
@@ -346,6 +354,7 @@ export function HwPrimaryButton({
   secondary?: boolean;
 }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   return (
     <PressableScale
       accessibilityRole="button"
@@ -355,19 +364,19 @@ export function HwPrimaryButton({
       scaleTo={0.98}
       style={[
         styles.btn,
-        secondary ? styles.btnSecondary : styles.btnPrimary,
+        { backgroundColor: secondary ? hw.surfaceHigh : hw.primary },
         (disabled || loading) && styles.btnDisabled,
       ]}>
       {loading ? (
-        <ActivityIndicator size="small" color={secondary ? HW.text : HW.onPrimary} />
+        <ActivityIndicator size="small" color={secondary ? hw.text : hw.onPrimary} />
       ) : icon ? (
-        <Ionicons name={icon} size={18} color={secondary ? HW.text : HW.onPrimary} />
+        <Ionicons name={icon} size={18} color={secondary ? hw.text : hw.onPrimary} />
       ) : null}
       <Text
         numberOfLines={1}
         style={[
           styles.btnText,
-          { color: secondary ? HW.text : HW.onPrimary, fontFamily: fonts.bold },
+          { color: secondary ? hw.text : hw.onPrimary, fontFamily: fonts.bold },
         ]}>
         {label}
       </Text>
@@ -383,6 +392,7 @@ export function HwTripleRing({
   size?: number;
   rings: readonly { progress: number; color: string }[];
 }) {
+  const hw = useHwColors();
   const center = size / 2;
   const stroke = 9;
   const gap = 12;
@@ -398,7 +408,7 @@ export function HwTripleRing({
               cx={center}
               cy={center}
               r={r}
-              stroke={HW.surfaceHighest}
+              stroke={hw.surfaceHighest}
               strokeWidth={stroke}
               fill="none"
             />
@@ -476,15 +486,16 @@ export function HwModal({
   children: ReactNode;
 }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={styles.modalBackdrop}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} />
-        <View style={styles.modalSheet}>
+        <View style={[styles.modalSheet, { backgroundColor: hw.surfaceLow, borderColor: hw.outlineVariant }]}>
           <View style={styles.modalHead}>
-            <Text style={[styles.modalTitle, { fontFamily: fonts.bold }]}>{title}</Text>
-            <PressableScale accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={styles.backBtn}>
-              <Ionicons name="close" size={20} color={HW.text} />
+            <Text style={[styles.modalTitle, { color: hw.text, fontFamily: fonts.bold }]}>{title}</Text>
+            <PressableScale accessibilityRole="button" accessibilityLabel="Close" onPress={onClose} style={[styles.backBtn, { backgroundColor: hw.surfaceCard }]}>
+              <Ionicons name="close" size={20} color={hw.text} />
             </PressableScale>
           </View>
           {children}

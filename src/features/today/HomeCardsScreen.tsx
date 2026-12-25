@@ -19,7 +19,7 @@ import {
   type TodayCardId,
   type TodayCardPrefs,
 } from '@/features/huawei-ui/todayCardsStore';
-import { HW, HW_RADIUS, HW_SPACE } from '@/features/huawei-ui/tokens';
+import { HW, HW_RADIUS, HW_SPACE, useHwColors } from '@/features/huawei-ui/tokens';
 import { useTheme } from '@/theme';
 
 const SPANS: readonly { id: CardSpan; label: string }[] = [
@@ -62,19 +62,20 @@ function buildPreviewRows(prefs: TodayCardPrefs): TodayCardId[][] {
 /** Adaptive mini preview of the exact `Today` 2-column grid layout with each card's icon & size. */
 function LayoutPreview({ prefs }: { prefs: TodayCardPrefs }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const rows = useMemo(() => buildPreviewRows(prefs), [prefs]);
 
   if (rows.length === 0) {
     return (
       <HwCard style={styles.previewCard}>
-        <Text style={[styles.previewEmpty, { fontFamily: fonts.regular }]}>All cards are hidden</Text>
+        <Text style={[styles.previewEmpty, { color: hw.textMuted, fontFamily: fonts.regular }]}>All cards are hidden</Text>
       </HwCard>
     );
   }
 
   return (
     <HwCard style={styles.previewCard}>
-      <Text style={[styles.previewLabel, { fontFamily: fonts.bold }]}>LIVE PREVIEW</Text>
+      <Text style={[styles.previewLabel, { color: hw.textMuted, fontFamily: fonts.bold }]}>LIVE PREVIEW</Text>
       <View style={styles.previewGrid}>
         {rows.map((row, ri) => (
           <View key={`p-${ri}`} style={styles.previewRow}>
@@ -88,19 +89,19 @@ function LayoutPreview({ prefs }: { prefs: TodayCardPrefs }) {
                   <View
                     style={[
                       styles.previewTile,
+                      { backgroundColor: hw.surfaceHigh, borderColor: hw.outlineVariant, minHeight: miniH },
                       size.span === 'half' ? styles.previewHalf : styles.previewFull,
-                      { minHeight: miniH },
                     ]}>
                     <Ionicons
                       name={meta.icon as keyof typeof Ionicons.glyphMap}
                       size={miniH >= 48 ? 16 : 13}
                       color={meta.color}
                     />
-                    <Text numberOfLines={1} style={[styles.previewTileText, { fontFamily: fonts.medium }]}>
+                    <Text numberOfLines={1} style={[styles.previewTileText, { color: hw.text, fontFamily: fonts.medium }]}>
                       {meta.short}
                     </Text>
                     {miniH >= 46 ? (
-                      <Text style={[styles.previewPx, { fontFamily: fonts.numeral }]}>{px}dp</Text>
+                      <Text style={[styles.previewPx, { color: hw.textMuted, fontFamily: fonts.numeral }]}>{px}dp</Text>
                     ) : null}
                   </View>
                 </Fragment>
@@ -123,6 +124,7 @@ function LayoutPreview({ prefs }: { prefs: TodayCardPrefs }) {
 export function HomeCardsScreen() {
   const insets = useSafeAreaInsets();
   const { fonts } = useTheme();
+  const hw = useHwColors();
   const { prefs, setHidden, move, moveTo, setSize, reset } = useTodayCards();
 
   const [dragId, setDragId] = useState<TodayCardId | null>(null);
@@ -183,7 +185,7 @@ export function HomeCardsScreen() {
   }, [moveTo, dragY]);
 
   return (
-    <View style={styles.screen}>
+    <View style={[styles.screen, { backgroundColor: hw.surface }]}>
       <ScrollView
         scrollEnabled={dragId === null}
         contentContainerStyle={[
@@ -192,7 +194,7 @@ export function HomeCardsScreen() {
         ]}
         showsVerticalScrollIndicator={false}>
         <HwHeader title="Edit cards" back />
-        <Text style={[styles.lead, { fontFamily: fonts.regular }]}>
+        <Text style={[styles.lead, { color: hw.textMuted, fontFamily: fonts.regular }]}>
           Drag the handle to reorder cards freely, switch width (1/2 or Full), or fine-tune each card&apos;s height.
         </Text>
 
@@ -229,8 +231,8 @@ export function HomeCardsScreen() {
                 }}
                 style={[
                   styles.itemWrap,
-                  i > 0 && !dragging && styles.divider,
-                  dragging && styles.itemDragging,
+                  i > 0 && !dragging && [styles.divider, { borderTopColor: hw.outlineVariant }],
+                  dragging && [styles.itemDragging, { backgroundColor: hw.surfaceHigh, borderColor: hw.primary }],
                   dragging && { transform: [{ translateY: dragOffset }, { scale: 1.015 }] },
                 ]}>
                 <View style={styles.row}>
@@ -239,39 +241,39 @@ export function HomeCardsScreen() {
                     hitSlop={8}
                     style={styles.dragHandle}
                     {...(responders[id]?.panHandlers ?? {})}>
-                    <Ionicons name="reorder-three" size={24} color={dragging ? HW.primary : HW.textMuted} />
+                    <Ionicons name="reorder-three" size={24} color={dragging ? hw.primary : hw.textMuted} />
                   </View>
                   <View style={[styles.iconBadge, { backgroundColor: `${meta.color}20`, opacity: shown ? 1 : 0.45 }]}>
                     <Ionicons name={meta.icon as keyof typeof Ionicons.glyphMap} size={16} color={meta.color} />
                   </View>
                   <Text
                     numberOfLines={1}
-                    style={[styles.name, { fontFamily: fonts.medium, color: shown ? HW.text : HW.textMuted }]}>
+                    style={[styles.name, { fontFamily: fonts.medium, color: shown ? hw.text : hw.textMuted }]}>
                     {name}
                   </Text>
                   <Switch
                     accessibilityLabel={name}
                     value={shown}
                     onValueChange={(value) => setHidden(id, !value)}
-                    trackColor={{ false: HW.surfaceHighest, true: HW.primary }}
+                    trackColor={{ false: hw.surfaceHighest, true: hw.primary }}
                     thumbColor={shown ? '#FFFFFF' : '#D0D0D0'}
                   />
                 </View>
 
                 {shown ? (
                   <View style={styles.sizeRow}>
-                    <View style={styles.segGroup}>
+                    <View style={[styles.segGroup, { backgroundColor: hw.surfaceHigh }]}>
                       {SPANS.map((s) => {
                         const active = size.span === s.id;
                         return (
                           <Pressable
                             key={s.id}
                             onPress={() => setSize(id, { span: s.id })}
-                            style={[styles.sizePill, active && styles.sizePillActive]}>
+                            style={[styles.sizePill, active && { backgroundColor: hw.primary }]}>
                             <Text
                               style={[
                                 styles.sizeText,
-                                { color: active ? HW.onPrimary : HW.textMuted, fontFamily: active ? fonts.bold : fonts.medium },
+                                { color: active ? hw.onPrimary : hw.textMuted, fontFamily: active ? fonts.bold : fonts.medium },
                               ]}>
                               {s.label}
                             </Text>
@@ -280,18 +282,18 @@ export function HomeCardsScreen() {
                       })}
                     </View>
 
-                    <View style={styles.segGroup}>
+                    <View style={[styles.segGroup, { backgroundColor: hw.surfaceHigh }]}>
                       {HEIGHTS.map((h) => {
                         const active = size.heightPx === undefined && size.height === h.id;
                         return (
                           <Pressable
                             key={h.id}
                             onPress={() => setSize(id, { height: h.id })}
-                            style={[styles.sizePill, active && styles.sizePillActive]}>
+                            style={[styles.sizePill, active && { backgroundColor: hw.primary }]}>
                             <Text
                               style={[
                                 styles.sizeText,
-                                { color: active ? HW.onPrimary : HW.textMuted, fontFamily: active ? fonts.bold : fonts.medium },
+                                { color: active ? hw.onPrimary : hw.textMuted, fontFamily: active ? fonts.bold : fonts.medium },
                               ]}>
                               {h.label}
                             </Text>
@@ -300,21 +302,21 @@ export function HomeCardsScreen() {
                       })}
                     </View>
 
-                    <View style={styles.pxGroup}>
+                    <View style={[styles.pxGroup, { backgroundColor: hw.surfaceHigh }]}>
                       <Pressable
                         accessibilityLabel={`Decrease ${name} height`}
                         disabled={px <= CARD_HEIGHT_MIN_PX}
                         onPress={() => setSize(id, { heightPx: clampCardHeightPx(px - HEIGHT_STEP_PX) })}
-                        style={[styles.pxBtn, px <= CARD_HEIGHT_MIN_PX && styles.pxBtnDisabled]}>
-                        <Ionicons name="remove" size={14} color={HW.text} />
+                        style={[styles.pxBtn, { backgroundColor: hw.surfaceHighest }, px <= CARD_HEIGHT_MIN_PX && styles.pxBtnDisabled]}>
+                        <Ionicons name="remove" size={14} color={hw.text} />
                       </Pressable>
-                      <Text style={[styles.pxVal, { fontFamily: fonts.numeral }]}>{px}</Text>
+                      <Text style={[styles.pxVal, { color: hw.text, fontFamily: fonts.numeral }]}>{px}</Text>
                       <Pressable
                         accessibilityLabel={`Increase ${name} height`}
                         disabled={px >= CARD_HEIGHT_MAX_PX}
                         onPress={() => setSize(id, { heightPx: clampCardHeightPx(px + HEIGHT_STEP_PX) })}
-                        style={[styles.pxBtn, px >= CARD_HEIGHT_MAX_PX && styles.pxBtnDisabled]}>
-                        <Ionicons name="add" size={14} color={HW.text} />
+                        style={[styles.pxBtn, { backgroundColor: hw.surfaceHighest }, px >= CARD_HEIGHT_MAX_PX && styles.pxBtnDisabled]}>
+                        <Ionicons name="add" size={14} color={hw.text} />
                       </Pressable>
                     </View>
                   </View>

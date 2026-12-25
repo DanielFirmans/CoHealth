@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { PressableScale } from '@/components/PressableScale';
 import { useTheme } from '@/theme';
 
-import { HW, HW_RADIUS } from './tokens';
+import { HW, HW_RADIUS, useHwColors } from './tokens';
 
 export type TimeRange = 'day' | 'week' | 'month' | 'year';
 
@@ -23,8 +23,9 @@ export function TimeRangeSwitcher({
   onChange: (next: TimeRange) => void;
 }) {
   const { fonts } = useTheme();
+  const hw = useHwColors();
   return (
-    <View style={styles.track} accessibilityRole="tablist">
+    <View style={[styles.track, { backgroundColor: hw.surfaceCard }]} accessibilityRole="tablist">
       {TIME_RANGES.map((item) => {
         const active = item.id === value;
         return (
@@ -33,12 +34,12 @@ export function TimeRangeSwitcher({
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(item.id)}
-            style={[styles.pill, active && styles.pillActive]}>
+            style={[styles.pill, active && { backgroundColor: hw.surfaceHighest }]}>
             <Text
               style={[
                 styles.label,
                 {
-                  color: active ? '#FFFFFF' : '#9E9EA7',
+                  color: active ? hw.text : hw.textMuted,
                   fontFamily: active ? fonts.bold : fonts.medium,
                 },
               ]}>

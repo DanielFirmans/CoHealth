@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useMemo, useState } from 'react';
+import { StyleSheet, Text, TextInput, View } from 'react-native';
+
+import { appAlert } from '@/components/AppAlert';
 
 import { PressableScale } from '@/components/PressableScale';
 import { openCrossTab, openSettingsFromTab } from '@/components/returnOrigin';
@@ -20,7 +22,7 @@ import { useTheme } from '@/theme';
 import { hasNative, HuaweiWear } from '@/wear';
 
 import { HwCard, HwHeader, HwListRow, HwModal, HwPill, HwPrimaryButton, HwScreen, HwSectionTitle } from './components';
-import { HW, HW_RADIUS, HW_SPACE } from './tokens';
+import { HW, HW_RADIUS, HW_SPACE, useHwColors, type HwPalette } from './tokens';
 
 /**
  * `Devices` tab screen (`src/app/watch/index.tsx`).
@@ -29,6 +31,8 @@ import { HW, HW_RADIUS, HW_SPACE } from './tokens';
 export function HuaweiDevicesScreen() {
   const router = useRouter();
   const { fonts } = useTheme();
+  const hw = useHwColors();
+  const styles = useMemo(() => makeStyles(hw), [hw]);
   const watch = useWatch();
   const permission = useBluetoothPermission();
   const granted = permission.status === 'granted';
@@ -67,7 +71,7 @@ export function HuaweiDevicesScreen() {
 
   const startFindWatch = async () => {
     if (!linked) {
-      Alert.alert('Watch disconnected', 'Connect your watch first to ring or vibrate it.');
+      appAlert('Watch disconnected', 'Connect your watch first to ring or vibrate it.');
       return;
     }
     setFinding(true);
@@ -75,7 +79,7 @@ export function HuaweiDevicesScreen() {
       await HuaweiWear.findWatch(true);
       setRinging(true);
     } catch (e) {
-      Alert.alert('Find device failed', e instanceof Error ? e.message : String(e));
+      appAlert('Find device failed', e instanceof Error ? e.message : String(e));
     } finally {
       setFinding(false);
     }
@@ -86,7 +90,7 @@ export function HuaweiDevicesScreen() {
     try {
       await HuaweiWear.findWatch(false);
     } catch (e) {
-      Alert.alert('Stop failed', e instanceof Error ? e.message : String(e));
+      appAlert('Stop failed', e instanceof Error ? e.message : String(e));
     } finally {
       setRinging(false);
       setFinding(false);
@@ -110,7 +114,7 @@ export function HuaweiDevicesScreen() {
       }
       setRenameOpen(false);
     } catch (e) {
-      Alert.alert('Rename failed', e instanceof Error ? e.message : String(e));
+      appAlert('Rename failed', e instanceof Error ? e.message : String(e));
     } finally {
       setRenaming(false);
     }
@@ -363,12 +367,13 @@ export function HuaweiDevicesScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+function makeStyles(hw: HwPalette) {
+  return StyleSheet.create({
   addBtn: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: HW.surfaceCard,
+    backgroundColor: hw.surfaceCard,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -378,13 +383,13 @@ const styles = StyleSheet.create({
     width: 60,
     height: 60,
     borderRadius: 20,
-    backgroundColor: HW.surfaceHigh,
+    backgroundColor: hw.surfaceHigh,
     alignItems: 'center',
     justifyContent: 'center',
   },
   heroInfo: { flex: 1, gap: 4 },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  deviceName: { color: HW.text, fontSize: 19, lineHeight: 24, flexShrink: 1 },
+  deviceName: { color: hw.text, fontSize: 19, lineHeight: 24, flexShrink: 1 },
   renameBtn: {
     width: 28,
     height: 28,
@@ -396,18 +401,19 @@ const styles = StyleSheet.create({
   statusRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   dot: { width: 8, height: 8, borderRadius: 4 },
   statusText: { fontSize: 13, lineHeight: 18 },
-  batteryText: { color: HW.text, fontSize: 13, lineHeight: 18 },
-  muted: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
+  batteryText: { color: hw.text, fontSize: 13, lineHeight: 18 },
+  muted: { color: hw.textMuted, fontSize: 12, lineHeight: 16 },
   heroActions: { flexDirection: 'row', gap: HW_SPACE.md },
   actionCol: { flex: 1 },
   renameInput: {
-    backgroundColor: HW.surfaceCard,
-    color: HW.text,
+    backgroundColor: hw.surfaceCard,
+    color: hw.text,
     borderRadius: HW_RADIUS.md,
     borderWidth: 1,
-    borderColor: HW.outlineVariant,
+    borderColor: hw.outlineVariant,
     paddingHorizontal: HW_SPACE.md,
     paddingVertical: 12,
     fontSize: 16,
   },
 });
+}

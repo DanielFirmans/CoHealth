@@ -18,7 +18,7 @@ describe('buildFlyoverHtml', () => {
     });
     expect(html).toContain('maplibre-gl@5.24.2/dist/maplibre-gl.js');
     expect(html).toContain('https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png');
-    expect(html).toContain('https://tiles.openfreemap.org/styles/liberty');
+    expect(html).toContain('https://tiles.openfreemap.org/styles/bright');
     expect(html).toContain('setTerrain');
     expect(html).toContain('[111.46,-7.87]');
   });

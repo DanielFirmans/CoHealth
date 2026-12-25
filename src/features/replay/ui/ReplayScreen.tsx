@@ -14,6 +14,7 @@ import { Notice } from '@/components/States';
 import { SwitchRow } from '@/components/SwitchRow';
 import { useToast } from '@/components/Toast';
 import { authClient } from '@/cloud/auth';
+import { CoHealthRingLogo } from '@/features/huawei-ui/components';
 import { tileSource } from '@/features/map';
 import { InstagramGlyph } from '@/features/share/InstagramGlyph';
 import { FIT_BRAND } from '@/features/stickers/brand';
@@ -105,6 +106,7 @@ export function ReplayScreen({ track, sportLabel, visible, onClose }: ReplayScre
   const [routePrivacy, setRoutePrivacy] = useState(true);
   const [showName, setShowName] = useState(false);
   const [watermark, setWatermark] = useState(true);
+  const [customStats, setCustomStats] = useState<('distance' | 'time' | 'pace' | 'elevation' | 'hr')[]>([]);
   const [mapState, setMap] = useState<MapState>({ status: 'loading', done: 0, total: 0 });
   const [tilesVersion, setTilesVersion] = useState(0);
   const [exportState, setExportState] = useState<ExportState>({ status: 'idle' });
@@ -287,6 +289,36 @@ export function ReplayScreen({ track, sportLabel, visible, onClose }: ReplayScre
   const running = exportState.status === 'running';
   const speedSec = plan ? Math.round(playbackSec(plan.timing, player.speed)) : 0;
   const progress = plan ? Math.min(1, player.t / plan.timing.totalSec) : 0;
+  const liveFrac = plan ? Math.min(1, shownT / Math.max(1, plan.timing.totalSec)) : 0;
+  const replayStatOpts: readonly { key: 'distance' | 'time' | 'pace' | 'elevation' | 'hr'; label: string; value: string }[] = [
+    { key: 'distance', label: 'Distance', value: `${((track.totals.distanceM * liveFrac) / 1000).toFixed(2)} km` },
+    {
+      key: 'time',
+      label: 'Time',
+      value: (() => {
+        const s = Math.round(track.totals.elapsedSec * liveFrac);
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        const r = s % 60;
+        return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}` : `${m}:${String(r).padStart(2, '0')}`;
+      })(),
+    },
+    {
+      key: 'pace',
+      label: 'Pace',
+      value:
+        track.totals.distanceM > 10 && track.totals.movingSec > 0
+          ? (() => {
+              const spk = Math.round((track.totals.movingSec * 1000) / track.totals.distanceM);
+              return `${Math.floor(spk / 60)}'${String(spk % 60).padStart(2, '0')}"`;
+            })()
+          : '--',
+    },
+    { key: 'elevation', label: 'Elev', value: track.totals.gainM != null ? `${Math.round(track.totals.gainM * liveFrac)} m` : '--' },
+    { key: 'hr', label: 'Max HR', value: track.maxHr ? `${Math.round(track.maxHr)} bpm` : '--' },
+  ];
+  const toggleCustomStat = (k: 'distance' | 'time' | 'pace' | 'elevation' | 'hr') =>
+    setCustomStats((prev) => (prev.includes(k) ? prev.filter((x) => x !== k) : [...prev, k]));
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={close} statusBarTranslucent>
@@ -311,6 +343,23 @@ export function ReplayScreen({ track, sportLabel, visible, onClose }: ReplayScre
                 <View pointerEvents="none" style={{ position: 'absolute', top: 0, left: 0, width: cardWidth, height: fullHeight, transform: [{ scale }], transformOrigin: 'top left' }}>
                   <View ref={cardRef} collapsable={false}>
                     <ReplayPainter scene={scene} fonts={FIT_FONTS} width={cardWidth} />
+                    {/* HD CoHealth Ring Logo badge inside both live preview & exported video */}
+                    <View pointerEvents="none" style={{ position: 'absolute', top: 38, left: 38, flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: 'rgba(0,0,0,0.48)', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999 }}>
+                      <CoHealthRingLogo size={26} />
+                      <AppText variant="bodyStrong" style={{ color: '#FFFFFF', fontSize: 18, lineHeight: 22 }}>CoHealth</AppText>
+                    </View>
+                    {customStats.length > 0 ? (
+                      <View pointerEvents="none" style={{ position: 'absolute', top: 96, left: 38, right: 38, flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+                        {replayStatOpts
+                          .filter((o) => customStats.includes(o.key))
+                          .map((o) => (
+                            <View key={o.key} style={{ backgroundColor: 'rgba(12,12,16,0.72)', borderRadius: 14, paddingHorizontal: 14, paddingVertical: 8 }}>
+                              <AppText variant="caption" style={{ color: 'rgba(255,255,255,0.7)', fontSize: 12 }}>{o.label}</AppText>
+                              <AppText variant="bodyStrong" style={{ color: '#FFFFFF', fontSize: 20, lineHeight: 24 }}>{o.value}</AppText>
+                            </View>
+                          ))}
+                      </View>
+                    ) : null}
                   </View>
                 </View>
                 {map.status === 'loading' ? (
@@ -359,6 +408,27 @@ export function ReplayScreen({ track, sportLabel, visible, onClose }: ReplayScre
                   onChange={setModePick}
                   disabled={running}
                 />
+              </View>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+                {replayStatOpts.map((o) => {
+                  const on = customStats.includes(o.key);
+                  return (
+                    <PressableScale
+                      key={o.key}
+                      disabled={running}
+                      onPress={() => toggleCustomStat(o.key)}
+                      style={{
+                        paddingHorizontal: 12,
+                        paddingVertical: 7,
+                        borderRadius: 999,
+                        backgroundColor: on ? colors.primary : colors.muted,
+                      }}>
+                      <AppText variant="caption" style={{ color: on ? colors.primaryForeground : colors.foreground }}>
+                        {o.label}
+                      </AppText>
+                    </PressableScale>
+                  );
+                })}
               </View>
               <SwitchRow label={t('stickers:ui.routePrivacy.label')} hint={t('stickers:ui.routePrivacy.hint')} value={routePrivacy} onValueChange={setRoutePrivacy} disabled={running} />
               {firstName ? <SwitchRow label={t('replay:ui.showName.label')} hint={t('replay:ui.showName.hint')} value={showName} onValueChange={setShowName} disabled={running} /> : null}

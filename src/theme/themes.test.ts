@@ -116,7 +116,8 @@ describe('themes', () => {
   });
 
   test('dark themes pin dark, the pastel and cream ones pin light, the rest follow the phone', () => {
-    for (const id of ['sport', 'amoled', 'neon', 'sunset', 'rosegold', 'huawei'] as const) expect(getTheme(id).appearance).toBe('dark');
+    for (const id of ['sport', 'amoled', 'neon', 'sunset', 'rosegold'] as const) expect(getTheme(id).appearance).toBe('dark');
+    expect(getTheme('huawei').appearance).toBe('system');
     for (const id of ['retro', 'peach', 'strawberry', 'matcha'] as const) expect(getTheme(id).appearance).toBe('light');
     for (const id of ['classic', 'ocean', 'sogan', 'forest', 'soft', 'mono', 'sakura', 'lavender', 'titik', 'liquidglass', 'crystalglass'] as const) {
       expect(getTheme(id).appearance).toBe('system');

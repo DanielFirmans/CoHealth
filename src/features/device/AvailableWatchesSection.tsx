@@ -74,7 +74,13 @@ export function AvailableWatchesSection({ permission, bonded }: AvailableWatches
         <BluetoothPermissionPrompt permission={permission} />
       ) : (
         <>
-          {bonded.error ? <Notice tone="danger">{t('device.list.readError', { error: bonded.error })}</Notice> : null}
+          {bonded.error ? (
+            <Notice tone="info">
+              {/rejected|bluetooth|disabled|permission|off/i.test(bonded.error)
+                ? 'Bluetooth is turned off or permission is unavailable. Turn on Bluetooth and pull down to refresh.'
+                : t('device.list.readError', { error: bonded.error })}
+            </Notice>
+          ) : null}
           {showNotInReach ? (
             <Notice action={{ label: t('device.list.refresh'), onPress: () => void bonded.refresh() }}>{noWatchFoundHint()}</Notice>
           ) : null}

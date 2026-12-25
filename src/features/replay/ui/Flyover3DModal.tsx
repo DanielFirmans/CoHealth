@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Directory, File, Paths } from 'expo-file-system';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Modal, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Modal, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { captureRef } from 'react-native-view-shot';
 import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 
+import { appAlert } from '@/components/AppAlert';
 import { PressableScale } from '@/components/PressableScale';
 import { CoHealthRingLogo } from '@/features/huawei-ui/components';
 import { HW, HW_RADIUS, HW_SPACE } from '@/features/huawei-ui/tokens';
@@ -19,7 +19,7 @@ import ReplayEncoder from '../../../../modules/replay-encoder';
 import { buildFlyoverHtml } from './flyoverHtml';
 
 const SPEEDS = [1, 2, 4] as const;
-const BASE_DURATION_MS = 22_000;
+const BASE_DURATION_MS = 28_000;
 
 export interface FlyoverStats {
   sportName?: string;
@@ -50,24 +50,15 @@ function haversineM(a: LatLon, b: LatLon): number {
   return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
 }
 
-interface ResampledTrack {
-  points: LatLon[];
-  totalDist: number;
-}
-
-function buildUniformTrack(raw: readonly LatLon[], targetCount = 360): ResampledTrack {
-  if (raw.length < 2) {
-    return { points: [...raw], totalDist: 0 };
-  }
+function buildUniformTrack(raw: readonly LatLon[], targetCount = 260): { points: LatLon[]; totalDist: number } {
+  if (raw.length < 2) return { points: [...raw], totalDist: 0 };
   const cum: number[] = [0];
   for (let i = 1; i < raw.length; i++) {
     cum.push(cum[i - 1]! + haversineM(raw[i - 1]!, raw[i]!));
   }
   const totalDist = cum[cum.length - 1] ?? 0;
-  if (totalDist <= 0) {
-    return { points: [...raw.slice(0, targetCount)], totalDist: 0 };
-  }
-  const count = Math.min(targetCount, Math.max(60, raw.length));
+  if (totalDist <= 0) return { points: [...raw.slice(0, targetCount)], totalDist: 0 };
+  const count = Math.min(targetCount, Math.max(50, raw.length));
   const points: LatLon[] = [];
   let seg = 0;
   for (let i = 0; i < count; i++) {
@@ -97,14 +88,19 @@ function fmtPace(secPerKm: number | null | undefined): string {
   return `${Math.floor(s / 60)}'${String(s % 60).padStart(2, '0')}"/km`;
 }
 
+function base64ToBytes(dataUrl: string): Uint8Array {
+  const b64 = dataUrl.replace(/^data:image\/\w+;base64,/, '');
+  const bin = globalThis.atob(b64);
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
+}
+
 /**
  * Strava-style interactive 3D/2D Flyover Replay modal powered by MapLibre GL JS (WebGL) inside WebView:
- * - Real 3D DEM mountain terrain extrusion via AWS Terrarium tiles (free, no API key)
- * - OpenFreeMap vector styles (`liberty` with 3D buildings / `dark`) + Esri Satellite & Hybrid
- * - Smooth 60fps requestAnimationFrame camera animation inside WebView
- * - Free pan/zoom/orbit camera when dragged manually + floating `Follow` button to re-lock
- * - Customizable live HUD display stats with adaptive icons (`Distance`, `Time`, `Pace`, `Elevation`, `Heart rate`)
- * - MP4 Video Export via native `ReplayEncoder` (`MediaCodec` + `MediaMuxer`)
+ * - Real 3D DEM terrain extrusion via AWS Terrarium tiles + lighter `bright` / `dark` / Esri Satellite & Hybrid
+ * - Smooth throttled GeoJSON/bridge updates + capped DPR for lightweight performance on Android
+ * - Real 9:16 (720×1280) MP4 export composited directly inside WebView canvas (never black, never squashed)
  */
 export function Flyover3DModal({
   visible,
@@ -121,7 +117,6 @@ export function Flyover3DModal({
   const { fonts } = useTheme();
   const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
   const webRef = useRef<WebView>(null);
-  const captureViewRef = useRef<View>(null);
 
   const resampled = useMemo(() => buildUniformTrack(segments.flat()), [segments]);
   const track = resampled.points;
@@ -140,8 +135,8 @@ export function Flyover3DModal({
 
   const progressRef = useRef(0);
   const exportingRef = useRef(false);
+  const frameWaiterRef = useRef<{ resolve: (dataUrl: string) => void; reject: (err: Error) => void } | null>(null);
 
-  // Build HTML only when opening, track changes, or retrying — style/3D/playback changes go over postMessage.
   const initialModeRef = useRef(mode);
   const initialPitchRef = useRef(pitch3d);
   const initialSpeedRef = useRef(speed);
@@ -166,6 +161,7 @@ export function Flyover3DModal({
       track.length >= 2
         ? buildFlyoverHtml({
             track,
+            totalDistM: stats?.distanceM ?? resampled.totalDist,
             mode: initialModeRef.current,
             pitch3d: initialPitchRef.current,
             accentColor: HW.primary,
@@ -202,6 +198,7 @@ export function Flyover3DModal({
         done?: boolean;
         follow?: boolean;
         message?: string;
+        dataUrl?: string;
       };
       if (msg.type === 'ready') {
         setReady(true);
@@ -212,6 +209,14 @@ export function Flyover3DModal({
         if (msg.done) setPlaying(false);
       } else if (msg.type === 'followChange' && typeof msg.follow === 'boolean') {
         setFollow(msg.follow);
+      } else if (msg.type === 'exportFrame' && msg.dataUrl) {
+        const w = frameWaiterRef.current;
+        frameWaiterRef.current = null;
+        w?.resolve(msg.dataUrl);
+      } else if (msg.type === 'exportError') {
+        const w = frameWaiterRef.current;
+        frameWaiterRef.current = null;
+        w?.reject(new Error(msg.message ?? 'WebGL frame export failed'));
       } else if (msg.type === 'error') {
         setLoadError(msg.message ?? 'Failed to initialize 3D map.');
       }
@@ -240,11 +245,21 @@ export function Flyover3DModal({
     setEnabledStats((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
   };
 
+  const totalDistM = stats?.distanceM ?? resampled.totalDist;
+
+  const statsForProgress = (p: number): Record<StatKey, { label: string; value: string; icon: keyof typeof Ionicons.glyphMap }> => ({
+    distance: { label: 'Distance', value: `${((totalDistM * p) / 1000).toFixed(2)} km`, icon: 'map-outline' },
+    time: { label: 'Time', value: stats?.durationS ? fmtDur(stats.durationS * p) : '--', icon: 'time-outline' },
+    pace: { label: 'Avg pace', value: fmtPace(stats?.avgPaceSecPerKm), icon: 'speedometer-outline' },
+    elevation: { label: 'Elevation', value: stats?.ascentM != null ? `${Math.round(stats.ascentM * p)} m` : '0 m', icon: 'trending-up-outline' },
+    hr: { label: 'Avg HR', value: stats?.avgHr ? `${Math.round(stats.avgHr)} bpm` : '--', icon: 'heart-outline' },
+  });
+
   const handleExportVideo = async () => {
-    if (exportingRef.current || track.length < 2 || !captureViewRef.current || !ready) return;
+    if (exportingRef.current || track.length < 2 || !ready) return;
     const support = await ReplayEncoder.getSupport().catch(() => null);
     if (!support?.available || !support.h264) {
-      Alert.alert('Video export unavailable', 'Hardware H.264 video encoder is not available on this device.');
+      appAlert('Video export unavailable', 'Hardware H.264 video encoder is not available on this device.');
       return;
     }
     exportingRef.current = true;
@@ -257,15 +272,13 @@ export function Flyover3DModal({
 
     const FPS = 15;
     const TOTAL_FRAMES = 90;
-    const WIDTH = 720;
-    const HEIGHT = 1280;
     const dir = new Directory(Paths.cache, 'flyover');
     if (!dir.exists) dir.create({ intermediates: true, idempotent: true });
     const outFile = new File(dir, `cohealth-flyover-${Date.now()}.mp4`);
     let sessionId: string | null = null;
 
     try {
-      const session = await ReplayEncoder.begin({ path: outFile.uri, width: WIDTH, height: HEIGHT, fps: FPS });
+      const session = await ReplayEncoder.begin({ path: outFile.uri, width: 720, height: 1280, fps: FPS });
       sessionId = session.id;
 
       for (let i = 0; i < TOTAL_FRAMES; i++) {
@@ -273,20 +286,36 @@ export function Flyover3DModal({
         const p = i / (TOTAL_FRAMES - 1);
         progressRef.current = p;
         setProgress(p);
-        send({ type: 'seek', progress: p });
-        await new Promise((r) => setTimeout(r, 90));
-        const frameUri = await captureRef(captureViewRef, {
-          format: 'jpg',
-          quality: 0.9,
-          width: WIDTH,
-          height: HEIGHT,
-          result: 'tmpfile',
+        const snap = statsForProgress(p);
+        const items = enabledStats.map((k) => ({ label: snap[k].label, value: snap[k].value }));
+
+        const dataUrl = await new Promise<string>((resolve, reject) => {
+          const timer = setTimeout(() => {
+            if (frameWaiterRef.current) {
+              frameWaiterRef.current = null;
+              reject(new Error('Timed out waiting for WebGL frame.'));
+            }
+          }, 5000);
+          frameWaiterRef.current = {
+            resolve: (u) => {
+              clearTimeout(timer);
+              resolve(u);
+            },
+            reject: (err) => {
+              clearTimeout(timer);
+              reject(err);
+            },
+          };
+          send({ type: 'exportFrame', index: i, progress: p, items, sportName: stats?.sportName || 'CoHealth', is3d: pitch3d });
         });
-        await ReplayEncoder.appendFrame(session.id, frameUri, i);
+
+        const frameFile = new File(dir, `f-${Date.now()}-${i}.jpg`);
+        frameFile.write(base64ToBytes(dataUrl));
+        await ReplayEncoder.appendFrame(session.id, frameFile.uri, i);
         try {
-          new File(frameUri).delete();
+          frameFile.delete();
         } catch {
-          // Ignore temp frame cleanup
+          // Ignore temp cleanup
         }
         setExportPct(Math.round(((i + 1) / TOTAL_FRAMES) * 100));
       }
@@ -300,11 +329,10 @@ export function Flyover3DModal({
         sessionId = null;
       }
     } catch (e) {
-      if (sessionId !== null) {
-        await ReplayEncoder.cancel(sessionId).catch(() => {});
-      }
-      Alert.alert('Export failed', e instanceof Error ? e.message : String(e));
+      if (sessionId !== null) await ReplayEncoder.cancel(sessionId).catch(() => {});
+      appAlert('Export failed', e instanceof Error ? e.message : String(e));
     } finally {
+      frameWaiterRef.current = null;
       send({ type: 'exportEnd' });
       exportingRef.current = false;
       setExporting(false);
@@ -312,29 +340,15 @@ export function Flyover3DModal({
     }
   };
 
-  const pct = Math.round(progress * 100);
-  const totalDistM = stats?.distanceM ?? resampled.totalDist;
-  const liveDistKm = ((totalDistM * progress) / 1000).toFixed(2);
-  const liveTime = stats?.durationS ? fmtDur(stats.durationS * progress) : '--';
-  const liveElev = stats?.ascentM != null ? `${Math.round(stats.ascentM * progress)} m` : '0 m';
-  const livePace = fmtPace(stats?.avgPaceSecPerKm);
-  const liveHr = stats?.avgHr ? `${Math.round(stats.avgHr)} bpm` : '--';
-
-  const statValues: Record<StatKey, { label: string; value: string; icon: keyof typeof Ionicons.glyphMap }> = {
-    distance: { label: 'Distance', value: `${liveDistKm} km`, icon: 'map-outline' },
-    time: { label: 'Time', value: liveTime, icon: 'time-outline' },
-    pace: { label: 'Avg pace', value: livePace, icon: 'speedometer-outline' },
-    elevation: { label: 'Elevation', value: liveElev, icon: 'trending-up-outline' },
-    hr: { label: 'Avg HR', value: liveHr, icon: 'heart-outline' },
-  };
-
   if (!visible) return null;
+
+  const pct = Math.round(progress * 100);
+  const statValues = statsForProgress(progress);
 
   return (
     <Modal visible={visible} animationType="slide" statusBarTranslucent onRequestClose={onClose}>
       <View style={styles.root}>
-        {/* Capture Container: WebGL 3D Terrain Map + Live Custom Stats Overlay */}
-        <View ref={captureViewRef} collapsable={false} style={styles.captureFrame}>
+        <View style={styles.captureFrame}>
           {track.length >= 2 && !loadError ? (
             <WebView
               key={reloadKey}
@@ -380,7 +394,6 @@ export function Flyover3DModal({
             </View>
           ) : null}
 
-          {/* Custom Display Stats Overlay with adaptive icons */}
           {enabledStats.length > 0 ? (
             <View pointerEvents="none" style={[styles.statsBanner, { top: Math.max(insets.top, 12) + 56 }]}>
               <View style={styles.statsBrand}>
@@ -407,7 +420,6 @@ export function Flyover3DModal({
           ) : null}
         </View>
 
-        {/* Top Bar: Close + 4 Map Modes + 2D/3D Toggle */}
         {!exporting ? (
           <View style={[styles.topBar, { paddingTop: Math.max(insets.top, 12) + 6 }]}>
             <PressableScale
@@ -448,7 +460,6 @@ export function Flyover3DModal({
           </View>
         ) : null}
 
-        {/* Floating Re-Follow Button when user manually pans/orbits */}
         {!follow && !exporting ? (
           <PressableScale
             accessibilityRole="button"
@@ -460,7 +471,6 @@ export function Flyover3DModal({
           </PressableScale>
         ) : null}
 
-        {/* Custom Display Stats Picker Popover */}
         {statsOpen && !exporting ? (
           <View style={[styles.statsPopover, { bottom: Math.max(insets.bottom, 16) + 168 }]}>
             <Text style={[styles.popoverTitle, { fontFamily: fonts.bold }]}>Display stats</Text>
@@ -472,11 +482,11 @@ export function Flyover3DModal({
                     key={opt.key}
                     onPress={() => toggleStat(opt.key)}
                     style={[styles.statChip, on && styles.statChipActive]}>
-                    <Ionicons name={opt.icon} size={13} color={on ? HW.onPrimary : HW.text} />
+                    <Ionicons name={opt.icon} size={13} color={on ? HW.onPrimary : '#FFFFFF'} />
                     <Text
                       style={[
                         styles.statChipText,
-                        { color: on ? HW.onPrimary : HW.text, fontFamily: on ? fonts.bold : fonts.medium },
+                        { color: on ? HW.onPrimary : '#FFFFFF', fontFamily: on ? fonts.bold : fonts.medium },
                       ]}>
                       {opt.label}
                     </Text>
@@ -487,7 +497,6 @@ export function Flyover3DModal({
           </View>
         ) : null}
 
-        {/* Bottom HUD */}
         <View style={[styles.bottomHud, { paddingBottom: Math.max(insets.bottom, 16) + 8 }]}>
           <View style={styles.hudCard}>
             <View style={styles.progressTrack}>
@@ -497,7 +506,7 @@ export function Flyover3DModal({
               <View style={styles.hudControls}>
                 <ActivityIndicator color={HW.primary} />
                 <View style={styles.pctWrap}>
-                  <Text style={[styles.hudTitle, { fontFamily: fonts.bold }]}>Exporting MP4 video…</Text>
+                  <Text style={[styles.hudTitle, { fontFamily: fonts.bold }]}>Exporting 9:16 MP4…</Text>
                   <Text style={[styles.hudSub, { fontFamily: fonts.numeral }]}>{exportPct}%</Text>
                 </View>
                 <PressableScale
@@ -518,14 +527,12 @@ export function Flyover3DModal({
                     style={styles.playBtn}>
                     <Ionicons name={playing ? 'pause' : 'play'} size={22} color={HW.onPrimary} />
                   </PressableScale>
-
                   <View style={styles.pctWrap}>
                     <Text style={[styles.hudTitle, { fontFamily: fonts.bold }]}>
                       {pitch3d ? '3D Terrain Flyover' : '2D Flyover'}
                     </Text>
                     <Text style={[styles.hudSub, { fontFamily: fonts.numeral }]}>{pct}%</Text>
                   </View>
-
                   <View style={styles.speedRow}>
                     {SPEEDS.map((s) => {
                       const active = speed === s;
@@ -537,7 +544,7 @@ export function Flyover3DModal({
                           <Text
                             style={[
                               styles.speedText,
-                              { color: active ? HW.onPrimary : HW.text, fontFamily: fonts.bold },
+                              { color: active ? HW.onPrimary : '#FFFFFF', fontFamily: fonts.bold },
                             ]}>
                             {s}x
                           </Text>
@@ -546,7 +553,6 @@ export function Flyover3DModal({
                     })}
                   </View>
                 </View>
-
                 <View style={styles.actionRow}>
                   <PressableScale
                     onPress={() => setStatsOpen((o) => !o)}
@@ -560,7 +566,6 @@ export function Flyover3DModal({
                       Stats ({enabledStats.length})
                     </Text>
                   </PressableScale>
-
                   <PressableScale
                     disabled={!ready}
                     onPress={() => void handleExportVideo()}
@@ -585,7 +590,7 @@ const styles = StyleSheet.create({
   captureFrame: { flex: 1, position: 'relative' },
   map: { flex: 1, backgroundColor: '#000000' },
   fallback: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 24 },
-  fallbackText: { color: HW.textMuted, fontSize: 14, textAlign: 'center' },
+  fallbackText: { color: '#A1A1A6', fontSize: 14, textAlign: 'center' },
   retryBtn: { backgroundColor: HW.primary, paddingHorizontal: 18, paddingVertical: 9, borderRadius: 999, marginTop: 4 },
   loadingOverlay: {
     ...StyleSheet.absoluteFill,
@@ -687,16 +692,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 999,
-    backgroundColor: HW.surfaceHigh,
+    backgroundColor: '#2C2C2E',
   },
   statChipActive: { backgroundColor: HW.primary },
   statChipText: { fontSize: 12 },
-  bottomHud: {
-    position: 'absolute',
-    left: HW_SPACE.md,
-    right: HW_SPACE.md,
-    bottom: 0,
-  },
+  bottomHud: { position: 'absolute', left: HW_SPACE.md, right: HW_SPACE.md, bottom: 0 },
   hudCard: {
     backgroundColor: 'rgba(18,18,22,0.92)',
     borderRadius: HW_RADIUS.card,
@@ -705,12 +705,7 @@ const styles = StyleSheet.create({
     padding: HW_SPACE.md,
     gap: 10,
   },
-  progressTrack: {
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    overflow: 'hidden',
-  },
+  progressTrack: { height: 4, borderRadius: 2, backgroundColor: 'rgba(255,255,255,0.18)', overflow: 'hidden' },
   progressFill: { height: 4, backgroundColor: HW.primary },
   hudControls: { flexDirection: 'row', alignItems: 'center', gap: HW_SPACE.md },
   playBtn: {
@@ -723,9 +718,9 @@ const styles = StyleSheet.create({
   },
   pctWrap: { flex: 1, gap: 2 },
   hudTitle: { color: '#FFFFFF', fontSize: 14, lineHeight: 18 },
-  hudSub: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
+  hudSub: { color: '#A1A1A6', fontSize: 12, lineHeight: 16 },
   speedRow: { flexDirection: 'row', gap: 6 },
-  speedBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: HW.surfaceHigh },
+  speedBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: '#2C2C2E' },
   speedBtnActive: { backgroundColor: HW.primary },
   speedText: { fontSize: 12, lineHeight: 16 },
   actionRow: { flexDirection: 'row', gap: 8 },
@@ -737,7 +732,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingVertical: 9,
     borderRadius: 12,
-    backgroundColor: HW.surfaceHigh,
+    backgroundColor: '#2C2C2E',
   },
   actionPillActive: { backgroundColor: HW.primary },
   exportPill: {
