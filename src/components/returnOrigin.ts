@@ -65,7 +65,7 @@ export function openSettingsFromTab(router: { push: (href: Href) => void }, href
   router.push(href);
 }
 
-/** Opens any cross-tab route (e.g. `/workouts/records`, `/routes/loop`, `/watch/sensors`, `/reports`) so Back returns directly to `originTab`. */
+/** Opens any cross-tab route (e.g. `/workouts/records`, `/routes/loop`, `/watch/sensors`, `/reports`) so Back returns directly to `originTab`. Defaults to `withAnchor: true` so the target stack always keeps its root `index`. */
 export function openCrossTab(
   router: Pick<AppRouter, 'push'>,
   href: Href,
@@ -75,6 +75,5 @@ export function openCrossTab(
   const path = typeof href === 'string' ? href : href.pathname;
   const { group, entry } = parseCrossTabHref(path);
   currentOrigin = { tab: originTab, entry, group };
-  if (options !== undefined) router.push(href, options);
-  else router.push(href);
+  router.push(href, options ?? { withAnchor: true });
 }

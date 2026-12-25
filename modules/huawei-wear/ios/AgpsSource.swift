@@ -259,14 +259,14 @@ public enum EphemerisNet {
     public static let ltoHost = "https://gllto.glpals.com"
     public static let ltoPath = "/7day/v6/latest/lto.dat"
 
-    /// JoyoFit's own server (server/src/agps.ts); the experimental files below come from there, each only with its switch on.
-    public static let apiBase = "https://api.fit.joyorogo.com"
+    /// External JoyoFit AGPS server removed so CoHealth never calls JoyoRogo servers.
+    public static let apiBase = ""
 
-    /// The experimental HW_AGNSS file built from BKG's open broadcast ephemeris.
-    public static let agnssUrl = apiBase + "/v1/agps/hw-agnss"
+    /// Disabled: non-https URI causes EphemerisNet.get to refuse immediately while keeping unit-test keys distinct.
+    public static let agnssUrl = "disabled://hw-agnss"
 
-    /// The experimental HW_PGNSS_PRED bundle (six files, `PgnssBundle`) built from public data.
-    public static let pgnssUrl = apiBase + "/v1/agps/hw-pgnss"
+    /// Disabled: non-https URI causes EphemerisNet.get to refuse immediately while keeping unit-test keys distinct.
+    public static let pgnssUrl = "disabled://hw-pgnss"
 
     private static let readTimeoutSec: TimeInterval = 30
     private static let resourceTimeoutSec: TimeInterval = TimeInterval(AgpsPolicy.downloadTimeoutMs / 1000)

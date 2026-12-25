@@ -2,16 +2,23 @@ import Storage from 'expo-sqlite/kv-store';
 import { useCallback, useEffect, useState } from 'react';
 
 import {
+  CARD_HEIGHT_MAX_PX,
+  CARD_HEIGHT_MIN_PX,
+  CARD_HEIGHT_PX,
+  clampCardHeightPx,
   DEFAULT_CARD_SIZES,
   DEFAULT_TODAY_CARDS,
   getCardSize,
   isDefaultTodayCards,
   moveTodayCard,
+  moveTodayCardTo,
   parseTodayCards,
+  resolveCardHeightPx,
   setTodayCardHidden,
   setTodayCardSize,
   TODAY_CARD_IDS,
   TODAY_CARD_LABELS,
+  TODAY_CARD_META,
   type CardHeight,
   type CardSpan,
   type TodayCardId,
@@ -20,16 +27,23 @@ import {
 } from './todayCards';
 
 export {
+  CARD_HEIGHT_MAX_PX,
+  CARD_HEIGHT_MIN_PX,
+  CARD_HEIGHT_PX,
+  clampCardHeightPx,
   DEFAULT_CARD_SIZES,
   DEFAULT_TODAY_CARDS,
   getCardSize,
   isDefaultTodayCards,
   moveTodayCard,
+  moveTodayCardTo,
   parseTodayCards,
+  resolveCardHeightPx,
   setTodayCardHidden,
   setTodayCardSize,
   TODAY_CARD_IDS,
   TODAY_CARD_LABELS,
+  TODAY_CARD_META,
   type CardHeight,
   type CardSpan,
   type TodayCardId,
@@ -81,6 +95,10 @@ export function useTodayCards() {
     writeStore(moveTodayCard(readStore(), id, delta));
   }, []);
 
+  const moveTo = useCallback((id: TodayCardId, toIndex: number) => {
+    writeStore(moveTodayCardTo(readStore(), id, toIndex));
+  }, []);
+
   const setSize = useCallback((id: TodayCardId, patch: Partial<TodayCardSize>) => {
     writeStore(setTodayCardSize(readStore(), id, patch));
   }, []);
@@ -89,5 +107,5 @@ export function useTodayCards() {
     writeStore(DEFAULT_TODAY_CARDS);
   }, []);
 
-  return { prefs, setHidden, move, setSize, reset };
+  return { prefs, setHidden, move, moveTo, setSize, reset };
 }

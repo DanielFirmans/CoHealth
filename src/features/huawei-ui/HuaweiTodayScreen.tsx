@@ -31,7 +31,7 @@ import { HuaweiWear, type CycleOverview } from '@/wear';
 
 import { HwCard, HwHeader, HwModal, HwPrimaryButton, HwScreen, HwTripleRing } from './components';
 import { HuaweiTodayShareModal } from './HuaweiTodayShareModal';
-import { getCardSize, useTodayCards, type CardHeight, type TodayCardId } from './todayCardsStore';
+import { getCardSize, resolveCardHeightPx, useTodayCards, type CardHeight, type TodayCardId } from './todayCardsStore';
 import { formatHoursMins, HW, HW_RADIUS, HW_SPACE } from './tokens';
 
 const HERO_TICK_MS = 5_000;
@@ -53,10 +53,10 @@ function classifyEmotion(val: number): EmotionTone {
   return 'neutral';
 }
 
-function heightMinPx(h: CardHeight): number | undefined {
-  if (h === 'compact') return 92;
-  if (h === 'standard') return 126;
-  return 184;
+function heightTierOf(px: number): CardHeight {
+  if (px < 112) return 'compact';
+  if (px >= 165) return 'tall';
+  return 'standard';
 }
 
 /** Mini cyan-to-green GPS route SVG with orange start dot & green end dot (Huawei Health Exercise records style). */
@@ -78,8 +78,10 @@ function MiniRoutePreview({ points }: { points: readonly RoutePt[] }) {
     if (p.lon < minLon) minLon = p.lon;
     if (p.lon > maxLon) maxLon = p.lon;
   }
+  const meanLat = (minLat + maxLat) / 2;
+  const cosLat = Math.max(0.1, Math.cos((meanLat * Math.PI) / 180));
   const dLat = Math.max(1e-5, maxLat - minLat);
-  const dLon = Math.max(1e-5, maxLon - minLon);
+  const dLon = Math.max(1e-5, (maxLon - minLon) * cosLat);
   const W = 120;
   const H = 96;
   const PAD = 14;
@@ -87,7 +89,7 @@ function MiniRoutePreview({ points }: { points: readonly RoutePt[] }) {
   const offsetX = (W - dLon * scale) / 2;
   const offsetY = (H - dLat * scale) / 2;
   const project = (p: RoutePt) => ({
-    x: offsetX + (p.lon - minLon) * scale,
+    x: offsetX + (p.lon - minLon) * cosLat * scale,
     y: H - (offsetY + (p.lat - minLat) * scale),
   });
   const projected = points.map(project);
@@ -263,11 +265,18 @@ export function HuaweiTodayScreen() {
       }
       if (latest) {
         try {
-          const pts = await db.getAllAsync<RoutePt>(
-            'SELECT lat, lon FROM workout_points WHERE workout_id = ? AND lat IS NOT NULL AND lon IS NOT NULL ORDER BY ts LIMIT 240',
+          const rawPts = await db.getAllAsync<RoutePt>(
+            'SELECT lat, lon FROM workout_points WHERE workout_id = ? AND lat IS NOT NULL AND lon IS NOT NULL ORDER BY ts',
             latest.id,
           );
-          setLatestRoute(pts);
+          const valid = rawPts.filter(
+            (p) => Number.isFinite(p.lat) && Number.isFinite(p.lon) && !(p.lat === 0 && p.lon === 0) && !(p.lat === 90 && p.lon === -80),
+          );
+          setLatestRoute(
+            valid.length <= 240
+              ? valid
+              : Array.from({ length: 240 }, (_, i) => valid[Math.round((i * (valid.length - 1)) / 239)]!),
+          );
         } catch {
           setLatestRoute([]);
         }
@@ -415,11 +424,11 @@ export function HuaweiTodayScreen() {
     return `${dt.getMonth() + 1}/${dt.getDate()}`;
   };
 
-  const renderCard = (id: TodayCardId, half: boolean, height: CardHeight): ReactNode => {
-    const minHeight = heightMinPx(height);
+  const renderCard = (id: TodayCardId, half: boolean, minHeight: number): ReactNode => {
+    const height: CardHeight = heightTierOf(minHeight);
     const cardStyle: ViewStyle[] = [
       ...(half ? [styles.gridCard] : []),
-      ...(minHeight ? [{ minHeight, justifyContent: 'space-between' as const }] : []),
+      { minHeight, justifyContent: 'space-between' as const },
     ];
 
     switch (id) {
@@ -773,12 +782,12 @@ export function HuaweiTodayScreen() {
         block.kind === 'grid' ? (
           <View key={`grid-${idx}`} style={styles.grid}>
             {block.ids.map((id) => (
-              <Fragment key={id}>{renderCard(id, true, getCardSize(todayCards, id).height)}</Fragment>
+              <Fragment key={id}>{renderCard(id, true, resolveCardHeightPx(getCardSize(todayCards, id)))}</Fragment>
             ))}
           </View>
         ) : (
           <Fragment key={block.ids[0]}>
-            {renderCard(block.ids[0], false, getCardSize(todayCards, block.ids[0]).height)}
+            {renderCard(block.ids[0], false, resolveCardHeightPx(getCardSize(todayCards, block.ids[0])))}
           </Fragment>
         ),
       )}

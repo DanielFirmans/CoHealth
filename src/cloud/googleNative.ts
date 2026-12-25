@@ -10,8 +10,8 @@
  * This file is pure (no React Native imports) so the selection / fallback logic is unit-tested.
  */
 
-/** Web OAuth client of the Cloud project `joyorogo`; equals the server's GOOGLE_CLIENT_ID. Public by nature. */
-export const GOOGLE_WEB_CLIENT_ID = '915036968874-0ne1edkq0laljg6cdlnksor1hqpj9gfr.apps.googleusercontent.com';
+/** Disconnected from JoyoRogo: CoHealth does not ship JoyoRogo's Google OAuth client ID. */
+export const GOOGLE_WEB_CLIENT_ID = '';
 
 /** ApiException.DEVELOPER_ERROR: package + signing SHA-1 are not registered as an Android OAuth client. */
 export const DEVELOPER_ERROR_CODE = '10';

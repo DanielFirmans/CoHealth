@@ -87,6 +87,16 @@ describe('geo', () => {
     expect(fixes.length).toBeGreaterThan(5);
     expect(fixes[0].dist).toBe(0);
   });
+
+  it('keeps an established route when sustained speed exceeds the foot threshold', () => {
+    const pts = [];
+    for (let i = 0; i < 10; i++) pts.push(row(i, { lat: -6.2 + (4 * i) / 111_195, lon: 106.8 }));
+    for (let i = 1; i <= 15; i++) pts.push(row(9 + i, { lat: -6.2 + (36 + 18 * i) / 111_195, lon: 106.8 }));
+    const fixes = cleanFixes(pts, 'run');
+    expect(fixes[0].ts).toBe(0);
+    expect(fixes.length).toBeGreaterThan(18);
+    expect(fixes.at(-1)!.dist).toBeGreaterThan(280);
+  });
 });
 
 describe('constant 5:00/km run', () => {

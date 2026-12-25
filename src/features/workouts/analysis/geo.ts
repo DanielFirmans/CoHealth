@@ -53,7 +53,7 @@ export function isValidFix(lat: number | null, lon: number | null): lat is numbe
  * A fix is a teleport when reaching it from the last kept fix would take more than 12 m/s on foot, 30 m/s otherwise.
  */
 export function cleanFixes(points: readonly RawFix[], kind: SportKind): CleanFix[] {
-  const limit = kind === 'run' || kind === 'walk' ? MAX_FOOT_SPEED_MS : MAX_SPEED_MS;
+  let limit = kind === 'run' || kind === 'walk' ? MAX_FOOT_SPEED_MS : MAX_SPEED_MS;
   const out: CleanFix[] = [];
   let lastTs = -Infinity;
   let rejects = 0;
@@ -72,8 +72,14 @@ export function cleanFixes(points: readonly RawFix[], kind: SportKind): CleanFix
     if (d / (p.ts - prev.ts) > limit) {
       rejects += 1;
       if (rejects < MAX_CONSECUTIVE_REJECTS) continue;
-      out.length = 0;
-      out.push({ ts: p.ts, lat, lon, dist: 0 });
+      if (out.length === 1) {
+        // The very first fix was the outlier: restart from the current fix.
+        out[0] = { ts: p.ts, lat, lon, dist: 0 };
+      } else {
+        // Sustained travel faster than the foot threshold is not a single glitch: keep the route and allow fast speeds.
+        limit = Math.max(limit, MAX_SPEED_MS);
+        out.push({ ts: p.ts, lat, lon, dist: prev.dist + d });
+      }
       rejects = 0;
       continue;
     }

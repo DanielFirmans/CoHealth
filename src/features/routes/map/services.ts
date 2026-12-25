@@ -7,7 +7,7 @@ import Constants from 'expo-constants';
 import { createGeocodeClient } from '@/features/routes/map/geocodeClient';
 import { createRoutingClient } from '@/features/routes/map/routingClient';
 
-const APP_URL = 'https://joyofit.app';
+const APP_URL = 'https://github.com/Firmansxz/CoHealth';
 
 export const userAgent = `CoHealth/${Constants.expoConfig?.version ?? '1.0'} (${APP_URL})`;
 

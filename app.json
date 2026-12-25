@@ -2,7 +2,7 @@
   "expo": {
     "name": "CoHealth",
     "slug": "cohealth",
-    "version": "1.4.2",
+    "version": "1.4.3",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "scheme": "joyofit",
@@ -114,7 +114,6 @@
     },
     "android": {
       "package": "com.cowei.app",
-      "googleServicesFile": "./google-services.json",
       "allowBackup": false,
       "adaptiveIcon": {
         "backgroundColor": "#000000",
@@ -519,9 +518,7 @@
       ],
       "@bacons/apple-targets"
     ],
-    "extra": {
-      "facebookAppId": "1016598258111944"
-    },
+    "extra": {},
     "runtimeVersion": {
       "policy": "fingerprint"
     },

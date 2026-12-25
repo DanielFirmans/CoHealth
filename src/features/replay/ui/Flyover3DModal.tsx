@@ -1,22 +1,22 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { CameraRef, MapProps, ViewStateChangeEvent } from '@maplibre/maplibre-react-native';
 import { Directory, File, Paths } from 'expo-file-system';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ActivityIndicator, Alert, Modal, StyleSheet, Text, View, type NativeSyntheticEvent } from 'react-native';
+import { ActivityIndicator, Alert, Modal, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { captureRef } from 'react-native-view-shot';
+import { WebView, type WebViewMessageEvent } from 'react-native-webview';
 
 import { PressableScale } from '@/components/PressableScale';
-import { resolveMapStyle } from '@/features/bikecomputer/map/style';
 import { CoHealthRingLogo } from '@/features/huawei-ui/components';
 import { HW, HW_RADIUS, HW_SPACE } from '@/features/huawei-ui/tokens';
 import { MAP_MODES, useMapMode } from '@/features/map/mapModeStore';
 import { shareVideoFile } from '@/features/replay/shareVideo';
-import { loadMapLibre } from '@/features/routes/map/maplibre';
 import type { LatLon } from '@/features/workouts/analysis/types';
 import { useTheme } from '@/theme';
 
 import ReplayEncoder from '../../../../modules/replay-encoder';
+
+import { buildFlyoverHtml } from './flyoverHtml';
 
 const SPEEDS = [1, 2, 4] as const;
 const BASE_DURATION_MS = 22_000;
@@ -32,12 +32,12 @@ export interface FlyoverStats {
 
 type StatKey = 'distance' | 'time' | 'pace' | 'elevation' | 'hr';
 
-const ALL_STAT_OPTIONS: readonly { key: StatKey; label: string }[] = [
-  { key: 'distance', label: 'Distance' },
-  { key: 'time', label: 'Time' },
-  { key: 'pace', label: 'Pace' },
-  { key: 'elevation', label: 'Elevation' },
-  { key: 'hr', label: 'Heart rate' },
+const ALL_STAT_OPTIONS: readonly { key: StatKey; label: string; icon: keyof typeof Ionicons.glyphMap }[] = [
+  { key: 'distance', label: 'Distance', icon: 'map-outline' },
+  { key: 'time', label: 'Time', icon: 'time-outline' },
+  { key: 'pace', label: 'Pace', icon: 'speedometer-outline' },
+  { key: 'elevation', label: 'Elevation', icon: 'trending-up-outline' },
+  { key: 'hr', label: 'Heart rate', icon: 'heart-outline' },
 ];
 
 function haversineM(a: LatLon, b: LatLon): number {
@@ -50,29 +50,14 @@ function haversineM(a: LatLon, b: LatLon): number {
   return 2 * R * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
 }
 
-function bearingBetween(a: LatLon, b: LatLon): number {
-  const lat1 = (a[0] * Math.PI) / 180;
-  const lat2 = (b[0] * Math.PI) / 180;
-  const dLon = ((b[1] - a[1]) * Math.PI) / 180;
-  const y = Math.sin(dLon) * Math.cos(lat2);
-  const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLon);
-  return ((Math.atan2(y, x) * 180) / Math.PI + 360) % 360;
-}
-
-function lerpAngle(from: number, to: number, alpha: number): number {
-  let diff = ((to - from + 540) % 360) - 180;
-  return (from + diff * alpha + 360) % 360;
-}
-
 interface ResampledTrack {
   points: LatLon[];
-  cumDist: number[];
   totalDist: number;
 }
 
-function buildUniformTrack(raw: readonly LatLon[], targetCount = 320): ResampledTrack {
+function buildUniformTrack(raw: readonly LatLon[], targetCount = 360): ResampledTrack {
   if (raw.length < 2) {
-    return { points: [...raw], cumDist: raw.map(() => 0), totalDist: 0 };
+    return { points: [...raw], totalDist: 0 };
   }
   const cum: number[] = [0];
   for (let i = 1; i < raw.length; i++) {
@@ -80,36 +65,21 @@ function buildUniformTrack(raw: readonly LatLon[], targetCount = 320): Resampled
   }
   const totalDist = cum[cum.length - 1] ?? 0;
   if (totalDist <= 0) {
-    return { points: [...raw.slice(0, targetCount)], cumDist: raw.slice(0, targetCount).map(() => 0), totalDist: 0 };
+    return { points: [...raw.slice(0, targetCount)], totalDist: 0 };
   }
   const count = Math.min(targetCount, Math.max(60, raw.length));
   const points: LatLon[] = [];
-  const cumDist: number[] = [];
   let seg = 0;
   for (let i = 0; i < count; i++) {
     const d = (totalDist * i) / (count - 1);
     while (seg < cum.length - 2 && cum[seg + 1]! < d) seg++;
-    const segLen = (cum[seg + 1]! - cum[seg]!) || 1;
+    const segLen = cum[seg + 1]! - cum[seg]! || 1;
     const f = Math.max(0, Math.min(1, (d - cum[seg]!) / segLen));
     const a = raw[seg]!;
     const b = raw[seg + 1]!;
     points.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
-    cumDist.push(d);
   }
-  return { points, cumDist, totalDist };
-}
-
-function samplePointAt(track: readonly LatLon[], progress: number): { point: LatLon; idx: number; lookAhead: LatLon } {
-  const maxIdx = Math.max(0, track.length - 1);
-  const exact = Math.max(0, Math.min(maxIdx, progress * maxIdx));
-  const lo = Math.floor(exact);
-  const hi = Math.min(maxIdx, lo + 1);
-  const frac = exact - lo;
-  const a = track[lo]!;
-  const b = track[hi]!;
-  const point: LatLon = [a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac];
-  const lookAhead = track[Math.min(maxIdx, lo + 6)]!;
-  return { point, idx: lo, lookAhead };
+  return { points, totalDist };
 }
 
 function fmtDur(sec: number): string {
@@ -128,12 +98,13 @@ function fmtPace(secPerKm: number | null | undefined): string {
 }
 
 /**
- * Strava-style interactive 3D/2D Flyover Replay modal:
- * - True 3D DEM terrain + hillshade in 3D mode (toggleable 2D / 3D)
- * - Smooth requestAnimationFrame distance-resampled motion + smoothed bearing
+ * Strava-style interactive 3D/2D Flyover Replay modal powered by MapLibre GL JS (WebGL) inside WebView:
+ * - Real 3D DEM mountain terrain extrusion via AWS Terrarium tiles (free, no API key)
+ * - OpenFreeMap vector styles (`liberty` with 3D buildings / `dark`) + Esri Satellite & Hybrid
+ * - Smooth 60fps requestAnimationFrame camera animation inside WebView
  * - Free pan/zoom/orbit camera when dragged manually + floating `Follow` button to re-lock
- * - Customizable live HUD display stats (`Distance`, `Time`, `Pace`, `Elevation`, `Heart rate`)
- * - Direct MP4 Video Export via native `ReplayEncoder` (`MediaCodec` + `MediaMuxer`)
+ * - Customizable live HUD display stats with adaptive icons (`Distance`, `Time`, `Pace`, `Elevation`, `Heart rate`)
+ * - MP4 Video Export via native `ReplayEncoder` (`MediaCodec` + `MediaMuxer`)
  */
 export function Flyover3DModal({
   visible,
@@ -149,8 +120,7 @@ export function Flyover3DModal({
   const insets = useSafeAreaInsets();
   const { fonts } = useTheme();
   const { mode, setMode, pitch3d, togglePitch3d } = useMapMode();
-  const maplibre = loadMapLibre();
-  const cameraRef = useRef<CameraRef>(null);
+  const webRef = useRef<WebView>(null);
   const captureViewRef = useRef<View>(null);
 
   const resampled = useMemo(() => buildUniformTrack(segments.flat()), [segments]);
@@ -164,118 +134,106 @@ export function Flyover3DModal({
   const [enabledStats, setEnabledStats] = useState<StatKey[]>(['distance', 'time', 'pace', 'elevation']);
   const [exporting, setExporting] = useState(false);
   const [exportPct, setExportPct] = useState(0);
+  const [ready, setReady] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const progressRef = useRef(0);
-  const bearingRef = useRef(0);
-  const followRef = useRef(true);
   const exportingRef = useRef(false);
 
-  useEffect(() => {
-    followRef.current = follow;
-  }, [follow]);
-
+  // Build HTML only when opening, track changes, or retrying — style/3D/playback changes go over postMessage.
+  const initialModeRef = useRef(mode);
+  const initialPitchRef = useRef(pitch3d);
+  const initialSpeedRef = useRef(speed);
   useEffect(() => {
     if (visible) {
+      initialModeRef.current = mode;
+      initialPitchRef.current = pitch3d;
+      initialSpeedRef.current = speed;
       progressRef.current = 0;
       setProgress(0);
       setPlaying(true);
       setFollow(true);
-      followRef.current = true;
       setStatsOpen(false);
-      if (track.length >= 2) {
-        bearingRef.current = bearingBetween(track[0]!, track[Math.min(track.length - 1, 5)]!);
-      }
+      setReady(false);
+      setLoadError(null);
     }
-  }, [visible, track]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible, track, reloadKey]);
 
-  const moveCameraTo = useCallback(
-    (p: number, durationMs = 0) => {
-      if (track.length < 2) return;
-      const { point, lookAhead } = samplePointAt(track, p);
-      if (lookAhead[0] !== point[0] || lookAhead[1] !== point[1]) {
-        const targetB = bearingBetween(point, lookAhead);
-        bearingRef.current = lerpAngle(bearingRef.current, targetB, 0.14);
-      }
-      try {
-        cameraRef.current?.easeTo({
-          center: [point[1], point[0]],
-          zoom: pitch3d ? 15.6 : 15.2,
-          pitch: pitch3d ? 58 : 0,
-          bearing: pitch3d ? bearingRef.current : 0,
-          duration: durationMs,
-        });
-      } catch {
-        // Camera initializing
-      }
-    },
-    [track, pitch3d],
+  const html = useMemo(
+    () =>
+      track.length >= 2
+        ? buildFlyoverHtml({
+            track,
+            mode: initialModeRef.current,
+            pitch3d: initialPitchRef.current,
+            accentColor: HW.primary,
+            initialSpeed: initialSpeedRef.current,
+            baseDurationMs: BASE_DURATION_MS,
+            autoPlay: true,
+          })
+        : '',
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [track, visible, reloadKey],
   );
 
-  // Smooth requestAnimationFrame loop driving interpolated progress & camera updates.
+  const send = useCallback((msg: Record<string, unknown>) => {
+    webRef.current?.postMessage(JSON.stringify(msg));
+  }, []);
+
   useEffect(() => {
-    if (!visible || !playing || exporting || track.length < 2) return;
-    let rafId = 0;
-    let lastTs = 0;
-    let lastStateTs = 0;
-    let lastCamTs = 0;
+    if (ready) send({ type: 'mode', mode });
+  }, [mode, ready, send]);
 
-    const tick = (ts: number) => {
-      if (lastTs === 0) lastTs = ts;
-      const dt = Math.min(80, ts - lastTs);
-      lastTs = ts;
-      const next = Math.min(1, progressRef.current + (dt * speed) / BASE_DURATION_MS);
-      progressRef.current = next;
-
-      // Update React marker/HUD at ~30fps and MapLibre camera smoothly every ~32ms without overlapping easeTo fights.
-      if (ts - lastStateTs >= 32 || next >= 1) {
-        lastStateTs = ts;
-        setProgress(next);
-      }
-      if (followRef.current && (ts - lastCamTs >= 40 || next >= 1)) {
-        lastCamTs = ts;
-        moveCameraTo(next, 35);
-      }
-
-      if (next >= 1) {
-        setPlaying(false);
-        return;
-      }
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, [visible, playing, exporting, speed, track.length, moveCameraTo]);
-
-  // Adjust pitch smoothly when user toggles 2D/3D without forcing center if !follow.
   useEffect(() => {
-    if (!visible || track.length < 2) return;
-    if (followRef.current) {
-      moveCameraTo(progressRef.current, 350);
-    } else {
-      try {
-        (cameraRef.current as unknown as { easeTo?: (o: Record<string, unknown>) => void } | null)?.easeTo?.({
-          pitch: pitch3d ? 58 : 0,
-          bearing: pitch3d ? bearingRef.current : 0,
-          duration: 350,
-        });
-      } catch {
-        // Camera initializing
-      }
-    }
-  }, [pitch3d, visible, track.length, moveCameraTo]);
+    if (ready) send({ type: 'pitch3d', pitch3d });
+  }, [pitch3d, ready, send]);
 
-  const handleRegionChange = (event: NativeSyntheticEvent<ViewStateChangeEvent>) => {
-    if (event.nativeEvent.userInteraction && followRef.current) {
-      followRef.current = false;
-      setFollow(false);
+  useEffect(() => {
+    if (ready) send({ type: 'speed', speed });
+  }, [speed, ready, send]);
+
+  const handleMessage = (event: WebViewMessageEvent) => {
+    try {
+      const msg = JSON.parse(event.nativeEvent.data) as {
+        type?: string;
+        progress?: number;
+        done?: boolean;
+        follow?: boolean;
+        message?: string;
+      };
+      if (msg.type === 'ready') {
+        setReady(true);
+        setLoadError(null);
+      } else if (msg.type === 'progress' && typeof msg.progress === 'number') {
+        progressRef.current = msg.progress;
+        setProgress(msg.progress);
+        if (msg.done) setPlaying(false);
+      } else if (msg.type === 'followChange' && typeof msg.follow === 'boolean') {
+        setFollow(msg.follow);
+      } else if (msg.type === 'error') {
+        setLoadError(msg.message ?? 'Failed to initialize 3D map.');
+      }
+    } catch {
+      // Ignore malformed messages
     }
   };
 
+  const togglePlay = () => {
+    if (progressRef.current >= 1) {
+      progressRef.current = 0;
+      setProgress(0);
+      send({ type: 'seek', progress: 0 });
+    }
+    const next = !playing;
+    setPlaying(next);
+    send({ type: next ? 'play' : 'pause' });
+  };
+
   const reFollow = () => {
-    followRef.current = true;
     setFollow(true);
-    moveCameraTo(progressRef.current, 400);
+    send({ type: 'follow', follow: true });
   };
 
   const toggleStat = (key: StatKey) => {
@@ -283,7 +241,7 @@ export function Flyover3DModal({
   };
 
   const handleExportVideo = async () => {
-    if (exportingRef.current || track.length < 2 || !captureViewRef.current) return;
+    if (exportingRef.current || track.length < 2 || !captureViewRef.current || !ready) return;
     const support = await ReplayEncoder.getSupport().catch(() => null);
     if (!support?.available || !support.h264) {
       Alert.alert('Video export unavailable', 'Hardware H.264 video encoder is not available on this device.');
@@ -294,11 +252,11 @@ export function Flyover3DModal({
     setExportPct(0);
     setPlaying(false);
     setStatsOpen(false);
-    followRef.current = true;
     setFollow(true);
+    send({ type: 'exportStart' });
 
     const FPS = 15;
-    const TOTAL_FRAMES = 90; // 6 seconds smooth flyover MP4
+    const TOTAL_FRAMES = 90;
     const WIDTH = 720;
     const HEIGHT = 1280;
     const dir = new Directory(Paths.cache, 'flyover');
@@ -315,9 +273,8 @@ export function Flyover3DModal({
         const p = i / (TOTAL_FRAMES - 1);
         progressRef.current = p;
         setProgress(p);
-        moveCameraTo(p, 0);
-        // Wait briefly for MapLibre TextureView + React HUD to present the frame.
-        await new Promise((r) => setTimeout(r, 75));
+        send({ type: 'seek', progress: p });
+        await new Promise((r) => setTimeout(r, 90));
         const frameUri = await captureRef(captureViewRef, {
           format: 'jpg',
           quality: 0.9,
@@ -348,74 +305,12 @@ export function Flyover3DModal({
       }
       Alert.alert('Export failed', e instanceof Error ? e.message : String(e));
     } finally {
+      send({ type: 'exportEnd' });
       exportingRef.current = false;
       setExporting(false);
       setExportPct(0);
     }
   };
-
-  const resolved = useMemo(
-    () => resolveMapStyle({ theme: 'dark', mode, terrain: pitch3d, ride: false }),
-    [mode, pitch3d],
-  );
-
-  const sampled = track.length >= 2 ? samplePointAt(track, progress) : null;
-  const currentPoint = sampled?.point ?? track[0];
-  const currentIdx = sampled?.idx ?? 0;
-
-  const fullGeoJson = useMemo(
-    () => ({
-      type: 'FeatureCollection' as const,
-      features:
-        track.length >= 2
-          ? [
-              {
-                type: 'Feature' as const,
-                properties: {},
-                geometry: {
-                  type: 'LineString' as const,
-                  coordinates: track.map((p) => [p[1], p[0]]),
-                },
-              },
-            ]
-          : [],
-    }),
-    [track],
-  );
-
-  const progressGeoJson = useMemo(() => {
-    const coords = track.slice(0, Math.max(1, currentIdx + 1)).map((p) => [p[1], p[0]]);
-    if (currentPoint) coords.push([currentPoint[1], currentPoint[0]]);
-    return {
-      type: 'FeatureCollection' as const,
-      features:
-        coords.length >= 2
-          ? [
-              {
-                type: 'Feature' as const,
-                properties: {},
-                geometry: { type: 'LineString' as const, coordinates: coords },
-              },
-            ]
-          : [],
-    };
-  }, [track, currentIdx, currentPoint]);
-
-  const markerGeoJson = useMemo(
-    () => ({
-      type: 'FeatureCollection' as const,
-      features: currentPoint
-        ? [
-            {
-              type: 'Feature' as const,
-              properties: {},
-              geometry: { type: 'Point' as const, coordinates: [currentPoint[1], currentPoint[0]] },
-            },
-          ]
-        : [],
-    }),
-    [currentPoint],
-  );
 
   const pct = Math.round(progress * 100);
   const totalDistM = stats?.distanceM ?? resampled.totalDist;
@@ -425,105 +320,88 @@ export function Flyover3DModal({
   const livePace = fmtPace(stats?.avgPaceSecPerKm);
   const liveHr = stats?.avgHr ? `${Math.round(stats.avgHr)} bpm` : '--';
 
-  const statValues: Record<StatKey, { label: string; value: string }> = {
-    distance: { label: 'Distance', value: `${liveDistKm} km` },
-    time: { label: 'Time', value: liveTime },
-    pace: { label: 'Avg pace', value: livePace },
-    elevation: { label: 'Elevation', value: liveElev },
-    hr: { label: 'Avg HR', value: liveHr },
+  const statValues: Record<StatKey, { label: string; value: string; icon: keyof typeof Ionicons.glyphMap }> = {
+    distance: { label: 'Distance', value: `${liveDistKm} km`, icon: 'map-outline' },
+    time: { label: 'Time', value: liveTime, icon: 'time-outline' },
+    pace: { label: 'Avg pace', value: livePace, icon: 'speedometer-outline' },
+    elevation: { label: 'Elevation', value: liveElev, icon: 'trending-up-outline' },
+    hr: { label: 'Avg HR', value: liveHr, icon: 'heart-outline' },
   };
 
   if (!visible) return null;
 
-  const MapView = maplibre?.Map;
-  const Camera = maplibre?.Camera;
-  const GeoJSONSource = maplibre?.GeoJSONSource;
-  const Layer = maplibre?.Layer;
-
   return (
     <Modal visible={visible} animationType="slide" statusBarTranslucent onRequestClose={onClose}>
       <View style={styles.root}>
-        {/* Capture Container: Map + Live Custom Stats Overlay (captured into MP4 video) */}
+        {/* Capture Container: WebGL 3D Terrain Map + Live Custom Stats Overlay */}
         <View ref={captureViewRef} collapsable={false} style={styles.captureFrame}>
-          {MapView && Camera && GeoJSONSource && Layer && currentPoint ? (
-            <MapView
-              key={resolved.key}
-              androidView="texture"
+          {track.length >= 2 && !loadError ? (
+            <WebView
+              key={reloadKey}
+              ref={webRef}
+              source={{ html, baseUrl: 'https://tiles.openfreemap.org' }}
+              originWhitelist={['*']}
+              javaScriptEnabled
+              domStorageEnabled
+              androidLayerType="hardware"
+              mixedContentMode="never"
+              allowsInlineMediaPlayback
+              scrollEnabled={false}
+              bounces={false}
+              overScrollMode="never"
               style={styles.map}
-              mapStyle={resolved.style as unknown as MapProps['mapStyle']}
-              logo={false}
-              compass={false}
-              attribution={false}
-              touchRotate
-              touchPitch
-              onRegionWillChange={handleRegionChange}
-              onRegionDidChange={handleRegionChange}>
-              <Camera
-                ref={cameraRef}
-                initialViewState={{
-                  center: [track[0]![1], track[0]![0]],
-                  zoom: pitch3d ? 15.6 : 15.2,
-                  pitch: pitch3d ? 58 : 0,
-                }}
-              />
-              <GeoJSONSource id="flyover-base" data={fullGeoJson}>
-                <Layer
-                  id="flyover-base-line"
-                  type="line"
-                  layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-                  paint={{ 'line-color': 'rgba(255,255,255,0.35)', 'line-width': 4 }}
-                />
-              </GeoJSONSource>
-              <GeoJSONSource id="flyover-progress" data={progressGeoJson}>
-                <Layer
-                  id="flyover-progress-casing"
-                  type="line"
-                  layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-                  paint={{ 'line-color': 'rgba(0,0,0,0.65)', 'line-width': 9 }}
-                />
-                <Layer
-                  id="flyover-progress-line"
-                  type="line"
-                  layout={{ 'line-cap': 'round', 'line-join': 'round' }}
-                  paint={{ 'line-color': HW.primary, 'line-width': 5.5 }}
-                />
-              </GeoJSONSource>
-              <GeoJSONSource id="flyover-head" data={markerGeoJson}>
-                <Layer
-                  id="flyover-head-dot"
-                  type="circle"
-                  paint={{
-                    'circle-radius': 8.5,
-                    'circle-color': HW.primary,
-                    'circle-stroke-width': 3,
-                    'circle-stroke-color': '#FFFFFF',
-                  }}
-                />
-              </GeoJSONSource>
-            </MapView>
+              onMessage={handleMessage}
+              onError={() => setLoadError('Could not load 3D terrain map. Check your internet connection.')}
+            />
           ) : (
             <View style={styles.fallback}>
               <Ionicons name="cube-outline" size={40} color={HW.textMuted} />
-              <Text style={[styles.fallbackText, { fontFamily: fonts.medium }]}>3D map unavailable</Text>
+              <Text style={[styles.fallbackText, { fontFamily: fonts.medium }]}>
+                {loadError ?? '3D map unavailable'}
+              </Text>
+              {loadError ? (
+                <PressableScale
+                  onPress={() => {
+                    setLoadError(null);
+                    setReady(false);
+                    setReloadKey((k) => k + 1);
+                  }}
+                  style={styles.retryBtn}>
+                  <Text style={[styles.actionText, { color: HW.onPrimary, fontFamily: fonts.bold }]}>Retry</Text>
+                </PressableScale>
+              ) : null}
             </View>
           )}
 
-          {/* Custom Display Stats Overlay (visible live & baked into exported video) */}
+          {!ready && !loadError && track.length >= 2 ? (
+            <View pointerEvents="none" style={styles.loadingOverlay}>
+              <ActivityIndicator color={HW.primary} size="large" />
+              <Text style={[styles.fallbackText, { fontFamily: fonts.medium }]}>Loading 3D terrain…</Text>
+            </View>
+          ) : null}
+
+          {/* Custom Display Stats Overlay with adaptive icons */}
           {enabledStats.length > 0 ? (
             <View pointerEvents="none" style={[styles.statsBanner, { top: Math.max(insets.top, 12) + 56 }]}>
               <View style={styles.statsBrand}>
                 <CoHealthRingLogo size={16} />
                 <Text style={[styles.statsBrandText, { fontFamily: fonts.bold }]}>
-                  {stats?.sportName || 'CoHealth'} · {pitch3d ? '3D' : '2D'}
+                  {stats?.sportName || 'CoHealth'} · {pitch3d ? '3D Terrain' : '2D'}
                 </Text>
               </View>
               <View style={styles.statsGrid}>
-                {enabledStats.map((key) => (
-                  <View key={key} style={styles.statCell}>
-                    <Text style={[styles.statVal, { fontFamily: fonts.numeral }]}>{statValues[key].value}</Text>
-                    <Text style={[styles.statLbl, { fontFamily: fonts.regular }]}>{statValues[key].label}</Text>
-                  </View>
-                ))}
+                {enabledStats.map((key) => {
+                  const s = statValues[key];
+                  return (
+                    <View key={key} style={styles.statCell}>
+                      <View style={styles.statLblRow}>
+                        <Ionicons name={s.icon} size={11} color="rgba(255,255,255,0.68)" />
+                        <Text style={[styles.statLbl, { fontFamily: fonts.regular }]}>{s.label}</Text>
+                      </View>
+                      <Text style={[styles.statVal, { fontFamily: fonts.numeral }]}>{s.value}</Text>
+                    </View>
+                  );
+                })}
               </View>
             </View>
           ) : null}
@@ -594,6 +472,7 @@ export function Flyover3DModal({
                     key={opt.key}
                     onPress={() => toggleStat(opt.key)}
                     style={[styles.statChip, on && styles.statChipActive]}>
+                    <Ionicons name={opt.icon} size={13} color={on ? HW.onPrimary : HW.text} />
                     <Text
                       style={[
                         styles.statChipText,
@@ -635,20 +514,14 @@ export function Flyover3DModal({
                   <PressableScale
                     accessibilityRole="button"
                     accessibilityLabel={playing ? 'Pause' : 'Play'}
-                    onPress={() => {
-                      if (progressRef.current >= 1) {
-                        progressRef.current = 0;
-                        setProgress(0);
-                      }
-                      setPlaying((p) => !p);
-                    }}
+                    onPress={togglePlay}
                     style={styles.playBtn}>
                     <Ionicons name={playing ? 'pause' : 'play'} size={22} color={HW.onPrimary} />
                   </PressableScale>
 
                   <View style={styles.pctWrap}>
                     <Text style={[styles.hudTitle, { fontFamily: fonts.bold }]}>
-                      {pitch3d ? '3D Flyover' : '2D Flyover'}
+                      {pitch3d ? '3D Terrain Flyover' : '2D Flyover'}
                     </Text>
                     <Text style={[styles.hudSub, { fontFamily: fonts.numeral }]}>{pct}%</Text>
                   </View>
@@ -688,7 +561,10 @@ export function Flyover3DModal({
                     </Text>
                   </PressableScale>
 
-                  <PressableScale onPress={() => void handleExportVideo()} style={styles.exportPill}>
+                  <PressableScale
+                    disabled={!ready}
+                    onPress={() => void handleExportVideo()}
+                    style={[styles.exportPill, !ready && styles.exportDisabled]}>
                     <Ionicons name="videocam-outline" size={16} color={HW.onPrimary} />
                     <Text style={[styles.actionText, { color: HW.onPrimary, fontFamily: fonts.bold }]}>
                       Export MP4
@@ -707,9 +583,17 @@ export function Flyover3DModal({
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#000000' },
   captureFrame: { flex: 1, position: 'relative' },
-  map: { flex: 1 },
-  fallback: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
-  fallbackText: { color: HW.textMuted, fontSize: 14 },
+  map: { flex: 1, backgroundColor: '#000000' },
+  fallback: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10, paddingHorizontal: 24 },
+  fallbackText: { color: HW.textMuted, fontSize: 14, textAlign: 'center' },
+  retryBtn: { backgroundColor: HW.primary, paddingHorizontal: 18, paddingVertical: 9, borderRadius: 999, marginTop: 4 },
+  loadingOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.68)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 10,
+  },
   topBar: {
     position: 'absolute',
     top: 0,
@@ -748,11 +632,7 @@ const styles = StyleSheet.create({
     padding: 3,
     gap: 2,
   },
-  modePill: {
-    paddingHorizontal: 9,
-    paddingVertical: 6,
-    borderRadius: 999,
-  },
+  modePill: { paddingHorizontal: 9, paddingVertical: 6, borderRadius: 999 },
   modePillActive: { backgroundColor: HW.primary },
   modeText: { fontSize: 11, lineHeight: 14 },
   statsBanner: {
@@ -770,9 +650,10 @@ const styles = StyleSheet.create({
   statsBrand: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   statsBrandText: { color: '#FFFFFF', fontSize: 12 },
   statsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
-  statCell: { minWidth: 64 },
+  statCell: { minWidth: 68, gap: 1 },
+  statLblRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   statVal: { color: '#FFFFFF', fontSize: 16, lineHeight: 20 },
-  statLbl: { color: 'rgba(255,255,255,0.65)', fontSize: 10, lineHeight: 13 },
+  statLbl: { color: 'rgba(255,255,255,0.68)', fontSize: 10, lineHeight: 13 },
   followBtn: {
     position: 'absolute',
     right: HW_SPACE.md,
@@ -800,6 +681,9 @@ const styles = StyleSheet.create({
   popoverTitle: { color: '#FFFFFF', fontSize: 13 },
   chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   statChip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: 999,
@@ -841,12 +725,7 @@ const styles = StyleSheet.create({
   hudTitle: { color: '#FFFFFF', fontSize: 14, lineHeight: 18 },
   hudSub: { color: HW.textMuted, fontSize: 12, lineHeight: 16 },
   speedRow: { flexDirection: 'row', gap: 6 },
-  speedBtn: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: 999,
-    backgroundColor: HW.surfaceHigh,
-  },
+  speedBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, backgroundColor: HW.surfaceHigh },
   speedBtnActive: { backgroundColor: HW.primary },
   speedText: { fontSize: 12, lineHeight: 16 },
   actionRow: { flexDirection: 'row', gap: 8 },
@@ -871,6 +750,7 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     backgroundColor: HW.primary,
   },
+  exportDisabled: { opacity: 0.45 },
   actionText: { fontSize: 13 },
   cancelBtn: {
     paddingHorizontal: 12,

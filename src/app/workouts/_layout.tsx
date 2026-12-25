@@ -39,7 +39,7 @@ export default function WorkoutsLayout() {
       screenOptions={({ navigation: screenNav, route }) => ({
         ...baseOptions,
         headerLeft: ({ canGoBack, tintColor }) =>
-          canGoBack ? (
+          canGoBack || route.name !== 'index' ? (
             <Pressable
               accessibilityRole="button"
               accessibilityLabel="Back"
@@ -48,7 +48,7 @@ export default function WorkoutsLayout() {
               onPress={() => {
                 const origin = consumeReturnOriginFor(route.name, 'workouts');
                 if (origin) {
-                  screenNav.dispatch(StackActions.popToTop());
+                  if (screenNav.canGoBack()) screenNav.dispatch(StackActions.popToTop());
                   router.navigate(origin);
                 } else if (screenNav.canGoBack()) {
                   screenNav.goBack();

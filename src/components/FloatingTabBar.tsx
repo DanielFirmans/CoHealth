@@ -67,9 +67,12 @@ export function FloatingTabBar({ state, descriptors, navigation, insets }: Botto
           const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (event.defaultPrevented) return;
 
-          // Always unwind any nested stack (e.g. `/settings/goals`) back to the tab's root `index`.
-          const nested = route.state as { key?: string; index?: number } | undefined;
-          if (nested?.key && typeof nested.index === 'number' && nested.index > 0) {
+          // Always unwind any nested stack (e.g. `/settings/goals` or an anchored `/workouts/[id]`) back to the tab's root `index`.
+          const nested = route.state as { key?: string; index?: number; routes?: { name: string }[] } | undefined;
+          const rootName = nested?.routes?.[0]?.name;
+          if (nested?.key && rootName && rootName !== 'index') {
+            navigation.dispatch({ ...CommonActions.reset({ index: 0, routes: [{ name: 'index' }] }), target: nested.key });
+          } else if (nested?.key && typeof nested.index === 'number' && nested.index > 0) {
             navigation.dispatch({ ...StackActions.popToTop(), target: nested.key });
           }
           if (route.key !== focusedRoute.key) {

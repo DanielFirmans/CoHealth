@@ -5,7 +5,6 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { useTranslation } from 'react-i18next';
 import { Platform, StyleSheet, View } from 'react-native';
 
-import { CloudWorkoutLine } from '@/cloud/CloudWorkoutLine';
 import { AppText } from '@/components/AppText';
 import { Details } from '@/components/Details';
 import { IconChip } from '@/components/IconChip';
@@ -39,7 +38,6 @@ import { useLocale } from '@/i18n';
 import { formatSwimStyle } from '@/features/stickers/data/swimStyle';
 import { ShareRunButton } from '@/features/stickers/ui/ShareRunButton';
 import { ReplayButton } from '@/features/replay/ui/ReplayButton';
-import { ShareToRogoButton } from '@/features/social/ShareToRogo';
 import { SaveWorkoutRouteButton, SaveWorkoutRouteNotice, useSaveWorkoutRoute } from '@/features/routes/SaveWorkoutRouteButton';
 import { useRoleText } from '@/features/record/ui/roleText';
 import { listWorkoutSensors, type WorkoutSensor } from '@/features/sensors/store';
@@ -551,18 +549,10 @@ export default function WorkoutDetailScreen() {
               style={styles.shareMain}
             />
             <ReplayButton workout={workout} analysis={sharedAnalysis} climbs={rideData.ride?.climbs ?? null} iconOnly />
-            <ShareToRogoButton
-              workout={workout}
-              points={loaded.points}
-              analysis={sharedAnalysis}
-              analysisPending={analysisState.status === 'pending'}
-              iconOnly
-            />
             <SaveWorkoutRouteButton route={saveRoute} iconOnly />
           </View>
         )}
         {bare ? null : <SaveWorkoutRouteNotice route={saveRoute} />}
-        <CloudWorkoutLine start={workout.start} />
       </Card>
 
       {loaded.strength ? <StrengthDetailSection strength={loaded.strength} catalog={catalog} /> : null}

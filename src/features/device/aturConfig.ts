@@ -8,8 +8,8 @@
  *
  * `EXPO_PUBLIC_ATUR_FEEDBACK_URL` / `EXPO_PUBLIC_ATUR_FEEDBACK_TOKEN` override both for a local Atur.
  */
-const PUBLISHED_ATUR_FEEDBACK_TOKEN = 'pk_fb_2983d56c815b44b39f5197c87a356dfd';
+const PUBLISHED_ATUR_FEEDBACK_TOKEN = '';
 
-export const ATUR_FEEDBACK_URL = (process.env.EXPO_PUBLIC_ATUR_FEEDBACK_URL || 'https://app.diatur.com').trim().replace(/\/+$/, '');
+export const ATUR_FEEDBACK_URL = (process.env.EXPO_PUBLIC_ATUR_FEEDBACK_URL || '').trim().replace(/\/+$/, '');
 export const ATUR_FEEDBACK_TOKEN = (process.env.EXPO_PUBLIC_ATUR_FEEDBACK_TOKEN || PUBLISHED_ATUR_FEEDBACK_TOKEN).trim();
 export const ATUR_REPORTS_ENABLED = ATUR_FEEDBACK_TOKEN !== '';

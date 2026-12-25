@@ -18,6 +18,25 @@ export type CardHeight = 'compact' | 'standard' | 'tall';
 export interface TodayCardSize {
   span: CardSpan;
   height: CardHeight;
+  /** Optional free-form minimum height in dp (`84..260`); overrides `height` preset when set. */
+  heightPx?: number;
+}
+
+export const CARD_HEIGHT_MIN_PX = 84;
+export const CARD_HEIGHT_MAX_PX = 260;
+
+export const CARD_HEIGHT_PX: Record<CardHeight, number> = {
+  compact: 92,
+  standard: 126,
+  tall: 184,
+};
+
+export function clampCardHeightPx(px: number): number {
+  return Math.max(CARD_HEIGHT_MIN_PX, Math.min(CARD_HEIGHT_MAX_PX, Math.round(px)));
+}
+
+export function resolveCardHeightPx(size: TodayCardSize): number {
+  return size.heightPx !== undefined ? clampCardHeightPx(size.heightPx) : CARD_HEIGHT_PX[size.height];
 }
 
 export interface TodayCardPrefs {
@@ -36,6 +55,18 @@ export const TODAY_CARD_LABELS: Record<TodayCardId, string> = {
   emotion: 'Emotional wellbeing',
   cycle: 'Cycle Calendar',
   hrv: 'HRV & Recovery',
+};
+
+export const TODAY_CARD_META: Record<TodayCardId, { icon: string; color: string; short: string }> = {
+  reports: { icon: 'bar-chart', color: '#FF6600', short: 'Reports' },
+  workouts: { icon: 'walk', color: '#22C55E', short: 'Exercise' },
+  heart: { icon: 'heart', color: '#F43F5E', short: 'Heart' },
+  sleep: { icon: 'moon', color: '#A78BFA', short: 'Sleep' },
+  spo2: { icon: 'water', color: '#38BDF8', short: 'SpO₂' },
+  weight: { icon: 'scale-outline', color: '#14B8A6', short: 'Weight' },
+  emotion: { icon: 'happy-outline', color: '#2DD4BF', short: 'Emotion' },
+  cycle: { icon: 'flower-outline', color: '#FB7185', short: 'Cycle' },
+  hrv: { icon: 'pulse', color: '#34D399', short: 'HRV' },
 };
 
 export const DEFAULT_CARD_SIZES: Record<TodayCardId, TodayCardSize> = {
@@ -83,13 +114,15 @@ function sanitizeSizes(raw: unknown): Partial<Record<TodayCardId, TodayCardSize>
   for (const [key, val] of Object.entries(raw as Record<string, unknown>)) {
     const mapped = migrateCardId(key);
     if (!KNOWN.has(mapped) || !val || typeof val !== 'object') continue;
-    const rec = val as { span?: unknown; height?: unknown };
+    const rec = val as { span?: unknown; height?: unknown; heightPx?: unknown };
     const span: CardSpan = rec.span === 'full' || rec.span === 'half' ? rec.span : DEFAULT_CARD_SIZES[mapped as TodayCardId].span;
     const height: CardHeight =
       rec.height === 'compact' || rec.height === 'standard' || rec.height === 'tall'
         ? rec.height
         : DEFAULT_CARD_SIZES[mapped as TodayCardId].height;
-    out[mapped as TodayCardId] = { span, height };
+    const heightPx =
+      typeof rec.heightPx === 'number' && Number.isFinite(rec.heightPx) ? clampCardHeightPx(rec.heightPx) : undefined;
+    out[mapped as TodayCardId] = heightPx !== undefined ? { span, height, heightPx } : { span, height };
   }
   return out;
 }
@@ -122,7 +155,13 @@ export function parseTodayCards(raw: string | null): TodayCardPrefs {
 export function moveTodayCard(prefs: TodayCardPrefs, id: TodayCardId, delta: number): TodayCardPrefs {
   const from = prefs.order.indexOf(id);
   if (from === -1) return prefs;
-  const to = Math.max(0, Math.min(prefs.order.length - 1, from + delta));
+  return moveTodayCardTo(prefs, id, from + delta);
+}
+
+export function moveTodayCardTo(prefs: TodayCardPrefs, id: TodayCardId, targetIndex: number): TodayCardPrefs {
+  const from = prefs.order.indexOf(id);
+  if (from === -1) return prefs;
+  const to = Math.max(0, Math.min(prefs.order.length - 1, targetIndex));
   if (to === from) return prefs;
   const next = [...prefs.order];
   next.splice(from, 1);
@@ -142,6 +181,8 @@ export function setTodayCardHidden(prefs: TodayCardPrefs, id: TodayCardId, hide:
 export function setTodayCardSize(prefs: TodayCardPrefs, id: TodayCardId, patch: Partial<TodayCardSize>): TodayCardPrefs {
   const cur = getCardSize(prefs, id);
   const next: TodayCardSize = { ...cur, ...patch };
+  if ('height' in patch && !('heightPx' in patch)) delete next.heightPx;
+  else if (next.heightPx !== undefined) next.heightPx = clampCardHeightPx(next.heightPx);
   return {
     ...prefs,
     sizes: { ...prefs.sizes, [id]: next },
@@ -151,7 +192,7 @@ export function setTodayCardSize(prefs: TodayCardPrefs, id: TodayCardId, patch: 
 export function isDefaultTodayCards(prefs: TodayCardPrefs): boolean {
   const hasCustomSize = Object.entries(prefs.sizes).some(([k, v]) => {
     const def = DEFAULT_CARD_SIZES[k as TodayCardId];
-    return v && def && (v.span !== def.span || v.height !== def.height);
+    return v && def && (v.span !== def.span || v.height !== def.height || v.heightPx !== undefined);
   });
   return !hasCustomSize && prefs.hidden.length === 0 && prefs.order.every((id, i) => id === TODAY_CARD_IDS[i]);
 }
